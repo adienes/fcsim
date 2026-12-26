@@ -1,0 +1,363 @@
+{
+ "id": "the-land-tutor-2c7b4",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Lazav",
+ "commander": [
+  "Lazav, Dimir Mastermind"
+ ],
+ "theme": "The Land Tutor",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Lazav",
+  "priority_player": "Lazav",
+  "viewer": "Lazav",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Lazav",
+    "life": 5,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 4,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 13,
+      "name": "Lazav, Dimir Mastermind",
+      "mana_cost": "{U}{U}{B}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Shapeshifter",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Hexproof\\nWhenever a creature card is put into an opponent's graveyard from anywhere, you may have Lazav, Dimir Mastermind become a copy of that card, except its name is Lazav, Dimir Mastermind, it's legendary in addition to its other types, and it has hexproof and this ability."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 6,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 7,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 8,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 9,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 10,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 11,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 12,
+      "name": "Sun Quan, Lord of Wu",
+      "types": "Legendary Creature - Human Soldier",
+      "text": "Creatures you control have horsemanship. (They can't be blocked except by creatures with horsemanship.)",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Horsemanship"
+      ]
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Cyclonic Rift",
+      "from_top": 1
+     },
+     {
+      "name": "Otawara, Soaring City",
+      "from_bottom": 1
+     },
+     {
+      "name": "Capsize",
+      "from_top": 2
+     },
+     {
+      "name": "Aether Channeler",
+      "from_bottom": 2
+     }
+    ]
+   },
+   {
+    "name": "Lathril",
+    "life": 4,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 34,
+      "name": "Lathril, Blade of the Elves",
+      "mana_cost": "{2}{B}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Elf Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Menace\\nWhenever Lathril, Blade of the Elves deals combat damage to a player, create that many 1/1 green Elf Warrior creature tokens.\\n{T}, Tap ten untapped Elves you control: Each opponent loses 10 life and you gain 10 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 28,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 29,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 30,
+      "name": "Void Winnower",
+      "types": "Creature - Eldrazi",
+      "text": "Your opponents can't cast spells with even mana values. (Zero is even.)\\nYour opponents can't block with creatures with even mana values.",
+      "power": 11,
+      "toughness": 9
+     },
+     {
+      "id": 31,
+      "name": "Gaddock Teeg",
+      "types": "Legendary Creature - Kithkin Advisor",
+      "text": "Noncreature spells with mana value 4 or greater can't be cast.\\nNoncreature spells with {X} in their mana costs can't be cast.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 32,
+      "name": "Kira, Great Glass-Spinner",
+      "types": "Legendary Creature - Spirit",
+      "text": "Flying\\nCreatures you control have \"Whenever this creature becomes the target of a spell or ability for the first time each turn, counter that spell or ability.\"",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 33,
+      "name": "Solitary Confinement",
+      "types": "Enchantment",
+      "text": "At the beginning of your upkeep, sacrifice Solitary Confinement unless you discard a card.\\nSkip your draw step.\\nYou have shroud. (You can't be the target of spells or abilities.)\\nPrevent all damage that would be dealt to you."
+     }
+    ],
+    "lands_total": 2,
+    "lands_untapped": 2,
+    "mana_available": 2,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Turn Aside",
+     "Essence Scatter"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Grim Tutor",
+    "mana_cost": "{1}{B}{B}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Search your library for a card, put that card into your hand, then shuffle. You lose 3 life."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Cyclonic Rift": "{1}{U} [Instant] Return target nonland permanent you don't control to its owner's hand.\\nOverload {6}{U} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+   "Capsize": "{1}{U}{U} [Instant] Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)\\nReturn target permanent to its owner's hand.",
+   "Aether Channeler": "{2}{U} [Creature - Human Wizard 2/1] When Aether Channeler enters, choose one —\\n• Create a 1/1 white Bird creature token with flying.\\n• Return another target nonland permanent to its owner's hand.\\n• Draw a card.",
+   "Otawara, Soaring City": "[Legendary Land] {T}: Add {U}.\\nChannel — {3}{U}, Discard Otawara, Soaring City: Return target artifact, creature, enchantment, or planeswalker to its owner's hand. This ability costs {1} less to activate for each legendary creature you control.",
+   "Turn Aside": "{U} [Instant] Counter target spell that targets a permanent you control.",
+   "Essence Scatter": "{1}{U} [Instant] Counter target creature spell."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Lathril": 4
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 3,
+  "extra_turns": 0,
+  "shuffles": 1,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 14.9,
+  "bits": 6.9,
+  "decisions": 5,
+  "losing": 5,
+  "trapped": 1,
+  "plays": 2,
+  "forks": 0,
+  "first": [
+   1,
+   2
+  ],
+  "pages": 5
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Grim Tutor {1}{B}{B}",
+    "of": 2,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Grim Tutor",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Otawara, Soaring City — Legendary Land",
+    "of": 4,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Otawara, Soaring City: Channel — {3}{U}, Discard CARDNAME: Return target artifact, creature, enchantment, or planeswalker to its owner's hand. This ability costs {1} less to activate for each legendary creature you control.",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Otawara, Soaring City",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Solitary Confinement (Lathril's, Battlefield)",
+    "of": 5,
+    "then": 4
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Sun Quan, Lord of Wu 4/4 [Horsemanship]: Attack Lathril, 4 life, 3 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Grim Tutor",
+   "Otawara, Soaring City"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "designed": "The Land Tutor",
+  "by": "neon-14"
+ },
+ "position": {
+  "names": [
+   "Lazav",
+   "Lathril"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Swamp;Swamp;Swamp;Island;Island;Island;Sun Quan, Lord of Wu",
+   "p0hand=Grim Tutor",
+   "p0graveyard=",
+   "p0library=Cyclonic Rift;Capsize;Aether Channeler;Otawara, Soaring City",
+   "p0exile=",
+   "p1life=4",
+   "p1battlefield=Island;Island;Void Winnower;Gaddock Teeg;Kira, Great Glass-Spinner;Solitary Confinement",
+   "p1hand=Turn Aside;Essence Scatter",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Lazav, Dimir Mastermind|IsCommander",
+   "p1command=Lathril, Blade of the Elves|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Lazav, Dimir Mastermind",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Lathril, Blade of the Elves",
+    "n": 4
+   }
+  ]
+ }
+}

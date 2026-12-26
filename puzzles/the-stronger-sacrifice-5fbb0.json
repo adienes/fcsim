@@ -1,0 +1,2318 @@
+{
+ "id": "the-stronger-sacrifice-5fbb0",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Narset",
+ "commander": [
+  "Narset, Enlightened Master"
+ ],
+ "theme": "The Stronger Sacrifice",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Narset",
+  "priority_player": "Narset",
+  "viewer": "Narset",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Narset",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 16,
+      "name": "Narset, Enlightened Master",
+      "mana_cost": "{3}{U}{R}{W}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "First strike, hexproof\\nWhenever Narset, Enlightened Master attacks, exile the top four cards of your library. Until end of turn, you may cast noncreature spells from among those cards without paying their mana costs."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 11,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 14,
+      "name": "Viashino Warrior",
+      "types": "Creature - Lizard Warrior",
+      "power": 4,
+      "toughness": 2
+     },
+     {
+      "id": 15,
+      "name": "Eager Cadet",
+      "types": "Creature - Human Soldier",
+      "power": 1,
+      "toughness": 1
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Chulane",
+    "life": 6,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 33,
+      "name": "Chulane, Teller of Tales",
+      "mana_cost": "{2}{G}{W}{U}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Druid",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Vigilance\\nWhenever you cast a creature spell, draw a card, then you may put a land card from your hand onto the battlefield.\\n{3}, {T}: Return target creature you control to its owner's hand."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 31,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 32,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 2,
+    "lands_untapped": 2,
+    "mana_available": 2,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Awe Strike",
+     "Hallow"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Artillerize",
+    "mana_cost": "{3}{R}",
+    "mana_value": 4,
+    "types": "Instant",
+    "oracle_text": "As an additional cost to cast this spell, sacrifice an artifact or creature.\\nArtillerize deals 5 damage to any target."
+   },
+   {
+    "id": 2,
+    "name": "Unstable Mutation",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature\\nEnchanted creature gets +3/+3.\\nAt the beginning of the upkeep of enchanted creature's controller, put a -1/-1 counter on that creature."
+   },
+   {
+    "id": 3,
+    "name": "Force of Will",
+    "mana_cost": "{3}{U}{U}",
+    "mana_value": 5,
+    "types": "Instant",
+    "oracle_text": "You may pay 1 life and exile a blue card from your hand rather than pay this spell's mana cost.\\nCounter target spell."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Awe Strike": "{W} [Instant] The next time target creature would deal damage this turn, prevent that damage. You gain life equal to the damage prevented this way.",
+   "Hallow": "{W} [Instant] Prevent all damage target spell would deal this turn. You gain life equal to the damage prevented this way."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Chulane": 6
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 3,
+  "questions": 4,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "3/20"
+ },
+ "measure": {
+  "score": 43.1,
+  "bits": 10.2,
+  "decisions": 12,
+  "losing": 10,
+  "trapped": 4,
+  "plays": 2,
+  "forks": 23,
+  "first": [
+   2,
+   3
+  ],
+  "pages": 178
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Awe Strike {W}": 2,
+     "Pass priority": 36
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Awe Strike",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Viashino Warrior 4/2 (Narset's, Battlefield)": 3,
+     "Eager Cadet 1/1 (Narset's, Battlefield)": 20
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Hallow {W}": 4,
+     "Pass priority": 10
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Force of Will with AltCost {0}, Pay 1 life, Exile a Card.Blue+Other card from your hand",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force of Will",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane's Awe Strike on the stack",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Artillerize {3}{R}, Sacrifice an artifact or creature",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Artillerize",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 6 life",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Artillerize",
+     "Sacrifice 1 to pay: Sacrifice an artifact or creature",
+     "MAIN1"
+    ],
+    "say": "Viashino Warrior {3}{R} — Creature - Lizard Warrior",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Eager Cadet 1/1: Attack Chulane, 1 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 12
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Eager Cadet 1/1: Attack Chulane, 6 life, 0 untapped creature(s) / Viashino Warrior 4/2: Attack Chulane, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Artillerize {3}{R}, Sacrifice an artifact or creature",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Artillerize",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane, 6 life",
+    "of": 4,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Artillerize",
+     "Sacrifice 1 to pay: Sacrifice an artifact or creature",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Viashino Warrior {3}{R} — Creature - Lizard Warrior",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Hallow {W}": 18,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Force of Will with AltCost {0}, Pay 1 life, Exile a Card.Blue+Other card from your hand",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force of Will",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane's Hallow on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Hallow {W}": 21,
+     "Pass priority": 26
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Force of Will with AltCost {0}, Pay 1 life, Exile a Card.Blue+Other card from your hand",
+    "of": 3,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force of Will",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane's Awe Strike on the stack",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Artillerize {3}{R}, Sacrifice an artifact or creature",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Artillerize",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 6 life",
+    "of": 4,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Artillerize",
+     "Sacrifice 1 to pay: Sacrifice an artifact or creature",
+     "MAIN1"
+    ],
+    "say": "Viashino Warrior {3}{R} — Creature - Lizard Warrior",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 28
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Eager Cadet 1/1: Attack Chulane, 6 life, 0 untapped creature(s) / Viashino Warrior 4/2: Attack Chulane, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Artillerize {3}{R}, Sacrifice an artifact or creature",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Artillerize",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane, 6 life",
+    "of": 4,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Artillerize",
+     "Sacrifice 1 to pay: Sacrifice an artifact or creature",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Eager Cadet {W} — Creature - Human Soldier",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Hallow {W}": 34,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Force of Will with AltCost {0}, Pay 1 life, Exile a Card.Blue+Other card from your hand",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force of Will",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane's Hallow on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Awe Strike {W}": 37,
+     "Pass priority": 60
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Awe Strike",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Viashino Warrior 4/2 (Narset's, Battlefield)": 38,
+     "Eager Cadet 1/1 (Narset's, Battlefield)": 52
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Hallow {W}": 39,
+     "Pass priority": 50
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Force of Will with AltCost {0}, Pay 1 life, Exile a Card.Blue+Other card from your hand",
+    "of": 3,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force of Will",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Chulane's Awe Strike on the stack",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 178
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Eager Cadet 1/1: Attack Chulane, 6 life, 0 untapped creature(s) / Viashino Warrior 4/2: Attack Chulane, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Artillerize {3}{R}, Sacrifice an artifact or creature",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Artillerize",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Chulane, 1 life",
+    "of": 4,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Artillerize",
+     "Sacrifice 1 to pay: Sacrifice an artifact or creature",
+     "END_OF_TURN"
+    ],
+    "say": "Viashino Warrior {3}{R} — Creature - Lizard Warrior",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 179
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Eager Cadet 1/1: Attack Chulane, 6 life, 0 untapped creature(s) / Viashino Warrior 4/2: Attack Chulane, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Hallow {W}": 53,
+     "Pass priority": 58
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Force of Will with AltCost {0}, Pay 1 life, Exile a Card.Blue+Other card from your hand",
+    "of": 3,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force of Will",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Chulane's Awe Strike on the stack",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Artillerize {3}{R}, Sacrifice an artifact or creature",
+    "of": 2,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Artillerize",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Chulane, 6 life",
+    "of": 4,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Artillerize",
+     "Sacrifice 1 to pay: Sacrifice an artifact or creature",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Viashino Warrior {3}{R} — Creature - Lizard Warrior",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 180
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Eager Cadet 1/1: Attack Chulane, 6 life, 0 untapped creature(s) / Viashino Warrior 4/2: Attack Chulane, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 29
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Eager Cadet 1/1: Attack Chulane, 6 life, 0 untapped creature(s) / Viashino Warrior 4/2: Attack Chulane, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Awe Strike {W}": 63,
+     "Pass priority": 77
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Awe Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Viashino Warrior 4/2 (Narset's, Battlefield)": 64,
+     "Eager Cadet 1/1 (Narset's, Battlefield)": 70
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Hallow {W}": 65,
+     "Pass priority": 69
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Force of Will with AltCost {0}, Pay 1 life, Exile a Card.Blue+Other card from your hand",
+    "of": 3,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force of Will",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane's Awe Strike on the stack",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Hallow {W}": 71,
+     "Pass priority": 76
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Force of Will with AltCost {0}, Pay 1 life, Exile a Card.Blue+Other card from your hand",
+    "of": 3,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force of Will",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane's Awe Strike on the stack",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Artillerize {3}{R}, Sacrifice an artifact or creature",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Artillerize",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane, 6 life",
+    "of": 4,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Artillerize",
+     "Sacrifice 1 to pay: Sacrifice an artifact or creature",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Viashino Warrior {3}{R} — Creature - Lizard Warrior",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Awe Strike {W}": 79,
+     "Pass priority": 108
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Awe Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Viashino Warrior 4/2 (Narset's, Battlefield)": 80,
+     "Eager Cadet 1/1 (Narset's, Battlefield)": 94
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Hallow {W}": 81,
+     "Pass priority": 86
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Force of Will with AltCost {0}, Pay 1 life, Exile a Card.Blue+Other card from your hand",
+    "of": 3,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force of Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chulane's Awe Strike on the stack",
+    "of": 2,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Artillerize {3}{R}, Sacrifice an artifact or creature",
+    "of": 2,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Artillerize",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chulane, 6 life",
+    "of": 4,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Artillerize",
+     "Sacrifice 1 to pay: Sacrifice an artifact or creature",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Viashino Warrior {3}{R} — Creature - Lizard Warrior",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Artillerize {3}{R}, Sacrifice an artifact or creature",
+    "of": 2,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Artillerize",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chulane, 6 life",
+    "of": 4,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Artillerize",
+     "Sacrifice 1 to pay: Sacrifice an artifact or creature",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Viashino Warrior {3}{R} — Creature - Lizard Warrior",
+    "of": 2,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Hallow {W}": 92,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Force of Will with AltCost {0}, Pay 1 life, Exile a Card.Blue+Other card from your hand",
+    "of": 2,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force of Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chulane's Hallow on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Hallow {W}": 95,
+     "Pass priority": 99
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Force of Will with AltCost {0}, Pay 1 life, Exile a Card.Blue+Other card from your hand",
+    "of": 3,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force of Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chulane's Awe Strike on the stack",
+    "of": 2,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Artillerize {3}{R}, Sacrifice an artifact or creature",
+    "of": 3,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Artillerize",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Chulane, 3 life",
+    "of": 4,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Artillerize",
+     "Sacrifice 1 to pay: Sacrifice an artifact or creature",
+     "MAIN2"
+    ],
+    "say": "Eager Cadet {W} — Creature - Human Soldier",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Hallow {W}": 106,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Force of Will with AltCost {0}, Pay 1 life, Exile a Card.Blue+Other card from your hand",
+    "of": 2,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force of Will",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Chulane's Hallow on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Awe Strike {W}": 109,
+     "Pass priority": 139
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Awe Strike",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Viashino Warrior 4/2 (Narset's, Battlefield)": 110,
+     "Eager Cadet 1/1 (Narset's, Battlefield)": 124
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Hallow {W}": 111,
+     "Pass priority": 115
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Force of Will with AltCost {0}, Pay 1 life, Exile a Card.Blue+Other card from your hand",
+    "of": 3,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force of Will",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Chulane's Awe Strike on the stack",
+    "of": 2,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 117
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Artillerize {3}{R}, Sacrifice an artifact or creature",
+    "of": 2,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Artillerize",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Chulane, 1 life",
+    "of": 4,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Artillerize",
+     "Sacrifice 1 to pay: Sacrifice an artifact or creature",
+     "END_OF_TURN"
+    ],
+    "say": "Eager Cadet {W} — Creature - Human Soldier",
+    "of": 2,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Hallow {W}": 122,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Force of Will with AltCost {0}, Pay 1 life, Exile a Card.Blue+Other card from your hand",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force of Will",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Chulane's Hallow on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Hallow {W}": 125,
+     "Pass priority": 130
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Force of Will with AltCost {0}, Pay 1 life, Exile a Card.Blue+Other card from your hand",
+    "of": 3,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force of Will",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Chulane's Awe Strike on the stack",
+    "of": 2,
+    "then": 127
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Artillerize {3}{R}, Sacrifice an artifact or creature",
+    "of": 2,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Artillerize",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Chulane, 1 life",
+    "of": 4,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Artillerize",
+     "Sacrifice 1 to pay: Sacrifice an artifact or creature",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Viashino Warrior {3}{R} — Creature - Lizard Warrior",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Artillerize {3}{R}, Sacrifice an artifact or creature",
+    "of": 2,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Artillerize",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Chulane, 1 life",
+    "of": 4,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Artillerize",
+     "Sacrifice 1 to pay: Sacrifice an artifact or creature",
+     "END_OF_TURN"
+    ],
+    "say": "Eager Cadet {W} — Creature - Human Soldier",
+    "of": 2,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Hallow {W}": 137,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Force of Will with AltCost {0}, Pay 1 life, Exile a Card.Blue+Other card from your hand",
+    "of": 2,
+    "then": 138
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force of Will",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Chulane's Hallow on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Awe Strike {W}": 140,
+     "Pass priority": 155
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Awe Strike",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Viashino Warrior 4/2 (Narset's, Battlefield)": 141,
+     "Eager Cadet 1/1 (Narset's, Battlefield)": 148
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Hallow {W}": 142,
+     "Pass priority": 147
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Force of Will with AltCost {0}, Pay 1 life, Exile a Card.Blue+Other card from your hand",
+    "of": 3,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force of Will",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Chulane's Hallow on the stack",
+    "of": 2,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Artillerize {3}{R}, Sacrifice an artifact or creature",
+    "of": 2,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Artillerize",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Chulane, 1 life",
+    "of": 4,
+    "then": 146
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Artillerize",
+     "Sacrifice 1 to pay: Sacrifice an artifact or creature",
+     "COMBAT_END"
+    ],
+    "say": "Viashino Warrior {3}{R} — Creature - Lizard Warrior",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Hallow {W}": 149,
+     "Pass priority": 154
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Force of Will with AltCost {0}, Pay 1 life, Exile a Card.Blue+Other card from your hand",
+    "of": 3,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force of Will",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Chulane's Awe Strike on the stack",
+    "of": 2,
+    "then": 151
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Artillerize {3}{R}, Sacrifice an artifact or creature",
+    "of": 2,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Artillerize",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Chulane, 1 life",
+    "of": 4,
+    "then": 153
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Artillerize",
+     "Sacrifice 1 to pay: Sacrifice an artifact or creature",
+     "COMBAT_END"
+    ],
+    "say": "Viashino Warrior {3}{R} — Creature - Lizard Warrior",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Artillerize {3}{R}, Sacrifice an artifact or creature",
+    "of": 3,
+    "then": 156
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Artillerize",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Chulane, 1 life",
+    "of": 4,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Artillerize",
+     "Sacrifice 1 to pay: Sacrifice an artifact or creature",
+     "MAIN2"
+    ],
+    "say": "Eager Cadet {W} — Creature - Human Soldier",
+    "of": 2,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Awe Strike {W}": 160,
+     "Cast Hallow {W}": 171,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Hallow {W}": 161,
+     "Pass priority": 166
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hallow",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Chulane's Awe Strike on the stack": 162,
+     "Narset's Artillerize on the stack": 164
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Force of Will with AltCost {0}, Pay 1 life, Exile a Card.Blue+Other card from your hand",
+    "of": 2,
+    "then": 163
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force of Will",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Chulane's Hallow on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Force of Will with AltCost {0}, Pay 1 life, Exile a Card.Blue+Other card from your hand",
+    "of": 2,
+    "then": 165
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force of Will",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Chulane's Hallow on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 167
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 168
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Hallow {W}": 169,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Force of Will with AltCost {0}, Pay 1 life, Exile a Card.Blue+Other card from your hand",
+    "of": 2,
+    "then": 170
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force of Will",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Chulane's Hallow on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Awe Strike {W}": 172,
+     "Pass priority": 174
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Force of Will with AltCost {0}, Pay 1 life, Exile a Card.Blue+Other card from your hand",
+    "of": 2,
+    "then": 173
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force of Will",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Chulane's Hallow on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Force of Will with AltCost {0}, Pay 1 life, Exile a Card.Blue+Other card from your hand",
+    "of": 2,
+    "then": 175
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force of Will",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Chulane's Hallow on the stack",
+    "of": 2,
+    "then": 176
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Awe Strike {W}": -1,
+     "Pass priority": 177
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Awe Strike {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 59
+   }
+  ],
+  "cards": [
+   "Artillerize",
+   "Awe Strike",
+   "Force of Will",
+   "Hallow"
+  ],
+  "library": "shown",
+  "runs": 135,
+  "opponents_questions": 37,
+  "whole": true
+ },
+ "source": {
+  "designed": "The Stronger Sacrifice",
+  "by": "neon-45"
+ },
+ "position": {
+  "names": [
+   "Narset",
+   "Chulane"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Mountain;Mountain;Mountain;Mountain;Island;Viashino Warrior;Eager Cadet",
+   "p0hand=Artillerize;Unstable Mutation;Force of Will",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=6",
+   "p1battlefield=Plains;Plains",
+   "p1hand=Awe Strike;Hallow",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Narset, Enlightened Master|IsCommander",
+   "p1command=Chulane, Teller of Tales|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Narset, Enlightened Master",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Chulane, Teller of Tales",
+    "n": 4
+   }
+  ]
+ }
+}

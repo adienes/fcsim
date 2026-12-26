@@ -1,0 +1,1035 @@
+{
+ "id": "ignition-bde43",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Saskia the Unyielding",
+ "commander": [
+  "Saskia the Unyielding"
+ ],
+ "theme": "ignition",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Saskia the Unyielding",
+  "priority_player": "Saskia the Unyielding",
+  "viewer": "Saskia the Unyielding",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Saskia the Unyielding",
+    "life": 5,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 19,
+      "name": "Saskia the Unyielding",
+      "mana_cost": "{B}{R}{G}{W}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Vigilance, haste\\nAs Saskia the Unyielding enters, choose a player.\\nWhenever a creature you control deals combat damage to a player, it deals that much damage to the chosen player."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 11,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 14,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 15,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 16,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 17,
+      "name": "Craw Wurm",
+      "types": "Creature - Wurm",
+      "power": 6,
+      "toughness": 4
+     },
+     {
+      "id": 18,
+      "name": "Raging Goblin",
+      "types": "Creature - Goblin Berserker",
+      "text": "Haste (This creature can attack and {T} as soon as it comes under your control.)",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Haste"
+      ]
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 7,
+    "mana_available": 7,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Heliod",
+    "life": 20,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "counters": {
+     "Poison": 2
+    },
+    "command_zone": [
+     {
+      "id": 36,
+      "name": "Heliod, Sun-Crowned",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to white is less than five, Heliod isn't a creature.\\nWhenever you gain life, put a +1/+1 counter on target creature or enchantment you control.\\n{1}{W}: Another target creature gains lifelink until end of turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 33,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 34,
+      "name": "Wall of Omens",
+      "types": "Creature - Wall",
+      "text": "Defender\\nWhen Wall of Omens enters, draw a card.",
+      "power": 0,
+      "toughness": 4,
+      "keywords": [
+       "Defender"
+      ]
+     },
+     {
+      "id": 35,
+      "name": "Grizzly Bears",
+      "types": "Creature - Bear",
+      "power": 2,
+      "toughness": 2
+     }
+    ],
+    "lands_total": 1,
+    "lands_untapped": 1,
+    "mana_available": 1,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Unsummon"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Chandra's Ignition",
+    "mana_cost": "{3}{R}{R}",
+    "mana_value": 5,
+    "types": "Sorcery",
+    "oracle_text": "Target creature you control deals damage equal to its power to each other creature and each opponent."
+   },
+   {
+    "id": 2,
+    "name": "Tainted Strike",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature gets +1/+0 and gains infect until end of turn. (It deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)"
+   },
+   {
+    "id": 3,
+    "name": "Apostle's Blessing",
+    "mana_cost": "{1}{W/P}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "({W/P} can be paid with either {W} or 2 life.)\\nTarget artifact or creature you control gains protection from artifacts or from the color of your choice until end of turn."
+   },
+   {
+    "id": 4,
+    "name": "Fling",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\\nFling deals damage equal to the sacrificed creature's power to any target."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Unsummon": "{U} [Instant] Return target creature to its owner's hand."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Heliod": 20
+  },
+  "won_by": [
+   "poison"
+  ],
+  "plays": 4,
+  "questions": 5,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 40.3,
+  "bits": 12.6,
+  "decisions": 12,
+  "losing": 10,
+  "trapped": 3,
+  "plays": 3,
+  "forks": 6,
+  "first": [
+   5,
+   5
+  ],
+  "pages": 63,
+  "unsure": 6
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Chandra's Ignition {3}{R}{R}",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Ignition",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craw Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tainted Strike {B}",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tainted Strike",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craw Wurm 6/4 (yours, Battlefield)",
+    "of": 4,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Saskia the Unyielding's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Unsummon {U}": 6,
+     "Pass priority": 23
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Unsummon",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": 7,
+     "Grizzly Bears 2/2 (yours, Battlefield)": 11,
+     "Craw Wurm 6/4 (Saskia the Unyielding's, Battlefield)": 15,
+     "Raging Goblin 1/1 (Saskia the Unyielding's, Battlefield)": 19
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Apostle's Blessing {1}{W/P}",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Apostle's Blessing",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craw Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Apostle's Blessing",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "blue",
+    "of": 6,
+    "then": 10
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 7/4 [Infect, Protection from from blue]: Attack Heliod, 20 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Apostle's Blessing {1}{W/P}",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Apostle's Blessing",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craw Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Apostle's Blessing",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "blue",
+    "of": 6,
+    "then": 14
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 7/4 [Infect, Protection from from blue]: Attack Heliod, 20 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Apostle's Blessing {1}{W/P}",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Apostle's Blessing",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craw Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Apostle's Blessing",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "blue",
+    "of": 6,
+    "then": 18
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 7/4 [Infect, Protection from from blue]: Attack Heliod, 20 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Apostle's Blessing {1}{W/P}",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Apostle's Blessing",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craw Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Apostle's Blessing",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "blue",
+    "of": 6,
+    "then": 22
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 7/4 [Infect, Protection from from blue]: Attack Heliod, 20 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Saskia the Unyielding's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Unsummon {U}": 25,
+     "Pass priority": 46
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Unsummon",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": 26,
+     "Grizzly Bears 2/2 (yours, Battlefield)": 32,
+     "Craw Wurm 7/4 (Saskia the Unyielding's, Battlefield)": 38,
+     "Raging Goblin 1/1 (Saskia the Unyielding's, Battlefield)": 42
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 7/4 [Infect]: Attack Heliod, 20 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 7/4 [Infect]: Attack Heliod, 20 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Apostle's Blessing {1}{W/P}",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Apostle's Blessing",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craw Wurm 7/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Apostle's Blessing",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "blue",
+    "of": 6,
+    "then": 41
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 7/4 [Infect, Protection from from blue]: Attack Heliod, 20 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Apostle's Blessing {1}{W/P}",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Apostle's Blessing",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craw Wurm 7/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Apostle's Blessing",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "blue",
+    "of": 6,
+    "then": 45
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 7/4 [Infect, Protection from from blue]: Attack Heliod, 20 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Saskia the Unyielding's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Unsummon {U}": 48,
+     "Pass priority": 51
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Apostle's Blessing {1}{W/P}",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Apostle's Blessing",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "blue",
+    "of": 6,
+    "then": 50
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 7/4 [Infect, Protection from from blue]: Attack Heliod, 20 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Saskia the Unyielding's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Unsummon {U}": 52,
+     "Pass priority": 54
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Apostle's Blessing {1}{W/P}",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Apostle's Blessing",
+     "Choose protection from",
+     "COMBAT_BEGIN"
+    ],
+    "say": "blue",
+    "of": 6,
+    "then": 50
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 7/4 [Infect]: Attack Heliod, 20 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Saskia the Unyielding's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Unsummon {U}": 57,
+     "Pass priority": 59
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Apostle's Blessing {1}{W/P}",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Apostle's Blessing",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "blue",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Saskia the Unyielding's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Unsummon {U}": 61,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Apostle's Blessing {1}{W/P}",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Apostle's Blessing",
+     "Choose protection from",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "blue",
+    "of": 6,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Apostle's Blessing",
+   "Chandra's Ignition",
+   "Tainted Strike",
+   "Unsummon"
+  ],
+  "library": "shown",
+  "runs": 39,
+  "opponents_questions": 8,
+  "whole": true
+ },
+ "source": {
+  "designed": "ignition",
+  "by": "opus-2"
+ },
+ "position": {
+  "names": [
+   "Saskia the Unyielding",
+   "Heliod"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Mountain;Mountain;Mountain;Mountain;Mountain;Swamp;Swamp;Craw Wurm;Raging Goblin",
+   "p0hand=Chandra's Ignition;Tainted Strike;Apostle's Blessing;Fling",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=20",
+   "p1counters=POISON=2",
+   "p1battlefield=Island;Wall of Omens;Grizzly Bears",
+   "p1hand=Unsummon",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Saskia the Unyielding|IsCommander",
+   "p1command=Heliod, Sun-Crowned|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Saskia the Unyielding",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Heliod, Sun-Crowned",
+    "n": 4
+   }
+  ]
+ }
+}

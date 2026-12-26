@@ -1,0 +1,765 @@
+{
+ "id": "at-your-command-0eee4",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kaalia of the Vast",
+ "commander": [
+  "Kaalia of the Vast"
+ ],
+ "theme": "At Your Command",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kaalia of the Vast",
+  "priority_player": "Kaalia of the Vast",
+  "viewer": "Kaalia of the Vast",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kaalia of the Vast",
+    "life": 7,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 3,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 13,
+      "name": "Kaalia of the Vast",
+      "mana_cost": "{1}{R}{W}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Kaalia of the Vast attacks an opponent, you may put an Angel, Demon, or Dragon creature card from your hand onto the battlefield tapped and attacking that opponent."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 7,
+      "name": "Serra Angel",
+      "types": "Creature - Angel",
+      "text": "Flying, vigilance",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 8,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 9,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 10,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 11,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 12,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Swamp",
+      "from_top": 1
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 1
+     },
+     {
+      "name": "Swamp",
+      "from_top": 2
+     }
+    ]
+   },
+   {
+    "name": "Lathril",
+    "life": 14,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 35,
+      "name": "Lathril, Blade of the Elves",
+      "mana_cost": "{2}{B}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Elf Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Menace\\nWhenever Lathril, Blade of the Elves deals combat damage to a player, create that many 1/1 green Elf Warrior creature tokens.\\n{T}, Tap ten untapped Elves you control: Each opponent loses 10 life and you gain 10 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 31,
+      "name": "Giant Spider",
+      "types": "Creature - Spider",
+      "text": "Reach (This creature can block creatures with flying.)",
+      "power": 2,
+      "toughness": 4,
+      "keywords": [
+       "Reach"
+      ]
+     },
+     {
+      "id": 32,
+      "name": "Wall of Air",
+      "types": "Creature - Wall",
+      "text": "Defender, flying (This creature can't attack, and it can block creatures with flying.)",
+      "power": 1,
+      "toughness": 5,
+      "keywords": [
+       "Flying",
+       "Defender"
+      ]
+     },
+     {
+      "id": 33,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 34,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 2,
+    "lands_untapped": 2,
+    "mana_available": 2,
+    "graveyard": [
+     "Autochthon Wurm",
+     "Hill Giant"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Autochthon Wurm",
+      "types": "Creature - Wurm",
+      "mana_value": 15
+     },
+     {
+      "name": "Hill Giant",
+      "types": "Creature - Giant",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 2,
+    "known_hand": [
+     "Reanimate",
+     "Vendetta",
+     "Dark Ritual"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Word of Command",
+    "mana_cost": "{B}{B}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Look at target opponent's hand and choose a card from it. You control that player until Word of Command finishes resolving. The player plays that card if able. While doing so, the player can activate mana abilities only if they're from lands that player controls and only if mana they produce is spent to activate other mana abilities of lands the player controls and/or to play that card. If the chosen card is cast as a spell, you control the player while that spell is resolving."
+   },
+   {
+    "id": 2,
+    "name": "Bump in the Night",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Target opponent loses 3 life.\\nFlashback {5}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+   },
+   {
+    "id": 3,
+    "name": "Sign in Blood",
+    "mana_cost": "{B}{B}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Target player draws two cards and loses 2 life."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Reanimate": "{B} [Sorcery] Put target creature card from a graveyard onto the battlefield under your control. You lose life equal to its mana value.",
+   "Vendetta": "{B} [Instant] Destroy target nonblack creature. It can't be regenerated. You lose life equal to that creature's toughness.",
+   "Dark Ritual": "{B} [Instant] Add {B}{B}{B}.",
+   "Autochthon Wurm": "{10}{G}{G}{G}{W}{W} [Creature - Wurm 9/14] Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\\nTrample",
+   "Hill Giant": "{3}{R} [Creature - Giant 3/3] "
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Lathril": 14
+  },
+  "won_by": [
+   "life loss"
+  ],
+  "plays": 1,
+  "questions": 1,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "1/20"
+ },
+ "measure": {
+  "score": 10.1,
+  "bits": 2.6,
+  "decisions": 3,
+  "losing": 2,
+  "trapped": 1,
+  "plays": 1,
+  "forks": 5,
+  "first": [
+   4,
+   4
+  ],
+  "pages": 38,
+  "unsure": 1
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Word of Command {B}{B}",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Vendetta {B}": 2,
+     "Cast Dark Ritual {B}": 18,
+     "Pass priority": 32
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Vendetta",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Giant Spider 2/4 (yours, Battlefield)": 3,
+     "Wall of Air 1/5 (yours, Battlefield)": 8,
+     "Serra Angel 4/4 (Kaalia of the Vast's, Battlefield)": 13
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dark Ritual {B}": 4,
+     "Pass priority": 5
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Reanimate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Autochthon Wurm 9/14 (yours, Graveyard)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dark Ritual {B}": 4,
+     "Pass priority": 6
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Word of Command",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Reanimate {B} — Sorcery",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Reanimate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Autochthon Wurm 9/14 (yours, Graveyard)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dark Ritual {B}": 9,
+     "Pass priority": 10
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Reanimate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Autochthon Wurm 9/14 (yours, Graveyard)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dark Ritual {B}": 9,
+     "Pass priority": 11
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Word of Command",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Reanimate {B} — Sorcery",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Reanimate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Autochthon Wurm 9/14 (yours, Graveyard)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dark Ritual {B}": 14,
+     "Pass priority": 15
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Reanimate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Autochthon Wurm 9/14 (yours, Graveyard)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dark Ritual {B}": 14,
+     "Pass priority": 16
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Word of Command",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Reanimate {B} — Sorcery",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Reanimate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Autochthon Wurm 9/14 (yours, Graveyard)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Vendetta {B}": 19,
+     "Pass priority": 23
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Vendetta",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Giant Spider 2/4 (yours, Battlefield)": 20,
+     "Wall of Air 1/5 (yours, Battlefield)": 21,
+     "Serra Angel 4/4 (Kaalia of the Vast's, Battlefield)": 22
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Reanimate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Autochthon Wurm 9/14 (yours, Graveyard)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Reanimate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Autochthon Wurm 9/14 (yours, Graveyard)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Reanimate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Autochthon Wurm 9/14 (yours, Graveyard)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Vendetta {B}": 24,
+     "Pass priority": 28
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Vendetta",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Giant Spider 2/4 (yours, Battlefield)": 25,
+     "Wall of Air 1/5 (yours, Battlefield)": 26,
+     "Serra Angel 4/4 (Kaalia of the Vast's, Battlefield)": 27
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Reanimate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Autochthon Wurm 9/14 (yours, Graveyard)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Reanimate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Autochthon Wurm 9/14 (yours, Graveyard)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Reanimate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Autochthon Wurm 9/14 (yours, Graveyard)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Word of Command",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Reanimate {B} — Sorcery",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Reanimate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Autochthon Wurm 9/14 (yours, Graveyard)",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Vendetta {B}": 31,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Vendetta",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Giant Spider 2/4 (yours, Battlefield)": -1,
+     "Wall of Air 1/5 (yours, Battlefield)": -1,
+     "Serra Angel 4/4 (Kaalia of the Vast's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Word of Command",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Reanimate {B} — Sorcery",
+    "of": 3,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Reanimate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Autochthon Wurm 9/14 (yours, Graveyard)",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Vendetta {B}": 35,
+     "Cast Dark Ritual {B}": 36,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Vendetta",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Giant Spider 2/4 (yours, Battlefield)": -1,
+     "Wall of Air 1/5 (yours, Battlefield)": -1,
+     "Serra Angel 4/4 (Kaalia of the Vast's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Vendetta {B}": 37,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Vendetta",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Giant Spider 2/4 (yours, Battlefield)": -1,
+     "Wall of Air 1/5 (yours, Battlefield)": -1,
+     "Serra Angel 4/4 (Kaalia of the Vast's, Battlefield)": -1
+    }
+   }
+  ],
+  "cards": [
+   "Dark Ritual",
+   "Vendetta",
+   "Word of Command"
+  ],
+  "library": "shown",
+  "runs": 81,
+  "opponents_questions": 18,
+  "whole": true
+ },
+ "source": {
+  "designed": "At Your Command",
+  "by": "claude"
+ },
+ "position": {
+  "names": [
+   "Kaalia of the Vast",
+   "Lathril"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=7",
+   "p0battlefield=Serra Angel;Swamp;Swamp;Swamp;Swamp;Swamp",
+   "p0hand=Word of Command;Bump in the Night;Sign in Blood",
+   "p0graveyard=",
+   "p0library=Swamp;Swamp;Swamp",
+   "p0exile=",
+   "p1life=14",
+   "p1battlefield=Giant Spider;Wall of Air;Swamp;Swamp",
+   "p1hand=Reanimate;Vendetta;Dark Ritual",
+   "p1graveyard=Autochthon Wurm;Hill Giant",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kaalia of the Vast|IsCommander",
+   "p1command=Lathril, Blade of the Elves|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kaalia of the Vast",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Lathril, Blade of the Elves",
+    "n": 4
+   }
+  ]
+ }
+}

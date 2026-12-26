@@ -1,0 +1,1520 @@
+{
+ "id": "chandra-s-choice-6fc5a",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Mizzix of the Izmagnus",
+ "commander": [
+  "Mizzix of the Izmagnus"
+ ],
+ "theme": "Chandra's Choice",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Mizzix of the Izmagnus",
+  "priority_player": "Mizzix of the Izmagnus",
+  "viewer": "Mizzix of the Izmagnus",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Mizzix of the Izmagnus",
+    "life": 10,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 12,
+      "name": "Mizzix of the Izmagnus",
+      "mana_cost": "{2}{U}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter.\\nInstant and sorcery spells you cast cost {1} less to cast for each experience counter you have."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 4,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 5,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 6,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 7,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 8,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 9,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 10,
+      "name": "Chandra, Torch of Defiance",
+      "types": "Legendary Planeswalker - Chandra",
+      "text": "[+1]: Exile the top card of your library. You may cast that card. If you don't, Chandra, Torch of Defiance deals 2 damage to each opponent.\\n[+1]: Add {R}{R}.\\n[-3]: Chandra, Torch of Defiance deals 4 damage to target creature.\\n[-7]: You get an emblem with \"Whenever you cast a spell, this emblem deals 5 damage to any target.\"",
+      "counters": {
+       "Loyalty": 3
+      }
+     },
+     {
+      "id": 11,
+      "name": "Borderland Minotaur",
+      "types": "Creature - Minotaur Warrior",
+      "power": 4,
+      "toughness": 3
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Cunning Coyote",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Chulane",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 32,
+      "name": "Chulane, Teller of Tales",
+      "mana_cost": "{2}{G}{W}{U}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Druid",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Vigilance\\nWhenever you cast a creature spell, draw a card, then you may put a land card from your hand onto the battlefield.\\n{3}, {T}: Return target creature you control to its owner's hand."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 27,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 28,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 29,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 30,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 31,
+      "name": "Spined Wurm",
+      "types": "Creature - Wurm",
+      "power": 5,
+      "toughness": 4
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Dimir Charm",
+     "Elspeth's Smite"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Roast",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Roast deals 5 damage to target creature without flying."
+   },
+   {
+    "id": 2,
+    "name": "Breath of Darigaaz",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Kicker {2} (You may pay an additional {2} as you cast this spell.)\\nBreath of Darigaaz deals 1 damage to each creature without flying and each player. If this spell was kicked, it deals 4 damage to each creature without flying and each player instead."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "Cunning Coyote": "{1}{R} [Creature - Coyote 2/2] Haste\\nWhen Cunning Coyote enters, another target creature you control gets +1/+1 and gains haste until end of turn.\\nPlot {1}{R} (You may pay {1}{R} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)",
+   "Dimir Charm": "{U}{B} [Instant] Choose one —\\n• Counter target sorcery spell.\\n• Destroy target creature with power 2 or less.\\n• Look at the top three cards of target player's library. Put one back and the rest into that player's graveyard.",
+   "Elspeth's Smite": "{W} [Instant] Elspeth's Smite deals 3 damage to target attacking or blocking creature. If that creature would die this turn, exile it instead."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Chulane": 5
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 3,
+  "questions": 3,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "4/20"
+ },
+ "measure": {
+  "score": 44.0,
+  "bits": 7.1,
+  "decisions": 7,
+  "losing": 7,
+  "trapped": 5,
+  "plays": 2,
+  "forks": 7,
+  "first": [
+   5,
+   7
+  ],
+  "pages": 104,
+  "unsure": 5
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Roast {1}{R}",
+    "of": 7,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Roast",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Spined Wurm 5/4 (Chulane's, Battlefield)",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dimir Charm {U}{B}": 3,
+     "Pass priority": 21
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dimir Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target sorcery spell.": 4,
+     "Look at the top three cards of target player's library, then put one back and the rest into that player's graveyard.": 7
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Breath of Darigaaz with Kicker {3}{R}",
+    "of": 6,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Chandra, Torch of Defiance: +1: Exile the top card of your library. You may cast that card. If you don't, Chandra, Torch of Defiance deals 2 damage to each opponent.",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "confirm",
+     "Chandra, Torch of Defiance",
+     "Cast the card this effect offers, or decline",
+     "MAIN1"
+    ],
+    "say": "Cast Cunning Coyote, paying its mana cost {1}{R}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dimir Charm",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Chulane (you), 5 life": 8,
+     "Mizzix of the Izmagnus, 10 life": 18
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Dimir Charm",
+     "Choose a card to leave on top of Chulane library",
+     "MAIN1"
+    ],
+    "if": {
+     "Plains — Basic Land - Plains": 9,
+     "Island — Basic Land - Island": 12,
+     "Swamp — Basic Land - Swamp": 15
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Chandra, Torch of Defiance: +1: Exile the top card of your library. You may cast that card. If you don't, Chandra, Torch of Defiance deals 2 damage to each opponent.",
+    "of": 6,
+    "then": 10
+   },
+   {
+    "ask": [
+     "confirm",
+     "Chandra, Torch of Defiance",
+     "Cast the card this effect offers, or decline",
+     "MAIN1"
+    ],
+    "say": "Decline: cast nothing",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Breath of Darigaaz with Kicker {3}{R}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Chandra, Torch of Defiance: +1: Exile the top card of your library. You may cast that card. If you don't, Chandra, Torch of Defiance deals 2 damage to each opponent.",
+    "of": 6,
+    "then": 13
+   },
+   {
+    "ask": [
+     "confirm",
+     "Chandra, Torch of Defiance",
+     "Cast the card this effect offers, or decline",
+     "MAIN1"
+    ],
+    "say": "Decline: cast nothing",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Breath of Darigaaz with Kicker {3}{R}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Chandra, Torch of Defiance: +1: Exile the top card of your library. You may cast that card. If you don't, Chandra, Torch of Defiance deals 2 damage to each opponent.",
+    "of": 6,
+    "then": 16
+   },
+   {
+    "ask": [
+     "confirm",
+     "Chandra, Torch of Defiance",
+     "Cast the card this effect offers, or decline",
+     "MAIN1"
+    ],
+    "say": "Decline: cast nothing",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Breath of Darigaaz with Kicker {3}{R}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Chandra, Torch of Defiance: +1: Exile the top card of your library. You may cast that card. If you don't, Chandra, Torch of Defiance deals 2 damage to each opponent.",
+    "of": 6,
+    "then": 19
+   },
+   {
+    "ask": [
+     "confirm",
+     "Chandra, Torch of Defiance",
+     "Cast the card this effect offers, or decline",
+     "MAIN1"
+    ],
+    "say": "Decline: cast nothing",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Breath of Darigaaz with Kicker {3}{R}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Chandra, Torch of Defiance: +1: Exile the top card of your library. You may cast that card. If you don't, Chandra, Torch of Defiance deals 2 damage to each opponent.",
+    "of": 6,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dimir Charm {U}{B}": 23,
+     "Pass priority": 45
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dimir Charm",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Chulane (you), 5 life": 24,
+     "Mizzix of the Izmagnus, 10 life": 40
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Dimir Charm",
+     "Choose a card to leave on top of Chulane library",
+     "MAIN1"
+    ],
+    "if": {
+     "Plains — Basic Land - Plains": 25,
+     "Island — Basic Land - Island": 30,
+     "Swamp — Basic Land - Swamp": 35
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Chandra, Torch of Defiance",
+     "Cast the card this effect offers, or decline",
+     "MAIN1"
+    ],
+    "say": "Cast Cunning Coyote, paying its mana cost {1}{R}",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Borderland Minotaur 5/4 [Haste]: Attack Chulane, 5 life, 0 untapped creature(s) / Cunning Coyote 2/2 [Haste, Plot {1}{R}]: Don't attack",
+    "of": 4,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Elspeth's Smite {W}": -1,
+     "Pass priority": 29
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Elspeth's Smite {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Chandra, Torch of Defiance",
+     "Cast the card this effect offers, or decline",
+     "MAIN1"
+    ],
+    "say": "Cast Cunning Coyote, paying its mana cost {1}{R}",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Borderland Minotaur 5/4 [Haste]: Attack Chulane, 5 life, 0 untapped creature(s) / Cunning Coyote 2/2 [Haste, Plot {1}{R}]: Don't attack",
+    "of": 4,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Elspeth's Smite {W}": -1,
+     "Pass priority": 34
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Elspeth's Smite {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Chandra, Torch of Defiance",
+     "Cast the card this effect offers, or decline",
+     "MAIN1"
+    ],
+    "say": "Cast Cunning Coyote, paying its mana cost {1}{R}",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Borderland Minotaur 5/4 [Haste]: Attack Chulane, 5 life, 0 untapped creature(s) / Cunning Coyote 2/2 [Haste, Plot {1}{R}]: Don't attack",
+    "of": 4,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Elspeth's Smite {W}": -1,
+     "Pass priority": 39
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Elspeth's Smite {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Chandra, Torch of Defiance",
+     "Cast the card this effect offers, or decline",
+     "MAIN1"
+    ],
+    "say": "Cast Cunning Coyote, paying its mana cost {1}{R}",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Borderland Minotaur 5/4 [Haste]: Attack Chulane, 5 life, 0 untapped creature(s) / Cunning Coyote 2/2 [Haste, Plot {1}{R}]: Don't attack",
+    "of": 4,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Elspeth's Smite {W}": -1,
+     "Pass priority": 44
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Elspeth's Smite {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Chandra, Torch of Defiance",
+     "Cast the card this effect offers, or decline",
+     "MAIN1"
+    ],
+    "say": "Cast Cunning Coyote, paying its mana cost {1}{R}",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dimir Charm {U}{B}": 47,
+     "Pass priority": 49
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dimir Charm",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Chulane (you), 5 life": 48,
+     "Mizzix of the Izmagnus, 10 life": 41
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Dimir Charm",
+     "Choose a card to leave on top of Chulane library",
+     "MAIN1"
+    ],
+    "if": {
+     "Plains — Basic Land - Plains": 26,
+     "Island — Basic Land - Island": 31,
+     "Swamp — Basic Land - Swamp": 36
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dimir Charm {U}{B}": 50,
+     "Pass priority": 57
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dimir Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Destroy target creature with power 2 or less.": 51,
+     "Look at the top three cards of target player's library, then put one back and the rest into that player's graveyard.": 55
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Borderland Minotaur 5/4 [Haste]: Attack Chulane, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Elspeth's Smite {W}": -1,
+     "Pass priority": 54
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Elspeth's Smite {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dimir Charm",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Chulane (you), 5 life": 56,
+     "Mizzix of the Izmagnus, 10 life": 41
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Dimir Charm",
+     "Choose a card to leave on top of Chulane library",
+     "MAIN1"
+    ],
+    "if": {
+     "Plains — Basic Land - Plains": 26,
+     "Island — Basic Land - Island": 31,
+     "Swamp — Basic Land - Swamp": 36
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dimir Charm {U}{B}": 59,
+     "Pass priority": 62
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dimir Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Destroy target creature with power 2 or less.": 51,
+     "Look at the top three cards of target player's library, then put one back and the rest into that player's graveyard.": 60
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dimir Charm",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Chulane (you), 5 life": 61,
+     "Mizzix of the Izmagnus, 10 life": 41
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Dimir Charm",
+     "Choose a card to leave on top of Chulane library",
+     "MAIN1"
+    ],
+    "if": {
+     "Plains — Basic Land - Plains": 26,
+     "Island — Basic Land - Island": 31,
+     "Swamp — Basic Land - Swamp": 36
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Dimir Charm {U}{B}": 63,
+     "Pass priority": 71
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dimir Charm",
+     "Choose modes",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Destroy target creature with power 2 or less.": 64,
+     "Look at the top three cards of target player's library, then put one back and the rest into that player's graveyard.": 65
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Borderland Minotaur 5/4 [Haste]: Attack Chulane, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dimir Charm",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Chulane (you), 5 life": 66,
+     "Mizzix of the Izmagnus, 10 life": 70
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Dimir Charm",
+     "Choose a card to leave on top of Chulane library",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Plains — Basic Land - Plains": 67,
+     "Island — Basic Land - Island": 68,
+     "Swamp — Basic Land - Swamp": 69
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Borderland Minotaur 5/4 [Haste]: Attack Chulane, 5 life, 0 untapped creature(s) / Cunning Coyote 2/2 [Haste, Plot {1}{R}]: Don't attack",
+    "of": 4,
+    "then": 28
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Borderland Minotaur 5/4 [Haste]: Attack Chulane, 5 life, 0 untapped creature(s) / Cunning Coyote 2/2 [Haste, Plot {1}{R}]: Don't attack",
+    "of": 4,
+    "then": 33
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Borderland Minotaur 5/4 [Haste]: Attack Chulane, 5 life, 0 untapped creature(s) / Cunning Coyote 2/2 [Haste, Plot {1}{R}]: Don't attack",
+    "of": 4,
+    "then": 38
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Borderland Minotaur 5/4 [Haste]: Attack Chulane, 5 life, 0 untapped creature(s) / Cunning Coyote 2/2 [Haste, Plot {1}{R}]: Don't attack",
+    "of": 4,
+    "then": 43
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Borderland Minotaur 5/4 [Haste]: Attack Chulane, 5 life, 0 untapped creature(s) / Cunning Coyote 2/2 [Haste, Plot {1}{R}]: Don't attack",
+    "of": 4,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Dimir Charm {U}{B}": 73,
+     "Cast Elspeth's Smite {W}": 80,
+     "Pass priority": 92
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dimir Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Destroy target creature with power 2 or less.": 74,
+     "Look at the top three cards of target player's library, then put one back and the rest into that player's graveyard.": 75
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Elspeth's Smite {W}": -1,
+     "Pass priority": 53
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dimir Charm",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Chulane (you), 5 life": 76,
+     "Mizzix of the Izmagnus, 10 life": 79
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Elspeth's Smite {W}": 77,
+     "Pass priority": 78
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Dimir Charm",
+     "Choose a card to leave on top of Chulane library",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Plains — Basic Land - Plains": -1,
+     "Island — Basic Land - Island": -1,
+     "Swamp — Basic Land - Swamp": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Dimir Charm",
+     "Choose a card to leave on top of Chulane library",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Plains — Basic Land - Plains": 28,
+     "Island — Basic Land - Island": 33,
+     "Swamp — Basic Land - Swamp": 38
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Elspeth's Smite {W}": -1,
+     "Pass priority": 43
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Dimir Charm {U}{B}": 81,
+     "Pass priority": 84
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dimir Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Destroy target creature with power 2 or less.": -1,
+     "Look at the top three cards of target player's library, then put one back and the rest into that player's graveyard.": 82
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dimir Charm",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Chulane (you), 5 life": 83,
+     "Mizzix of the Izmagnus, 10 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Dimir Charm",
+     "Choose a card to leave on top of Chulane library",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Plains — Basic Land - Plains": -1,
+     "Island — Basic Land - Island": -1,
+     "Swamp — Basic Land - Swamp": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Dimir Charm {U}{B}": 85,
+     "Pass priority": 88
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dimir Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Destroy target creature with power 2 or less.": -1,
+     "Look at the top three cards of target player's library, then put one back and the rest into that player's graveyard.": 86
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dimir Charm",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Chulane (you), 5 life": 87,
+     "Mizzix of the Izmagnus, 10 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Dimir Charm",
+     "Choose a card to leave on top of Chulane library",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Plains — Basic Land - Plains": -1,
+     "Island — Basic Land - Island": -1,
+     "Swamp — Basic Land - Swamp": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Dimir Charm {U}{B}": 89,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dimir Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Destroy target creature with power 2 or less.": -1,
+     "Look at the top three cards of target player's library, then put one back and the rest into that player's graveyard.": 90
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dimir Charm",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Chulane (you), 5 life": 91,
+     "Mizzix of the Izmagnus, 10 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Dimir Charm",
+     "Choose a card to leave on top of Chulane library",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Plains — Basic Land - Plains": -1,
+     "Island — Basic Land - Island": -1,
+     "Swamp — Basic Land - Swamp": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Dimir Charm {U}{B}": 93,
+     "Cast Elspeth's Smite {W}": 100,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dimir Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Destroy target creature with power 2 or less.": 94,
+     "Look at the top three cards of target player's library, then put one back and the rest into that player's graveyard.": 95
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Elspeth's Smite {W}": -1,
+     "Pass priority": 54
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dimir Charm",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Chulane (you), 5 life": 96,
+     "Mizzix of the Izmagnus, 10 life": 99
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Elspeth's Smite {W}": 97,
+     "Pass priority": 98
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Dimir Charm",
+     "Choose a card to leave on top of Chulane library",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Plains — Basic Land - Plains": -1,
+     "Island — Basic Land - Island": -1,
+     "Swamp — Basic Land - Swamp": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Dimir Charm",
+     "Choose a card to leave on top of Chulane library",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Plains — Basic Land - Plains": 29,
+     "Island — Basic Land - Island": 34,
+     "Swamp — Basic Land - Swamp": 39
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Elspeth's Smite {W}": -1,
+     "Pass priority": 44
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Dimir Charm {U}{B}": 101,
+     "Pass priority": 88
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dimir Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Destroy target creature with power 2 or less.": -1,
+     "Look at the top three cards of target player's library, then put one back and the rest into that player's graveyard.": 102
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dimir Charm",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Chulane (you), 5 life": 103,
+     "Mizzix of the Izmagnus, 10 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Dimir Charm",
+     "Choose a card to leave on top of Chulane library",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Plains — Basic Land - Plains": -1,
+     "Island — Basic Land - Island": -1,
+     "Swamp — Basic Land - Swamp": -1
+    }
+   }
+  ],
+  "cards": [
+   "Breath of Darigaaz",
+   "Chandra, Torch of Defiance",
+   "Dimir Charm",
+   "Elspeth's Smite",
+   "Roast"
+  ],
+  "library": "shown",
+  "runs": 297,
+  "opponents_questions": 64,
+  "whole": true
+ },
+ "source": {
+  "designed": "Chandra's Choice",
+  "by": "neon-56"
+ },
+ "position": {
+  "names": [
+   "Mizzix of the Izmagnus",
+   "Chulane"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=10",
+   "p0battlefield=Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Chandra, Torch of Defiance|Counters:LOYALTY=3;Borderland Minotaur",
+   "p0hand=Roast;Breath of Darigaaz",
+   "p0graveyard=",
+   "p0library=Cunning Coyote",
+   "p0exile=",
+   "p1life=5",
+   "p1battlefield=Island;Swamp;Plains;Plains;Spined Wurm",
+   "p1hand=Dimir Charm;Elspeth's Smite",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Mizzix of the Izmagnus|IsCommander",
+   "p1command=Chulane, Teller of Tales|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Mizzix of the Izmagnus",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Chulane, Teller of Tales",
+    "n": 4
+   }
+  ]
+ }
+}

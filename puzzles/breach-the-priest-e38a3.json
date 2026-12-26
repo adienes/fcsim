@@ -1,0 +1,745 @@
+{
+ "id": "breach-the-priest-e38a3",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Narset",
+ "commander": [
+  "Narset, Enlightened Master"
+ ],
+ "theme": "Breach the Priest",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Narset",
+  "priority_player": "Narset",
+  "viewer": "Narset",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Narset",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 14,
+      "name": "Narset, Enlightened Master",
+      "mana_cost": "{3}{U}{R}{W}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "First strike, hexproof\\nWhenever Narset, Enlightened Master attacks, exile the top four cards of your library. Until end of turn, you may cast noncreature spells from among those cards without paying their mana costs."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Mahamoti Djinn",
+      "types": "Creature - Djinn",
+      "text": "Flying (This creature can't be blocked except by creatures with flying or reach.)",
+      "power": 5,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 9,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 11,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Heliod",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 34,
+      "name": "Heliod, Sun-Crowned",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to white is less than five, Heliod isn't a creature.\\nWhenever you gain life, put a +1/+1 counter on target creature or enchantment you control.\\n{1}{W}: Another target creature gains lifelink until end of turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 30,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 31,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 32,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 33,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Containment Priest",
+     "Devouring Light",
+     "Restoration Angel"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Through the Breach",
+    "mana_cost": "{4}{R}",
+    "mana_value": 5,
+    "types": "Instant - Arcane",
+    "oracle_text": "You may put a creature card from your hand onto the battlefield. That creature gains haste. Sacrifice that creature at the beginning of the next end step.\\nSplice onto Arcane {2}{R}{R} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)"
+   },
+   {
+    "id": 2,
+    "name": "Serra's Emissary",
+    "mana_cost": "{4}{W}{W}{W}",
+    "mana_value": 7,
+    "types": "Creature - Angel",
+    "oracle_text": "Flying\\nAs Serra's Emissary enters, choose a card type.\\nYou and creatures you control have protection from the chosen card type.",
+    "power": 7,
+    "toughness": 7
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Containment Priest": "{1}{W} [Creature - Human Cleric 2/2] Flash\\nIf a nontoken creature would enter and it wasn't cast, exile it instead.",
+   "Devouring Light": "{1}{W}{W} [Instant] Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\\nExile target attacking or blocking creature.",
+   "Restoration Angel": "{3}{W} [Creature - Angel 3/4] Flash\\nFlying\\nWhen Restoration Angel enters, you may exile target non-Angel creature you control, then return that card to the battlefield under your control."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Heliod": 5
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 2,
+  "questions": 3,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "16/20"
+ },
+ "measure": {
+  "score": 33.5,
+  "bits": 10.0,
+  "decisions": 7,
+  "losing": 7,
+  "trapped": 3,
+  "plays": 1,
+  "forks": 3,
+  "first": [
+   1,
+   2
+  ],
+  "pages": 40,
+  "unsure": 0
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Containment Priest {1}{W}": 2,
+     "Cast Restoration Angel {3}{W}": 6,
+     "Pass priority": 10
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Through the Breach {4}{R}",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Through the Breach",
+     "Select a card from your hand",
+     "MAIN1"
+    ],
+    "say": "Serra's Emissary {4}{W}{W}{W} — Creature - Angel",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Serra's Emissary",
+     "Choose a Card",
+     "MAIN1"
+    ],
+    "say": "Instant",
+    "of": 16,
+    "then": 5
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mahamoti Djinn 5/6 [Flying, Protection from instant]: Attack Heliod, 5 life, 1 untapped creature(s) / Serra's Emissary 7/7 [Flying, Haste, Protection from instant]: Attack Heliod, 5 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Through the Breach {4}{R}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Through the Breach",
+     "Select a card from your hand",
+     "MAIN1"
+    ],
+    "say": "Serra's Emissary {4}{W}{W}{W} — Creature - Angel",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Serra's Emissary",
+     "Choose a Card",
+     "MAIN1"
+    ],
+    "say": "Creature",
+    "of": 16,
+    "then": 9
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mahamoti Djinn 5/6 [Flying, Protection from creature]: Attack Heliod, 5 life, 1 untapped creature(s) / Serra's Emissary 7/7 [Flying, Haste, Protection from creature]: Attack Heliod, 5 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Containment Priest {1}{W}": 11,
+     "Cast Restoration Angel {3}{W}": 14,
+     "Pass priority": 17
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Through the Breach {4}{R}",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Through the Breach",
+     "Select a card from your hand",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Serra's Emissary {4}{W}{W}{W} — Creature - Angel",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Serra's Emissary",
+     "Choose a Card",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Instant",
+    "of": 16,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Through the Breach {4}{R}",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Through the Breach",
+     "Select a card from your hand",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Serra's Emissary {4}{W}{W}{W} — Creature - Angel",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Serra's Emissary",
+     "Choose a Card",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Creature",
+    "of": 16,
+    "then": 9
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mahamoti Djinn 5/6 [Flying]: Attack Heliod, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Containment Priest {1}{W}": 20,
+     "Cast Devouring Light {1}{W}{W}": 23,
+     "Cast Restoration Angel {3}{W}": 26,
+     "Pass priority": 30
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Through the Breach {4}{R}",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Through the Breach",
+     "Select a card from your hand",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra's Emissary {4}{W}{W}{W} — Creature - Angel",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Serra's Emissary",
+     "Choose a Card",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Instant",
+    "of": 16,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Through the Breach {4}{R}",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Through the Breach",
+     "Select a card from your hand",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra's Emissary {4}{W}{W}{W} — Creature - Angel",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Serra's Emissary",
+     "Choose a Card",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Instant",
+    "of": 16,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Through the Breach {4}{R}",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Through the Breach",
+     "Select a card from your hand",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra's Emissary {4}{W}{W}{W} — Creature - Angel",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Serra's Emissary",
+     "Choose a Card",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Creature",
+    "of": 16,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Containment Priest {1}{W}": 32,
+     "Cast Devouring Light {1}{W}{W}": 35,
+     "Cast Restoration Angel {3}{W}": 38,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Through the Breach {4}{R}",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Through the Breach",
+     "Select a card from your hand",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Serra's Emissary {4}{W}{W}{W} — Creature - Angel",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Serra's Emissary",
+     "Choose a Card",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Instant",
+    "of": 16,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Through the Breach {4}{R}",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Through the Breach",
+     "Select a card from your hand",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Serra's Emissary {4}{W}{W}{W} — Creature - Angel",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Serra's Emissary",
+     "Choose a Card",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Instant",
+    "of": 16,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Containment Priest",
+   "Devouring Light",
+   "Restoration Angel",
+   "Through the Breach"
+  ],
+  "library": "shown",
+  "runs": 33,
+  "opponents_questions": 4,
+  "whole": true
+ },
+ "source": {
+  "designed": "Breach the Priest",
+  "by": "neon-55"
+ },
+ "position": {
+  "names": [
+   "Narset",
+   "Heliod"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Mahamoti Djinn;Mountain;Mountain;Mountain;Mountain;Mountain",
+   "p0hand=Through the Breach;Serra's Emissary",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=5",
+   "p1battlefield=Plains;Plains;Plains;Plains",
+   "p1hand=Containment Priest;Devouring Light;Restoration Angel",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Narset, Enlightened Master|IsCommander",
+   "p1command=Heliod, Sun-Crowned|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Narset, Enlightened Master",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Heliod, Sun-Crowned",
+    "n": 4
+   }
+  ]
+ }
+}

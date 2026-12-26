@@ -1,0 +1,2778 @@
+{
+ "id": "storm-warning-f72c3",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Xenagos",
+ "commander": [
+  "Xenagos, God of Revels"
+ ],
+ "theme": "Storm Warning",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Xenagos",
+  "priority_player": "Xenagos",
+  "viewer": "Xenagos",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Xenagos",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 10,
+      "name": "Xenagos, God of Revels",
+      "mana_cost": "{3}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to red and green is less than seven, Xenagos isn't a creature.\\nAt the beginning of combat on your turn, another target creature you control gains haste and gets +X/+X until end of turn, where X is that creature's power."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 5,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 6,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 7,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 8,
+      "name": "Yavimaya Wurm",
+      "types": "Creature - Wurm",
+      "text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+      "power": 6,
+      "toughness": 4,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 9,
+      "name": "Scryb Sprites",
+      "types": "Creature - Faerie",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Forest",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Azusa",
+    "life": 7,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 31,
+      "name": "Azusa, Lost but Seeking",
+      "mana_cost": "{2}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You may play two additional lands on each of your turns."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 25,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 26,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 27,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 28,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 29,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 30,
+      "name": "Kor Haven",
+      "types": "Legendary Land",
+      "text": "{T}: Add {C}.\\n{1}{W}, {T}: Prevent all combat damage that would be dealt by target attacking creature this turn."
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Wing Shards",
+     "Power Sink"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Blood Frenzy",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Cast this spell only before the combat damage step.\\nTarget attacking or blocking creature gets +4/+0 until end of turn. Destroy that creature at the beginning of the next end step."
+   },
+   {
+    "id": 2,
+    "name": "Bind",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Counter target activated ability. (Mana abilities can't be targeted.)\\nDraw a card."
+   },
+   {
+    "id": 3,
+    "name": "Elvish Spirit Guide",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Creature - Elf Spirit",
+    "oracle_text": "Exile Elvish Spirit Guide from your hand: Add {G}.",
+    "power": 2,
+    "toughness": 2
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Wing Shards": "{1}{W}{W} [Instant] Target player sacrifices an attacking creature.\\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)",
+   "Power Sink": "{X}{U} [Instant] Counter target spell unless its controller pays {X}. If that player doesn't, they tap all lands with mana abilities they control and lose all unspent mana."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Azusa": 7
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 2,
+  "questions": 3,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "5/20"
+ },
+ "measure": {
+  "score": 36.8,
+  "bits": 8.6,
+  "decisions": 8,
+  "losing": 7,
+  "trapped": 3,
+  "plays": 1,
+  "forks": 28,
+  "first": [
+   2,
+   2
+  ],
+  "pages": 216
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Wing Shards {1}{W}{W}": 2,
+     "Pass priority": 31
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wing Shards",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Azusa (you), 7 life": 3,
+     "Xenagos, 5 life": 23
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 4,
+     "Pass priority": 15
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "MAIN1"
+    ],
+    "if": {
+     "0": 5,
+     "1": 10,
+     "2": 11
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Pay {X}": 6,
+     "Don't pay": 8
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Elvish Spirit Guide {2}{G}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Scryb Sprites 1/1 [Flying]: Attack Azusa, 7 life, 0 untapped creature(s) / Yavimaya Wurm 6/4 [Trample]: Attack Azusa, 7 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Elvish Spirit Guide {2}{G}",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Scryb Sprites 1/1 [Flying]: Attack Azusa, 7 life, 0 untapped creature(s) / Yavimaya Wurm 6/4 [Trample]: Attack Azusa, 7 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Pay {X}": 11,
+     "Don't pay": 13
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Elvish Spirit Guide {2}{G}",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Scryb Sprites 1/1 [Flying]: Attack Azusa, 7 life, 0 untapped creature(s) / Yavimaya Wurm 6/4 [Trample]: Attack Azusa, 7 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Elvish Spirit Guide {2}{G}",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Scryb Sprites 1/1 [Flying]: Attack Azusa, 7 life, 0 untapped creature(s) / Yavimaya Wurm 6/4 [Trample]: Attack Azusa, 7 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 16,
+     "Pass priority": 19
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "MAIN1"
+    ],
+    "if": {
+     "0": 17,
+     "1": 18,
+     "2": 11
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Pay {X}": 6,
+     "Don't pay": 8
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Pay {X}": 11,
+     "Don't pay": 13
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Scryb Sprites 1/1 [Flying]: Attack Azusa, 7 life, 0 untapped creature(s) / Yavimaya Wurm 6/4 [Trample]: Attack Azusa, 7 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 24,
+     "Pass priority": 27
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "MAIN1"
+    ],
+    "if": {
+     "0": 25,
+     "1": 26,
+     "2": 11
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Pay {X}": 6,
+     "Don't pay": 8
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Pay {X}": 11,
+     "Don't pay": 13
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 28,
+     "Pass priority": 19
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "MAIN1"
+    ],
+    "if": {
+     "0": 29,
+     "1": 30,
+     "2": 11
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Pay {X}": 6,
+     "Don't pay": 8
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Pay {X}": 11,
+     "Don't pay": 13
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Wing Shards {1}{W}{W}": 32,
+     "Pass priority": 63
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wing Shards",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Azusa (you), 7 life": 33,
+     "Xenagos, 5 life": 55
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 34,
+     "Pass priority": 50
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "0": 35,
+     "1": 42,
+     "2": 49
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Pay {X}": 36,
+     "Don't pay": 39
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Scryb Sprites 1/1 [Flying]: Attack Azusa, 7 life, 0 untapped creature(s) / Yavimaya Wurm 6/4 [Trample]: Attack Azusa, 7 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Scryb Sprites 1/1 [Flying]: Attack Azusa, 7 life, 0 untapped creature(s) / Yavimaya Wurm 6/4 [Trample]: Attack Azusa, 7 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Pay {X}": 43,
+     "Don't pay": 46
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Scryb Sprites 1/1 [Flying]: Attack Azusa, 7 life, 0 untapped creature(s) / Yavimaya Wurm 6/4 [Trample]: Attack Azusa, 7 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Scryb Sprites 1/1 [Flying]: Attack Azusa, 7 life, 0 untapped creature(s) / Yavimaya Wurm 6/4 [Trample]: Attack Azusa, 7 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Scryb Sprites 1/1 [Flying]: Attack Azusa, 7 life, 0 untapped creature(s) / Yavimaya Wurm 6/4 [Trample]: Attack Azusa, 7 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 51,
+     "Pass priority": 54
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "0": 52,
+     "1": 53,
+     "2": 49
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Pay {X}": 36,
+     "Don't pay": 39
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Pay {X}": 43,
+     "Don't pay": 46
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Scryb Sprites 1/1 [Flying]: Attack Azusa, 7 life, 0 untapped creature(s) / Yavimaya Wurm 6/4 [Trample]: Attack Azusa, 7 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 56,
+     "Pass priority": 59
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "0": 57,
+     "1": 58,
+     "2": 49
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Pay {X}": 36,
+     "Don't pay": 39
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Pay {X}": 43,
+     "Don't pay": 46
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 60,
+     "Pass priority": 54
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "0": 61,
+     "1": 62,
+     "2": 49
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Pay {X}": 36,
+     "Don't pay": 39
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Pay {X}": 43,
+     "Don't pay": 46
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Scryb Sprites 1/1 [Flying]: Attack Azusa, 7 life, 0 untapped creature(s) / Yavimaya Wurm 6/4 [Trample]: Attack Azusa, 7 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Wing Shards {1}{W}{W}": 66,
+     "Activate Kor Haven: {1}{W}, {T}: Prevent all combat damage that would be dealt by target attacking creature this turn.": 121,
+     "Pass priority": 143
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wing Shards",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Azusa (you), 7 life": 67,
+     "Xenagos, 5 life": 89
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 68,
+     "Pass priority": 77
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "0": 69,
+     "1": 72,
+     "2": 75
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 71
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Pay {X}": -1,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Pay {X}": -1,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 80,
+     "Pass priority": 21
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "0": 81,
+     "1": 84,
+     "2": 87
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 83
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Pay {X}": -1,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 86
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Pay {X}": -1,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 90,
+     "Pass priority": 101
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "0": 91,
+     "1": 95,
+     "2": 99
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 93
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Pay {X}": 94,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Wing Shards",
+     "Sacrifice 1 Creature",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Scryb Sprites {G} — Creature - Faerie",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 97
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Pay {X}": 98,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Wing Shards",
+     "Sacrifice 1 Creature",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Scryb Sprites {G} — Creature - Faerie",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 104,
+     "Pass priority": 113
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "0": 105,
+     "1": 108,
+     "2": 111
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 107
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Pay {X}": 94,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 110
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Pay {X}": 98,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Wing Shards",
+     "Sacrifice 1 Creature",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Scryb Sprites {G} — Creature - Faerie",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 117,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "0": 118,
+     "1": 119,
+     "2": 120
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kor Haven",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Yavimaya Wurm 6/4 (Xenagos's, Battlefield)": 122,
+     "Scryb Sprites 1/1 (Xenagos's, Battlefield)": 135
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Bind {1}{G}",
+    "of": 3,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 124
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 125,
+     "Pass priority": 133
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "0": 126,
+     "1": 129,
+     "2": 131
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 127
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 128
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 130
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 132
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 138
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 139,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "0": 140,
+     "1": 141,
+     "2": 142
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Wing Shards {1}{W}{W}": 145,
+     "Activate Kor Haven: {1}{W}, {T}: Prevent all combat damage that would be dealt by target attacking creature this turn.": 193,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wing Shards",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Azusa (you), 7 life": 146,
+     "Xenagos, 5 life": 168
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 147,
+     "Pass priority": 156
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "0": 148,
+     "1": 151,
+     "2": 154
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 150
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {X}": -1,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 153
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {X}": -1,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 159,
+     "Pass priority": 22
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "0": 160,
+     "1": 163,
+     "2": 166
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 162
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {X}": -1,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 165
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {X}": -1,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 167
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 169,
+     "Pass priority": 180
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "0": 170,
+     "1": 174,
+     "2": 178
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 172
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {X}": 173,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Wing Shards",
+     "Sacrifice 1 Creature",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Scryb Sprites {G} — Creature - Faerie",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 175
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 176
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {X}": 177,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Wing Shards",
+     "Sacrifice 1 Creature",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Scryb Sprites {G} — Creature - Faerie",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 179
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 181
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 182
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 183,
+     "Pass priority": 192
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "0": 184,
+     "1": 187,
+     "2": 190
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 185
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 186
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {X}": 173,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 188
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 189
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {X}": 177,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 191
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Wing Shards",
+     "Sacrifice 1 Creature",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Scryb Sprites {G} — Creature - Faerie",
+    "of": 2,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kor Haven",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Yavimaya Wurm 6/4 (Xenagos's, Battlefield)": 194,
+     "Scryb Sprites 1/1 (Xenagos's, Battlefield)": 205
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Bind {1}{G}",
+    "of": 3,
+    "then": 195
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 196
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 197,
+     "Pass priority": 134
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "0": 198,
+     "1": 201,
+     "2": 203
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 199
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 200
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 202
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 204
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Bind {1}{G}",
+    "of": 3,
+    "then": 206
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 207
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 208,
+     "Pass priority": 134
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "0": 209,
+     "1": 212,
+     "2": 214
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 210
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 211
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 213
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Frenzy {1}{R}",
+    "of": 2,
+    "then": 215
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yavimaya Wurm 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Bind",
+   "Blood Frenzy",
+   "Elvish Spirit Guide",
+   "Kor Haven",
+   "Power Sink",
+   "Wing Shards"
+  ],
+  "library": "shown",
+  "runs": 271,
+  "opponents_questions": 84,
+  "whole": true
+ },
+ "source": {
+  "designed": "Storm Warning",
+  "by": "neon-31"
+ },
+ "position": {
+  "names": [
+   "Xenagos",
+   "Azusa"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Mountain;Forest;Forest;Yavimaya Wurm;Scryb Sprites",
+   "p0hand=Blood Frenzy;Bind;Elvish Spirit Guide",
+   "p0graveyard=",
+   "p0library=Forest",
+   "p0exile=",
+   "p1life=7",
+   "p1battlefield=Plains;Plains;Island;Island;Island;Kor Haven",
+   "p1hand=Wing Shards;Power Sink",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Xenagos, God of Revels|IsCommander",
+   "p1command=Azusa, Lost but Seeking|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Xenagos, God of Revels",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Azusa, Lost but Seeking",
+    "n": 4
+   }
+  ]
+ }
+}

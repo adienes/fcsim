@@ -1,0 +1,572 @@
+{
+ "id": "eye-of-the-weather-1e459",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Riku of Two Reflections",
+ "commander": [
+  "Riku of Two Reflections"
+ ],
+ "theme": "Eye of the Weather",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Riku of Two Reflections",
+  "priority_player": "Riku of Two Reflections",
+  "viewer": "Riku of Two Reflections",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Riku of Two Reflections",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 13,
+      "name": "Riku of Two Reflections",
+      "mana_cost": "{2}{G}{U}{R}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, you may pay {U}{R}. If you do, copy that spell. You may choose new targets for the copy.\\nWhenever another nontoken creature you control enters, you may pay {G}{U}. If you do, create a token that's a copy of that creature."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 5,
+      "name": "Pyrite Spellbomb",
+      "types": "Artifact",
+      "text": "{R}, Sacrifice Pyrite Spellbomb: It deals 2 damage to any target.\\n{1}, Sacrifice Pyrite Spellbomb: Draw a card."
+     },
+     {
+      "id": 6,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 7,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 8,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 9,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 10,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 11,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 12,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 7,
+    "mana_available": 7,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Mountain",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Tymna the Weaver",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 32,
+      "name": "Tymna the Weaver",
+      "mana_cost": "{1}{W}{B}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Lifelink\\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\\nPartner (You can have two commanders if both have partner.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 29,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 30,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 31,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Weather the Storm",
+     "Trickbind",
+     "Invasive Surgery"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Atarka's Command",
+    "mana_cost": "{R}{G}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Choose two —\\n• Your opponents can't gain life this turn.\\n• Atarka's Command deals 3 damage to each opponent.\\n• You may put a land card from your hand onto the battlefield.\\n• Creatures you control get +1/+1 and gain reach until end of turn."
+   },
+   {
+    "id": 2,
+    "name": "Tribal Flames",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Domain — Tribal Flames deals X damage to any target, where X is the number of basic land types among lands you control."
+   },
+   {
+    "id": 3,
+    "name": "Whirlwind Denial",
+    "mana_cost": "{2}{U}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "For each spell and ability your opponents control, counter it unless its controller pays {4}."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Weather the Storm": "{1}{G} [Instant] You gain 3 life.\\nStorm (When you cast this spell, copy it for each spell cast before it this turn.)",
+   "Trickbind": "{1}{U} [Instant] Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)\\nCounter target activated or triggered ability. If a permanent's ability is countered this way, activated abilities of that permanent can't be activated this turn. (Mana abilities can't be targeted.)",
+   "Invasive Surgery": "{U} [Instant] Counter target sorcery spell.\\nDelirium — If there are four or more card types among cards in your graveyard, search the graveyard, hand, and library of that spell's controller for any number of cards with the same name as that spell, exile those cards, then that player shuffles."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Tymna the Weaver": 5
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 3,
+  "questions": 4,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "6/20"
+ },
+ "measure": {
+  "score": 40.8,
+  "bits": 8.6,
+  "decisions": 8,
+  "losing": 7,
+  "trapped": 5,
+  "plays": 3,
+  "forks": 3,
+  "first": [
+   6,
+   6
+  ],
+  "pages": 25
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Atarka's Command {R}{G}",
+    "of": 6,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Atarka's Command",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "CARDNAME deals 3 damage to each opponent. / Your opponents can't gain life this turn.",
+    "of": 6,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Weather the Storm {1}{G}": 4,
+     "Pass priority": 7
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Pyrite Spellbomb: {R}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 4,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pyrite Spellbomb",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 5 life",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Whirlwind Denial {2}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tribal Flames {1}{R}",
+    "of": 5,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tribal Flames",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 2 life",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Weather the Storm {1}{G}": 11,
+     "Cast Invasive Surgery {U}": 17,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Invasive Surgery {U}": 12,
+     "Pass priority": 14
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Pyrite Spellbomb: {R}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 4,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pyrite Spellbomb",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 2 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Pyrite Spellbomb: {R}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 4,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pyrite Spellbomb",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 2 life",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Invasive Surgery {U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Weather the Storm {1}{G}": 18,
+     "Pass priority": 20
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Pyrite Spellbomb: {R}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 4,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pyrite Spellbomb",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 2 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Whirlwind Denial {2}{U}",
+    "of": 4,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Weather the Storm {1}{G}": 22,
+     "Pass priority": 23
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "if": {
+     "Weather the Storm (a copy) / Weather the Storm (a copy) / Weather the Storm (a copy) / Weather the Storm (a copy)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Weather the Storm {1}{G}": 24,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "if": {
+     "Weather the Storm (a copy) / Weather the Storm (a copy) / Weather the Storm (a copy) / Weather the Storm (a copy)": -1
+    }
+   }
+  ],
+  "cards": [
+   "Atarka's Command",
+   "Invasive Surgery",
+   "Pyrite Spellbomb",
+   "Tribal Flames",
+   "Weather the Storm",
+   "Whirlwind Denial"
+  ],
+  "library": "shown",
+  "runs": 27,
+  "opponents_questions": 7,
+  "whole": true
+ },
+ "source": {
+  "designed": "Eye of the Weather",
+  "by": "neon-36"
+ },
+ "position": {
+  "names": [
+   "Riku of Two Reflections",
+   "Tymna the Weaver"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Pyrite Spellbomb;Mountain;Mountain;Mountain;Mountain;Island;Island;Forest",
+   "p0hand=Atarka's Command;Tribal Flames;Whirlwind Denial",
+   "p0graveyard=",
+   "p0library=Mountain",
+   "p0exile=",
+   "p1life=5",
+   "p1battlefield=Island;Island;Forest",
+   "p1hand=Weather the Storm;Trickbind;Invasive Surgery",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Riku of Two Reflections|IsCommander",
+   "p1command=Tymna the Weaver|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Riku of Two Reflections",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Tymna the Weaver",
+    "n": 4
+   }
+  ]
+ }
+}

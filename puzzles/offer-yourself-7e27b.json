@@ -1,0 +1,404 @@
+{
+ "id": "offer-yourself-7e27b",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Lazav",
+ "commander": [
+  "Lazav, Dimir Mastermind"
+ ],
+ "theme": "Offer Yourself",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Lazav",
+  "priority_player": "Lazav",
+  "viewer": "Lazav",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Lazav",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 14,
+      "name": "Lazav, Dimir Mastermind",
+      "mana_cost": "{U}{U}{B}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Shapeshifter",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Hexproof\\nWhenever a creature card is put into an opponent's graveyard from anywhere, you may have Lazav, Dimir Mastermind become a copy of that card, except its name is Lazav, Dimir Mastermind, it's legendary in addition to its other types, and it has hexproof and this ability."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Vampire Sovereign",
+      "types": "Creature - Vampire Noble",
+      "text": "Flying\\nWhen Vampire Sovereign enters, target opponent loses 3 life and you gain 3 life.",
+      "power": 3,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 9,
+      "name": "Serrated Scorpion",
+      "types": "Creature - Scorpion",
+      "text": "When Serrated Scorpion dies, it deals 2 damage to each opponent and you gain 2 life.",
+      "power": 1,
+      "toughness": 2
+     },
+     {
+      "id": 10,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 11,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 12,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 13,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Krenko",
+    "life": 3,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 33,
+      "name": "Krenko, Mob Boss",
+      "mana_cost": "{2}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Warrior",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{T}: Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 29,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 30,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 31,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 32,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Turn to Mist",
+     "Condemn"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Presumed Dead",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Until end of turn, target creature gets +2/+0 and gains \"When this creature dies, return it to the battlefield under its owner's control and suspect it.\" (A suspected creature has menace and can't block.)"
+   },
+   {
+    "id": 2,
+    "name": "Vicious Offering",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Kicker—Sacrifice a creature. (You may sacrifice a creature in addition to any other costs as you cast this spell.)\\nTarget creature gets -2/-2 until end of turn. If this spell was kicked, that creature gets -5/-5 until end of turn instead."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Turn to Mist": "{1}{W/U} [Instant] Exile target creature. Return that card to the battlefield under its owner's control at the beginning of the next end step.",
+   "Condemn": "{W} [Instant] Put target attacking creature on the bottom of its owner's library. Its controller gains life equal to its toughness."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Krenko": 3
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 2,
+  "questions": 3,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "10/20"
+ },
+ "measure": {
+  "score": 13.9,
+  "bits": 3.4,
+  "decisions": 5,
+  "losing": 4,
+  "trapped": 3,
+  "plays": 2,
+  "forks": 0,
+  "first": [
+   3,
+   4
+  ],
+  "pages": 10
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Vicious Offering with Kicker {1}{B}, Sacrifice a creature",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Vicious Offering",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vampire Sovereign 3/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Vicious Offering",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Serrated Scorpion {B} — Creature - Scorpion",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Turn to Mist {1}{W/U}": 5,
+     "Pass priority": 6
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Presumed Dead {1}{B}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Presumed Dead {1}{B}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Turn to Mist {1}{W/U}": -1,
+     "Pass priority": 8
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Turn to Mist {1}{W/U}": -1,
+     "Pass priority": 9
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Turn to Mist {1}{W/U}": -1,
+     "Pass priority": -1
+    }
+   }
+  ],
+  "cards": [
+   "Presumed Dead",
+   "Turn to Mist",
+   "Vicious Offering"
+  ],
+  "library": "shown",
+  "runs": 15,
+  "opponents_questions": 4,
+  "whole": true
+ },
+ "source": {
+  "designed": "Offer Yourself",
+  "by": "neon-38"
+ },
+ "position": {
+  "names": [
+   "Lazav",
+   "Krenko"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Vampire Sovereign;Serrated Scorpion;Swamp;Swamp;Swamp;Swamp",
+   "p0hand=Presumed Dead;Vicious Offering",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=3",
+   "p1battlefield=Plains;Plains;Plains;Island",
+   "p1hand=Turn to Mist;Condemn",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Lazav, Dimir Mastermind|IsCommander",
+   "p1command=Krenko, Mob Boss|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Lazav, Dimir Mastermind",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Krenko, Mob Boss",
+    "n": 4
+   }
+  ]
+ }
+}

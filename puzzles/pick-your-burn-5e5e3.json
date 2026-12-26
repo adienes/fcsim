@@ -1,0 +1,2203 @@
+{
+ "id": "pick-your-burn-5e5e3",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Riku of Two Reflections",
+ "commander": [
+  "Riku of Two Reflections"
+ ],
+ "theme": "Pick Your Burn",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Riku of Two Reflections",
+  "priority_player": "Riku of Two Reflections",
+  "viewer": "Riku of Two Reflections",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Riku of Two Reflections",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 11,
+      "name": "Riku of Two Reflections",
+      "mana_cost": "{2}{G}{U}{R}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, you may pay {U}{R}. If you do, copy that spell. You may choose new targets for the copy.\\nWhenever another nontoken creature you control enters, you may pay {G}{U}. If you do, create a token that's a copy of that creature."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 5,
+      "name": "Craw Wurm",
+      "types": "Creature - Wurm",
+      "power": 6,
+      "toughness": 4
+     },
+     {
+      "id": 6,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 7,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 8,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 9,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 10,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Olivia Voldaren",
+    "life": 6,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 30,
+      "name": "Olivia Voldaren",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Vampire",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\n{1}{R}: Olivia Voldaren deals 1 damage to another target creature. That creature becomes a Vampire in addition to its other types. Put a +1/+1 counter on Olivia Voldaren.\\n{3}{B}{B}: Gain control of target Vampire for as long as you control Olivia Voldaren."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 26,
+      "name": "Runeclaw Bear",
+      "types": "Creature - Bear",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 27,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 28,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 29,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Peel from Reality",
+     "Vines of the Recluse"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Blazing Salvo",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Blazing Salvo deals 3 damage to target creature unless that creature's controller has Blazing Salvo deal 5 damage to them."
+   },
+   {
+    "id": 2,
+    "name": "Needle Drop",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Needle Drop deals 1 damage to any target that was dealt damage this turn.\\nDraw a card."
+   },
+   {
+    "id": 3,
+    "name": "Syncopate",
+    "mana_cost": "{X}{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Counter target spell unless its controller pays {X}. If that spell is countered this way, exile it instead of putting it into its owner's graveyard."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Peel from Reality": "{1}{U} [Instant] Return target creature you control and target creature you don't control to their owners' hands.",
+   "Vines of the Recluse": "{G} [Instant] Target creature gets +1/+2 and gains reach until end of turn. Untap it. (A creature with reach can block creatures with flying.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Olivia Voldaren": 6
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 3,
+  "questions": 4,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "11/20"
+ },
+ "measure": {
+  "score": 10.9,
+  "bits": 2.6,
+  "decisions": 9,
+  "losing": 3,
+  "trapped": 1,
+  "plays": 3,
+  "forks": 19,
+  "first": [
+   2,
+   2
+  ],
+  "pages": 170
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blazing Salvo {R}",
+    "of": 2,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blazing Salvo",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Runeclaw Bear 2/2 (Olivia Voldaren's, Battlefield)",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Peel from Reality {1}{U}": 4,
+     "Cast Vines of the Recluse {G}": 44,
+     "Pass priority": 110
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Vines of the Recluse {G}": 5,
+     "Pass priority": 20
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Vines of the Recluse",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Runeclaw Bear 2/2 (yours, Battlefield)": 6,
+     "Craw Wurm 6/4 (Riku of Two Reflections's, Battlefield)": 14
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Syncopate {X}{U}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "1",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Syncopate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Peel from Reality on the stack",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blazing Salvo",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 5 damage to you": 10,
+     "Don't pay": 11
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Needle Drop {R}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Needle Drop {R}",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4: Attack Olivia Voldaren, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Syncopate {X}{U}",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "2",
+    "of": 4,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Syncopate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Peel from Reality on the stack",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blazing Salvo",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 5 damage to you": 18,
+     "Don't pay": 19
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Needle Drop {R}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 7/6 [Reach]: Attack Olivia Voldaren, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Syncopate {X}{U}",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "2",
+    "of": 4,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Syncopate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Peel from Reality on the stack",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Vines of the Recluse {G}": 24,
+     "Pass priority": 32
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Vines of the Recluse",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Runeclaw Bear 2/2 (yours, Battlefield)": 25,
+     "Craw Wurm 6/4 (Riku of Two Reflections's, Battlefield)": 30
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blazing Salvo",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 5 damage to you": 26,
+     "Don't pay": 27
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Needle Drop {R}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4: Attack Olivia Voldaren, 6 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Needle Drop {R}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blazing Salvo",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 5 damage to you": 18,
+     "Don't pay": 31
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 7/6 [Reach]: Attack Olivia Voldaren, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Vines of the Recluse {G}": 33,
+     "Pass priority": 34
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Vines of the Recluse",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Runeclaw Bear 2/2 (yours, Battlefield)": 25,
+     "Craw Wurm 6/4 (Riku of Two Reflections's, Battlefield)": 30
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blazing Salvo",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 5 damage to you": 35,
+     "Don't pay": 38
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Needle Drop {R}",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Vines of the Recluse {G}": 37,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Vines of the Recluse",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Runeclaw Bear 2/2 (yours, Battlefield)": -1,
+     "Craw Wurm 6/4 (Riku of Two Reflections's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Vines of the Recluse {G}": 39,
+     "Pass priority": 40
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 7/6 [Reach]: Attack Olivia Voldaren, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Vines of the Recluse {G}": 39,
+     "Pass priority": 41
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4: Attack Olivia Voldaren, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Vines of the Recluse {G}": -1,
+     "Pass priority": 43
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Vines of the Recluse {G}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Vines of the Recluse",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Runeclaw Bear 2/2 (yours, Battlefield)": 45,
+     "Craw Wurm 6/4 (Riku of Two Reflections's, Battlefield)": 72
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Peel from Reality {1}{U}": 46,
+     "Pass priority": 50
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Syncopate {X}{U}",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "2",
+    "of": 4,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Syncopate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Peel from Reality on the stack",
+    "of": 3,
+    "then": 49
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blazing Salvo",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 5 damage to you": 26,
+     "Don't pay": 27
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Peel from Reality {1}{U}": 53,
+     "Pass priority": 56
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Syncopate {X}{U}",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "1",
+    "of": 4,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Syncopate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Peel from Reality on the stack",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blazing Salvo",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 5 damage to you": 57,
+     "Don't pay": 64
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Needle Drop {R}",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Syncopate {X}{U}",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "1",
+    "of": 3,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Peel from Reality {1}{U}": 61,
+     "Pass priority": 62
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Peel from Reality {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Needle Drop {R}",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Peel from Reality {1}{U}": 67,
+     "Pass priority": 70
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Syncopate {X}{U}",
+    "of": 2,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "1",
+    "of": 3,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Syncopate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Peel from Reality on the stack",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 71
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4: Attack Olivia Voldaren, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Peel from Reality {1}{U}": 73,
+     "Pass priority": 76
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Syncopate {X}{U}",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "2",
+    "of": 4,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Syncopate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Peel from Reality on the stack",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Peel from Reality {1}{U}": 79,
+     "Pass priority": 87
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Syncopate {X}{U}",
+    "of": 2,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "1",
+    "of": 4,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Syncopate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Peel from Reality on the stack",
+    "of": 2,
+    "then": 82
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blazing Salvo",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 5 damage to you": 83,
+     "Don't pay": 86
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 84
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 7/6 [Reach]: Attack Olivia Voldaren, 1 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Needle Drop {R}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 7/6 [Reach]: Attack Olivia Voldaren, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blazing Salvo",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 5 damage to you": 88,
+     "Don't pay": 109
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Peel from Reality {1}{U}": 90,
+     "Pass priority": 95
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Needle Drop {R}",
+    "of": 3,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Syncopate {X}{U}",
+    "of": 2,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "1",
+    "of": 3,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Syncopate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Riku of Two Reflections's Needle Drop on the stack",
+    "of": 2,
+    "then": 94
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Peel from Reality {1}{U}": 96,
+     "Pass priority": 101
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Needle Drop {R}",
+    "of": 3,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Syncopate {X}{U}",
+    "of": 2,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "COMBAT_BEGIN"
+    ],
+    "say": "1",
+    "of": 3,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Syncopate",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Riku of Two Reflections's Needle Drop on the stack",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 7/6 [Reach]: Attack Olivia Voldaren, 1 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Needle Drop {R}",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Syncopate {X}{U}",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "1",
+    "of": 3,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Peel from Reality {1}{U}": 106,
+     "Pass priority": 107
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Peel from Reality {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 7/6 [Reach]: Attack Olivia Voldaren, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blazing Salvo",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 5 damage to you": 111,
+     "Don't pay": 153
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Needle Drop {R}",
+    "of": 2,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Peel from Reality {1}{U}": 114,
+     "Cast Vines of the Recluse {G}": 127,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Vines of the Recluse {G}": 115,
+     "Pass priority": 123
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Vines of the Recluse",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Runeclaw Bear 2/2 (yours, Battlefield)": 116,
+     "Craw Wurm 6/4 (Riku of Two Reflections's, Battlefield)": 119
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Syncopate {X}{U}",
+    "of": 2,
+    "then": 117
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "2",
+    "of": 3,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Syncopate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Peel from Reality on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Syncopate {X}{U}",
+    "of": 2,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "1",
+    "of": 3,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Syncopate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Riku of Two Reflections's Needle Drop on the stack",
+    "of": 3,
+    "then": 122
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 124
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Syncopate {X}{U}",
+    "of": 2,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "1",
+    "of": 3,
+    "then": 126
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Vines of the Recluse",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Runeclaw Bear 2/2 (yours, Battlefield)": 128,
+     "Craw Wurm 6/4 (Riku of Two Reflections's, Battlefield)": 140
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Peel from Reality {1}{U}": 129,
+     "Pass priority": 133
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Syncopate {X}{U}",
+    "of": 2,
+    "then": 130
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "1",
+    "of": 3,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Syncopate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Riku of Two Reflections's Needle Drop on the stack",
+    "of": 3,
+    "then": 132
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Syncopate {X}{U}",
+    "of": 2,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "1",
+    "of": 3,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Syncopate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Riku of Two Reflections's Needle Drop on the stack",
+    "of": 2,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Peel from Reality {1}{U}": 137,
+     "Pass priority": 138
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": 139
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Peel from Reality {1}{U}": -1,
+     "Pass priority": 63
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Peel from Reality {1}{U}": 141,
+     "Pass priority": 145
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Syncopate {X}{U}",
+    "of": 2,
+    "then": 142
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "1",
+    "of": 3,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Syncopate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Riku of Two Reflections's Needle Drop on the stack",
+    "of": 3,
+    "then": 144
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Syncopate {X}{U}",
+    "of": 2,
+    "then": 146
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "1",
+    "of": 3,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Syncopate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Riku of Two Reflections's Needle Drop on the stack",
+    "of": 2,
+    "then": 148
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Peel from Reality {1}{U}": 149,
+     "Pass priority": 150
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": 151
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Peel from Reality {1}{U}": -1,
+     "Pass priority": 152
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Peel from Reality {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Vines of the Recluse {G}": 154,
+     "Pass priority": 159
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Syncopate {X}{U}",
+    "of": 2,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "2",
+    "of": 4,
+    "then": 156
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Pay {X}": 157,
+     "Don't pay": 158
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 7/6 [Reach]: Attack Olivia Voldaren, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4: Attack Olivia Voldaren, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Vines of the Recluse {G}": 160,
+     "Pass priority": 163
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Syncopate {X}{U}",
+    "of": 2,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "COMBAT_BEGIN"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 162
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4: Attack Olivia Voldaren, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4: Attack Olivia Voldaren, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Vines of the Recluse {G}": 165,
+     "Pass priority": 167
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Syncopate {X}{U}",
+    "of": 2,
+    "then": 166
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Vines of the Recluse {G}": 168,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Syncopate {X}{U}",
+    "of": 2,
+    "then": 169
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Blazing Salvo",
+   "Needle Drop",
+   "Peel",
+   "Syncopate",
+   "Vines of the Recluse"
+  ],
+  "library": "shown",
+  "runs": 177,
+  "opponents_questions": 51,
+  "whole": true
+ },
+ "source": {
+  "designed": "Pick Your Burn",
+  "by": "neon-30"
+ },
+ "position": {
+  "names": [
+   "Riku of Two Reflections",
+   "Olivia Voldaren"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Craw Wurm;Mountain;Mountain;Island;Island;Island",
+   "p0hand=Blazing Salvo;Needle Drop;Syncopate",
+   "p0graveyard=",
+   "p0library=Plains",
+   "p0exile=",
+   "p1life=6",
+   "p1battlefield=Runeclaw Bear;Island;Island;Forest",
+   "p1hand=Peel from Reality;Vines of the Recluse",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Riku of Two Reflections|IsCommander",
+   "p1command=Olivia Voldaren|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Riku of Two Reflections",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Olivia Voldaren",
+    "n": 4
+   }
+  ]
+ }
+}

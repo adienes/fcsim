@@ -1,0 +1,1208 @@
+{
+ "id": "exile-the-ring-375af",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Alela",
+ "commander": [
+  "Alela, Artful Provocateur"
+ ],
+ "theme": "Exile the Ring",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Alela",
+  "priority_player": "Alela",
+  "viewer": "Alela",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Alela",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 16,
+      "name": "Alela, Artful Provocateur",
+      "mana_cost": "{1}{W}{U}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Faerie Warlock",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying, deathtouch, lifelink\\nOther creatures you control with flying get +1/+0.\\nWhenever you cast an artifact or enchantment spell, create a 1/1 blue Faerie creature token with flying."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 10,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 11,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 12,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 13,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 14,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 15,
+      "name": "Mahamoti Djinn",
+      "types": "Creature - Djinn",
+      "text": "Flying (This creature can't be blocked except by creatures with flying or reach.)",
+      "power": 5,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Prosper",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 35,
+      "name": "Prosper, Tome-Bound",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Tiefling Warlock",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Deathtouch\\nMystic Arcanum — At the beginning of your end step, exile the top card of your library. Until the end of your next turn, you may play that card.\\nPact Boon — Whenever you play a card from exile, create a Treasure token."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 31,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 32,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 33,
+      "name": "Peacekeeper",
+      "types": "Creature - Human",
+      "text": "At the beginning of your upkeep, sacrifice Peacekeeper unless you pay {1}{W}.\\nCreatures can't attack.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 34,
+      "name": "Ghostly Prison",
+      "types": "Enchantment",
+      "text": "Creatures can't attack you unless their controller pays {2} for each creature they control that's attacking you."
+     }
+    ],
+    "lands_total": 2,
+    "lands_untapped": 2,
+    "mana_available": 2,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Turn Aside",
+     "Demystify"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Oblivion Ring",
+    "mana_cost": "{2}{W}",
+    "mana_value": 3,
+    "types": "Enchantment",
+    "oracle_text": "When Oblivion Ring enters, exile another target nonland permanent.\\nWhen Oblivion Ring leaves the battlefield, return the exiled card to the battlefield under its owner's control."
+   },
+   {
+    "id": 2,
+    "name": "Erase",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Exile target enchantment."
+   },
+   {
+    "id": 3,
+    "name": "Infernal Grasp",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Destroy target creature. You lose 2 life."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Turn Aside": "{U} [Instant] Counter target spell that targets a permanent you control.",
+   "Demystify": "{W} [Instant] Destroy target enchantment."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Prosper": 5
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 9,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 48.9,
+  "bits": 13.8,
+  "decisions": 14,
+  "losing": 14,
+  "trapped": 5,
+  "plays": 2,
+  "forks": 5,
+  "first": [
+   2,
+   4
+  ],
+  "pages": 78
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Oblivion Ring {2}{W}",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Alela's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Demystify {W}": 3,
+     "Pass priority": 22
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Alela's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Turn Aside {U}": 4,
+     "Pass priority": 13
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Erase {W}",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Oblivion Ring",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Peacekeeper 1/1 (Prosper's, Battlefield)",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Infernal Grasp {1}{B}",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Infernal Grasp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Peacekeeper 1/1 (Prosper's, Battlefield)",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mahamoti Djinn 5/6 [Flying]: Attack Prosper, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Oblivion Ring",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Peacekeeper 1/1 (Prosper's, Battlefield)",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Erase {W}",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Infernal Grasp {1}{B}",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Infernal Grasp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Peacekeeper 1/1 (Prosper's, Battlefield)",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Alela's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Turn Aside {U}": 20,
+     "Pass priority": 21
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mahamoti Djinn 5/6 [Flying]: Attack Prosper, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mahamoti Djinn 5/6 [Flying]: Attack Prosper, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Oblivion Ring",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Peacekeeper 1/1 (Prosper's, Battlefield)",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Erase {W}",
+    "of": 3,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Erase",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Oblivion Ring (yours, Battlefield)",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Alela's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Demystify {W}": 27,
+     "Pass priority": 42
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Demystify",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Ghostly Prison (yours, Battlefield)": 28,
+     "Oblivion Ring (Alela's, Battlefield)": 36
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Alela's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Turn Aside {U}": 29,
+     "Pass priority": 35
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mahamoti Djinn 5/6 [Flying]: Attack Prosper, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mahamoti Djinn 5/6 [Flying]: Attack Prosper, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Alela's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Demystify {W}": 44,
+     "Pass priority": 50
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Alela's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Turn Aside {U}": 45,
+     "Pass priority": 46
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Infernal Grasp {1}{B}",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Infernal Grasp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Peacekeeper 1/1 (Prosper's, Battlefield)",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Alela's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Turn Aside {U}": 20,
+     "Pass priority": 21
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Alela's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Demystify {W}": 52,
+     "Pass priority": 58
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Alela's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Turn Aside {U}": 53,
+     "Pass priority": 54
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Infernal Grasp {1}{B}",
+    "of": 2,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Infernal Grasp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Peacekeeper 1/1 (Prosper's, Battlefield)",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Alela's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Turn Aside {U}": 20,
+     "Pass priority": 21
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Alela's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Demystify {W}": 60,
+     "Pass priority": 67
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Alela's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Turn Aside {U}": 61,
+     "Pass priority": 62
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mahamoti Djinn 5/6 [Flying]: Attack Prosper, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Alela's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Demystify {W}": 68,
+     "Pass priority": 73
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Alela's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Turn Aside {U}": 69,
+     "Pass priority": 71
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mahamoti Djinn 5/6 [Flying]: Attack Prosper, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mahamoti Djinn 5/6 [Flying]: Attack Prosper, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mahamoti Djinn 5/6 [Flying]: Attack Prosper, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Alela's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Demystify {W}": 75,
+     "Pass priority": 76
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Alela's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Turn Aside {U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Alela's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Demystify {W}": 77,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Alela's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Turn Aside {U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 72
+   }
+  ],
+  "cards": [
+   "Demystify",
+   "Erase",
+   "Infernal Grasp",
+   "Oblivion Ring",
+   "Turn Aside"
+  ],
+  "library": "shown",
+  "runs": 66,
+  "opponents_questions": 20,
+  "whole": true
+ },
+ "source": {
+  "designed": "Exile the Ring",
+  "by": "neon-20"
+ },
+ "position": {
+  "names": [
+   "Alela",
+   "Prosper"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Plains;Plains;Plains;Plains;Swamp;Swamp;Mahamoti Djinn",
+   "p0hand=Oblivion Ring;Erase;Infernal Grasp",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=5",
+   "p1battlefield=Island;Plains;Peacekeeper;Ghostly Prison",
+   "p1hand=Turn Aside;Demystify",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Alela, Artful Provocateur|IsCommander",
+   "p1command=Prosper, Tome-Bound|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Alela, Artful Provocateur",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Prosper, Tome-Bound",
+    "n": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,1185 @@
+{
+ "id": "unstoppable-sacrifice-26ed7",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Marath",
+ "commander": [
+  "Marath, Will of the Wild"
+ ],
+ "theme": "Unstoppable Sacrifice",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Marath",
+  "priority_player": "Marath",
+  "viewer": "Marath",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Marath",
+    "life": 5,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 17,
+      "name": "Marath, Will of the Wild",
+      "mana_cost": "{R}{G}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Elemental Beast",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Marath, Will of the Wild enters with a number of +1/+1 counters on it equal to the amount of mana spent to cast it.\\n{X}, Remove X +1/+1 counters from Marath: Choose one —\\n• Put X +1/+1 counters on target creature. X can't be 0.\\n• Marath deals X damage to any target. X can't be 0.\\n• Create an X/X green Elemental creature token. X can't be 0."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 14,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 15,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 16,
+      "name": "Wild Cantor",
+      "types": "Creature - Human Druid",
+      "text": "({R/G} can be paid with either {R} or {G}.)\\nSacrifice Wild Cantor: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 5,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Wild Cantor: Sacrifice Wild Cantor: Add one mana of any color."
+    ],
+    "graveyard": [
+     "Phlage, Titan of Fire's Fury",
+     "Forest",
+     "Island",
+     "Swamp",
+     "Plains"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Phlage, Titan of Fire's Fury",
+      "types": "Legendary Creature - Elder Giant",
+      "mana_value": 3
+     },
+     {
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "mana_value": 0
+     },
+     {
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "mana_value": 0
+     },
+     {
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "mana_value": 0
+     }
+    ],
+    "graveyard_count": 5,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Azusa",
+    "life": 3,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 37,
+      "name": "Azusa, Lost but Seeking",
+      "mana_cost": "{2}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You may play two additional lands on each of your turns."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 33,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 34,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 35,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 36,
+      "name": "Tormod's Crypt",
+      "types": "Artifact",
+      "text": "{T}, Sacrifice Tormod's Crypt: Exile all cards from target player's graveyard."
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Essence Scatter",
+     "Negate",
+     "Fatal Push"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Chain Lightning",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Chain Lightning deals 3 damage to any target. Then that player or that permanent's controller may pay {R}{R}. If the player does, they may copy this spell and may choose a new target for that copy."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Phlage, Titan of Fire's Fury": "{1}{R}{W} [Legendary Creature - Elder Giant 6/6] When Phlage enters, sacrifice it unless it escaped.\\nWhenever Phlage enters or attacks, it deals 3 damage to any target and you gain 3 life.\\nEscape—{R}{R}{W}{W}, Exile five other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)",
+   "Essence Scatter": "{1}{U} [Instant] Counter target creature spell.",
+   "Negate": "{1}{U} [Instant] Counter target noncreature spell.",
+   "Fatal Push": "{B} [Instant] Destroy target creature if it has mana value 2 or less.\\nRevolt — Destroy that creature if it has mana value 4 or less instead if a permanent you controlled left the battlefield this turn."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Azusa": 3
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 3,
+  "questions": 3,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "7/20"
+ },
+ "measure": {
+  "score": 29.2,
+  "bits": 7.5,
+  "decisions": 6,
+  "losing": 5,
+  "trapped": 3,
+  "plays": 3,
+  "forks": 3,
+  "first": [
+   1,
+   3
+  ],
+  "pages": 74
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Wild Cantor: Sacrifice CARDNAME: Add one mana of any color.",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Wild Cantor",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Phlage, Titan of Fire's Fury {W}{W}{R}{R}, Exile five other cards from your graveyard from graveyard",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Essence Scatter {1}{U}": 4,
+     "Activate Tormod's Crypt: {T}, Sacrifice CARDNAME: Exile all cards from target player's graveyard.": 14,
+     "Pass priority": 36
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Tormod's Crypt: {T}, Sacrifice CARDNAME: Exile all cards from target player's graveyard.": 5,
+     "Pass priority": 10
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tormod's Crypt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Azusa (you), 3 life": 6,
+     "Marath, 5 life": 8
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Chain Lightning {R}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chain Lightning",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Chain Lightning {R}",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chain Lightning",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Chain Lightning {R}",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chain Lightning",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Tormod's Crypt: {T}, Sacrifice CARDNAME: Exile all cards from target player's graveyard.": 13,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tormod's Crypt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Azusa (you), 3 life": -1,
+     "Marath, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tormod's Crypt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Azusa (you), 3 life": 15,
+     "Marath, 5 life": 26
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Essence Scatter {1}{U}": 16,
+     "Pass priority": 19
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Chain Lightning {R}",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chain Lightning",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Essence Scatter {1}{U}": 6,
+     "Pass priority": 20
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Phlage, Titan of Fire's Fury (trigger): When Phlage enters, sacrifice it unless it escaped. / Phlage, Titan of Fire's Fury (trigger): When Phlage enters or attacks, it deals 3 damage to any target and you gain 3 life. (Targeting: [[]])",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Phlage, Titan of Fire's Fury",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 3,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": 23,
+     "Pass priority": 24
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Negate {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": 25,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Negate {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Essence Scatter {1}{U}": 27,
+     "Pass priority": 29
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Chain Lightning {R}",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chain Lightning",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Essence Scatter {1}{U}": 8,
+     "Pass priority": 30
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Phlage, Titan of Fire's Fury (trigger): When Phlage enters, sacrifice it unless it escaped. / Phlage, Titan of Fire's Fury (trigger): When Phlage enters or attacks, it deals 3 damage to any target and you gain 3 life. (Targeting: [[]])",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Phlage, Titan of Fire's Fury",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 3,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": 33,
+     "Pass priority": 34
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Negate {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": 35,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Negate {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Phlage, Titan of Fire's Fury (trigger): When Phlage enters, sacrifice it unless it escaped. / Phlage, Titan of Fire's Fury (trigger): When Phlage enters or attacks, it deals 3 damage to any target and you gain 3 life. (Targeting: [[]])",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Phlage, Titan of Fire's Fury",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 3,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": 39,
+     "Activate Tormod's Crypt: {T}, Sacrifice CARDNAME: Exile all cards from target player's graveyard.": 55,
+     "Pass priority": 60
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Negate {1}{U}": 40,
+     "Activate Tormod's Crypt: {T}, Sacrifice CARDNAME: Exile all cards from target player's graveyard.": 46,
+     "Pass priority": 51
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Tormod's Crypt: {T}, Sacrifice CARDNAME: Exile all cards from target player's graveyard.": 41,
+     "Pass priority": 42
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tormod's Crypt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Azusa (you), 3 life": -1,
+     "Marath, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Tormod's Crypt: {T}, Sacrifice CARDNAME: Exile all cards from target player's graveyard.": 43,
+     "Pass priority": 44
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tormod's Crypt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Azusa (you), 3 life": -1,
+     "Marath, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Tormod's Crypt: {T}, Sacrifice CARDNAME: Exile all cards from target player's graveyard.": 45,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tormod's Crypt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Azusa (you), 3 life": -1,
+     "Marath, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tormod's Crypt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Azusa (you), 3 life": 47,
+     "Marath, 5 life": 49
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Negate {1}{U}": -1,
+     "Pass priority": 48
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Negate {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Negate {1}{U}": -1,
+     "Pass priority": 50
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Negate {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Tormod's Crypt: {T}, Sacrifice CARDNAME: Exile all cards from target player's graveyard.": 52,
+     "Pass priority": 53
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tormod's Crypt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Azusa (you), 3 life": -1,
+     "Marath, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Tormod's Crypt: {T}, Sacrifice CARDNAME: Exile all cards from target player's graveyard.": 54,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tormod's Crypt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Azusa (you), 3 life": -1,
+     "Marath, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tormod's Crypt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Azusa (you), 3 life": 56,
+     "Marath, 5 life": 58
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": 57,
+     "Pass priority": 22
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Negate {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": 59,
+     "Pass priority": 32
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Negate {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": 61,
+     "Activate Tormod's Crypt: {T}, Sacrifice CARDNAME: Exile all cards from target player's graveyard.": 69,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Negate {1}{U}": 62,
+     "Activate Tormod's Crypt: {T}, Sacrifice CARDNAME: Exile all cards from target player's graveyard.": 64,
+     "Pass priority": 53
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Tormod's Crypt: {T}, Sacrifice CARDNAME: Exile all cards from target player's graveyard.": 63,
+     "Pass priority": 44
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tormod's Crypt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Azusa (you), 3 life": -1,
+     "Marath, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tormod's Crypt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Azusa (you), 3 life": 65,
+     "Marath, 5 life": 67
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Negate {1}{U}": -1,
+     "Pass priority": 66
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Negate {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Negate {1}{U}": -1,
+     "Pass priority": 68
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Negate {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tormod's Crypt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Azusa (you), 3 life": 70,
+     "Marath, 5 life": 72
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": 71,
+     "Pass priority": 24
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Negate {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": 73,
+     "Pass priority": 34
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Negate {1}{U}": -1,
+     "Pass priority": -1
+    }
+   }
+  ],
+  "cards": [
+   "Chain Lightning",
+   "Essence Scatter",
+   "Fatal Push",
+   "Negate",
+   "Phlage, Titan of Fire's Fury",
+   "Tormod's Crypt",
+   "Wild Cantor"
+  ],
+  "library": "shown",
+  "runs": 228,
+  "opponents_questions": 54,
+  "whole": true
+ },
+ "source": {
+  "designed": "Unstoppable Sacrifice",
+  "by": "neon-13"
+ },
+ "position": {
+  "names": [
+   "Marath",
+   "Azusa"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Mountain;Mountain;Plains;Plains;Wild Cantor",
+   "p0hand=Chain Lightning",
+   "p0graveyard=Phlage, Titan of Fire's Fury;Forest;Island;Swamp;Plains",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=3",
+   "p1battlefield=Island;Island;Swamp;Tormod's Crypt",
+   "p1hand=Essence Scatter;Negate;Fatal Push",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Marath, Will of the Wild|IsCommander",
+   "p1command=Azusa, Lost but Seeking|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Marath, Will of the Wild",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Azusa, Lost but Seeking",
+    "n": 4
+   }
+  ]
+ }
+}

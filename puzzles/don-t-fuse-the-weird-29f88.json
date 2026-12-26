@@ -1,0 +1,8656 @@
+{
+ "id": "don-t-fuse-the-weird-29f88",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Riku of Two Reflections",
+ "commander": [
+  "Riku of Two Reflections"
+ ],
+ "theme": "Don't Fuse the Weird",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Riku of Two Reflections",
+  "priority_player": "Riku of Two Reflections",
+  "viewer": "Riku of Two Reflections",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Riku of Two Reflections",
+    "life": 10,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 15,
+      "name": "Riku of Two Reflections",
+      "mana_cost": "{2}{G}{U}{R}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, you may pay {U}{R}. If you do, copy that spell. You may choose new targets for the copy.\\nWhenever another nontoken creature you control enters, you may pay {G}{U}. If you do, create a token that's a copy of that creature."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Stampeding Rhino",
+      "types": "Creature - Rhino",
+      "text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 9,
+      "name": "Ancient Tomb",
+      "types": "Land",
+      "text": "{T}: Add {C}{C}. Ancient Tomb deals 2 damage to you."
+     },
+     {
+      "id": 10,
+      "name": "Izzet Boilerworks",
+      "types": "Land",
+      "text": "Izzet Boilerworks enters tapped.\\nWhen Izzet Boilerworks enters, return a land you control to its owner's hand.\\n{T}: Add {U}{R}."
+     },
+     {
+      "id": 11,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 12,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 13,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 14,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 8,
+    "mana_sources": [
+     "Ancient Tomb: {T}: Add {C}{C}. Ancient Tomb deals 2 damage to you.",
+     "Izzet Boilerworks: {T}: Add {U}{R}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Heliod",
+    "life": 3,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 35,
+      "name": "Heliod, Sun-Crowned",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to white is less than five, Heliod isn't a creature.\\nWhenever you gain life, put a +1/+1 counter on target creature or enchantment you control.\\n{1}{W}: Another target creature gains lifelink until end of turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 30,
+      "name": "Gifted Aetherborn",
+      "types": "Creature - Aetherborn Vampire",
+      "text": "Deathtouch, lifelink",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Deathtouch",
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 31,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 32,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 33,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 34,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Dawn Charm",
+     "Miscalculation"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Turn // Burn",
+    "mana_cost": "{2}{U} // {1}{R}",
+    "mana_value": 5,
+    "types": "Instant",
+    "oracle_text": "(Turn) Until end of turn, target creature loses all abilities and becomes a red Weird with base power and toughness 0/1.\\nFuse (You may cast one or both halves of this card from your hand.)\n\n(Burn) Burn deals 2 damage to any target.\\nFuse (You may cast one or both halves of this card from your hand.)",
+    "faces": [
+     {
+      "name": "Turn",
+      "mana_cost": "{2}{U}",
+      "types": "Instant",
+      "oracle_text": "Until end of turn, target creature loses all abilities and becomes a red Weird with base power and toughness 0/1.\\nFuse (You may cast one or both halves of this card from your hand.)"
+     },
+     {
+      "name": "Burn",
+      "mana_cost": "{1}{R}",
+      "types": "Instant",
+      "oracle_text": "Burn deals 2 damage to any target.\\nFuse (You may cast one or both halves of this card from your hand.)"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "Dissolve",
+    "mana_cost": "{1}{U}{U}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Counter target spell. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "Dawn Charm": "{1}{W} [Instant] Choose one —\\n• Prevent all combat damage that would be dealt this turn.\\n• Regenerate target creature.\\n• Counter target spell that targets you.",
+   "Miscalculation": "{1}{U} [Instant] Counter target spell unless its controller pays {2}.\\nCycling {2} ({2}, Discard this card: Draw a card.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Heliod": 3
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 2,
+  "questions": 8,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "9/20"
+ },
+ "measure": {
+  "score": 11.0,
+  "bits": 2.2,
+  "decisions": 13,
+  "losing": 3,
+  "trapped": 2,
+  "plays": 2,
+  "forks": 93,
+  "first": [
+   5,
+   5
+  ],
+  "pages": 739,
+  "unsure": 11
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 2,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 185,
+     "Pass priority": 309
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 3,
+     "Regenerate target creature.": 93
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 4,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 15,
+     "Pass priority": 28
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 6,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1: Block Riku of Two Reflections's Stampeding Rhino 4/4 [Trample] (attacking you)": 12,
+     "Gifted Aetherborn 0/1: Don't block": 14
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 6,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dissolve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod's Dawn Charm on the stack",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Ancient Tomb: {T}: Add {C}{C}. CARDNAME deals 2 damage to you.",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1: Block Riku of Two Reflections's Stampeding Rhino 4/4 [Trample] (attacking you)": 27,
+     "Gifted Aetherborn 0/1: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 6,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 31,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 53,
+     "Pass priority": 59
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Miscalculation",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Riku of Two Reflections's Dissolve on the stack": 32,
+     "Heliod's Dawn Charm on the stack": 41
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 5,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "confirm",
+     "Miscalculation",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1: Block Riku of Two Reflections's Stampeding Rhino 4/4 [Trample] (attacking you)": 40,
+     "Gifted Aetherborn 0/1: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 5,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1: Block Riku of Two Reflections's Stampeding Rhino 4/4 [Trample] (attacking you)": 50,
+     "Gifted Aetherborn 0/1: Don't block": 52
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Ancient Tomb: {T}: Add {C}{C}. CARDNAME deals 2 damage to you.",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 5,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 5,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 62,
+     "Pass priority": 64
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 5,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 65,
+     "Pass priority": 71
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 5,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 5,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 76,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 80,
+     "Pass priority": 82
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "confirm",
+     "Miscalculation",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1: Block Riku of Two Reflections's Stampeding Rhino 4/4 [Trample] (attacking you)": 79,
+     "Gifted Aetherborn 0/1: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Ancient Tomb: {T}: Add {C}{C}. CARDNAME deals 2 damage to you.",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 84,
+     "Pass priority": 85
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Ancient Tomb: {T}: Add {C}{C}. CARDNAME deals 2 damage to you.",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1: Block Riku of Two Reflections's Stampeding Rhino 4/4 [Trample] (attacking you)": 86,
+     "Gifted Aetherborn 0/1: Don't block": 91
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 88,
+     "Pass priority": 90
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Ancient Tomb: {T}: Add {C}{C}. CARDNAME deals 2 damage to you.",
+    "of": 2,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Ancient Tomb: {T}: Add {C}{C}. CARDNAME deals 2 damage to you.",
+    "of": 2,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Gifted Aetherborn 2/3 (yours, Battlefield)": 94,
+     "Stampeding Rhino 4/4 (Riku of Two Reflections's, Battlefield)": 139
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 95,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 106,
+     "Pass priority": 121
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 6,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 102
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1: Block Riku of Two Reflections's Stampeding Rhino 4/4 [Trample] (attacking you)": 103,
+     "Gifted Aetherborn 0/1: Don't block": 105
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 6,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dissolve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod's Dawn Charm on the stack",
+    "of": 2,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 111
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 115
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 117
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1: Block Riku of Two Reflections's Stampeding Rhino 4/4 [Trample] (attacking you)": 118,
+     "Gifted Aetherborn 0/1: Don't block": 120
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Ancient Tomb: {T}: Add {C}{C}. CARDNAME deals 2 damage to you.",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Turn // Burn {3}{U}{R}",
+    "of": 5,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn // Burn",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 124
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn // Burn",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 4,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 127,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 130,
+     "Pass priority": 133
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 128
+   },
+   {
+    "ask": [
+     "confirm",
+     "Miscalculation",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 129
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 132
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 134,
+     "Pass priority": 135
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 134,
+     "Pass priority": 136
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": -1,
+     "Pass priority": 138
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 140,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 155,
+     "Pass priority": 167
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 6,
+    "then": 141
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 142
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dissolve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod's Dawn Charm on the stack",
+    "of": 3,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 145
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 146
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 148
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 149
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 151
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1: Block Riku of Two Reflections's Stampeding Rhino 4/4 [Trample] (attacking you)": 152,
+     "Gifted Aetherborn 0/1: Don't block": 154
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 153
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Ancient Tomb: {T}: Add {C}{C}. CARDNAME deals 2 damage to you.",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 6,
+    "then": 156
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 161
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 163
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1: Block Riku of Two Reflections's Stampeding Rhino 4/4 [Trample] (attacking you)": 164,
+     "Gifted Aetherborn 0/1: Don't block": 166
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 165
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 168
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Turn // Burn {3}{U}{R}",
+    "of": 5,
+    "then": 169
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn // Burn",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 170
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn // Burn",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 4,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 172
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 173,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 176,
+     "Pass priority": 179
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 174
+   },
+   {
+    "ask": [
+     "confirm",
+     "Miscalculation",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 175
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 177
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 178
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 180,
+     "Pass priority": 181
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 180,
+     "Pass priority": 182
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 183
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": -1,
+     "Pass priority": 184
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 186,
+     "Pass priority": 220
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 187,
+     "Regenerate target creature.": 192
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 6,
+    "then": 188
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 189
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 190
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dissolve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod's Dawn Charm on the stack",
+    "of": 2,
+    "then": 191
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Gifted Aetherborn 2/3 (yours, Battlefield)": 193,
+     "Stampeding Rhino 4/4 (Riku of Two Reflections's, Battlefield)": 205
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 6,
+    "then": 194
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 195
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 196
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 197
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 198
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 199
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 200
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 201
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1: Block Riku of Two Reflections's Stampeding Rhino 4/4 [Trample] (attacking you)": 202,
+     "Gifted Aetherborn 0/1: Don't block": 204
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 203
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 6,
+    "then": 206
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 207
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 208
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dissolve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod's Dawn Charm on the stack",
+    "of": 2,
+    "then": 209
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 210
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 211
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 212
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 213
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 214
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 215
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 216
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1: Block Riku of Two Reflections's Stampeding Rhino 4/4 [Trample] (attacking you)": 217,
+     "Gifted Aetherborn 0/1: Don't block": 219
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Ancient Tomb: {T}: Add {C}{C}. CARDNAME deals 2 damage to you.",
+    "of": 2,
+    "then": 218
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 221
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 5,
+    "then": 222
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 223,
+     "Pass priority": 236
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 224,
+     "Regenerate target creature.": 228
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 6,
+    "then": 225
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 226
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 227
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Gifted Aetherborn 2/3 (yours, Battlefield)": 229,
+     "Stampeding Rhino 4/4 (Riku of Two Reflections's, Battlefield)": 233
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 6,
+    "then": 230
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 231
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 232
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 198
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 6,
+    "then": 234
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 235
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 237,
+     "Pass priority": 260
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 238,
+     "Regenerate target creature.": 247
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Turn // Burn {3}{U}{R}",
+    "of": 6,
+    "then": 239
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn // Burn",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 240
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn // Burn",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Riku of Two Reflections (you), 10 life",
+    "of": 4,
+    "then": 241
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 242
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 2,
+    "then": 243
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 244
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 245
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1: Block Riku of Two Reflections's Stampeding Rhino 4/4 [Trample] (attacking you)": 246,
+     "Gifted Aetherborn 0/1: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Gifted Aetherborn 2/3 (yours, Battlefield)": 248,
+     "Stampeding Rhino 4/4 (Riku of Two Reflections's, Battlefield)": 254
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 6,
+    "then": 249
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 250
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 251
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 252
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 253
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 200
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 6,
+    "then": 255
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 256
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 257
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 258
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 259
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 162
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 261
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 5,
+    "then": 262
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 263
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 264
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 265,
+     "Pass priority": 275
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 266,
+     "Regenerate target creature.": 270,
+     "Counter target spell that targets you.": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 267
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dissolve",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Heliod's Dawn Charm on the stack",
+    "of": 2,
+    "then": 268
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 269
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 2/3 (yours, Battlefield)": 271,
+     "Stampeding Rhino 4/4 (Riku of Two Reflections's, Battlefield)": 273
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 272
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 200
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 274
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 276
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 277,
+     "Pass priority": 286
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 278,
+     "Regenerate target creature.": 283
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 279
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Ancient Tomb: {T}: Add {C}{C}. CARDNAME deals 2 damage to you.",
+    "of": 2,
+    "then": 280
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 281
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1: Block Riku of Two Reflections's Stampeding Rhino 4/4 [Trample] (attacking you)": 282,
+     "Gifted Aetherborn 0/1: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1 (yours, Battlefield)": 284,
+     "Stampeding Rhino 4/4 (Riku of Two Reflections's, Battlefield)": 285
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 200
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 162
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1: Block Riku of Two Reflections's Stampeding Rhino 4/4 [Trample] (attacking you)": 287,
+     "Gifted Aetherborn 0/1: Don't block": 299
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 288
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 289,
+     "Pass priority": 298
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 290,
+     "Regenerate target creature.": 295
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 291
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 292
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 293
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 294
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1 (yours, Battlefield)": 296,
+     "Stampeding Rhino 4/4 (Riku of Two Reflections's, Battlefield)": 297
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 202
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 300
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 301,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 302,
+     "Regenerate target creature.": 306
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 303
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 304
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 305
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1 (yours, Battlefield)": 307,
+     "Stampeding Rhino 4/4 (Riku of Two Reflections's, Battlefield)": 308
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 204
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 166
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 310,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 431,
+     "Pass priority": 451
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 311,
+     "Regenerate target creature.": 358
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 312,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 327,
+     "Pass priority": 333
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 6,
+    "then": 313
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 314
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 315
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dissolve",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Heliod's Dawn Charm on the stack",
+    "of": 3,
+    "then": 316
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 317
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 318
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 319
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 320
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 321
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 322
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 323
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1: Block Riku of Two Reflections's Stampeding Rhino 4/4 [Trample] (attacking you)": 324,
+     "Gifted Aetherborn 0/1: Don't block": 326
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Ancient Tomb: {T}: Add {C}{C}. CARDNAME deals 2 damage to you.",
+    "of": 2,
+    "then": 325
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 6,
+    "then": 328
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 329
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 330
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dissolve",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Heliod's Dawn Charm on the stack",
+    "of": 2,
+    "then": 331
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 332
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 6,
+    "then": 334
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 335
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 336,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 350,
+     "Pass priority": 356
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Miscalculation",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Riku of Two Reflections's Dissolve on the stack": 337,
+     "Heliod's Dawn Charm on the stack": 343
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 5,
+    "then": 338
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 339
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 340
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 341
+   },
+   {
+    "ask": [
+     "confirm",
+     "Miscalculation",
+     "Pay to prevent an effect",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 342
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 5,
+    "then": 344
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 345
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 346
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 347
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 348
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 349
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 5,
+    "then": 351
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 352
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 353
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 354
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 355
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 69
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 357
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Gifted Aetherborn 2/3 (yours, Battlefield)": 359,
+     "Stampeding Rhino 4/4 (Riku of Two Reflections's, Battlefield)": 393
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 360,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 366,
+     "Pass priority": 376
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 6,
+    "then": 361
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 362
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 363
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 364
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 365
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 6,
+    "then": 367
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 368
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 369
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dissolve",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Heliod's Dawn Charm on the stack",
+    "of": 2,
+    "then": 370
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 371
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 372
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 373
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 374
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 375
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 377
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 378
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 379,
+     "Pass priority": 383
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 5,
+    "then": 380
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 381
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 382
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 252
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 384
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Turn // Burn {3}{U}{R}",
+    "of": 5,
+    "then": 385
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn // Burn",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 386
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn // Burn",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 4,
+    "then": 387
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 388
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 389,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 391,
+     "Pass priority": 137
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 390
+   },
+   {
+    "ask": [
+     "confirm",
+     "Miscalculation",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 392
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 394,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 404,
+     "Pass priority": 414
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 6,
+    "then": 395
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 396
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 397
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dissolve",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Heliod's Dawn Charm on the stack",
+    "of": 3,
+    "then": 398
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 399
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 400
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 401
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 402
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 403
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 6,
+    "then": 405
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 406
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 407
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dissolve",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Heliod's Dawn Charm on the stack",
+    "of": 2,
+    "then": 408
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 409
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 410
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 411
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 412
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 413
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 215
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 415
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 416
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 417,
+     "Pass priority": 421
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 5,
+    "then": 418
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 419
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 420
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 258
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 422
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Turn // Burn {3}{U}{R}",
+    "of": 5,
+    "then": 423
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn // Burn",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 424
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn // Burn",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 4,
+    "then": 425
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 426
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 427,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 429,
+     "Pass priority": 183
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 428
+   },
+   {
+    "ask": [
+     "confirm",
+     "Miscalculation",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 430
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 432,
+     "Pass priority": 449
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 433,
+     "Regenerate target creature.": 438
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 6,
+    "then": 434
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 435
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 436
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dissolve",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Heliod's Dawn Charm on the stack",
+    "of": 2,
+    "then": 437
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 332
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Gifted Aetherborn 2/3 (yours, Battlefield)": 439,
+     "Stampeding Rhino 4/4 (Riku of Two Reflections's, Battlefield)": 444
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 6,
+    "then": 440
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 441
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 442
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dissolve",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Heliod's Dawn Charm on the stack",
+    "of": 2,
+    "then": 443
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 371
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 6,
+    "then": 445
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 446
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 447
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dissolve",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Heliod's Dawn Charm on the stack",
+    "of": 2,
+    "then": 448
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 409
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 450
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 236
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stampeding Rhino 4/4 [Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 452
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Turn (Turn // Burn) {2}{U}",
+    "of": 5,
+    "then": 453
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Gifted Aetherborn 2/3 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 454
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 455
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 456,
+     "Cast Miscalculation {1}{U}": 553,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 603,
+     "Pass priority": 614
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 457,
+     "Regenerate target creature.": 490,
+     "Counter target spell that targets you.": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 458,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 468,
+     "Pass priority": 473
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Miscalculation",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Heliod's Dawn Charm on the stack": 459,
+     "Riku of Two Reflections's Turn on the stack": 461
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 460
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 462
+   },
+   {
+    "ask": [
+     "confirm",
+     "Miscalculation",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 463
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 2,
+    "then": 464
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dissolve",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Heliod's Dawn Charm on the stack",
+    "of": 2,
+    "then": 465
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 466
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1: Block Riku of Two Reflections's Stampeding Rhino 4/4 [Trample] (attacking you)": 467,
+     "Gifted Aetherborn 0/1: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 469
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dissolve",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Heliod's Dawn Charm on the stack",
+    "of": 2,
+    "then": 470
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 471
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 472
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 474
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dissolve",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Heliod's Dawn Charm on the stack",
+    "of": 2,
+    "then": 475
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 476
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 477,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 488,
+     "Pass priority": 489
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Miscalculation",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Riku of Two Reflections's Dissolve on the stack": 478,
+     "Heliod's Dawn Charm on the stack": 483,
+     "Riku of Two Reflections's Turn on the stack": 486
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 479
+   },
+   {
+    "ask": [
+     "confirm",
+     "Miscalculation",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 480
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 481
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1: Block Riku of Two Reflections's Stampeding Rhino 4/4 [Trample] (attacking you)": 482,
+     "Gifted Aetherborn 0/1: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 484
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 485
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 487
+   },
+   {
+    "ask": [
+     "confirm",
+     "Miscalculation",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 480
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 268
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 2/3 (yours, Battlefield)": 491,
+     "Stampeding Rhino 4/4 (Riku of Two Reflections's, Battlefield)": 520
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 492,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 501,
+     "Pass priority": 503
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Miscalculation",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Heliod's Dawn Charm on the stack": 493,
+     "Riku of Two Reflections's Turn on the stack": 495
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 494
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 496
+   },
+   {
+    "ask": [
+     "confirm",
+     "Miscalculation",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 497
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 498
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 499
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1: Block Riku of Two Reflections's Stampeding Rhino 4/4 [Trample] (attacking you)": 500,
+     "Gifted Aetherborn 0/1: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 502
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 272
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 504
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 505
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 506,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 508,
+     "Pass priority": 509
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 507
+   },
+   {
+    "ask": [
+     "confirm",
+     "Miscalculation",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 498
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 272
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 510
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 511,
+     "Pass priority": 512
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 200
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1: Block Riku of Two Reflections's Stampeding Rhino 4/4 [Trample] (attacking you)": 513,
+     "Gifted Aetherborn 0/1: Don't block": 517
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Ancient Tomb: {T}: Add {C}{C}. CARDNAME deals 2 damage to you.",
+    "of": 2,
+    "then": 514
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 515,
+     "Pass priority": 516
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 518
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 519,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 204
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 521,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 535,
+     "Pass priority": 537
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Miscalculation",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Heliod's Dawn Charm on the stack": 522,
+     "Riku of Two Reflections's Turn on the stack": 529
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 523
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 524
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 525
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1: Block Riku of Two Reflections's Stampeding Rhino 4/4 [Trample] (attacking you)": 526,
+     "Gifted Aetherborn 0/1: Don't block": 528
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 527
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 530
+   },
+   {
+    "ask": [
+     "confirm",
+     "Miscalculation",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 531
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 532
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 533
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1: Block Riku of Two Reflections's Stampeding Rhino 4/4 [Trample] (attacking you)": 534,
+     "Gifted Aetherborn 0/1: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 536
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 274
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 538
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 539
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 540,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 542,
+     "Pass priority": 543
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 541
+   },
+   {
+    "ask": [
+     "confirm",
+     "Miscalculation",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 532
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 274
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 544
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 545,
+     "Pass priority": 546
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 162
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1: Block Riku of Two Reflections's Stampeding Rhino 4/4 [Trample] (attacking you)": 547,
+     "Gifted Aetherborn 0/1: Don't block": 551
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 548
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 549,
+     "Pass priority": 550
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Ancient Tomb: {T}: Add {C}{C}. CARDNAME deals 2 damage to you.",
+    "of": 2,
+    "then": 552
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 554,
+     "Pass priority": 565
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 555,
+     "Regenerate target creature.": 560,
+     "Counter target spell that targets you.": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 556
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dissolve",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Heliod's Dawn Charm on the stack",
+    "of": 3,
+    "then": 557
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 558
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 559
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 2/3 (yours, Battlefield)": 561,
+     "Stampeding Rhino 4/4 (Riku of Two Reflections's, Battlefield)": 563
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 562
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 507
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 564
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 541
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 566
+   },
+   {
+    "ask": [
+     "confirm",
+     "Miscalculation",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 567
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 568
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 569,
+     "Pass priority": 575
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 570,
+     "Regenerate target creature.": 572,
+     "Counter target spell that targets you.": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 2,
+    "then": 571
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dissolve",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Heliod's Dawn Charm on the stack",
+    "of": 2,
+    "then": 465
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 2/3 (yours, Battlefield)": 573,
+     "Stampeding Rhino 4/4 (Riku of Two Reflections's, Battlefield)": 574
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 498
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 532
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 576,
+     "Pass priority": 584
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 577,
+     "Regenerate target creature.": 581
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 2,
+    "then": 578
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 579
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1: Block Riku of Two Reflections's Stampeding Rhino 4/4 [Trample] (attacking you)": 580,
+     "Gifted Aetherborn 0/1: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1 (yours, Battlefield)": 582,
+     "Stampeding Rhino 4/4 (Riku of Two Reflections's, Battlefield)": 583
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 499
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 533
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1: Block Riku of Two Reflections's Stampeding Rhino 4/4 [Trample] (attacking you)": 585,
+     "Gifted Aetherborn 0/1: Don't block": 596
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 586,
+     "Pass priority": 595
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 587,
+     "Regenerate target creature.": 590
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 2,
+    "then": 588
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 589
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1 (yours, Battlefield)": 591,
+     "Stampeding Rhino 4/4 (Riku of Two Reflections's, Battlefield)": 593
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 592
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 594
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 597,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 598,
+     "Regenerate target creature.": 600
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 2,
+    "then": 599
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1 (yours, Battlefield)": 601,
+     "Stampeding Rhino 4/4 (Riku of Two Reflections's, Battlefield)": 602
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 604,
+     "Pass priority": 613
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 605,
+     "Regenerate target creature.": 608,
+     "Counter target spell that targets you.": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 606
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dissolve",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Heliod's Dawn Charm on the stack",
+    "of": 2,
+    "then": 607
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 471
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 2/3 (yours, Battlefield)": 609,
+     "Stampeding Rhino 4/4 (Riku of Two Reflections's, Battlefield)": 611
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 610
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 272
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 612
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 274
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 263
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 615
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 616,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 643,
+     "Pass priority": 655
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 617,
+     "Regenerate target creature.": 632
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 618,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 619,
+     "Pass priority": 621
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 620
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 279
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 622
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 623
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 624,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 630,
+     "Pass priority": 631
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Miscalculation",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Riku of Two Reflections's Dissolve on the stack": 625,
+     "Heliod's Dawn Charm on the stack": 628
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 626
+   },
+   {
+    "ask": [
+     "confirm",
+     "Miscalculation",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 627
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 481
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 629
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 279
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1 (yours, Battlefield)": 633,
+     "Stampeding Rhino 4/4 (Riku of Two Reflections's, Battlefield)": 638
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 634,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 635,
+     "Pass priority": 637
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 636
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 200
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 509
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 639,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 640,
+     "Pass priority": 642
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 524
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 641
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 543
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 644,
+     "Pass priority": 654
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 645,
+     "Regenerate target creature.": 649
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 646
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 647
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 648
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1 (yours, Battlefield)": 650,
+     "Stampeding Rhino 4/4 (Riku of Two Reflections's, Battlefield)": 652
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 651
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 200
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 653
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 275
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1: Block Riku of Two Reflections's Stampeding Rhino 4/4 [Trample] (attacking you)": 656,
+     "Gifted Aetherborn 0/1: Don't block": 701
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 657
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 658,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 688,
+     "Pass priority": 700
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 659,
+     "Regenerate target creature.": 677
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 660,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 661,
+     "Pass priority": 663
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 662
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 291
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 664
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Ancient Tomb: {T}: Add {C}{C}. CARDNAME deals 2 damage to you.",
+    "of": 2,
+    "then": 665
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 666,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 671,
+     "Pass priority": 673
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Miscalculation",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Riku of Two Reflections's Dissolve on the stack": 667,
+     "Heliod's Dawn Charm on the stack": 670
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Miscalculation",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 668
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 669
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 672
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 674
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 675,
+     "Pass priority": 676
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1 (yours, Battlefield)": 678,
+     "Stampeding Rhino 4/4 (Riku of Two Reflections's, Battlefield)": 683
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 679,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 680,
+     "Pass priority": 682
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 681
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 202
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 513
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 684,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 685,
+     "Pass priority": 687
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 526
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 686
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 547
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 689,
+     "Pass priority": 699
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 690,
+     "Regenerate target creature.": 694
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 691
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 692
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 693
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 293
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1 (yours, Battlefield)": 695,
+     "Stampeding Rhino 4/4 (Riku of Two Reflections's, Battlefield)": 697
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 696
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 202
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 698
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 287
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stampeding Rhino",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 702
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 703,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 727,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 704,
+     "Regenerate target creature.": 716
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 705,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 706,
+     "Pass priority": 708
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 707
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 303
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 709
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Ancient Tomb: {T}: Add {C}{C}. CARDNAME deals 2 damage to you.",
+    "of": 2,
+    "then": 710
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 711,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 714,
+     "Pass priority": 715
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Miscalculation",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Riku of Two Reflections's Dissolve on the stack": 712,
+     "Heliod's Dawn Charm on the stack": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Miscalculation",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 713
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1 (yours, Battlefield)": 717,
+     "Stampeding Rhino 4/4 (Riku of Two Reflections's, Battlefield)": 722
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 718,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 719,
+     "Pass priority": 721
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 720
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 204
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 517
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Miscalculation {1}{U}": 723,
+     "Activate Miscalculation: Cycling {2} ({2}, Discard this card: Draw a card.)": 724,
+     "Pass priority": 726
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 528
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 725
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 166
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 551
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 728,
+     "Pass priority": 738
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 729,
+     "Regenerate target creature.": 733
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Dissolve {1}{U}{U}",
+    "of": 3,
+    "then": 730
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 731
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 732
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 305
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gifted Aetherborn 0/1 (yours, Battlefield)": 734,
+     "Stampeding Rhino 4/4 (Riku of Two Reflections's, Battlefield)": 736
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 735
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 204
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 737
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 166
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 299
+   }
+  ],
+  "cards": [
+   "Ancient Tomb",
+   "Dawn Charm",
+   "Dissolve",
+   "Miscalculation",
+   "Turn",
+   "Turn // Burn"
+  ],
+  "library": "shown",
+  "runs": 537,
+  "opponents_questions": 157,
+  "whole": true
+ },
+ "source": {
+  "designed": "Don't Fuse the Weird",
+  "by": "neon-43"
+ },
+ "position": {
+  "names": [
+   "Riku of Two Reflections",
+   "Heliod"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=10",
+   "p0battlefield=Stampeding Rhino;Ancient Tomb;Izzet Boilerworks;Island;Island;Island;Mountain",
+   "p0hand=Turn // Burn;Dissolve",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=3",
+   "p1battlefield=Gifted Aetherborn;Plains;Plains;Island;Island",
+   "p1hand=Dawn Charm;Miscalculation",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Riku of Two Reflections|IsCommander",
+   "p1command=Heliod, Sun-Crowned|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Riku of Two Reflections",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Heliod, Sun-Crowned",
+    "n": 4
+   }
+  ]
+ }
+}

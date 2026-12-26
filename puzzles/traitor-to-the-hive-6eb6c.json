@@ -1,0 +1,1557 @@
+{
+ "id": "traitor-to-the-hive-6eb6c",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Winota",
+ "commander": [
+  "Winota, Joiner of Forces"
+ ],
+ "theme": "Traitor to the Hive",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Winota",
+  "priority_player": "Winota",
+  "viewer": "Winota",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Winota",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 13,
+      "name": "Winota, Joiner of Forces",
+      "mana_cost": "{2}{R}{W}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Warrior",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever a non-Human creature you control attacks, look at the top six cards of your library. You may put a Human creature card from among them onto the battlefield tapped and attacking. It gains indestructible until end of turn. Put the rest of the cards on the bottom of your library in a random order."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Siege Mastodon",
+      "types": "Creature - Elephant",
+      "power": 3,
+      "toughness": 5
+     },
+     {
+      "id": 9,
+      "name": "Silvercoat Lion",
+      "types": "Creature - Cat",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 11,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 12,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Olivia Voldaren",
+    "life": 8,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 36,
+      "name": "Olivia Voldaren",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Vampire",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\n{1}{R}: Olivia Voldaren deals 1 damage to another target creature. That creature becomes a Vampire in addition to its other types. Put a +1/+1 counter on Olivia Voldaren.\\n{3}{B}{B}: Gain control of target Vampire for as long as you control Olivia Voldaren."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 29,
+      "name": "Crystalline Sliver",
+      "types": "Creature - Sliver",
+      "text": "All Slivers have shroud. (They can't be the targets of spells or abilities.)",
+      "tapped": true,
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Shroud",
+       "Double Strike",
+       "Menace"
+      ]
+     },
+     {
+      "id": 30,
+      "name": "Fury Sliver",
+      "types": "Creature - Sliver",
+      "text": "All Sliver creatures have double strike.",
+      "tapped": true,
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Shroud",
+       "Double Strike",
+       "Menace"
+      ]
+     },
+     {
+      "id": 31,
+      "name": "Two-Headed Sliver",
+      "types": "Creature - Sliver",
+      "text": "All Sliver creatures have menace. (They can't be blocked except by two or more creatures.)",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Shroud",
+       "Double Strike",
+       "Menace"
+      ]
+     },
+     {
+      "id": 32,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 33,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 34,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 35,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Fateful Absence",
+     "Flame-Blessed Bolt",
+     "Divine Arrow"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Blades of Velis Vel",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Kindred Instant - Shapeshifter (All)",
+    "oracle_text": "Changeling (This card is every creature type.)\\nUp to two target creatures each get +2/+0 and gain all creature types until end of turn."
+   },
+   {
+    "id": 2,
+    "name": "Shields of Velis Vel",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Kindred Instant - Shapeshifter (All)",
+    "oracle_text": "Changeling (This card is every creature type.)\\nCreatures target player controls get +0/+1 and gain all creature types until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Fateful Absence": "{1}{W} [Instant] Destroy target creature or planeswalker. Its controller investigates. (They create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+   "Flame-Blessed Bolt": "{R} [Instant] Flame-Blessed Bolt deals 2 damage to target creature or planeswalker. If that creature or planeswalker would die this turn, exile it instead.",
+   "Divine Arrow": "{1}{W} [Instant] Divine Arrow deals 4 damage to target attacking or blocking creature."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Olivia Voldaren": 8
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 5,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "4/20"
+ },
+ "measure": {
+  "score": 29.9,
+  "bits": 5.8,
+  "decisions": 8,
+  "losing": 6,
+  "trapped": 2,
+  "plays": 2,
+  "forks": 5,
+  "first": [
+   2,
+   3
+  ],
+  "pages": 106
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Shields of Velis Vel {W}",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shields of Velis Vel",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Winota (you), 5 life",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Fateful Absence {1}{W}": 4,
+     "Cast Flame-Blessed Bolt {R}": 58,
+     "Pass priority": 97
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fateful Absence",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Siege Mastodon 3/5 (Winota's, Battlefield)": 5,
+     "Silvercoat Lion 2/2 (Winota's, Battlefield)": 36
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Flame-Blessed Bolt {R}": 6,
+     "Pass priority": 20
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flame-Blessed Bolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Siege Mastodon 3/5 (Winota's, Battlefield)": 7,
+     "Silvercoat Lion 2/2 (Winota's, Battlefield)": 14
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blades of Velis Vel {1}{R}",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blades of Velis Vel",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Siege Mastodon 3/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 10
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Siege Mastodon 5/6 [Double Strike, Menace, Shroud]: Attack Olivia Voldaren, 8 life, 1 untapped creature(s) / Silvercoat Lion 2/3 [Double Strike, Menace, Shroud]: Don't attack",
+    "of": 4,
+    "then": 11
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": 12,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": 13,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": -1,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blades of Velis Vel {1}{R}",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blades of Velis Vel",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Siege Mastodon 3/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 16
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Siege Mastodon 5/6 [Double Strike, Menace, Shroud]: Attack Olivia Voldaren, 8 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": 18,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": 19,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": -1,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blades of Velis Vel {1}{R}",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blades of Velis Vel",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Siege Mastodon 3/5 (yours, Battlefield) / Silvercoat Lion 2/2 (yours, Battlefield)",
+    "of": 4,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Flame-Blessed Bolt {R}": 23,
+     "Pass priority": 32
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flame-Blessed Bolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Siege Mastodon 3/5 (Winota's, Battlefield)": 24,
+     "Silvercoat Lion 2/2 (Winota's, Battlefield)": 28
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Siege Mastodon 5/6 [Double Strike, Menace, Shroud]: Attack Olivia Voldaren, 8 life, 1 untapped creature(s) / Silvercoat Lion 4/3 [Double Strike, Menace, Shroud]: Don't attack",
+    "of": 4,
+    "then": 25
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": 26,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": 27,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": -1,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Siege Mastodon 5/6 [Double Strike, Menace, Shroud]: Attack Olivia Voldaren, 8 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": 30,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": 31,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": -1,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Siege Mastodon 5/6 [Double Strike, Menace, Shroud]: Attack Olivia Voldaren, 8 life, 1 untapped creature(s) / Silvercoat Lion 4/3 [Double Strike, Menace, Shroud]: Don't attack",
+    "of": 4,
+    "then": 33
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": 34,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": 35,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": -1,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Flame-Blessed Bolt {R}": 37,
+     "Pass priority": 46
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flame-Blessed Bolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Siege Mastodon 3/5 (Winota's, Battlefield)": 38,
+     "Silvercoat Lion 2/2 (Winota's, Battlefield)": 44
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blades of Velis Vel {1}{R}",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blades of Velis Vel",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Siege Mastodon 3/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 40
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Siege Mastodon 5/6 [Double Strike, Menace, Shroud]: Attack Olivia Voldaren, 8 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": 42,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": 43,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": -1,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blades of Velis Vel {1}{R}",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blades of Velis Vel",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Siege Mastodon 3/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blades of Velis Vel {1}{R}",
+    "of": 3,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blades of Velis Vel",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Siege Mastodon 3/5 (yours, Battlefield)",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Flame-Blessed Bolt {R}": 50,
+     "Pass priority": 54
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Siege Mastodon 5/6 [Double Strike, Menace, Shroud]: Attack Olivia Voldaren, 8 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": 52,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": 53,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": -1,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Siege Mastodon 5/6 [Double Strike, Menace, Shroud]: Attack Olivia Voldaren, 8 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": 56,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": 57,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": -1,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flame-Blessed Bolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Siege Mastodon 3/5 (Winota's, Battlefield)": 59,
+     "Silvercoat Lion 2/2 (Winota's, Battlefield)": 85
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Fateful Absence {1}{W}": 60,
+     "Pass priority": 69
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fateful Absence",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Siege Mastodon 3/5 (Winota's, Battlefield)": 61,
+     "Silvercoat Lion 2/2 (Winota's, Battlefield)": 67
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blades of Velis Vel {1}{R}",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blades of Velis Vel",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Siege Mastodon 3/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 63
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Siege Mastodon 5/6 [Double Strike, Menace, Shroud]: Attack Olivia Voldaren, 8 life, 1 untapped creature(s) / Silvercoat Lion 2/3 [Double Strike, Menace, Shroud]: Don't attack",
+    "of": 4,
+    "then": 64
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": 65,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": 66,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": -1,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blades of Velis Vel {1}{R}",
+    "of": 2,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blades of Velis Vel",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Siege Mastodon 3/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blades of Velis Vel {1}{R}",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blades of Velis Vel",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Siege Mastodon 3/5 (yours, Battlefield) / Silvercoat Lion 2/2 (yours, Battlefield)",
+    "of": 4,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Fateful Absence {1}{W}": 72,
+     "Pass priority": 81
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fateful Absence",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Siege Mastodon 3/5 (Winota's, Battlefield)": 73,
+     "Silvercoat Lion 2/2 (Winota's, Battlefield)": 77
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Silvercoat Lion 4/3 [Double Strike, Menace, Shroud]: Attack Olivia Voldaren, 8 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Silvercoat Lion 4/3 [Double Strike, Menace, Shroud] (attacking you)": 75,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Silvercoat Lion 4/3 [Double Strike, Menace, Shroud] (attacking you)": 76,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Silvercoat Lion 4/3 [Double Strike, Menace, Shroud] (attacking you)": -1,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Siege Mastodon 5/6 [Double Strike, Menace, Shroud]: Attack Olivia Voldaren, 8 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": 79,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": 80,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": -1,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Siege Mastodon 5/6 [Double Strike, Menace, Shroud]: Attack Olivia Voldaren, 8 life, 1 untapped creature(s) / Silvercoat Lion 4/3 [Double Strike, Menace, Shroud]: Don't attack",
+    "of": 4,
+    "then": 82
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": 83,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": 84,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 5/6 [Double Strike, Menace, Shroud] (attacking you)": -1,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Fateful Absence {1}{W}": 86,
+     "Pass priority": 93
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fateful Absence",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Siege Mastodon 3/5 (Winota's, Battlefield)": 87,
+     "Silvercoat Lion 2/2 (Winota's, Battlefield)": 89
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blades of Velis Vel {1}{R}",
+    "of": 2,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blades of Velis Vel",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Siege Mastodon 3/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blades of Velis Vel {1}{R}",
+    "of": 3,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blades of Velis Vel",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Siege Mastodon 3/5 (yours, Battlefield)",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blades of Velis Vel {1}{R}",
+    "of": 2,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blades of Velis Vel",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Siege Mastodon 3/5 (yours, Battlefield) / Silvercoat Lion 2/2 (yours, Battlefield)",
+    "of": 4,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Fateful Absence {1}{W}": 96,
+     "Pass priority": 81
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fateful Absence",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Siege Mastodon 3/5 (Winota's, Battlefield)": 73,
+     "Silvercoat Lion 2/2 (Winota's, Battlefield)": 77
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blades of Velis Vel {1}{R}",
+    "of": 2,
+    "then": 98
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Siege Mastodon 3/6 [Double Strike, Menace, Shroud]: Attack Olivia Voldaren, 8 life, 1 untapped creature(s) / Silvercoat Lion 2/3 [Double Strike, Menace, Shroud]: Attack Olivia Voldaren, 8 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 99
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 3/6 [Double Strike, Menace, Shroud] (attacking you)": 100,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Silvercoat Lion 2/3 [Double Strike, Menace, Shroud] (attacking you)": 103,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 3/6 [Double Strike, Menace, Shroud] (attacking you)": 101,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Silvercoat Lion 2/3 [Double Strike, Menace, Shroud] (attacking you)": 102,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 3/6 [Double Strike, Menace, Shroud] (attacking you)": -1,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Silvercoat Lion 2/3 [Double Strike, Menace, Shroud] (attacking you)": -1,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 3/6 [Double Strike, Menace, Shroud] (attacking you)": -1,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Silvercoat Lion 2/3 [Double Strike, Menace, Shroud] (attacking you)": -1,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 3/6 [Double Strike, Menace, Shroud] (attacking you)": 104,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Silvercoat Lion 2/3 [Double Strike, Menace, Shroud] (attacking you)": 105,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 3/6 [Double Strike, Menace, Shroud] (attacking you)": -1,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Silvercoat Lion 2/3 [Double Strike, Menace, Shroud] (attacking you)": -1,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Siege Mastodon 3/6 [Double Strike, Menace, Shroud] (attacking you)": -1,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Block Winota's Silvercoat Lion 2/3 [Double Strike, Menace, Shroud] (attacking you)": -1,
+     "Two-Headed Sliver 1/1 [Double Strike, Menace, Shroud]: Don't block": -1
+    }
+   }
+  ],
+  "cards": [
+   "Blades of Velis Vel",
+   "Fateful Absence",
+   "Flame-Blessed Bolt",
+   "Shields of Velis Vel"
+  ],
+  "library": "shown",
+  "runs": 123,
+  "opponents_questions": 61,
+  "whole": true
+ },
+ "source": {
+  "designed": "Traitor to the Hive",
+  "by": "neon-27"
+ },
+ "position": {
+  "names": [
+   "Winota",
+   "Olivia Voldaren"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Siege Mastodon;Silvercoat Lion;Mountain;Plains;Plains",
+   "p0hand=Blades of Velis Vel;Shields of Velis Vel",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=8",
+   "p1battlefield=Crystalline Sliver|Tapped;Fury Sliver|Tapped;Two-Headed Sliver;Mountain;Plains;Plains;Plains",
+   "p1hand=Fateful Absence;Flame-Blessed Bolt;Divine Arrow",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Winota, Joiner of Forces|IsCommander",
+   "p1command=Olivia Voldaren|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Winota, Joiner of Forces",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Olivia Voldaren",
+    "n": 4
+   }
+  ]
+ }
+}

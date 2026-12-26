@@ -1,0 +1,975 @@
+{
+ "id": "ballot-box-1a35f",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Brago",
+ "commander": [
+  "Brago, King Eternal"
+ ],
+ "theme": "Ballot Box",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Brago",
+  "priority_player": "Brago",
+  "viewer": "Brago",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Brago",
+    "life": 10,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 8,
+      "name": "Brago, King Eternal",
+      "mana_cost": "{2}{W}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Spirit Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Brago, King Eternal deals combat damage to a player, exile any number of target nonland permanents you control, then return those cards to the battlefield under their owner's control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 4,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 5,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 6,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 7,
+      "name": "Serra Angel",
+      "types": "Creature - Angel",
+      "text": "Flying, vigilance",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Vigilance"
+      ]
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Krenko",
+    "life": 4,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 24,
+      "name": "Krenko, Mob Boss",
+      "mana_cost": "{2}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Warrior",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{T}: Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 21,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 22,
+      "name": "Mother of Runes",
+      "types": "Creature - Human Cleric",
+      "text": "{T}: Target creature you control gains protection from the color of your choice until end of turn.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 23,
+      "name": "Platinum Angel",
+      "types": "Artifact Creature - Angel",
+      "text": "Flying\\nYou can't lose the game and your opponents can't win the game.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 1,
+    "lands_untapped": 1,
+    "mana_available": 1,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Journey to Nowhere",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Enchantment",
+    "oracle_text": "When Journey to Nowhere enters, exile target creature.\\nWhen Journey to Nowhere leaves the battlefield, return the exiled card to the battlefield under its owner's control."
+   },
+   {
+    "id": 2,
+    "name": "Council's Judgment",
+    "mana_cost": "{1}{W}{W}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Will of the council — Starting with you, each player votes for a nonland permanent you don't control. Exile each permanent with the most votes or tied for most votes."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Krenko": 4
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 2,
+  "questions": 2,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "3/20"
+ },
+ "measure": {
+  "score": 12.2,
+  "bits": 3.6,
+  "decisions": 3,
+  "losing": 3,
+  "trapped": 2,
+  "plays": 1,
+  "forks": 1,
+  "first": [
+   1,
+   3
+  ],
+  "pages": 62
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Council's Judgment {1}{W}{W}",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Mother of Runes: {T}: Target creature you control gains protection from the color of your choice until end of turn.": 2,
+     "Pass priority": 45
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mother of Runes",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Mother of Runes 1/1 (yours, Battlefield)": 3,
+     "Platinum Angel 4/4 (yours, Battlefield)": 24
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Mother of Runes",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 4,
+     "blue": 8,
+     "black": 12,
+     "red": 16,
+     "green": 20
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Council's Judgment",
+     "Council's Judgment (2) Vote:",
+     "MAIN1"
+    ],
+    "say": "Platinum Angel (23)",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Council's Judgment",
+     "Council's Judgment (2) Vote:",
+     "MAIN1"
+    ],
+    "if": {
+     "Mother of Runes (22)": 6,
+     "Platinum Angel (23)": 7
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra Angel 4/4 [Flying, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra Angel 4/4 [Flying, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Council's Judgment",
+     "Council's Judgment (2) Vote:",
+     "MAIN1"
+    ],
+    "say": "Platinum Angel (23)",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Council's Judgment",
+     "Council's Judgment (2) Vote:",
+     "MAIN1"
+    ],
+    "if": {
+     "Mother of Runes (22)": 10,
+     "Platinum Angel (23)": 11
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra Angel 4/4 [Flying, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra Angel 4/4 [Flying, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Council's Judgment",
+     "Council's Judgment (2) Vote:",
+     "MAIN1"
+    ],
+    "say": "Platinum Angel (23)",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Council's Judgment",
+     "Council's Judgment (2) Vote:",
+     "MAIN1"
+    ],
+    "if": {
+     "Mother of Runes (22)": 14,
+     "Platinum Angel (23)": 15
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra Angel 4/4 [Flying, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra Angel 4/4 [Flying, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Council's Judgment",
+     "Council's Judgment (2) Vote:",
+     "MAIN1"
+    ],
+    "say": "Platinum Angel (23)",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Council's Judgment",
+     "Council's Judgment (2) Vote:",
+     "MAIN1"
+    ],
+    "if": {
+     "Mother of Runes (22)": 18,
+     "Platinum Angel (23)": 19
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra Angel 4/4 [Flying, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra Angel 4/4 [Flying, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Council's Judgment",
+     "Council's Judgment (2) Vote:",
+     "MAIN1"
+    ],
+    "say": "Platinum Angel (23)",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Council's Judgment",
+     "Council's Judgment (2) Vote:",
+     "MAIN1"
+    ],
+    "if": {
+     "Mother of Runes (22)": 22,
+     "Platinum Angel (23)": 23
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra Angel 4/4 [Flying, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra Angel 4/4 [Flying, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Mother of Runes",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 25,
+     "blue": 29,
+     "black": 33,
+     "red": 37,
+     "green": 41
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Council's Judgment",
+     "Council's Judgment (2) Vote:",
+     "MAIN1"
+    ],
+    "say": "Platinum Angel (23)",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Council's Judgment",
+     "Council's Judgment (2) Vote:",
+     "MAIN1"
+    ],
+    "if": {
+     "Mother of Runes (22)": 27,
+     "Platinum Angel (23)": 28
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra Angel 4/4 [Flying, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra Angel 4/4 [Flying, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Council's Judgment",
+     "Council's Judgment (2) Vote:",
+     "MAIN1"
+    ],
+    "say": "Platinum Angel (23)",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Council's Judgment",
+     "Council's Judgment (2) Vote:",
+     "MAIN1"
+    ],
+    "if": {
+     "Mother of Runes (22)": 31,
+     "Platinum Angel (23)": 32
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra Angel 4/4 [Flying, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra Angel 4/4 [Flying, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Council's Judgment",
+     "Council's Judgment (2) Vote:",
+     "MAIN1"
+    ],
+    "say": "Platinum Angel (23)",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Council's Judgment",
+     "Council's Judgment (2) Vote:",
+     "MAIN1"
+    ],
+    "if": {
+     "Mother of Runes (22)": 35,
+     "Platinum Angel (23)": 36
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra Angel 4/4 [Flying, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra Angel 4/4 [Flying, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Council's Judgment",
+     "Council's Judgment (2) Vote:",
+     "MAIN1"
+    ],
+    "say": "Platinum Angel (23)",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Council's Judgment",
+     "Council's Judgment (2) Vote:",
+     "MAIN1"
+    ],
+    "if": {
+     "Mother of Runes (22)": 39,
+     "Platinum Angel (23)": 40
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra Angel 4/4 [Flying, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra Angel 4/4 [Flying, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Council's Judgment",
+     "Council's Judgment (2) Vote:",
+     "MAIN1"
+    ],
+    "say": "Platinum Angel (23)",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Council's Judgment",
+     "Council's Judgment (2) Vote:",
+     "MAIN1"
+    ],
+    "if": {
+     "Mother of Runes (22)": 43,
+     "Platinum Angel (23)": 44
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra Angel 4/4 [Flying, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra Angel 4/4 [Flying, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Council's Judgment",
+     "Council's Judgment (2) Vote:",
+     "MAIN1"
+    ],
+    "say": "Platinum Angel (23)",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Council's Judgment",
+     "Council's Judgment (2) Vote:",
+     "MAIN1"
+    ],
+    "if": {
+     "Mother of Runes (22)": 47,
+     "Platinum Angel (23)": 48
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra Angel 4/4 [Flying, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Mother of Runes: {T}: Target creature you control gains protection from the color of your choice until end of turn.": 49,
+     "Pass priority": 55
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Mother of Runes",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 50,
+     "blue": 51,
+     "black": 52,
+     "red": 53,
+     "green": 54
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra Angel 4/4 [Flying, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra Angel 4/4 [Flying, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra Angel 4/4 [Flying, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra Angel 4/4 [Flying, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra Angel 4/4 [Flying, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Mother of Runes: {T}: Target creature you control gains protection from the color of your choice until end of turn.": 56,
+     "Pass priority": 57
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Mother of Runes",
+     "Choose protection from",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "white": 50,
+     "blue": 51,
+     "black": 52,
+     "red": 53,
+     "green": 54
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Serra Angel 4/4 [Flying, Vigilance]: Attack Krenko, 4 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Mother of Runes: {T}: Target creature you control gains protection from the color of your choice until end of turn.": 59,
+     "Pass priority": 60
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Mother of Runes",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "white": -1,
+     "blue": -1,
+     "black": -1,
+     "red": -1,
+     "green": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Mother of Runes: {T}: Target creature you control gains protection from the color of your choice until end of turn.": 61,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Mother of Runes",
+     "Choose protection from",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "white": -1,
+     "blue": -1,
+     "black": -1,
+     "red": -1,
+     "green": -1
+    }
+   }
+  ],
+  "cards": [
+   "Council's Judgment",
+   "Mother of Runes"
+  ],
+  "library": "shown",
+  "runs": 126,
+  "opponents_questions": 23,
+  "whole": true
+ },
+ "source": {
+  "designed": "Ballot Box",
+  "by": "claude-1"
+ },
+ "position": {
+  "names": [
+   "Brago",
+   "Krenko"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=10",
+   "p0battlefield=Plains;Plains;Plains;Serra Angel",
+   "p0hand=Journey to Nowhere;Council's Judgment",
+   "p0graveyard=",
+   "p0library=Plains",
+   "p0exile=",
+   "p1life=4",
+   "p1battlefield=Plains;Mother of Runes;Platinum Angel",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Brago, King Eternal|IsCommander",
+   "p1command=Krenko, Mob Boss|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Brago, King Eternal",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Krenko, Mob Boss",
+    "n": 4
+   }
+  ]
+ }
+}

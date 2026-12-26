@@ -1,0 +1,668 @@
+{
+ "id": "respond-to-your-own-peel-2fe74",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Narset",
+ "commander": [
+  "Narset, Enlightened Master"
+ ],
+ "theme": "Respond to Your Own Peel",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Narset",
+  "priority_player": "Narset",
+  "viewer": "Narset",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Narset",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 16,
+      "name": "Narset, Enlightened Master",
+      "mana_cost": "{3}{U}{R}{W}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "First strike, hexproof\\nWhenever Narset, Enlightened Master attacks, exile the top four cards of your library. Until end of turn, you may cast noncreature spells from among those cards without paying their mana costs."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Viashino Firstblade",
+      "types": "Creature - Lizard Soldier",
+      "text": "Haste\\nWhen Viashino Firstblade enters, it gets +2/+2 until end of turn.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 10,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 11,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 14,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 15,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Mountain: {T}: Add {R}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Azusa",
+    "life": 4,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 35,
+      "name": "Azusa, Lost but Seeking",
+      "mana_cost": "{2}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You may play two additional lands on each of your turns."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 31,
+      "name": "Aegis Turtle",
+      "types": "Creature - Turtle",
+      "power": 0,
+      "toughness": 5
+     },
+     {
+      "id": 32,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 33,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 34,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Fiery Impulse",
+     "Essence Scatter"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Peel from Reality",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Return target creature you control and target creature you don't control to their owners' hands."
+   },
+   {
+    "id": 2,
+    "name": "Siren's Ruse",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Exile target creature you control, then return that card to the battlefield under its owner's control. If a Pirate was exiled this way, draw a card."
+   },
+   {
+    "id": 3,
+    "name": "Momentary Blink",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Exile target creature you control, then return it to the battlefield under its owner's control.\\nFlashback {3}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Fiery Impulse": "{R} [Instant] Fiery Impulse deals 2 damage to target creature.\\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, Fiery Impulse deals 3 damage instead.",
+   "Essence Scatter": "{1}{U} [Instant] Counter target creature spell."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Azusa": 4
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 5,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 38.8,
+  "bits": 9.6,
+  "decisions": 11,
+  "losing": 10,
+  "trapped": 5,
+  "plays": 2,
+  "forks": 1,
+  "first": [
+   4,
+   4
+  ],
+  "pages": 32
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Peel from Reality {1}{U}",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Siren's Ruse {1}{U}",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Fiery Impulse {R}": 4,
+     "Pass priority": 8
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fiery Impulse",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Aegis Turtle 0/5 (yours, Battlefield)": 5,
+     "Viashino Firstblade 2/2 (Narset's, Battlefield)": 7
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Momentary Blink {1}{W}",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Viashino Firstblade 4/4 [Haste]: Attack Azusa, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Momentary Blink {1}{W}",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Fiery Impulse {R}": 10,
+     "Pass priority": 13
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fiery Impulse",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Aegis Turtle 0/5 (yours, Battlefield)": 11,
+     "Viashino Firstblade 2/2 (Narset's, Battlefield)": 12
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Momentary Blink {1}{W}",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Momentary Blink {1}{W}",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Fiery Impulse {R}": 15,
+     "Pass priority": 18
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fiery Impulse",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Aegis Turtle 0/5 (yours, Battlefield)": 16,
+     "Viashino Firstblade 4/4 (Narset's, Battlefield)": 17
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Momentary Blink {1}{W}",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Momentary Blink {1}{W}",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Fiery Impulse {R}": 20,
+     "Pass priority": 21
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Momentary Blink {1}{W}",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Fiery Impulse {R}": 22,
+     "Pass priority": 23
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Momentary Blink {1}{W}",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Viashino Firstblade 4/4 [Haste]: Attack Azusa, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Fiery Impulse {R}": 26,
+     "Pass priority": 29
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Fiery Impulse {R}": 31,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 28
+   }
+  ],
+  "cards": [
+   "Fiery Impulse",
+   "Momentary Blink",
+   "Peel",
+   "Siren's Ruse"
+  ],
+  "library": "shown",
+  "runs": 33,
+  "opponents_questions": 10,
+  "whole": true
+ },
+ "source": {
+  "designed": "Respond to Your Own Peel",
+  "by": "neon-38"
+ },
+ "position": {
+  "names": [
+   "Narset",
+   "Azusa"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Viashino Firstblade;Island;Island;Mountain;Plains;Plains;Plains",
+   "p0hand=Peel from Reality;Siren's Ruse;Momentary Blink",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=4",
+   "p1battlefield=Aegis Turtle;Mountain;Island;Island",
+   "p1hand=Fiery Impulse;Essence Scatter",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Narset, Enlightened Master|IsCommander",
+   "p1command=Azusa, Lost but Seeking|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Narset, Enlightened Master",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Azusa, Lost but Seeking",
+    "n": 4
+   }
+  ]
+ }
+}

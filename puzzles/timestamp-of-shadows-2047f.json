@@ -1,0 +1,1412 @@
+{
+ "id": "timestamp-of-shadows-2047f",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kess",
+ "commander": [
+  "Kess, Dissident Mage"
+ ],
+ "theme": "Timestamp of Shadows",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kess",
+  "priority_player": "Kess",
+  "viewer": "Kess",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kess",
+    "life": 10,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 10,
+      "name": "Kess, Dissident Mage",
+      "mana_cost": "{1}{U}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nDuring each of your turns, you may cast an instant or sorcery spell from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 5,
+      "name": "Death's Shadow",
+      "types": "Creature - Avatar",
+      "text": "Death's Shadow gets -X/-X, where X is your life total.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 6,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 7,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 8,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 9,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [
+     "Wonder"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Wonder",
+      "types": "Creature - Incarnation",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 1,
+    "known_library": [
+     {
+      "name": "Island",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Lathril",
+    "life": 16,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 28,
+      "name": "Lathril, Blade of the Elves",
+      "mana_cost": "{2}{B}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Elf Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Menace\\nWhenever Lathril, Blade of the Elves deals combat damage to a player, create that many 1/1 green Elf Warrior creature tokens.\\n{T}, Tap ten untapped Elves you control: Each opponent loses 10 life and you gain 10 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 24,
+      "name": "Baneslayer Angel",
+      "types": "Creature - Angel",
+      "text": "Flying, first strike, lifelink, protection from Demons and from Dragons",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Flying",
+       "First Strike",
+       "Lifelink",
+       "Protection from Demon",
+       "Protection from Dragon"
+      ]
+     },
+     {
+      "id": 25,
+      "name": "Wall of Blossoms",
+      "types": "Creature - Plant Wall",
+      "text": "Defender\\nWhen Wall of Blossoms enters, draw a card.",
+      "power": 0,
+      "toughness": 4,
+      "keywords": [
+       "Defender"
+      ]
+     },
+     {
+      "id": 26,
+      "name": "Platinum Angel",
+      "types": "Artifact Creature - Angel",
+      "text": "Flying\\nYou can't lose the game and your opponents can't win the game.",
+      "tapped": true,
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 27,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 1,
+    "lands_untapped": 1,
+    "mana_available": 1,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Brave the Elements"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Dress Down",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Enchantment",
+    "oracle_text": "Flash\\nWhen Dress Down enters, draw a card.\\nCreatures lose all abilities.\\nAt the beginning of the end step, sacrifice Dress Down."
+   },
+   {
+    "id": 2,
+    "name": "Temur Battle Rage",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Target creature gains double strike until end of turn.\\nFerocious — That creature also gains trample until end of turn if you control a creature with power 4 or greater."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Wonder": "{3}{U} [Creature - Incarnation 2/2] Flying\\nAs long as Wonder is in your graveyard and you control an Island, creatures you control have flying.",
+   "Brave the Elements": "{W} [Instant] Choose a color. White creatures you control gain protection from the chosen color until end of turn."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Lathril": 16
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 6,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "1/20"
+ },
+ "measure": {
+  "score": 22.9,
+  "bits": 9.9,
+  "decisions": 10,
+  "losing": 4,
+  "trapped": 1,
+  "plays": 2,
+  "forks": 4,
+  "first": [
+   2,
+   3
+  ],
+  "pages": 95,
+  "unsure": 9
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Brave the Elements {W}": 2,
+     "Pass priority": 38
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Brave the Elements",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 4,
+     "blue": 14,
+     "black": 19,
+     "red": 30,
+     "green": 34
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Death's Shadow 3/3 [Flying]: Attack Lathril, 16 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Death's Shadow 3/3 (yours, Battlefield)",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Dress Down {1}{U}",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Baneslayer Angel 5/5: Block Kess's Death's Shadow 13/13 [Double Strike, Trample] (attacking you) / Wall of Blossoms 0/4: Block Kess's Death's Shadow 13/13 [Double Strike, Trample] (attacking you)": 10,
+     "Baneslayer Angel 5/5: Block Kess's Death's Shadow 13/13 [Double Strike, Trample] (attacking you) / Wall of Blossoms 0/4: Don't block": 12,
+     "Baneslayer Angel 5/5: Don't block / Wall of Blossoms 0/4: Block Kess's Death's Shadow 13/13 [Double Strike, Trample] (attacking you)": 13,
+     "Baneslayer Angel 5/5: Don't block / Wall of Blossoms 0/4: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Death's Shadow",
+     "Combat damage: 13 to divide. How much tramples over to Lathril, 16 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 5,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Death's Shadow",
+     "Combat damage: 10 to divide among the blockers. How much to Baneslayer Angel 5/5 (Lathril's, Battlefield) (lethal is 5)?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "5",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Death's Shadow",
+     "Combat damage: 13 to divide. How much tramples over to Lathril, 16 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "5",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Death's Shadow",
+     "Combat damage: 13 to divide. How much tramples over to Lathril, 16 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "5",
+    "of": 10,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 15
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Death's Shadow 3/3 [Flying]: Attack Lathril, 16 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Death's Shadow 3/3 (yours, Battlefield)",
+    "of": 4,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Dress Down {1}{U}",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Death's Shadow 3/3 [Flying]: Attack Lathril, 16 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Dress Down {1}{U}",
+    "of": 3,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Death's Shadow 13/13 (yours, Battlefield)",
+    "of": 4,
+    "then": 25
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Baneslayer Angel 5/5: Block Kess's Death's Shadow 13/13 [Double Strike, Trample] (attacking you) / Wall of Blossoms 0/4: Block Kess's Death's Shadow 13/13 [Double Strike, Trample] (attacking you)": 26,
+     "Baneslayer Angel 5/5: Block Kess's Death's Shadow 13/13 [Double Strike, Trample] (attacking you) / Wall of Blossoms 0/4: Don't block": 28,
+     "Baneslayer Angel 5/5: Don't block / Wall of Blossoms 0/4: Block Kess's Death's Shadow 13/13 [Double Strike, Trample] (attacking you)": 29,
+     "Baneslayer Angel 5/5: Don't block / Wall of Blossoms 0/4: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Death's Shadow",
+     "Combat damage: 13 to divide. How much tramples over to Lathril, 16 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 5,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Death's Shadow",
+     "Combat damage: 10 to divide among the blockers. How much to Baneslayer Angel 5/5 (Lathril's, Battlefield) (lethal is 5)?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "5",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Death's Shadow",
+     "Combat damage: 13 to divide. How much tramples over to Lathril, 16 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "8",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Death's Shadow",
+     "Combat damage: 13 to divide. How much tramples over to Lathril, 16 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "5",
+    "of": 10,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 31
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Death's Shadow 3/3 [Flying]: Attack Lathril, 16 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Dress Down {1}{U}",
+    "of": 3,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 35
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Death's Shadow 3/3 [Flying]: Attack Lathril, 16 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Dress Down {1}{U}",
+    "of": 3,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Brave the Elements {W}": 39,
+     "Pass priority": 51
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Brave the Elements",
+     "Choose a color",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "white": 41,
+     "blue": 43,
+     "black": 45,
+     "red": 47,
+     "green": 49
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 42
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Death's Shadow 3/3 [Flying]: Attack Lathril, 16 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 44
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Death's Shadow 3/3 [Flying]: Attack Lathril, 16 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 46
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Death's Shadow 3/3 [Flying]: Attack Lathril, 16 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 48
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Death's Shadow 3/3 [Flying]: Attack Lathril, 16 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 50
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Death's Shadow 3/3 [Flying]: Attack Lathril, 16 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Death's Shadow 3/3 [Flying]: Attack Lathril, 16 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Brave the Elements {W}": 54,
+     "Pass priority": 56
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Brave the Elements",
+     "Choose a color",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "white": 6,
+     "blue": 16,
+     "black": 21,
+     "red": 32,
+     "green": 36
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Baneslayer Angel 5/5 [First Strike, Flying, Lifelink, Protection from Demon, Protection from Dragon]: Block Kess's Death's Shadow 3/3 [Flying] (attacking you)": 57,
+     "Baneslayer Angel 5/5 [First Strike, Flying, Lifelink, Protection from Demon, Protection from Dragon]: Don't block": 82
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 3,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Death's Shadow 3/3 (yours, Battlefield)",
+    "of": 4,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Dress Down {1}{U}",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Brave the Elements {W}": 61,
+     "Pass priority": 67
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Brave the Elements",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "white": 62,
+     "blue": 63,
+     "black": 64,
+     "red": 65,
+     "green": 66
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Death's Shadow",
+     "Combat damage: 13 to divide. How much tramples over to Lathril, 16 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "8",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Death's Shadow",
+     "Combat damage: 13 to divide. How much tramples over to Lathril, 16 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "8",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Death's Shadow",
+     "Combat damage: 13 to divide. How much tramples over to Lathril, 16 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "8",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Death's Shadow",
+     "Combat damage: 13 to divide. How much tramples over to Lathril, 16 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "8",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Death's Shadow",
+     "Combat damage: 13 to divide. How much tramples over to Lathril, 16 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "8",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Brave the Elements {W}": 68,
+     "Pass priority": 75
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Brave the Elements",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "white": 69,
+     "blue": 70,
+     "black": 71,
+     "red": 73,
+     "green": 74
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Death's Shadow",
+     "Combat damage: 13 to divide. How much tramples over to Lathril, 16 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "8",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Death's Shadow",
+     "Combat damage: 13 to divide. How much tramples over to Lathril, 16 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "8",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Death's Shadow",
+     "Combat damage: 13 to divide. How much tramples over to Lathril, 16 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "8",
+    "of": 9,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Death's Shadow",
+     "Combat damage: 13 to divide. How much tramples over to Lathril, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Death's Shadow",
+     "Combat damage: 13 to divide. How much tramples over to Lathril, 16 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "8",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Death's Shadow",
+     "Combat damage: 13 to divide. How much tramples over to Lathril, 16 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "8",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Brave the Elements {W}": 76,
+     "Pass priority": 77
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Brave the Elements",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "white": 69,
+     "blue": 70,
+     "black": 71,
+     "red": 73,
+     "green": 74
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Brave the Elements {W}": 78,
+     "Pass priority": 79
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Brave the Elements",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "white": 69,
+     "blue": 70,
+     "black": 71,
+     "red": 73,
+     "green": 74
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Death's Shadow",
+     "Combat damage: 13 to divide. How much tramples over to Lathril, 16 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 9,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Cast Brave the Elements {W}": 81,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Brave the Elements",
+     "Choose a color",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "white": -1,
+     "blue": -1,
+     "black": -1,
+     "red": -1,
+     "green": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 3,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Death's Shadow 3/3 (yours, Battlefield)",
+    "of": 4,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Dress Down {1}{U}",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Brave the Elements {W}": 86,
+     "Pass priority": 87
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Brave the Elements",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "white": -1,
+     "blue": -1,
+     "black": -1,
+     "red": -1,
+     "green": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Brave the Elements {W}": 88,
+     "Pass priority": 89
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Brave the Elements",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "white": -1,
+     "blue": -1,
+     "black": -1,
+     "red": -1,
+     "green": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Brave the Elements {W}": 90,
+     "Pass priority": 91
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Brave the Elements",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "white": -1,
+     "blue": -1,
+     "black": -1,
+     "red": -1,
+     "green": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Brave the Elements {W}": 92,
+     "Pass priority": 93
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Brave the Elements",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "white": -1,
+     "blue": -1,
+     "black": -1,
+     "red": -1,
+     "green": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Cast Brave the Elements {W}": 94,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Brave the Elements",
+     "Choose a color",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "white": -1,
+     "blue": -1,
+     "black": -1,
+     "red": -1,
+     "green": -1
+    }
+   }
+  ],
+  "cards": [
+   "Brave the Elements",
+   "Dress Down",
+   "Temur Battle Rage"
+  ],
+  "library": "shown",
+  "runs": 272,
+  "opponents_questions": 29,
+  "whole": true
+ },
+ "source": {
+  "designed": "Timestamp of Shadows",
+  "by": "neon-6"
+ },
+ "position": {
+  "names": [
+   "Kess",
+   "Lathril"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=10",
+   "p0battlefield=Death's Shadow;Island;Island;Mountain;Mountain",
+   "p0hand=Dress Down;Temur Battle Rage",
+   "p0graveyard=Wonder",
+   "p0library=Island",
+   "p0exile=",
+   "p1life=16",
+   "p1battlefield=Baneslayer Angel;Wall of Blossoms;Platinum Angel|Tapped;Plains",
+   "p1hand=Brave the Elements",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kess, Dissident Mage|IsCommander",
+   "p1command=Lathril, Blade of the Elves|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kess, Dissident Mage",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Lathril, Blade of the Elves",
+    "n": 4
+   }
+  ]
+ }
+}

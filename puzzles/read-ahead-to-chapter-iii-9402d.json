@@ -1,0 +1,1660 @@
+{
+ "id": "read-ahead-to-chapter-iii-9402d",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Trostani",
+ "commander": [
+  "Trostani, Selesnya's Voice"
+ ],
+ "theme": "Read Ahead to Chapter III",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Trostani",
+  "priority_player": "Trostani",
+  "viewer": "Trostani",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Trostani",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 12,
+      "name": "Trostani, Selesnya's Voice",
+      "mana_cost": "{G}{G}{W}{W}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Dryad",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever another creature you control enters, you gain life equal to that creature's toughness.\\n{1}{G}{W}, {T}: Populate. (Create a token that's a copy of a creature token you control.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 5,
+      "name": "Barbara Wright",
+      "types": "Legendary Creature - Human Advisor",
+      "text": "History Teacher — Sagas you control have read ahead. (As a Saga enters, choose a chapter and start with that many lore counters. Skipped chapters don't trigger.)\\nDoctor's companion (You can have two commanders if the other is the Doctor.)",
+      "power": 1,
+      "toughness": 3,
+      "keywords": [
+       "Doctor's companion"
+      ]
+     },
+     {
+      "id": 6,
+      "name": "Vengevine",
+      "types": "Creature - Elemental",
+      "text": "Haste\\nWhenever you cast a spell, if it's the second creature spell you cast this turn, you may return Vengevine from your graveyard to the battlefield.",
+      "power": 4,
+      "toughness": 3,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 7,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 8,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 9,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 10,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 11,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Forest",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Sisay",
+    "life": 4,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 33,
+      "name": "Sisay, Weatherlight Captain",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Sisay, Weatherlight Captain gets +1/+1 for each color among other legendary permanents you control.\\n{W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 27,
+      "name": "Pillarfield Ox",
+      "types": "Creature - Ox",
+      "power": 2,
+      "toughness": 4
+     },
+     {
+      "id": 28,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 29,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 30,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 31,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 32,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Bile Blight",
+     "Rebuke"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Song of Freyalise",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Enchantment - Saga",
+    "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\\nI, II — Until your next turn, creatures you control gain \"{T}: Add one mana of any color.\"\\nIII — Put a +1/+1 counter on each creature you control. Those creatures gain vigilance, trample, and indestructible until end of turn."
+   },
+   {
+    "id": 2,
+    "name": "Scrollshift",
+    "mana_cost": "{2}{W}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Exile up to one target artifact, creature, or enchantment you control, then return it to the battlefield under its owner's control.\\nDraw a card."
+   },
+   {
+    "id": 3,
+    "name": "Tail Swipe",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Choose target creature you control and target creature you don't control. If you cast this spell during your main phase, the creature you control gets +1/+1 until end of turn. Then those creatures fight each other. (Each deals damage equal to its power to the other.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Bile Blight": "{B}{B} [Instant] Target creature and all other creatures with the same name as that creature get -3/-3 until end of turn.",
+   "Rebuke": "{2}{W} [Instant] Destroy target attacking creature."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Sisay": 4
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 5,
+  "questions": 6,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "13/20"
+ },
+ "measure": {
+  "score": 49.4,
+  "bits": 9.8,
+  "decisions": 10,
+  "losing": 7,
+  "trapped": 6,
+  "plays": 4,
+  "forks": 7,
+  "first": [
+   2,
+   4
+  ],
+  "pages": 117
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Song of Freyalise {1}{G}",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Bile Blight {B}{B}": 3,
+     "Pass priority": 31
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bile Blight",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 4,
+     "Barbara Wright 1/3 (Trostani's, Battlefield)": 13,
+     "Vengevine 4/3 (Trostani's, Battlefield)": 22
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Scrollshift {2}{W}",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scrollshift",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Song of Freyalise",
+     "How many counters?",
+     "MAIN1"
+    ],
+    "say": "3",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Forest",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tail Swipe {G}",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tail Swipe",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vengevine 5/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Barbara Wright 2/4 [Doctor's companion, Indestructible, Trample, Vigilance]: Don't attack / Vengevine 6/5 [Haste, Indestructible, Trample, Vigilance]: Attack Sisay, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Rebuke {2}{W}": -1,
+     "Pass priority": 12
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Rebuke {2}{W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Scrollshift {2}{W}",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scrollshift",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Barbara Wright 1/3 (yours, Battlefield)",
+    "of": 3,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Song of Freyalise",
+     "How many counters?",
+     "MAIN1"
+    ],
+    "say": "3",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Forest",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tail Swipe {G}",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tail Swipe",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vengevine 5/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Vengevine 6/5 [Haste, Indestructible, Trample, Vigilance]: Attack Sisay, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Rebuke {2}{W}": -1,
+     "Pass priority": 21
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Rebuke {2}{W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Scrollshift {2}{W}",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scrollshift",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vengevine 4/3 (yours, Battlefield)",
+    "of": 3,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Song of Freyalise",
+     "How many counters?",
+     "MAIN1"
+    ],
+    "say": "3",
+    "of": 3,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Forest",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tail Swipe {G}",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tail Swipe",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vengevine 5/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Barbara Wright 2/4 [Doctor's companion, Indestructible, Trample, Vigilance]: Don't attack / Vengevine 6/5 [Haste, Indestructible, Trample, Vigilance]: Attack Sisay, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Rebuke {2}{W}": -1,
+     "Pass priority": 30
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Rebuke {2}{W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Song of Freyalise",
+     "How many counters?",
+     "MAIN1"
+    ],
+    "say": "3",
+    "of": 3,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Scrollshift {2}{W}",
+    "of": 3,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scrollshift",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Song of Freyalise (yours, Battlefield)",
+    "of": 4,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Bile Blight {B}{B}": 35,
+     "Pass priority": 57
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bile Blight",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 36,
+     "Barbara Wright 1/3 (Trostani's, Battlefield)": 45,
+     "Vengevine 4/3 (Trostani's, Battlefield)": 51
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Song of Freyalise",
+     "How many counters?",
+     "MAIN1"
+    ],
+    "say": "3",
+    "of": 3,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Forest",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tail Swipe {G}",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tail Swipe",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vengevine 6/5 (yours, Battlefield)",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Barbara Wright 3/5 [Doctor's companion, Indestructible, Trample, Vigilance]: Attack Sisay, 4 life, 0 untapped creature(s) / Vengevine 7/6 [Haste, Indestructible, Trample, Vigilance]: Attack Sisay, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Rebuke {2}{W}": 42,
+     "Pass priority": 43
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rebuke",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Barbara Wright 3/5 (Trostani's, Battlefield)": -1,
+     "Vengevine 7/6 (Trostani's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Rebuke {2}{W}": 44,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rebuke",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Barbara Wright 3/5 (Trostani's, Battlefield)": -1,
+     "Vengevine 7/6 (Trostani's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Forest",
+    "of": 3,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tail Swipe {G}",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Vengevine 6/5 [Haste, Indestructible, Trample, Vigilance]: Attack Sisay, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Rebuke {2}{W}": -1,
+     "Pass priority": 50
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Rebuke {2}{W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Song of Freyalise",
+     "How many counters?",
+     "MAIN1"
+    ],
+    "say": "3",
+    "of": 3,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Forest",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tail Swipe {G}",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Barbara Wright 4/6 [Doctor's companion, Indestructible, Trample, Vigilance]: Attack Sisay, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Rebuke {2}{W}": -1,
+     "Pass priority": 56
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Rebuke {2}{W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Song of Freyalise",
+     "How many counters?",
+     "MAIN1"
+    ],
+    "say": "3",
+    "of": 3,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Bile Blight {B}{B}": 59,
+     "Pass priority": 65
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bile Blight",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 37,
+     "Barbara Wright 1/3 (Trostani's, Battlefield)": 60,
+     "Vengevine 4/3 (Trostani's, Battlefield)": 52
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Forest",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tail Swipe {G}",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Vengevine 7/6 [Haste, Indestructible, Trample, Vigilance]: Attack Sisay, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Rebuke {2}{W}": -1,
+     "Pass priority": 64
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Rebuke {2}{W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Bile Blight {B}{B}": 66,
+     "Pass priority": 83
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bile Blight",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 37,
+     "Barbara Wright 2/4 (Trostani's, Battlefield)": 67,
+     "Vengevine 5/4 (Trostani's, Battlefield)": 75
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Forest",
+    "of": 2,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tail Swipe {G}",
+    "of": 2,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tail Swipe",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vengevine 6/5 (yours, Battlefield)",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Barbara Wright 0/2 [Doctor's companion, Indestructible, Trample, Vigilance]: Attack Sisay, 4 life, 0 untapped creature(s) / Vengevine 7/6 [Haste, Indestructible, Trample, Vigilance]: Attack Sisay, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Rebuke {2}{W}": 72,
+     "Pass priority": 73
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rebuke",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Barbara Wright 0/2 (Trostani's, Battlefield)": -1,
+     "Vengevine 7/6 (Trostani's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Rebuke {2}{W}": 74,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rebuke",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Barbara Wright 0/2 (Trostani's, Battlefield)": -1,
+     "Vengevine 7/6 (Trostani's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Forest",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tail Swipe {G}",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tail Swipe",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vengevine 3/2 (yours, Battlefield)",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Barbara Wright 3/5 [Doctor's companion, Indestructible, Trample, Vigilance]: Attack Sisay, 4 life, 0 untapped creature(s) / Vengevine 4/3 [Haste, Indestructible, Trample, Vigilance]: Attack Sisay, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Rebuke {2}{W}": 80,
+     "Pass priority": 81
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rebuke",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Barbara Wright 3/5 (Trostani's, Battlefield)": -1,
+     "Vengevine 4/3 (Trostani's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Rebuke {2}{W}": 82,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rebuke",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Barbara Wright 3/5 (Trostani's, Battlefield)": -1,
+     "Vengevine 4/3 (Trostani's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Forest",
+    "of": 2,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tail Swipe {G}",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tail Swipe",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vengevine 6/5 (yours, Battlefield)",
+    "of": 2,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Bile Blight {B}{B}": 87,
+     "Pass priority": 91
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bile Blight",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 88,
+     "Barbara Wright 3/5 (Trostani's, Battlefield)": 89,
+     "Vengevine 6/5 (Trostani's, Battlefield)": 90
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Barbara Wright 3/5 [Doctor's companion, Indestructible, Trample, Vigilance]: Attack Sisay, 4 life, 0 untapped creature(s) / Vengevine 7/6 [Haste, Indestructible, Trample, Vigilance]: Attack Sisay, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 41
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Barbara Wright 0/2 [Doctor's companion, Indestructible, Trample, Vigilance]: Attack Sisay, 4 life, 0 untapped creature(s) / Vengevine 7/6 [Haste, Indestructible, Trample, Vigilance]: Attack Sisay, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 71
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Barbara Wright 3/5 [Doctor's companion, Indestructible, Trample, Vigilance]: Attack Sisay, 4 life, 0 untapped creature(s) / Vengevine 4/3 [Haste, Indestructible, Trample, Vigilance]: Attack Sisay, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Bile Blight {B}{B}": 92,
+     "Pass priority": 94
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bile Blight",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Barbara Wright 3/5 (Trostani's, Battlefield)": 89,
+     "Vengevine 7/6 (Trostani's, Battlefield)": 93
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Barbara Wright 3/5 [Doctor's companion, Indestructible, Trample, Vigilance]: Attack Sisay, 4 life, 0 untapped creature(s) / Vengevine 4/3 [Haste, Indestructible, Trample, Vigilance]: Attack Sisay, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Bile Blight {B}{B}": 95,
+     "Pass priority": 96
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bile Blight",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Barbara Wright 3/5 (Trostani's, Battlefield)": 89,
+     "Vengevine 7/6 (Trostani's, Battlefield)": 93
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Barbara Wright 3/5 [Doctor's companion, Indestructible, Trample, Vigilance]: Don't attack / Vengevine 7/6 [Haste, Indestructible, Trample, Vigilance]: Attack Sisay, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Bile Blight {B}{B}": 98,
+     "Cast Rebuke {2}{W}": 105,
+     "Pass priority": 111
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bile Blight",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Barbara Wright 3/5 (Trostani's, Battlefield)": 99,
+     "Vengevine 7/6 (Trostani's, Battlefield)": 102
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Rebuke {2}{W}": -1,
+     "Pass priority": 100
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Rebuke {2}{W}": -1,
+     "Pass priority": 101
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Rebuke {2}{W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Rebuke {2}{W}": -1,
+     "Pass priority": 103
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Rebuke {2}{W}": -1,
+     "Pass priority": 104
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Rebuke {2}{W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Bile Blight {B}{B}": 106,
+     "Pass priority": 107
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bile Blight",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Barbara Wright 3/5 (Trostani's, Battlefield)": -1,
+     "Vengevine 7/6 (Trostani's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Bile Blight {B}{B}": 108,
+     "Pass priority": 109
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bile Blight",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Barbara Wright 3/5 (Trostani's, Battlefield)": -1,
+     "Vengevine 7/6 (Trostani's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Bile Blight {B}{B}": 110,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bile Blight",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Barbara Wright 3/5 (Trostani's, Battlefield)": -1,
+     "Vengevine 7/6 (Trostani's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Bile Blight {B}{B}": 112,
+     "Cast Rebuke {2}{W}": 115,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bile Blight",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Barbara Wright 3/5 (Trostani's, Battlefield)": 113,
+     "Vengevine 7/6 (Trostani's, Battlefield)": 114
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Rebuke {2}{W}": -1,
+     "Pass priority": 101
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Rebuke {2}{W}": -1,
+     "Pass priority": 104
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Trostani's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Bile Blight {B}{B}": 116,
+     "Pass priority": 109
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bile Blight",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Barbara Wright 3/5 (Trostani's, Battlefield)": -1,
+     "Vengevine 7/6 (Trostani's, Battlefield)": -1
+    }
+   }
+  ],
+  "cards": [
+   "Bile Blight",
+   "Forest",
+   "Rebuke",
+   "Scrollshift",
+   "Song of Freyalise",
+   "Tail Swipe"
+  ],
+  "library": "shown",
+  "runs": 268,
+  "opponents_questions": 58,
+  "whole": true
+ },
+ "source": {
+  "designed": "Read Ahead to Chapter III",
+  "by": "neon-51"
+ },
+ "position": {
+  "names": [
+   "Trostani",
+   "Sisay"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Barbara Wright;Vengevine;Forest;Forest;Plains;Plains;Plains",
+   "p0hand=Song of Freyalise;Scrollshift;Tail Swipe",
+   "p0graveyard=",
+   "p0library=Forest",
+   "p0exile=",
+   "p1life=4",
+   "p1battlefield=Pillarfield Ox;Swamp;Swamp;Plains;Plains;Plains",
+   "p1hand=Bile Blight;Rebuke",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Trostani, Selesnya's Voice|IsCommander",
+   "p1command=Sisay, Weatherlight Captain|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Trostani, Selesnya's Voice",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Sisay, Weatherlight Captain",
+    "n": 4
+   }
+  ]
+ }
+}

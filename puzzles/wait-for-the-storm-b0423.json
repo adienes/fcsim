@@ -1,0 +1,7701 @@
+{
+ "id": "wait-for-the-storm-b0423",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kynaios and Tiro of Meletis",
+ "commander": [
+  "Kynaios and Tiro of Meletis"
+ ],
+ "theme": "Wait for the Storm",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kynaios and Tiro of Meletis",
+  "priority_player": "Kynaios and Tiro of Meletis",
+  "viewer": "Kynaios and Tiro of Meletis",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kynaios and Tiro of Meletis",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 12,
+      "name": "Kynaios and Tiro of Meletis",
+      "mana_cost": "{R}{G}{W}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "At the beginning of your end step, draw a card. Each player may put a land card from their hand onto the battlefield, then each opponent who didn't draws a card."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Air Elemental",
+      "types": "Creature - Elemental",
+      "text": "Flying",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 9,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 10,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 11,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Forest: {T}: Add {G}.",
+     "Plains: {T}: Add {W}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Urza",
+    "life": 4,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 33,
+      "name": "Urza, Lord High Artificer",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Artificer",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 28,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 29,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 30,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 31,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 32,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Thryx, the Sudden Storm",
+     "Go for the Throat",
+     "Healing Salve"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Collision // Colossus",
+    "mana_cost": "{1}{R/G} // {R}{G}",
+    "mana_value": 4,
+    "types": "Instant",
+    "oracle_text": "(Collision) Collision deals 6 damage to target creature with flying.\n\n(Colossus) Target creature gets +4/+2 and gains trample until end of turn.",
+    "faces": [
+     {
+      "name": "Collision",
+      "mana_cost": "{1}{R/G}",
+      "types": "Instant",
+      "oracle_text": "Collision deals 6 damage to target creature with flying."
+     },
+     {
+      "name": "Colossus",
+      "mana_cost": "{R}{G}",
+      "types": "Instant",
+      "oracle_text": "Target creature gets +4/+2 and gains trample until end of turn."
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "Sheltering Light",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature gains indestructible until end of turn. Scry 1. (Damage and effects that say \"destroy\" don't destroy the creature.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Thryx, the Sudden Storm": "{3}{U}{U} [Legendary Creature - Elemental Giant 4/5] Flash\\nFlying\\nSpells you cast with mana value 5 or greater cost {1} less to cast and can't be countered.",
+   "Go for the Throat": "{1}{B} [Instant] Destroy target nonartifact creature.",
+   "Healing Salve": "{W} [Instant] Choose one —\\n• Target player gains 3 life.\\n• Prevent the next 3 damage that would be dealt to any target this turn."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Urza": 4
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 7,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "5/20"
+ },
+ "measure": {
+  "score": 51.0,
+  "bits": 10.0,
+  "decisions": 10,
+  "losing": 8,
+  "trapped": 7,
+  "plays": 2,
+  "forks": 52,
+  "first": [
+   1,
+   4
+  ],
+  "pages": 647
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Thryx, the Sudden Storm {3}{U}{U}": 2,
+     "Cast Go for the Throat {1}{B}": 10,
+     "Cast Healing Salve {W}": 110,
+     "Pass priority": 260
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying, Indestructible]: Attack Urza, 4 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Collision (Collision // Colossus) {1}{R/G}",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Collision",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Thryx, the Sudden Storm 4/5 (Urza's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 11,
+     "Pass priority": 34
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 12,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 21
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Urza (you), 4 life": 13,
+     "Kynaios and Tiro of Meletis, 5 life": 17
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 8/6 [Flying, Indestructible, Trample]: Attack Urza, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Collision (Collision // Colossus) {1}{R/G}",
+    "of": 4,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying, Indestructible]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Urza (you), 4 life": 22,
+     "Kynaios and Tiro of Meletis, 5 life": 26,
+     "Air Elemental 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": 30
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 8/6 [Flying, Indestructible, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Collision (Collision // Colossus) {1}{R/G}",
+    "of": 4,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying, Indestructible]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Collision (Collision // Colossus) {1}{R/G}",
+    "of": 4,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying, Indestructible]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 4,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 37,
+     "Pass priority": 55
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 38,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 45
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Urza (you), 4 life": 39,
+     "Kynaios and Tiro of Meletis, 5 life": 42
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 40
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 8/6 [Flying, Indestructible, Trample]: Attack Urza, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 43
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 8/6 [Flying, Indestructible, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Urza (you), 4 life": 46,
+     "Kynaios and Tiro of Meletis, 5 life": 49,
+     "Air Elemental 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": 52
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 47
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 8/6 [Flying, Indestructible, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 50
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 8/6 [Flying, Indestructible, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 53
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 8/6 [Flying, Indestructible, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 58,
+     "Pass priority": 71
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 59,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 64
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Urza (you), 4 life": 60,
+     "Kynaios and Tiro of Meletis, 5 life": 62
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 61
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 8/6 [Flying, Indestructible, Trample]: Attack Urza, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 63
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 8/6 [Flying, Indestructible, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Urza (you), 4 life": 65,
+     "Kynaios and Tiro of Meletis, 5 life": 67,
+     "Air Elemental 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": 69
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 66
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 8/6 [Flying, Indestructible, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 68
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 8/6 [Flying, Indestructible, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 70
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 8/6 [Flying, Indestructible, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 73,
+     "Pass priority": 81
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 74,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 77
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Urza (you), 4 life": 75,
+     "Kynaios and Tiro of Meletis, 5 life": 76
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Urza (you), 4 life": 78,
+     "Kynaios and Tiro of Meletis, 5 life": 79,
+     "Air Elemental 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": 80
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 82,
+     "Pass priority": 90
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Target player gains 3 life.": 83,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 86
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Urza (you), 4 life": 84,
+     "Kynaios and Tiro of Meletis, 5 life": 85
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Urza (you), 4 life": 87,
+     "Kynaios and Tiro of Meletis, 5 life": 88,
+     "Air Elemental 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": 89
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 70
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying, Indestructible]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 93,
+     "Pass priority": 101
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Target player gains 3 life.": 94,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 97
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": 95,
+     "Kynaios and Tiro of Meletis, 5 life": 96
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": 98,
+     "Kynaios and Tiro of Meletis, 5 life": 99,
+     "Air Elemental 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": 100
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 103,
+     "Pass priority": 106
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Target player gains 3 life.": 104,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 105
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": -1,
+     "Kynaios and Tiro of Meletis, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": -1,
+     "Kynaios and Tiro of Meletis, 5 life": -1,
+     "Air Elemental 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 107,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Target player gains 3 life.": 108,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 109
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": -1,
+     "Kynaios and Tiro of Meletis, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": -1,
+     "Kynaios and Tiro of Meletis, 5 life": -1,
+     "Air Elemental 8/6 (Kynaios and Tiro of Meletis's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 111,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 168
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Urza (you), 4 life": 112,
+     "Kynaios and Tiro of Meletis, 5 life": 138
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 113,
+     "Pass priority": 116
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 115
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 117
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 120,
+     "Pass priority": 122
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 121
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 124,
+     "Pass priority": 126
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 125
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 127,
+     "Pass priority": 129
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 128
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 8/6 [Flying, Trample]: Attack Urza, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 130
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 132,
+     "Pass priority": 134
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 133
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 136,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 137
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 139,
+     "Pass priority": 143
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Collision (Collision // Colossus) {1}{R/G}",
+    "of": 4,
+    "then": 140
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 141
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 142
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying, Indestructible]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 146,
+     "Pass priority": 150
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 148
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 149
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 8/6 [Flying, Indestructible, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 151,
+     "Pass priority": 154
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 153
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 149
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 156
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 158,
+     "Pass priority": 160
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 159
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 162,
+     "Pass priority": 164
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 163
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 165
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 166,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 167
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Urza (you), 4 life": 169,
+     "Kynaios and Tiro of Meletis, 5 life": 199,
+     "Air Elemental 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": 229
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 170,
+     "Pass priority": 174
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 172
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": 173
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 8/6 [Flying, Indestructible, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 175
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 176
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 177,
+     "Pass priority": 179
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 178
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 180
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 181,
+     "Pass priority": 183
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 182
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 184
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 185,
+     "Pass priority": 187
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 186
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": 173
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 188,
+     "Pass priority": 190
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 189
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 8/6 [Flying, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 191
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 192
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 193,
+     "Pass priority": 195
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 194
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 196
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 197,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 198
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 200,
+     "Pass priority": 204
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 201
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 202
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 203
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 8/6 [Flying, Indestructible, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 205
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 206
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 207,
+     "Pass priority": 209
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 208
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 203
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 210
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 211,
+     "Pass priority": 213
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 212
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 203
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 214
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 215,
+     "Pass priority": 217
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 216
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 203
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 218,
+     "Pass priority": 220
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 219
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 203
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 8/6 [Flying, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 221
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 222
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 223,
+     "Pass priority": 225
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 224
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 226
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 227,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 228
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 230,
+     "Pass priority": 233
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Collision (Collision // Colossus) {1}{R/G}",
+    "of": 4,
+    "then": 231
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 232
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 234
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 235
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 236,
+     "Pass priority": 239
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 237
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 238
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 8/6 [Flying, Indestructible, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 240
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 241,
+     "Pass priority": 243
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 242
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 238
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 244
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 245,
+     "Pass priority": 248
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 246
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "MAIN1"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": 247
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 8/6 [Flying, Indestructible, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 249,
+     "Pass priority": 251
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 250
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 238
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 8/6 [Flying, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 252
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 253
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 254,
+     "Pass priority": 256
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 255
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 257
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 258,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 259
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Thryx, the Sudden Storm {3}{U}{U}": 261,
+     "Cast Go for the Throat {1}{B}": 268,
+     "Cast Healing Salve {W}": 351,
+     "Pass priority": 423
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 4,
+    "then": 262
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 263
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": 264
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 647
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying, Indestructible]: Attack Urza, 4 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 266
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Collision (Collision // Colossus) {1}{R/G}",
+    "of": 3,
+    "then": 267
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Collision",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Thryx, the Sudden Storm 4/5 (Urza's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 269,
+     "Pass priority": 290
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Target player gains 3 life.": 270,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 278
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Urza (you), 4 life": 271,
+     "Kynaios and Tiro of Meletis, 5 life": 275
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 272
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 273
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 274
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 276
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 277
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Urza (you), 4 life": 279,
+     "Kynaios and Tiro of Meletis, 5 life": 283,
+     "Air Elemental 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": 286
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 280
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 281
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 282
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 189
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Collision (Collision // Colossus) {1}{R/G}",
+    "of": 4,
+    "then": 284
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 285
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 287
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 288
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 289
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 250
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 4,
+    "then": 291
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 292
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 293,
+     "Pass priority": 306
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Target player gains 3 life.": 294,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 299
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Urza (you), 4 life": 295,
+     "Kynaios and Tiro of Meletis, 5 life": 297
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 296
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 298
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Urza (you), 4 life": 300,
+     "Kynaios and Tiro of Meletis, 5 life": 302,
+     "Air Elemental 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": 304
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 301
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 303
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 305
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 307
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 308
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 309,
+     "Pass priority": 653
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Target player gains 3 life.": 310,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 315
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Urza (you), 4 life": 311,
+     "Kynaios and Tiro of Meletis, 5 life": 313
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 312
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 8/6 [Flying, Indestructible, Trample]: Attack Urza, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 314
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 8/6 [Flying, Indestructible, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Urza (you), 4 life": 316,
+     "Kynaios and Tiro of Meletis, 5 life": 318,
+     "Air Elemental 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": 320
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 317
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 8/6 [Flying, Indestructible, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 319
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 8/6 [Flying, Indestructible, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 321
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 8/6 [Flying, Indestructible, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 323,
+     "Pass priority": 331
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Target player gains 3 life.": 324,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 327
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Urza (you), 4 life": 325,
+     "Kynaios and Tiro of Meletis, 5 life": 326
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 312
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 314
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Urza (you), 4 life": 328,
+     "Kynaios and Tiro of Meletis, 5 life": 329,
+     "Air Elemental 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": 330
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 317
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 319
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 321
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying, Indestructible]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 332
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 333
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 334,
+     "Pass priority": 342
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Target player gains 3 life.": 335,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 338
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": 336,
+     "Kynaios and Tiro of Meletis, 5 life": 337
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": 339,
+     "Kynaios and Tiro of Meletis, 5 life": 340,
+     "Air Elemental 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": 341
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 343
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 344,
+     "Pass priority": 347
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Target player gains 3 life.": 345,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 346
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": -1,
+     "Kynaios and Tiro of Meletis, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": -1,
+     "Kynaios and Tiro of Meletis, 5 life": -1,
+     "Air Elemental 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 348,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Target player gains 3 life.": 349,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 350
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": -1,
+     "Kynaios and Tiro of Meletis, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": -1,
+     "Kynaios and Tiro of Meletis, 5 life": -1,
+     "Air Elemental 8/6 (Kynaios and Tiro of Meletis's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Target player gains 3 life.": 352,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 383
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Urza (you), 4 life": 353,
+     "Kynaios and Tiro of Meletis, 5 life": 366
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 354,
+     "Pass priority": 357
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 355
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 356
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 358
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 359
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 360,
+     "Pass priority": 362
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 361
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 363
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 364,
+     "Pass priority": 648
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 365
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 367,
+     "Pass priority": 370
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Collision (Collision // Colossus) {1}{R/G}",
+    "of": 4,
+    "then": 368
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 369
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 142
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 371
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 372
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 373,
+     "Pass priority": 375
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 374
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 376
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 377,
+     "Pass priority": 649
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 378
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 380,
+     "Pass priority": 382
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 381
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 149
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 8/6 [Flying, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Urza (you), 4 life": 384,
+     "Kynaios and Tiro of Meletis, 5 life": 397,
+     "Air Elemental 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": 410
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 385,
+     "Pass priority": 388
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 386
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 387
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": 173
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 389
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 390
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 391,
+     "Pass priority": 393
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 392
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 394
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 395,
+     "Pass priority": 650
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 396
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 398,
+     "Pass priority": 401
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Collision (Collision // Colossus) {1}{R/G}",
+    "of": 4,
+    "then": 399
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 400
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 402
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 403
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 404,
+     "Pass priority": 406
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 405
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 203
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 407
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 408,
+     "Pass priority": 652
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 409
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 203
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 411,
+     "Pass priority": 415
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 412
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 413
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 414
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 238
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 416
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 417
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 418,
+     "Pass priority": 420
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 419
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": 247
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 421
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 422,
+     "Pass priority": 651
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 414
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 424
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 425
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Thryx, the Sudden Storm {3}{U}{U}": 426,
+     "Cast Go for the Throat {1}{B}": 430,
+     "Cast Healing Salve {W}": 476,
+     "Pass priority": 530
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 4,
+    "then": 427
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 428
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": 429
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 266
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 431,
+     "Pass priority": 449
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Target player gains 3 life.": 432,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 439
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": 433,
+     "Kynaios and Tiro of Meletis, 5 life": 436
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 4,
+    "then": 434
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 435
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 437
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 438
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": 440,
+     "Kynaios and Tiro of Meletis, 5 life": 443,
+     "Air Elemental 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": 446
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 441
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 442
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 444
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 445
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 447
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 448
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 4,
+    "then": 450
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 451
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 452,
+     "Pass priority": 465
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Target player gains 3 life.": 453,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 458
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": 454,
+     "Kynaios and Tiro of Meletis, 5 life": 456
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 455
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 457
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": 459,
+     "Kynaios and Tiro of Meletis, 5 life": 461,
+     "Air Elemental 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": 463
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 460
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 462
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 464
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": 466
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 467
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 468,
+     "Pass priority": 91
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Target player gains 3 life.": 469,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 472
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": 470,
+     "Kynaios and Tiro of Meletis, 5 life": 471
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": 473,
+     "Kynaios and Tiro of Meletis, 5 life": 474,
+     "Air Elemental 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": 475
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Target player gains 3 life.": 477,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 493
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": 478,
+     "Kynaios and Tiro of Meletis, 5 life": 488
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 479,
+     "Pass priority": 482
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 480
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 481
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 483
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 484
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 485
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 486,
+     "Pass priority": 130
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 487
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 489,
+     "Pass priority": 492
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 490
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 491
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": 494,
+     "Kynaios and Tiro of Meletis, 5 life": 504,
+     "Air Elemental 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": 517
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 495,
+     "Pass priority": 498
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 496
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 497
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 499
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 500
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 501
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 502,
+     "Pass priority": 191
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 503
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 505,
+     "Pass priority": 508
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 506
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 507
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 509
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 510
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 511,
+     "Pass priority": 513
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 512
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 514
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 515,
+     "Pass priority": 221
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 516
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 518,
+     "Pass priority": 521
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 519
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 520
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 522
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 523
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 524,
+     "Pass priority": 526
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 525
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 527
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 528,
+     "Pass priority": 252
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 529
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 531
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Thryx, the Sudden Storm {3}{U}{U}": 532,
+     "Cast Go for the Throat {1}{B}": 535,
+     "Cast Healing Salve {W}": 581,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 533
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 534
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 536,
+     "Pass priority": 554
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Target player gains 3 life.": 537,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 544
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": 538,
+     "Kynaios and Tiro of Meletis, 5 life": 541
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 539
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 540
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 542
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 543
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": 545,
+     "Kynaios and Tiro of Meletis, 5 life": 548,
+     "Air Elemental 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": 551
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 546
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 547
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 549
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 550
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 552
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 553
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 4,
+    "then": 555
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 556
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 557,
+     "Pass priority": 570
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Target player gains 3 life.": 558,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 563
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": 559,
+     "Kynaios and Tiro of Meletis, 5 life": 561
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 560
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 562
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": 564,
+     "Kynaios and Tiro of Meletis, 5 life": 566,
+     "Air Elemental 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": 568
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 565
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 567
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": 569
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": 571
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 572
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 573,
+     "Pass priority": 101
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Target player gains 3 life.": 574,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 577
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": 575,
+     "Kynaios and Tiro of Meletis, 5 life": 576
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": 578,
+     "Kynaios and Tiro of Meletis, 5 life": 579,
+     "Air Elemental 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": 580
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Target player gains 3 life.": 582,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 607
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": 583,
+     "Kynaios and Tiro of Meletis, 5 life": 596
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 584,
+     "Pass priority": 587
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 585
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 586
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 588
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 589
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 590,
+     "Pass priority": 592
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 591
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 593
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 594,
+     "Pass priority": 134
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 595
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 597,
+     "Pass priority": 601
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 598
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 599
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 600
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 602
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 603
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 604,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 605
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 606
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": 608,
+     "Kynaios and Tiro of Meletis, 5 life": 621,
+     "Air Elemental 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": 634
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 609,
+     "Pass priority": 612
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 610
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 611
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 613
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 614
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 615,
+     "Pass priority": 617
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 616
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 618
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 619,
+     "Pass priority": 195
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 620
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 622,
+     "Pass priority": 625
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 623
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 624
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 626
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 627
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 628,
+     "Pass priority": 630
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 629
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 631
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 632,
+     "Pass priority": 225
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 633
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 635,
+     "Pass priority": 638
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 636
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 637
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Colossus (Collision // Colossus) {R}{G}",
+    "of": 4,
+    "then": 639
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 640
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 641,
+     "Pass priority": 643
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 642
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 644
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Go for the Throat {1}{B}": 645,
+     "Pass priority": 256
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sheltering Light {W}",
+    "of": 2,
+    "then": 646
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 265
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 379
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 187
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 248
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 217
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 322
+   }
+  ],
+  "cards": [
+   "Collision",
+   "Colossus",
+   "Go for the Throat",
+   "Healing Salve",
+   "Sheltering Light",
+   "Thryx, the Sudden Storm"
+  ],
+  "library": "shown",
+  "runs": 422,
+  "opponents_questions": 174,
+  "whole": true
+ },
+ "source": {
+  "designed": "Wait for the Storm",
+  "by": "neon-43"
+ },
+ "position": {
+  "names": [
+   "Kynaios and Tiro of Meletis",
+   "Urza"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Air Elemental;Mountain;Forest;Plains",
+   "p0hand=Collision // Colossus;Sheltering Light",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=4",
+   "p1battlefield=Island;Island;Island;Swamp;Plains",
+   "p1hand=Thryx, the Sudden Storm;Go for the Throat;Healing Salve",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kynaios and Tiro of Meletis|IsCommander",
+   "p1command=Urza, Lord High Artificer|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kynaios and Tiro of Meletis",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Urza, Lord High Artificer",
+    "n": 4
+   }
+  ]
+ }
+}

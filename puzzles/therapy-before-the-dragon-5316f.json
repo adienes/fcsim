@@ -1,0 +1,407 @@
+{
+ "id": "therapy-before-the-dragon-5316f",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Lazav",
+ "commander": [
+  "Lazav, Dimir Mastermind"
+ ],
+ "theme": "Therapy Before the Dragon",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Lazav",
+  "priority_player": "Lazav",
+  "viewer": "Lazav",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Lazav",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 16,
+      "name": "Lazav, Dimir Mastermind",
+      "mana_cost": "{U}{U}{B}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Shapeshifter",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Hexproof\\nWhenever a creature card is put into an opponent's graveyard from anywhere, you may have Lazav, Dimir Mastermind become a copy of that card, except its name is Lazav, Dimir Mastermind, it's legendary in addition to its other types, and it has hexproof and this ability."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 10,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 11,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 12,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 13,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 14,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 15,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 7,
+    "mana_available": 7,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Chulane",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 34,
+      "name": "Chulane, Teller of Tales",
+      "mana_cost": "{2}{G}{W}{U}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Druid",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Vigilance\\nWhenever you cast a creature spell, draw a card, then you may put a land card from your hand onto the battlefield.\\n{3}, {T}: Return target creature you control to its owner's hand."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 31,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 32,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 33,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Counterspell",
+     "Swords to Plowshares"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Cabal Therapy",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Choose a nonland card name. Target player reveals their hand and discards all cards with that name.\\nFlashback—Sacrifice a creature. (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+   },
+   {
+    "id": 2,
+    "name": "Thoughtseize",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Target player reveals their hand. You choose a nonland card from it. That player discards that card. You lose 2 life."
+   },
+   {
+    "id": 3,
+    "name": "Kokusho, the Evening Star",
+    "mana_cost": "{4}{B}{B}",
+    "mana_value": 6,
+    "types": "Legendary Creature - Dragon Spirit",
+    "oracle_text": "Flying\\nWhen Kokusho, the Evening Star dies, each opponent loses 5 life. You gain life equal to the life lost this way.",
+    "power": 5,
+    "toughness": 5
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Counterspell": "{U}{U} [Instant] Counter target spell.",
+   "Swords to Plowshares": "{W} [Instant] Exile target creature. Its controller gains life equal to its power."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Chulane": 5
+  },
+  "won_by": [
+   "life loss"
+  ],
+  "plays": 3,
+  "questions": 3,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "5/20"
+ },
+ "measure": {
+  "score": 28.7,
+  "bits": 6.4,
+  "decisions": 6,
+  "losing": 5,
+  "trapped": 4,
+  "plays": 3,
+  "forks": 1,
+  "first": [
+   2,
+   4
+  ],
+  "pages": 10
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Cabal Therapy {B}",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cabal Therapy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 5 life",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Counterspell {U}{U}": 3,
+     "Pass priority": 6
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Kokusho, the Evening Star {4}{B}{B}",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Cabal Therapy {0}, Sacrifice a creature from graveyard",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cabal Therapy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 5 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Cabal Therapy",
+     "Choose a nonland card name.",
+     "MAIN1"
+    ],
+    "say": "Counterspell",
+    "of": 7,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Kokusho, the Evening Star {4}{B}{B}",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Cabal Therapy {0}, Sacrifice a creature from graveyard",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cabal Therapy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 5 life",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Cabal Therapy",
+   "Counterspell",
+   "Kokusho, the Evening Star"
+  ],
+  "library": "shown",
+  "runs": 6,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "designed": "Therapy Before the Dragon",
+  "by": "neon-3"
+ },
+ "position": {
+  "names": [
+   "Lazav",
+   "Chulane"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Swamp",
+   "p0hand=Cabal Therapy;Thoughtseize;Kokusho, the Evening Star",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=5",
+   "p1battlefield=Island;Island;Plains",
+   "p1hand=Counterspell;Swords to Plowshares",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Lazav, Dimir Mastermind|IsCommander",
+   "p1command=Chulane, Teller of Tales|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Lazav, Dimir Mastermind",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Chulane, Teller of Tales",
+    "n": 4
+   }
+  ]
+ }
+}

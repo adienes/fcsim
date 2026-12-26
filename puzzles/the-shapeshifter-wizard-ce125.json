@@ -1,0 +1,1524 @@
+{
+ "id": "the-shapeshifter-wizard-ce125",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kess",
+ "commander": [
+  "Kess, Dissident Mage"
+ ],
+ "theme": "The Shapeshifter Wizard",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kess",
+  "priority_player": "Kess",
+  "viewer": "Kess",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kess",
+    "life": 5,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 7,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 17,
+      "name": "Kess, Dissident Mage",
+      "mana_cost": "{1}{U}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nDuring each of your turns, you may cast an instant or sorcery spell from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Skaab Ruinator",
+      "types": "Creature - Zombie Horror",
+      "text": "As an additional cost to cast this spell, exile three creature cards from your graveyard.\\nFlying\\nYou may cast Skaab Ruinator from your graveyard.",
+      "power": 5,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 10,
+      "name": "Sphinx of Uthuun",
+      "types": "Creature - Sphinx",
+      "text": "Flying\\nWhen Sphinx of Uthuun enters, reveal the top five cards of your library. An opponent separates those cards into two piles. Put one pile into your hand and the other into your graveyard.",
+      "power": 5,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 11,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 12,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 13,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 14,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 15,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 16,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Swamp: {T}: Add {B}.",
+     "Mountain: {T}: Add {R}.",
+     "Plains: {T}: Add {W}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Venser, Shaper Savant",
+      "from_top": 1
+     },
+     {
+      "name": "Nameless Inversion",
+      "from_bottom": 1
+     },
+     {
+      "name": "Dualcaster Mage",
+      "from_top": 2
+     },
+     {
+      "name": "Wings of Velis Vel",
+      "from_bottom": 2
+     },
+     {
+      "name": "Viashino Pyromancer",
+      "from_top": 3
+     },
+     {
+      "name": "Blades of Velis Vel",
+      "from_bottom": 3
+     },
+     {
+      "name": "Snapcaster Mage",
+      "from_top": 4
+     }
+    ]
+   },
+   {
+    "name": "Prosper",
+    "life": 8,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 38,
+      "name": "Prosper, Tome-Bound",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Tiefling Warlock",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Deathtouch\\nMystic Arcanum — At the beginning of your end step, exile the top card of your library. Until the end of your next turn, you may play that card.\\nPact Boon — Whenever you play a card from exile, create a Treasure token."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 33,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 34,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 35,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 36,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 37,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Wing Shards",
+     "Remove Soul",
+     "Quench"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Step Through",
+    "mana_cost": "{3}{U}{U}",
+    "mana_value": 5,
+    "types": "Sorcery",
+    "oracle_text": "Return two target creatures to their owners' hands.\\nWizardcycling {2} ({2}, Discard this card: Search your library for a Wizard card, reveal it, put it into your hand, then shuffle.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Venser, Shaper Savant": "{2}{U}{U} [Legendary Creature - Human Wizard 2/2] Flash\\nWhen Venser, Shaper Savant enters, return target spell or permanent to its owner's hand.",
+   "Dualcaster Mage": "{1}{R}{R} [Creature - Human Wizard 2/2] Flash\\nWhen Dualcaster Mage enters, copy target instant or sorcery spell. You may choose new targets for the copy.",
+   "Viashino Pyromancer": "{1}{R} [Creature - Lizard Wizard 2/1] When Viashino Pyromancer enters, it deals 2 damage to target player or planeswalker.",
+   "Snapcaster Mage": "{1}{U} [Creature - Human Wizard 2/1] Flash\\nWhen Snapcaster Mage enters, target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost. (You may cast that card from your graveyard for its flashback cost. Then exile it.)",
+   "Blades of Velis Vel": "{1}{R} [Kindred Instant - Shapeshifter (All)] Changeling (This card is every creature type.)\\nUp to two target creatures each get +2/+0 and gain all creature types until end of turn.",
+   "Wings of Velis Vel": "{1}{U} [Kindred Instant - Shapeshifter (All)] Changeling (This card is every creature type.)\\nUntil end of turn, target creature has base power and toughness 4/4, gains all creature types, and gains flying.",
+   "Nameless Inversion": "{1}{B} [Kindred Instant - Shapeshifter (All)] Changeling (This card is every creature type.)\\nTarget creature gets +3/-3 and loses all creature types until end of turn.",
+   "Wing Shards": "{1}{W}{W} [Instant] Target player sacrifices an attacking creature.\\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)",
+   "Remove Soul": "{1}{U} [Instant] Counter target creature spell.",
+   "Quench": "{1}{U} [Instant] Counter target spell unless its controller pays {2}."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Prosper": 8
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 3,
+  "extra_turns": 0,
+  "shuffles": 1,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "3/20"
+ },
+ "measure": {
+  "score": 40.1,
+  "bits": 7.3,
+  "decisions": 11,
+  "losing": 7,
+  "trapped": 4,
+  "plays": 2,
+  "forks": 14,
+  "first": [
+   2,
+   3
+  ],
+  "pages": 101
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Step Through: Wizardcycling {2} ({2}, Discard this card: Search your library for a Wizard card, reveal it, put it into your hand, then shuffle.)",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Wing Shards {1}{W}{W}": 2,
+     "Pass priority": 13
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wing Shards",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Prosper (you), 8 life": 3,
+     "Kess, 5 life": 11
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Quench {1}{U}": 4,
+     "Pass priority": 8
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Step Through",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Blades of Velis Vel {1}{R} — Kindred Instant - Shapeshifter (All)",
+    "of": 8,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blades of Velis Vel {1}{R}",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blades of Velis Vel",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Skaab Ruinator 5/6 (yours, Battlefield) / Sphinx of Uthuun 5/6 (yours, Battlefield)",
+    "of": 4,
+    "then": 7
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Skaab Ruinator 7/6 [Flying]: Attack Prosper, 8 life, 0 untapped creature(s) / Sphinx of Uthuun 7/6 [Flying]: Attack Prosper, 8 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Quench {1}{U}": 4,
+     "Pass priority": 9
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Step Through",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Dualcaster Mage {1}{R}{R} — Creature - Human Wizard",
+    "of": 8,
+    "then": 10
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Skaab Ruinator 5/6 [Flying]: Attack Prosper, 8 life, 0 untapped creature(s) / Sphinx of Uthuun 5/6 [Flying]: Attack Prosper, 8 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Quench {1}{U}": 4,
+     "Pass priority": 12
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Quench {1}{U}": 4,
+     "Pass priority": 9
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Step Through",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Nameless Inversion {1}{B} — Kindred Instant - Shapeshifter (All)",
+    "of": 8,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Wing Shards {1}{W}{W}": 16,
+     "Pass priority": 40
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wing Shards",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Prosper (you), 8 life": 17,
+     "Kess, 5 life": 32
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Quench {1}{U}": 18,
+     "Pass priority": 24
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Skaab Ruinator 5/6 [Flying]: Attack Prosper, 8 life, 0 untapped creature(s) / Sphinx of Uthuun 5/6 [Flying]: Attack Prosper, 8 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Quench {1}{U}": 27,
+     "Pass priority": 28
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Skaab Ruinator 5/6 [Flying]: Attack Prosper, 8 life, 0 untapped creature(s) / Sphinx of Uthuun 5/6 [Flying]: Attack Prosper, 8 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Quench {1}{U}": 33,
+     "Pass priority": 36
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nameless Inversion {1}{B}",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nameless Inversion",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Skaab Ruinator 5/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Skaab Ruinator 8/3 [Flying]: Attack Prosper, 8 life, 0 untapped creature(s) / Sphinx of Uthuun 5/6 [Flying]: Attack Prosper, 8 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Quench {1}{U}": 39,
+     "Pass priority": 28
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Wing Shards {1}{W}{W}": 41,
+     "Pass priority": 57
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wing Shards",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Prosper (you), 8 life": 42,
+     "Kess, 5 life": 51
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Quench {1}{U}": 43,
+     "Pass priority": 46
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 101
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Skaab Ruinator 5/6 [Flying]: Attack Prosper, 8 life, 0 untapped creature(s) / Sphinx of Uthuun 5/6 [Flying]: Attack Prosper, 8 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Quench {1}{U}": 49,
+     "Pass priority": 103
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 102
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Skaab Ruinator 5/6 [Flying]: Attack Prosper, 8 life, 0 untapped creature(s) / Sphinx of Uthuun 5/6 [Flying]: Attack Prosper, 8 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Quench {1}{U}": 52,
+     "Pass priority": 53
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Quench {1}{U}": 56,
+     "Pass priority": 105
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Skaab Ruinator 5/6 [Flying]: Attack Prosper, 8 life, 0 untapped creature(s) / Sphinx of Uthuun 5/6 [Flying]: Attack Prosper, 8 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Wing Shards {1}{W}{W}": 60,
+     "Pass priority": 80
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wing Shards",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Prosper (you), 8 life": 61,
+     "Kess, 5 life": 68
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Quench {1}{U}": 62,
+     "Pass priority": 64
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Nameless Inversion {1}{B}",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nameless Inversion",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Sphinx of Uthuun 5/6 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Quench {1}{U}": 67,
+     "Pass priority": 30
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Quench {1}{U}": 69,
+     "Pass priority": 71
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Nameless Inversion {1}{B}",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nameless Inversion",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Skaab Ruinator 5/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Quench {1}{U}": 75,
+     "Pass priority": 78
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Quench",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Kess's Nameless Inversion on the stack": 76,
+     "Prosper's Wing Shards on the stack": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Quench",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Wing Shards",
+     "Sacrifice 1 Creature",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Sphinx of Uthuun {5}{U}{U} — Creature - Sphinx",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Quench {1}{U}": -1,
+     "Pass priority": 79
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Wing Shards",
+     "Sacrifice 1 Creature",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Sphinx of Uthuun {5}{U}{U} — Creature - Sphinx",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Wing Shards {1}{W}{W}": 82,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wing Shards",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prosper (you), 8 life": 83,
+     "Kess, 5 life": 90
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Quench {1}{U}": 84,
+     "Pass priority": 86
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Quench {1}{U}": 89,
+     "Pass priority": 31
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Quench {1}{U}": 91,
+     "Pass priority": 92
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Nameless Inversion {1}{B}",
+    "of": 2,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nameless Inversion",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Skaab Ruinator 5/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Quench {1}{U}": 96,
+     "Pass priority": 99
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Quench",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Kess's Nameless Inversion on the stack": 97,
+     "Prosper's Wing Shards on the stack": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Quench",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Wing Shards",
+     "Sacrifice 1 Creature",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Sphinx of Uthuun {5}{U}{U} — Creature - Sphinx",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Quench {1}{U}": -1,
+     "Pass priority": 100
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Wing Shards",
+     "Sacrifice 1 Creature",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Sphinx of Uthuun {5}{U}{U} — Creature - Sphinx",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 50
+   }
+  ],
+  "cards": [
+   "Blades of Velis Vel",
+   "Nameless Inversion",
+   "Quench",
+   "Step Through",
+   "Wing Shards"
+  ],
+  "library": "shown",
+  "runs": 105,
+  "opponents_questions": 34,
+  "whole": true
+ },
+ "source": {
+  "designed": "The Shapeshifter Wizard",
+  "by": "neon-12"
+ },
+ "position": {
+  "names": [
+   "Kess",
+   "Prosper"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Skaab Ruinator;Sphinx of Uthuun;Island;Island;Island;Swamp;Mountain;Plains",
+   "p0hand=Step Through",
+   "p0graveyard=",
+   "p0library=Venser, Shaper Savant;Dualcaster Mage;Viashino Pyromancer;Snapcaster Mage;Blades of Velis Vel;Wings of Velis Vel;Nameless Inversion",
+   "p0exile=",
+   "p1life=8",
+   "p1battlefield=Island;Island;Plains;Plains;Plains",
+   "p1hand=Wing Shards;Remove Soul;Quench",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kess, Dissident Mage|IsCommander",
+   "p1command=Prosper, Tome-Bound|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kess, Dissident Mage",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Prosper, Tome-Bound",
+    "n": 4
+   }
+  ]
+ }
+}

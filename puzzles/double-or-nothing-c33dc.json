@@ -1,0 +1,9943 @@
+{
+ "id": "double-or-nothing-c33dc",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Mizzix of the Izmagnus",
+ "commander": [
+  "Mizzix of the Izmagnus"
+ ],
+ "theme": "Double or Nothing",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Mizzix of the Izmagnus",
+  "priority_player": "Mizzix of the Izmagnus",
+  "viewer": "Mizzix of the Izmagnus",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Mizzix of the Izmagnus",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 4,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 15,
+      "name": "Mizzix of the Izmagnus",
+      "mana_cost": "{2}{U}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter.\\nInstant and sorcery spells you cast cost {1} less to cast for each experience counter you have."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Guttersnipe",
+      "types": "Creature - Goblin Shaman",
+      "text": "Whenever you cast an instant or sorcery spell, Guttersnipe deals 2 damage to each opponent.",
+      "tapped": true,
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 9,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 11,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 12,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 13,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 14,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Plains: {T}: Add {W}.",
+     "Island: {T}: Add {U}.",
+     "Swamp: {T}: Add {B}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Mountain",
+      "from_top": 1
+     },
+     {
+      "name": "Lotus Petal",
+      "from_bottom": 1
+     },
+     {
+      "name": "Pyretic Ritual",
+      "from_top": 2
+     },
+     {
+      "name": "Tribal Flames",
+      "from_bottom": 2
+     }
+    ]
+   },
+   {
+    "name": "Talrand",
+    "life": 8,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 33,
+      "name": "Talrand, Sky Summoner",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Merfolk Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, create a 2/2 blue Drake creature token with flying."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 30,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 31,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 32,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Change the Equation",
+     "Healing Salve"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Risk Factor",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Target opponent may have Risk Factor deal 4 damage to them. If that player doesn't, you draw three cards.\\nJump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)"
+   },
+   {
+    "id": 2,
+    "name": "Urza's Rage",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Kicker {8}{R} (You may pay an additional {8}{R} as you cast this spell.)\\nThis spell can't be countered.\\nUrza's Rage deals 3 damage to any target. If this spell was kicked, instead it deals 10 damage to that permanent or player and the damage can't be prevented."
+   },
+   {
+    "id": 3,
+    "name": "Disrupt",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Counter target instant or sorcery spell unless its controller pays {1}.\\nDraw a card."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Pyretic Ritual": "{1}{R} [Instant] Add {R}{R}{R}.",
+   "Tribal Flames": "{1}{R} [Sorcery] Domain — Tribal Flames deals X damage to any target, where X is the number of basic land types among lands you control.",
+   "Lotus Petal": "{0} [Artifact] {T}, Sacrifice Lotus Petal: Add one mana of any color.",
+   "Change the Equation": "{1}{U} [Instant] Choose one —\\n• Counter target spell with mana value 2 or less.\\n• Counter target red or green spell with mana value 6 or less.",
+   "Healing Salve": "{W} [Instant] Choose one —\\n• Target player gains 3 life.\\n• Prevent the next 3 damage that would be dealt to any target this turn."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Talrand": 8
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 4,
+  "questions": 5,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "11/20"
+ },
+ "measure": {
+  "score": 46.0,
+  "bits": 8.0,
+  "decisions": 14,
+  "losing": 9,
+  "trapped": 5,
+  "plays": 5,
+  "forks": 90,
+  "first": [
+   3,
+   3
+  ],
+  "pages": 847,
+  "unsure": 10
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Risk Factor {2}{R}",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 3,
+     "Cast Healing Salve {W}": 119,
+     "Pass priority": 356
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 4,
+     "Pass priority": 34
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 5,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 17
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 8 life": 6,
+     "Mizzix of the Izmagnus, 5 life": 11
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Healing Salve on the stack",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Mountain",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mizzix of the Izmagnus's Risk Factor on the stack",
+    "of": 3,
+    "then": 13
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disrupt",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Mountain",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 8 life": 18,
+     "Mizzix of the Izmagnus, 5 life": 23,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": 28
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Healing Salve on the stack",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Mountain",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Healing Salve on the stack",
+    "of": 3,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Mountain",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mizzix of the Izmagnus's Risk Factor on the stack",
+    "of": 3,
+    "then": 30
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disrupt",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Mountain",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Change the Equation on the stack",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 37,
+     "Pass priority": 61
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 38,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 48
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 8 life": 39,
+     "Mizzix of the Izmagnus, 5 life": 45
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": 40,
+     "Don't pay": 43
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Mountain",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 3 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tribal Flames {1}{R}",
+    "of": 5,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tribal Flames",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 7 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": -1,
+     "Don't pay": 46
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tribal Flames {1}{R}",
+    "of": 5,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tribal Flames",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 8 life": 49,
+     "Mizzix of the Izmagnus, 5 life": 55,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": 58
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": 50,
+     "Don't pay": 53
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Mountain",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 3 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tribal Flames {1}{R}",
+    "of": 5,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tribal Flames",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 7 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": -1,
+     "Don't pay": 56
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tribal Flames {1}{R}",
+    "of": 5,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tribal Flames",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": -1,
+     "Don't pay": 59
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tribal Flames {1}{R}",
+    "of": 5,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tribal Flames",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 62,
+     "Pass priority": 69
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 63,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 65
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 6 life": 64,
+     "Mizzix of the Izmagnus, 5 life": 45
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": 40,
+     "Don't pay": 43
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 6 life": 66,
+     "Mizzix of the Izmagnus, 5 life": 55,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": 58
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": 50,
+     "Don't pay": 67
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tribal Flames {1}{R}",
+    "of": 5,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tribal Flames",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 6 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disrupt",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Pay {1}": 70,
+     "Don't pay": 73
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Mountain",
+    "of": 2,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 74,
+     "Pass priority": 77
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 75,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 76
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 6 life": 64,
+     "Mizzix of the Izmagnus, 5 life": 45
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 6 life": 66,
+     "Mizzix of the Izmagnus, 5 life": 55,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": 58
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 78,
+     "Pass priority": 85
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 79,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 81
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 4 life": 80,
+     "Mizzix of the Izmagnus, 5 life": 45
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": 40,
+     "Don't pay": 43
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 4 life": 82,
+     "Mizzix of the Izmagnus, 5 life": 55,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": 58
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": 50,
+     "Don't pay": 83
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tribal Flames {1}{R}",
+    "of": 5,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tribal Flames",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": -1,
+     "Don't pay": 86
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lotus Petal {0}",
+    "of": 5,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 89,
+     "Pass priority": 107
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 90,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 97
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 4 life": 91,
+     "Mizzix of the Izmagnus, 5 life": 94
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 2,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Risk Factor with Jump-start {2}{R}, Discard a card from graveyard",
+    "of": 3,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Risk Factor",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Urza's Rage {2}{R} — Instant",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 2,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 4 life": 98,
+     "Mizzix of the Izmagnus, 5 life": 101,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": 104
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 2,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 2,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 2,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tribal Flames {1}{R}",
+    "of": 7,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tribal Flames",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 3,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Lotus Petal: {T}, Sacrifice CARDNAME: Add one mana of any color.",
+    "of": 2,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Lotus Petal",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 112,
+     "Pass priority": 115
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 113,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 114
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 4 life": -1,
+     "Mizzix of the Izmagnus, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 4 life": -1,
+     "Mizzix of the Izmagnus, 5 life": -1,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 116,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 117,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 118
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 2 life": -1,
+     "Mizzix of the Izmagnus, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 2 life": -1,
+     "Mizzix of the Izmagnus, 5 life": -1,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 120,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 218
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 8 life": 121,
+     "Mizzix of the Izmagnus, 5 life": 173
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 122,
+     "Pass priority": 133
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 123,
+     "Counter target red or green spell with mana value 6 or less.": 130
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 124
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mizzix of the Izmagnus's Risk Factor on the stack",
+    "of": 3,
+    "then": 125
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disrupt",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 126
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": -1,
+     "Don't pay": 127
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lotus Petal {0}",
+    "of": 3,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tribal Flames {1}{R}",
+    "of": 5,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tribal Flames",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Change the Equation on the stack",
+    "of": 3,
+    "then": 132
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": 40,
+     "Don't pay": 43
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 136,
+     "Pass priority": 138
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Change the Equation on the stack",
+    "of": 2,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 139
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 140,
+     "Pass priority": 142
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 141
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Change the Equation on the stack",
+    "of": 2,
+    "then": 132
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": 143,
+     "Don't pay": 147
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 5 life",
+    "of": 3,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": -1,
+     "Pass priority": 146
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Mountain",
+    "of": 6,
+    "then": 148
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tribal Flames {1}{R}",
+    "of": 5,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tribal Flames",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 9 life",
+    "of": 3,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 151
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 152,
+     "Pass priority": 163
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 153,
+     "Counter target red or green spell with mana value 6 or less.": 158
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 154
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 156
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 5 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 5 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 165,
+     "Pass priority": 170
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 166,
+     "Counter target red or green spell with mana value 6 or less.": 168
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 167
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 156
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 169
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 2,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 172,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": -1,
+     "Counter target red or green spell with mana value 6 or less.": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 174,
+     "Pass priority": 185
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 175,
+     "Counter target red or green spell with mana value 6 or less.": 182
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 176
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mizzix of the Izmagnus's Risk Factor on the stack",
+    "of": 3,
+    "then": 177
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disrupt",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 178
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": -1,
+     "Don't pay": 179
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lotus Petal {0}",
+    "of": 3,
+    "then": 180
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tribal Flames {1}{R}",
+    "of": 5,
+    "then": 181
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tribal Flames",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 183
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Change the Equation on the stack",
+    "of": 3,
+    "then": 184
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": -1,
+     "Don't pay": 46
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 186
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 187
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 188,
+     "Pass priority": 190
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 189
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Change the Equation on the stack",
+    "of": 2,
+    "then": 184
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 191
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 192,
+     "Pass priority": 194
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 193
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Change the Equation on the stack",
+    "of": 2,
+    "then": 184
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": 195,
+     "Don't pay": 198
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Risk Factor with Jump-start {2}{R}, Discard a card from graveyard",
+    "of": 3,
+    "then": 196
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Risk Factor",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Disrupt {U} — Instant",
+    "of": 2,
+    "then": 197
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tribal Flames {1}{R}",
+    "of": 6,
+    "then": 199
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tribal Flames",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 6 life",
+    "of": 3,
+    "then": 200
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 201
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 202,
+     "Pass priority": 213
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 203,
+     "Counter target red or green spell with mana value 6 or less.": 208
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 204
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Mountain",
+    "of": 2,
+    "then": 205
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 2,
+    "then": 206
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Risk Factor with Jump-start {2}{R}, Discard a card from graveyard",
+    "of": 3,
+    "then": 207
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Risk Factor",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Disrupt {U} — Instant",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 209
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Mountain",
+    "of": 2,
+    "then": 210
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 2,
+    "then": 211
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Risk Factor with Jump-start {2}{R}, Discard a card from graveyard",
+    "of": 3,
+    "then": 212
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Risk Factor",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Disrupt {U} — Instant",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 214
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 215,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 216,
+     "Counter target red or green spell with mana value 6 or less.": 217
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 204
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 209
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 8 life": 219,
+     "Mizzix of the Izmagnus, 5 life": 270,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": 315
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 220,
+     "Pass priority": 231
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 221,
+     "Counter target red or green spell with mana value 6 or less.": 228
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 222
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mizzix of the Izmagnus's Risk Factor on the stack",
+    "of": 3,
+    "then": 223
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disrupt",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 224
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": -1,
+     "Don't pay": 225
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lotus Petal {0}",
+    "of": 3,
+    "then": 226
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tribal Flames {1}{R}",
+    "of": 5,
+    "then": 227
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tribal Flames",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 229
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Change the Equation on the stack",
+    "of": 3,
+    "then": 230
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": 50,
+     "Don't pay": 67
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 232
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 233
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 234,
+     "Pass priority": 237
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 235
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Change the Equation on the stack",
+    "of": 2,
+    "then": 236
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": 50,
+     "Don't pay": 53
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 238
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 239,
+     "Pass priority": 241
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 240
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Change the Equation on the stack",
+    "of": 2,
+    "then": 236
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": 242,
+     "Don't pay": 246
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 243
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 5 life",
+    "of": 3,
+    "then": 244
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": -1,
+     "Pass priority": 245
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tribal Flames {1}{R}",
+    "of": 6,
+    "then": 247
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tribal Flames",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 8 life",
+    "of": 3,
+    "then": 248
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 249
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 250,
+     "Pass priority": 261
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 251,
+     "Counter target red or green spell with mana value 6 or less.": 256
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 252
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Mountain",
+    "of": 2,
+    "then": 253
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 2,
+    "then": 254
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 255
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 5 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 257
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Mountain",
+    "of": 2,
+    "then": 258
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 2,
+    "then": 259
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 260
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 5 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 262
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 263,
+     "Pass priority": 266
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 264,
+     "Counter target red or green spell with mana value 6 or less.": 265
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 252
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 257
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Mountain",
+    "of": 2,
+    "then": 267
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 2,
+    "then": 268
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 269,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": -1,
+     "Counter target red or green spell with mana value 6 or less.": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 271,
+     "Pass priority": 282
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 272,
+     "Counter target red or green spell with mana value 6 or less.": 279
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 273
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mizzix of the Izmagnus's Risk Factor on the stack",
+    "of": 3,
+    "then": 274
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disrupt",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 275
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": -1,
+     "Don't pay": 276
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lotus Petal {0}",
+    "of": 3,
+    "then": 277
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tribal Flames {1}{R}",
+    "of": 5,
+    "then": 278
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tribal Flames",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 280
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Change the Equation on the stack",
+    "of": 3,
+    "then": 281
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": -1,
+     "Don't pay": 56
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 283
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 284
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 285,
+     "Pass priority": 287
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 286
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Change the Equation on the stack",
+    "of": 2,
+    "then": 281
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 288
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 289,
+     "Pass priority": 291
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 290
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Change the Equation on the stack",
+    "of": 2,
+    "then": 281
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": 292,
+     "Don't pay": 295
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Risk Factor with Jump-start {2}{R}, Discard a card from graveyard",
+    "of": 3,
+    "then": 293
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Risk Factor",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Disrupt {U} — Instant",
+    "of": 2,
+    "then": 294
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tribal Flames {1}{R}",
+    "of": 6,
+    "then": 296
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tribal Flames",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 6 life",
+    "of": 3,
+    "then": 297
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 298
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 299,
+     "Pass priority": 310
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 300,
+     "Counter target red or green spell with mana value 6 or less.": 305
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 301
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Mountain",
+    "of": 2,
+    "then": 302
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 2,
+    "then": 303
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Risk Factor with Jump-start {2}{R}, Discard a card from graveyard",
+    "of": 3,
+    "then": 304
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Risk Factor",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Disrupt {U} — Instant",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 306
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Mountain",
+    "of": 2,
+    "then": 307
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 2,
+    "then": 308
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Risk Factor with Jump-start {2}{R}, Discard a card from graveyard",
+    "of": 3,
+    "then": 309
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Risk Factor",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Disrupt {U} — Instant",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 311
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 312,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 313,
+     "Counter target red or green spell with mana value 6 or less.": 314
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 301
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 306
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 316,
+     "Pass priority": 323
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 317,
+     "Counter target red or green spell with mana value 6 or less.": 320
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 318
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mizzix of the Izmagnus's Risk Factor on the stack",
+    "of": 3,
+    "then": 319
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disrupt",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 275
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 321
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Change the Equation on the stack",
+    "of": 3,
+    "then": 322
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": -1,
+     "Don't pay": 59
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 324
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 325
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 326,
+     "Pass priority": 328
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 327
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Change the Equation on the stack",
+    "of": 2,
+    "then": 322
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 329
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 330,
+     "Pass priority": 332
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 331
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Change the Equation on the stack",
+    "of": 2,
+    "then": 322
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": 333,
+     "Don't pay": 336
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Risk Factor with Jump-start {2}{R}, Discard a card from graveyard",
+    "of": 3,
+    "then": 334
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Risk Factor",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Disrupt {U} — Instant",
+    "of": 2,
+    "then": 335
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tribal Flames {1}{R}",
+    "of": 6,
+    "then": 337
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tribal Flames",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 6 life",
+    "of": 3,
+    "then": 338
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 339
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 340,
+     "Pass priority": 351
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 341,
+     "Counter target red or green spell with mana value 6 or less.": 346
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 342
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Mountain",
+    "of": 2,
+    "then": 343
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 2,
+    "then": 344
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Risk Factor with Jump-start {2}{R}, Discard a card from graveyard",
+    "of": 3,
+    "then": 345
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Risk Factor",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Disrupt {U} — Instant",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 347
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Mountain",
+    "of": 2,
+    "then": 348
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 2,
+    "then": 349
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Risk Factor with Jump-start {2}{R}, Discard a card from graveyard",
+    "of": 3,
+    "then": 350
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Risk Factor",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Disrupt {U} — Instant",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 352
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 353,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 354,
+     "Counter target red or green spell with mana value 6 or less.": 355
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 342
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 347
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 357
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 358,
+     "Cast Healing Salve {W}": 384,
+     "Pass priority": 465
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 359,
+     "Pass priority": 373
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 360,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 365
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 6 life": 361,
+     "Mizzix of the Izmagnus, 5 life": 363
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 362
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Change the Equation on the stack",
+    "of": 3,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 364
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Change the Equation on the stack",
+    "of": 3,
+    "then": 184
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 6 life": 366,
+     "Mizzix of the Izmagnus, 5 life": 369,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": 371
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 367
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Change the Equation on the stack",
+    "of": 3,
+    "then": 368
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": 50,
+     "Don't pay": 83
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 370
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Change the Equation on the stack",
+    "of": 3,
+    "then": 281
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 372
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Change the Equation on the stack",
+    "of": 3,
+    "then": 322
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 374
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Change the Equation on the stack",
+    "of": 2,
+    "then": 375
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 376,
+     "Pass priority": 379
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 377,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 378
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 6 life": 64,
+     "Mizzix of the Izmagnus, 5 life": 45
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 6 life": 66,
+     "Mizzix of the Izmagnus, 5 life": 55,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": 58
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 380,
+     "Pass priority": 383
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 381,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 382
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 4 life": 80,
+     "Mizzix of the Izmagnus, 5 life": 45
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 4 life": 82,
+     "Mizzix of the Izmagnus, 5 life": 55,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": 58
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disrupt",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Pay {1}": 70,
+     "Don't pay": 77
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 385,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 411
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 6 life": 386,
+     "Mizzix of the Izmagnus, 5 life": 400
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 387,
+     "Pass priority": 399
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 388,
+     "Counter target red or green spell with mana value 6 or less.": 397
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 389
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 390
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": 391,
+     "Don't pay": 393
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Risk Factor with Jump-start {2}{R}, Discard a card from graveyard",
+    "of": 3,
+    "then": 392
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Risk Factor",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Disrupt {U} — Instant",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tribal Flames {1}{R}",
+    "of": 6,
+    "then": 394
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tribal Flames",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 6 life",
+    "of": 3,
+    "then": 395
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 396
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 398
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Change the Equation on the stack",
+    "of": 3,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 138
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 401,
+     "Pass priority": 410
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 402,
+     "Counter target red or green spell with mana value 6 or less.": 408
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 403
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Healing Salve on the stack",
+    "of": 3,
+    "then": 404
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": -1,
+     "Don't pay": 405
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 5,
+    "then": 406
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tribal Flames {1}{R}",
+    "of": 6,
+    "then": 407
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tribal Flames",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 409
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Change the Equation on the stack",
+    "of": 3,
+    "then": 184
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 190
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 6 life": 412,
+     "Mizzix of the Izmagnus, 5 life": 447,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": 458
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 413,
+     "Pass priority": 422
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 414,
+     "Counter target red or green spell with mana value 6 or less.": 420
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 415
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Healing Salve on the stack",
+    "of": 3,
+    "then": 416
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": -1,
+     "Don't pay": 417
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 5,
+    "then": 418
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tribal Flames {1}{R}",
+    "of": 6,
+    "then": 419
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tribal Flames",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 421
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Change the Equation on the stack",
+    "of": 3,
+    "then": 368
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 423
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 424
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 425,
+     "Pass priority": 427
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 426
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Change the Equation on the stack",
+    "of": 2,
+    "then": 230
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": 428,
+     "Don't pay": 431
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 429
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 5 life",
+    "of": 3,
+    "then": 430
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": -1,
+     "Pass priority": 245
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tribal Flames {1}{R}",
+    "of": 6,
+    "then": 432
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tribal Flames",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 6 life",
+    "of": 3,
+    "then": 433
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 434
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 435,
+     "Pass priority": 442
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 436,
+     "Counter target red or green spell with mana value 6 or less.": 439
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 437
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Mountain",
+    "of": 2,
+    "then": 438
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 2,
+    "then": 254
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 440
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Mountain",
+    "of": 2,
+    "then": 441
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 2,
+    "then": 259
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 443
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 444,
+     "Pass priority": 266
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 445,
+     "Counter target red or green spell with mana value 6 or less.": 446
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 437
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 440
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 448,
+     "Pass priority": 457
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 449,
+     "Counter target red or green spell with mana value 6 or less.": 455
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 450
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Healing Salve on the stack",
+    "of": 3,
+    "then": 451
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": -1,
+     "Don't pay": 452
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 5,
+    "then": 453
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tribal Flames {1}{R}",
+    "of": 6,
+    "then": 454
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tribal Flames",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 456
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Change the Equation on the stack",
+    "of": 3,
+    "then": 281
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 287
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 459,
+     "Pass priority": 464
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 460,
+     "Counter target red or green spell with mana value 6 or less.": 462
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 461
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Healing Salve on the stack",
+    "of": 3,
+    "then": 451
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disrupt {U}",
+    "of": 3,
+    "then": 463
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disrupt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Change the Equation on the stack",
+    "of": 3,
+    "then": 322
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 328
+   },
+   {
+    "ask": [
+     "confirm",
+     "Risk Factor",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Deal 4 damage to you": 466,
+     "Don't pay": 496
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 467
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 2 life",
+    "of": 3,
+    "then": 468
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 469,
+     "Cast Healing Salve {W}": 477,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 470,
+     "Pass priority": 473
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 471,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 472
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 2 life": -1,
+     "Mizzix of the Izmagnus, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 2 life": -1,
+     "Mizzix of the Izmagnus, 5 life": -1,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 474,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 475,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 476
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 2 life": -1,
+     "Mizzix of the Izmagnus, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 2 life": -1,
+     "Mizzix of the Izmagnus, 5 life": -1,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 478,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 485
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 2 life": 479,
+     "Mizzix of the Izmagnus, 5 life": 482
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 480,
+     "Pass priority": 481
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": -1,
+     "Counter target red or green spell with mana value 6 or less.": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": -1,
+     "Pass priority": 146
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 483,
+     "Pass priority": 484
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": -1,
+     "Counter target red or green spell with mana value 6 or less.": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 2 life": 486,
+     "Mizzix of the Izmagnus, 5 life": 490,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": 493
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 487,
+     "Pass priority": 488
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": -1,
+     "Counter target red or green spell with mana value 6 or less.": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": -1,
+     "Pass priority": 489
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 491,
+     "Pass priority": 492
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": -1,
+     "Counter target red or green spell with mana value 6 or less.": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 494,
+     "Pass priority": 495
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": -1,
+     "Counter target red or green spell with mana value 6 or less.": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Mountain",
+    "of": 6,
+    "then": 497
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tribal Flames {1}{R}",
+    "of": 5,
+    "then": 498
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tribal Flames",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 6 life",
+    "of": 3,
+    "then": 499
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 500
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 501,
+     "Cast Healing Salve {W}": 624,
+     "Pass priority": 742
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 502,
+     "Counter target red or green spell with mana value 6 or less.": 563
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 503,
+     "Pass priority": 527
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 504,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 513
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 6 life": 505,
+     "Mizzix of the Izmagnus, 5 life": 509
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 506
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 507
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 508
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 156
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 510
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 511
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 512
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 206
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 6 life": 514,
+     "Mizzix of the Izmagnus, 5 life": 519,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": 523
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 515
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 516
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 517
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 518
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 520
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 521
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 522
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 303
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 524
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 525
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 526
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 344
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 528
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 529
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 530,
+     "Pass priority": 544
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 531,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 536
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 6 life": 532,
+     "Mizzix of the Izmagnus, 5 life": 534
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 533
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 508
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 535
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 512
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 6 life": 537,
+     "Mizzix of the Izmagnus, 5 life": 540,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": 542
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 538
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 539
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 541
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 522
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 543
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 526
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 2,
+    "then": 545
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 546,
+     "Pass priority": 551
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 547,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 548
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 4 life": 156,
+     "Mizzix of the Izmagnus, 5 life": 206
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 4 life": 549,
+     "Mizzix of the Izmagnus, 5 life": 303,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": 344
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 550
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 552,
+     "Pass priority": 557
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 553,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 554
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 2 life": 156,
+     "Mizzix of the Izmagnus, 5 life": 206
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 2 life": 555,
+     "Mizzix of the Izmagnus, 5 life": 303,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": 344
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 556
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 558
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 2 life",
+    "of": 3,
+    "then": 559
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 560,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 561,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 562
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 2 life": -1,
+     "Mizzix of the Izmagnus, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 2 life": -1,
+     "Mizzix of the Izmagnus, 5 life": -1,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 564,
+     "Pass priority": 588
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 565,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 574
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 6 life": 566,
+     "Mizzix of the Izmagnus, 5 life": 570
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 567
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 568
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 569
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 571
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 572
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 573
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 211
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 6 life": 575,
+     "Mizzix of the Izmagnus, 5 life": 580,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": 584
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 576
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 577
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 578
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 579
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 581
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 582
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 583
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 308
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 585
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 586
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 587
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 349
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 589
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 590
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 591,
+     "Pass priority": 605
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 592,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 597
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 6 life": 593,
+     "Mizzix of the Izmagnus, 5 life": 595
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 594
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 569
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 596
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 573
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 6 life": 598,
+     "Mizzix of the Izmagnus, 5 life": 601,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": 603
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 599
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 600
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 602
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 583
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 604
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 587
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 2,
+    "then": 606
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 607,
+     "Pass priority": 612
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 608,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 609
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 4 life": 161,
+     "Mizzix of the Izmagnus, 5 life": 211
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 4 life": 610,
+     "Mizzix of the Izmagnus, 5 life": 308,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": 349
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 611
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 613,
+     "Pass priority": 618
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 614,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 615
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 2 life": 161,
+     "Mizzix of the Izmagnus, 5 life": 211
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 2 life": 616,
+     "Mizzix of the Izmagnus, 5 life": 308,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": 349
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 617
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Urza's Rage {2}{R}",
+    "of": 3,
+    "then": 619
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Urza's Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 2 life",
+    "of": 3,
+    "then": 620
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 621,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 622,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 623
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 2 life": -1,
+     "Mizzix of the Izmagnus, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 2 life": -1,
+     "Mizzix of the Izmagnus, 5 life": -1,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 625,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 667
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 6 life": 626,
+     "Mizzix of the Izmagnus, 5 life": 643
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 627,
+     "Pass priority": 637
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 628,
+     "Counter target red or green spell with mana value 6 or less.": 635
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Change the Equation",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand's Healing Salve on the stack": 629,
+     "Mizzix of the Izmagnus's Tribal Flames on the stack": 633
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 630
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 631
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 632
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 634
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 533
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 636
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 594
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 638
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 639
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 640,
+     "Pass priority": 163
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 641,
+     "Counter target red or green spell with mana value 6 or less.": 642
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 507
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 568
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 644,
+     "Pass priority": 654
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 645,
+     "Counter target red or green spell with mana value 6 or less.": 652
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Change the Equation",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand's Healing Salve on the stack": 646,
+     "Mizzix of the Izmagnus's Tribal Flames on the stack": 650
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 647
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 648
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 649
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 651
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 535
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 653
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 596
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 655
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 656
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 657,
+     "Pass priority": 660
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 658,
+     "Counter target red or green spell with mana value 6 or less.": 659
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 511
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 572
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 661
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 662,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 663,
+     "Counter target red or green spell with mana value 6 or less.": 665
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 664
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 206
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 666
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 211
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 6 life": 668,
+     "Mizzix of the Izmagnus, 5 life": 696,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": 720
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 669,
+     "Pass priority": 679
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 670,
+     "Counter target red or green spell with mana value 6 or less.": 677
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Change the Equation",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand's Healing Salve on the stack": 671,
+     "Mizzix of the Izmagnus's Tribal Flames on the stack": 675
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 672
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 673
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 674
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 676
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 538
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 678
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 599
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 680
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 681
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 682,
+     "Pass priority": 689
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 683,
+     "Counter target red or green spell with mana value 6 or less.": 686
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 684
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 685
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 254
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 687
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 688
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 259
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 690
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 691,
+     "Pass priority": 267
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 692,
+     "Counter target red or green spell with mana value 6 or less.": 694
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 693
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 254
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 695
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 259
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 697,
+     "Pass priority": 707
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 698,
+     "Counter target red or green spell with mana value 6 or less.": 705
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Change the Equation",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand's Healing Salve on the stack": 699,
+     "Mizzix of the Izmagnus's Tribal Flames on the stack": 703
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 700
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 701
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 702
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 704
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 541
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 706
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 602
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 708
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 709
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 710,
+     "Pass priority": 713
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 711,
+     "Counter target red or green spell with mana value 6 or less.": 712
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 521
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 582
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 714
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 715,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 716,
+     "Counter target red or green spell with mana value 6 or less.": 718
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 717
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 303
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 719
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 308
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 721,
+     "Pass priority": 729
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 722,
+     "Counter target red or green spell with mana value 6 or less.": 727
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Change the Equation",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand's Healing Salve on the stack": 723,
+     "Mizzix of the Izmagnus's Tribal Flames on the stack": 725
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 724
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 701
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 726
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 543
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 728
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 604
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 730
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 731
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 732,
+     "Pass priority": 735
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 733,
+     "Counter target red or green spell with mana value 6 or less.": 734
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 525
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 586
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 736
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 737,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 738,
+     "Counter target red or green spell with mana value 6 or less.": 740
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 739
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 344
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 741
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 349
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 743
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 744,
+     "Cast Healing Salve {W}": 777,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 745,
+     "Counter target red or green spell with mana value 6 or less.": 761
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 746,
+     "Pass priority": 760
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 747,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 752
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 4 life": 748,
+     "Mizzix of the Izmagnus, 5 life": 750
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 749
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 167
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 751
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 664
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 4 life": 753,
+     "Mizzix of the Izmagnus, 5 life": 756,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": 758
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 754
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 755
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 555
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 757
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 717
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 759
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 739
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 544
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Healing Salve {W}": 762,
+     "Pass priority": 776
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 763,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 768
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 4 life": 764,
+     "Mizzix of the Izmagnus, 5 life": 766
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 765
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 169
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 767
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 666
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 4 life": 769,
+     "Mizzix of the Izmagnus, 5 life": 772,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": 774
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 770
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 771
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 616
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 773
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 719
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 775
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 741
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 605
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Salve",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Target player gains 3 life.": 778,
+     "Prevent the next 3 damage that would be dealt to any target this turn.": 803
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 4 life": 779,
+     "Mizzix of the Izmagnus, 5 life": 791
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 780,
+     "Pass priority": 790
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 781,
+     "Counter target red or green spell with mana value 6 or less.": 787
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Change the Equation",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand's Healing Salve on the stack": 782,
+     "Mizzix of the Izmagnus's Tribal Flames on the stack": 784
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 783
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 632
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 785
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 786
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 156
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 788
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 789
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 163
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 792,
+     "Pass priority": 802
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 793,
+     "Counter target red or green spell with mana value 6 or less.": 799
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Change the Equation",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand's Healing Salve on the stack": 794,
+     "Mizzix of the Izmagnus's Tribal Flames on the stack": 796
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 795
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 649
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 797
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 798
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 206
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 800
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 801
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 211
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 660
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Salve",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 4 life": 804,
+     "Mizzix of the Izmagnus, 5 life": 823,
+     "Guttersnipe 2/2 (Mizzix of the Izmagnus's, Battlefield)": 835
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 805,
+     "Pass priority": 815
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 806,
+     "Counter target red or green spell with mana value 6 or less.": 812
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Change the Equation",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand's Healing Salve on the stack": 807,
+     "Mizzix of the Izmagnus's Tribal Flames on the stack": 809
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 808
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 674
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 810
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 811
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 555
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 813
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 814
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 616
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 816
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 817
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 818,
+     "Pass priority": 267
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 819,
+     "Counter target red or green spell with mana value 6 or less.": 821
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 820
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 549
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 822
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 610
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 824,
+     "Pass priority": 834
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 825,
+     "Counter target red or green spell with mana value 6 or less.": 831
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Change the Equation",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand's Healing Salve on the stack": 826,
+     "Mizzix of the Izmagnus's Tribal Flames on the stack": 828
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 827
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 702
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 829
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 830
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 303
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 832
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 833
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 308
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 713
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Change the Equation {1}{U}": 836,
+     "Pass priority": 846
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Change the Equation",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Counter target spell with mana value 2 or less.": 837,
+     "Counter target red or green spell with mana value 6 or less.": 843
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Change the Equation",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand's Healing Salve on the stack": 838,
+     "Mizzix of the Izmagnus's Tribal Flames on the stack": 840
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 839
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 702
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 841
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 842
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 344
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyretic Ritual {1}{R}",
+    "of": 3,
+    "then": 844
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 845
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 349
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 735
+   }
+  ],
+  "cards": [
+   "Change the Equation",
+   "Disrupt",
+   "Healing Salve",
+   "Lotus Petal",
+   "Mountain",
+   "Pyretic Ritual",
+   "Risk Factor",
+   "Tribal Flames",
+   "Urza's Rage"
+  ],
+  "library": "shown",
+  "runs": 640,
+  "opponents_questions": 289,
+  "whole": true
+ },
+ "source": {
+  "designed": "Double or Nothing",
+  "by": "neon-30"
+ },
+ "position": {
+  "names": [
+   "Mizzix of the Izmagnus",
+   "Talrand"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Guttersnipe|Tapped;Mountain;Mountain;Plains;Island;Swamp;Forest",
+   "p0hand=Risk Factor;Urza's Rage;Disrupt",
+   "p0graveyard=",
+   "p0library=Mountain;Pyretic Ritual;Tribal Flames;Lotus Petal",
+   "p0exile=",
+   "p1life=8",
+   "p1battlefield=Island;Island;Plains",
+   "p1hand=Change the Equation;Healing Salve",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Mizzix of the Izmagnus|IsCommander",
+   "p1command=Talrand, Sky Summoner|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Mizzix of the Izmagnus",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Talrand, Sky Summoner",
+    "n": 4
+   }
+  ]
+ }
+}

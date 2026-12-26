@@ -1,0 +1,1124 @@
+{
+ "id": "tax-and-toll-bdd7f",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Winota",
+ "commander": [
+  "Winota, Joiner of Forces"
+ ],
+ "theme": "Tax and Toll",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Winota",
+  "priority_player": "Winota",
+  "viewer": "Winota",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Winota",
+    "life": 2,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 17,
+      "name": "Winota, Joiner of Forces",
+      "mana_cost": "{2}{R}{W}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Warrior",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever a non-Human creature you control attacks, look at the top six cards of your library. You may put a Human creature card from among them onto the battlefield tapped and attacking. It gains indestructible until end of turn. Put the rest of the cards on the bottom of your library in a random order."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Hill Giant",
+      "types": "Creature - Giant",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 9,
+      "name": "Savannah Lions",
+      "types": "Creature - Cat",
+      "power": 2,
+      "toughness": 1
+     },
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 11,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 14,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 15,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 16,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 7,
+    "mana_available": 7,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Lathril",
+    "life": 3,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 38,
+      "name": "Lathril, Blade of the Elves",
+      "mana_cost": "{2}{B}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Elf Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Menace\\nWhenever Lathril, Blade of the Elves deals combat damage to a player, create that many 1/1 green Elf Warrior creature tokens.\\n{T}, Tap ten untapped Elves you control: Each opponent loses 10 life and you gain 10 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 33,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 34,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 35,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 36,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 37,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Batwing Brume",
+     "Overrule",
+     "Invasive Surgery"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Comet Storm",
+    "mana_cost": "{X}{R}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Multikicker {1} (You may pay an additional {1} any number of times as you cast this spell.)\\nChoose any target, then choose another target for each time this spell was kicked. Comet Storm deals X damage to each of them."
+   },
+   {
+    "id": 2,
+    "name": "Devil's Play",
+    "mana_cost": "{X}{R}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Devil's Play deals X damage to any target.\\nFlashback {X}{R}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Batwing Brume": "{1}{W/B} [Instant] Prevent all combat damage that would be dealt this turn if {W} was spent to cast this spell. Each player loses 1 life for each attacking creature they control if {B} was spent to cast this spell. (Do both if {W}{B} was spent.)",
+   "Overrule": "{X}{W}{U} [Instant] Counter target spell unless its controller pays {X}. You gain X life.",
+   "Invasive Surgery": "{U} [Instant] Counter target sorcery spell.\\nDelirium — If there are four or more card types among cards in your graveyard, search the graveyard, hand, and library of that spell's controller for any number of cards with the same name as that spell, exile those cards, then that player shuffles."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Lathril": 3
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 1,
+  "questions": 2,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "6/20"
+ },
+ "measure": {
+  "score": 28.3,
+  "bits": 8.6,
+  "decisions": 10,
+  "losing": 4,
+  "trapped": 2,
+  "plays": 1,
+  "forks": 11,
+  "first": [
+   3,
+   3
+  ],
+  "pages": 70
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Batwing Brume {1}{W/B}": 2,
+     "Pass priority": 22
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Overrule {X}{W}{U}": 3,
+     "Pass priority": 13
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Overrule",
+     "Choose X",
+     "MAIN1"
+    ],
+    "if": {
+     "0": 4,
+     "1": 8
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Comet Storm {X}{R}{R}",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Comet Storm",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "3",
+    "of": 6,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Comet Storm",
+     "How many times to pay Multikicker ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 8,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Comet Storm",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Lathril, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Hill Giant 3/3: Attack Lathril, 4 life, 0 untapped creature(s) / Savannah Lions 2/1: Attack Lathril, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Comet Storm {X}{R}{R}",
+    "of": 3,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Comet Storm",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "4",
+    "of": 6,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Comet Storm",
+     "How many times to pay Multikicker ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 8,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Comet Storm",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Lathril, 3 life",
+    "of": 4,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Overrule {X}{W}{U}": 19,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Overrule",
+     "Choose X",
+     "MAIN1"
+    ],
+    "if": {
+     "0": 20,
+     "1": 21
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Overrule",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Overrule",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Batwing Brume {1}{W/B}": 23,
+     "Pass priority": 41
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Overrule {X}{W}{U}": 24,
+     "Pass priority": 31
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Overrule",
+     "Choose X",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "0": 25,
+     "1": 29
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Comet Storm {X}{R}{R}",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Comet Storm",
+     "Choose X",
+     "COMBAT_BEGIN"
+    ],
+    "say": "4",
+    "of": 6,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Comet Storm",
+     "How many times to pay Multikicker ({1} each)",
+     "COMBAT_BEGIN"
+    ],
+    "say": "0",
+    "of": 8,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Comet Storm",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Lathril, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Hill Giant 3/3: Attack Lathril, 4 life, 0 untapped creature(s) / Savannah Lions 2/1: Attack Lathril, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 71
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Hill Giant 3/3: Attack Lathril, 3 life, 0 untapped creature(s) / Savannah Lions 2/1: Attack Lathril, 3 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Comet Storm {X}{R}{R}",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Comet Storm",
+     "Choose X",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "4",
+    "of": 6,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Comet Storm",
+     "How many times to pay Multikicker ({1} each)",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "0",
+    "of": 8,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Comet Storm",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Lathril, 3 life",
+    "of": 4,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Overrule {X}{W}{U}": 38,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Overrule",
+     "Choose X",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "0": 39,
+     "1": 40
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Overrule",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Overrule",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Hill Giant 3/3: Attack Lathril, 3 life, 0 untapped creature(s) / Savannah Lions 2/1: Attack Lathril, 3 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Batwing Brume {1}{W/B}": 44,
+     "Pass priority": 52
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Overrule {X}{W}{U}": 45,
+     "Pass priority": 51
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Overrule",
+     "Choose X",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "0": 46,
+     "1": 50
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Comet Storm {X}{R}{R}",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Comet Storm",
+     "Choose X",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "4",
+    "of": 6,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Comet Storm",
+     "How many times to pay Multikicker ({1} each)",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "0",
+    "of": 8,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Comet Storm",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Lathril, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Batwing Brume {1}{W/B}": 54,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Overrule {X}{W}{U}": 55,
+     "Pass priority": 61
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Overrule",
+     "Choose X",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "0": 56,
+     "1": 60
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Comet Storm {X}{R}{R}",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Comet Storm",
+     "Choose X",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "4",
+    "of": 6,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Comet Storm",
+     "How many times to pay Multikicker ({1} each)",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "0",
+    "of": 8,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Comet Storm",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Lathril, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Comet Storm {X}{R}{R}",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Comet Storm",
+     "Choose X",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "4",
+    "of": 6,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Comet Storm",
+     "How many times to pay Multikicker ({1} each)",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "0",
+    "of": 8,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Comet Storm",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Lathril, 3 life",
+    "of": 4,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Overrule {X}{W}{U}": 67,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Overrule",
+     "Choose X",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "0": 68,
+     "1": 69
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Overrule",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Overrule",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 32
+   }
+  ],
+  "cards": [
+   "Batwing Brume",
+   "Comet Storm",
+   "Overrule"
+  ],
+  "library": "shown",
+  "runs": 63,
+  "opponents_questions": 18,
+  "whole": true
+ },
+ "source": {
+  "designed": "Tax and Toll",
+  "by": "neon-34"
+ },
+ "position": {
+  "names": [
+   "Winota",
+   "Lathril"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=2",
+   "p0battlefield=Hill Giant;Savannah Lions;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain",
+   "p0hand=Comet Storm;Devil's Play",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=3",
+   "p1battlefield=Plains;Plains;Swamp;Island;Island",
+   "p1hand=Batwing Brume;Overrule;Invasive Surgery",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Winota, Joiner of Forces|IsCommander",
+   "p1command=Lathril, Blade of the Elves|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Winota, Joiner of Forces",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Lathril, Blade of the Elves",
+    "n": 4
+   }
+  ]
+ }
+}

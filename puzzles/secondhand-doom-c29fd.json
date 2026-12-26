@@ -1,0 +1,396 @@
+{
+ "id": "secondhand-doom-c29fd",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Rakdos",
+ "commander": [
+  "Rakdos, Lord of Riots"
+ ],
+ "theme": "Secondhand Doom",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Rakdos",
+  "priority_player": "Rakdos",
+  "viewer": "Rakdos",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Rakdos",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 16,
+      "name": "Rakdos, Lord of Riots",
+      "mana_cost": "{B}{B}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Demon",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You can't cast this spell unless an opponent lost life this turn.\\nFlying, trample\\nCreature spells you cast cost {1} less to cast for each 1 life your opponents have lost this turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 10,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 11,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 12,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 13,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 14,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 15,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 7,
+    "mana_available": 7,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Zur the Enchanter",
+    "life": 3,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 37,
+      "name": "Zur the Enchanter",
+      "mana_cost": "{1}{W}{U}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Zur the Enchanter attacks, you may search your library for an enchantment card with mana value 3 or less, put it onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 34,
+      "name": "Scavenging Ooze",
+      "types": "Creature - Ooze",
+      "text": "{G}: Exile target card from a graveyard. If it was a creature card, put a +1/+1 counter on Scavenging Ooze and you gain 1 life.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 35,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 36,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 2,
+    "lands_untapped": 2,
+    "mana_available": 2,
+    "graveyard": [
+     "Phage the Untouchable",
+     "Exhume",
+     "Lightning Strike",
+     "Elvish Mystic"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Phage the Untouchable",
+      "types": "Legendary Creature - Avatar Minion",
+      "mana_value": 7
+     },
+     {
+      "name": "Exhume",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Lightning Strike",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Elvish Mystic",
+      "types": "Creature - Elf Druid",
+      "mana_value": 1
+     }
+    ],
+    "graveyard_count": 4,
+    "known_hand": [
+     "Dispel"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Sudden Death",
+    "mana_cost": "{1}{B}{B}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)\\nTarget creature gets -4/-4 until end of turn."
+   },
+   {
+    "id": 2,
+    "name": "Dire Fleet Daredevil",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Creature - Human Pirate",
+    "oracle_text": "First strike\\nWhen Dire Fleet Daredevil enters, exile target instant or sorcery card from an opponent's graveyard. You may cast it this turn, and you may spend mana as though it were mana of any type to cast that spell. If that spell would be put into a graveyard this turn, exile it instead.",
+    "power": 2,
+    "toughness": 1
+   },
+   {
+    "id": 3,
+    "name": "Faerie Macabre",
+    "mana_cost": "{1}{B}{B}",
+    "mana_value": 3,
+    "types": "Creature - Faerie Rogue",
+    "oracle_text": "Flying\\nDiscard Faerie Macabre: Exile up to two target cards from graveyards.",
+    "power": 2,
+    "toughness": 2
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Dispel": "{U} [Instant] Counter target instant spell.",
+   "Phage the Untouchable": "{3}{B}{B}{B}{B} [Legendary Creature - Avatar Minion 4/4] When Phage the Untouchable enters, if you didn't cast it from your hand, you lose the game.\\nWhenever Phage deals combat damage to a creature, destroy that creature. It can't be regenerated.\\nWhenever Phage deals combat damage to a player, that player loses the game.",
+   "Exhume": "{1}{B} [Sorcery] Each player puts a creature card from their graveyard onto the battlefield.",
+   "Lightning Strike": "{1}{R} [Instant] Lightning Strike deals 3 damage to any target.",
+   "Elvish Mystic": "{G} [Creature - Elf Druid 1/1] {T}: Add {G}."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Zur the Enchanter": 3
+  },
+  "won_by": [
+   "an effect"
+  ],
+  "plays": 4,
+  "questions": 4,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 21.1,
+  "bits": 6.2,
+  "decisions": 6,
+  "losing": 4,
+  "trapped": 3,
+  "plays": 4,
+  "forks": 0,
+  "first": [
+   4,
+   5
+  ],
+  "pages": 6
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sudden Death {1}{B}{B}",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Dire Fleet Daredevil {1}{R}",
+    "of": 4,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Faerie Macabre: Discard CARDNAME: Exile up to two target cards from graveyards.",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Faerie Macabre",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Elvish Mystic 1/1 (Zur the Enchanter's, Graveyard) / Scavenging Ooze 2/2 (Zur the Enchanter's, Graveyard)",
+    "of": 22,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dire Fleet Daredevil",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Exhume (Zur the Enchanter's, Graveyard)",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Exhume {1}{B} from exile",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Dire Fleet Daredevil",
+   "Exhume",
+   "Faerie Macabre",
+   "Sudden Death"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "designed": "Secondhand Doom",
+  "by": "neon-6"
+ },
+ "position": {
+  "names": [
+   "Rakdos",
+   "Zur the Enchanter"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Swamp;Swamp;Swamp;Swamp;Swamp;Mountain;Mountain",
+   "p0hand=Sudden Death;Dire Fleet Daredevil;Faerie Macabre",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=3",
+   "p1battlefield=Scavenging Ooze;Forest;Island",
+   "p1hand=Dispel",
+   "p1graveyard=Phage the Untouchable;Exhume;Lightning Strike;Elvish Mystic",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Rakdos, Lord of Riots|IsCommander",
+   "p1command=Zur the Enchanter|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Rakdos, Lord of Riots",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Zur the Enchanter",
+    "n": 4
+   }
+  ]
+ }
+}

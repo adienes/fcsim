@@ -1,0 +1,600 @@
+{
+ "id": "waiting-for-venser-f9be3",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Mizzix of the Izmagnus",
+ "commander": [
+  "Mizzix of the Izmagnus"
+ ],
+ "theme": "Waiting for Venser",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Mizzix of the Izmagnus",
+  "priority_player": "Mizzix of the Izmagnus",
+  "viewer": "Mizzix of the Izmagnus",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Mizzix of the Izmagnus",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 11,
+      "name": "Mizzix of the Izmagnus",
+      "mana_cost": "{2}{U}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter.\\nInstant and sorcery spells you cast cost {1} less to cast for each experience counter you have."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 10,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 2,
+    "lands_untapped": 2,
+    "mana_available": 2,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [
+     "Anger"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Anger",
+      "types": "Creature - Incarnation",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 1,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Prosper",
+    "life": 2,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 31,
+      "name": "Prosper, Tome-Bound",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Tiefling Warlock",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Deathtouch\\nMystic Arcanum — At the beginning of your end step, exile the top card of your library. Until the end of your next turn, you may play that card.\\nPact Boon — Whenever you play a card from exile, create a Treasure token."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 27,
+      "name": "Steam Vents",
+      "types": "Land - Island Mountain",
+      "text": "({T}: Add {U} or {R}.)\\nAs Steam Vents enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 28,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 29,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 30,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Venser, Shaper Savant",
+     "Counterflux",
+     "Cancel"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Chain Lightning",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Chain Lightning deals 3 damage to any target. Then that player or that permanent's controller may pay {R}{R}. If the player does, they may copy this spell and may choose a new target for that copy."
+   },
+   {
+    "id": 2,
+    "name": "Swan Song",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Counter target enchantment, instant, or sorcery spell. Its controller creates a 2/2 blue Bird creature token with flying."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "Anger": "{3}{R} [Creature - Incarnation 2/2] Haste\\nAs long as Anger is in your graveyard and you control a Mountain, creatures you control have haste.",
+   "Venser, Shaper Savant": "{2}{U}{U} [Legendary Creature - Human Wizard 2/2] Flash\\nWhen Venser, Shaper Savant enters, return target spell or permanent to its owner's hand.",
+   "Counterflux": "{U}{U}{R} [Instant] This spell can't be countered.\\nCounter target spell you don't control.\\nOverload {1}{U}{U}{R} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+   "Cancel": "{1}{U}{U} [Instant] Counter target spell."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Prosper": 2
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 5,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "6/20"
+ },
+ "measure": {
+  "score": 26.0,
+  "bits": 6.0,
+  "decisions": 7,
+  "losing": 6,
+  "trapped": 3,
+  "plays": 3,
+  "forks": 1,
+  "first": [
+   1,
+   2
+  ],
+  "pages": 29
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Chain Lightning {R}",
+    "of": 2,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chain Lightning",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Prosper, 2 life",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Venser, Shaper Savant {2}{U}{U}": 4,
+     "Cast Counterflux {U}{U}{R}": 20,
+     "Cast Counterflux {1}{U}{U}{R}": 23,
+     "Cast Cancel {1}{U}{U}": 26,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Venser, Shaper Savant",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Steam Vents (yours, Battlefield)": 6,
+     "Island (yours, Battlefield) (3 copies)": 8,
+     "Venser, Shaper Savant 2/2 (yours, Battlefield)": 10,
+     "Mountain (Mizzix of the Izmagnus's, Battlefield)": 12,
+     "Island (Mizzix of the Izmagnus's, Battlefield)": 15,
+     "Chain Lightning (Mizzix of the Izmagnus's, Stack)": 18
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Swan Song {U}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bird Token 2/2 [Flying, Haste]: Attack Prosper, 2 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Swan Song {U}",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bird Token 2/2 [Flying, Haste]: Attack Prosper, 2 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Swan Song {U}",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bird Token 2/2 [Flying, Haste]: Attack Prosper, 2 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Swan Song {U}",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Mountain",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bird Token 2/2 [Flying, Haste]: Attack Prosper, 2 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Swan Song {U}",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bird Token 2/2 [Flying, Haste]: Attack Prosper, 2 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Swan Song {U}",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bird Token 2/2 [Flying, Haste]: Attack Prosper, 2 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Swan Song {U}",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Swan Song",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mizzix of the Izmagnus's Chain Lightning on the stack",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bird Token 2/2 [Flying, Haste]: Attack Prosper, 2 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Swan Song {U}",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Swan Song",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mizzix of the Izmagnus's Chain Lightning on the stack",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bird Token 2/2 [Flying, Haste]: Attack Prosper, 2 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Swan Song {U}",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Swan Song",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mizzix of the Izmagnus's Chain Lightning on the stack",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bird Token 2/2 [Flying, Haste]: Attack Prosper, 2 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Cancel",
+   "Chain Lightning",
+   "Counterflux",
+   "Mountain",
+   "Swan Song",
+   "Venser, Shaper Savant"
+  ],
+  "library": "shown",
+  "runs": 30,
+  "opponents_questions": 2,
+  "whole": true
+ },
+ "source": {
+  "designed": "Waiting for Venser",
+  "by": "neon-11"
+ },
+ "position": {
+  "names": [
+   "Mizzix of the Izmagnus",
+   "Prosper"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Mountain;Island",
+   "p0hand=Chain Lightning;Swan Song",
+   "p0graveyard=Anger",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=2",
+   "p1battlefield=Steam Vents;Island;Island;Island",
+   "p1hand=Venser, Shaper Savant;Counterflux;Cancel",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Mizzix of the Izmagnus|IsCommander",
+   "p1command=Prosper, Tome-Bound|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Mizzix of the Izmagnus",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Prosper, Tome-Bound",
+    "n": 4
+   }
+  ]
+ }
+}

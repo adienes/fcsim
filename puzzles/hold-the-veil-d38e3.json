@@ -1,0 +1,4358 @@
+{
+ "id": "hold-the-veil-d38e3",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Xenagos",
+ "commander": [
+  "Xenagos, God of Revels"
+ ],
+ "theme": "Hold the Veil",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Xenagos",
+  "priority_player": "Xenagos",
+  "viewer": "Xenagos",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Xenagos",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 9,
+      "name": "Xenagos, God of Revels",
+      "mana_cost": "{3}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to red and green is less than seven, Xenagos isn't a creature.\\nAt the beginning of combat on your turn, another target creature you control gains haste and gets +X/+X until end of turn, where X is that creature's power."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 5,
+      "name": "Garruk's Companion",
+      "types": "Creature - Beast",
+      "text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+      "power": 4,
+      "toughness": 3,
+      "keywords": [
+       "Trample"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 6,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 7,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 8,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "mana_sources": [
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Mutagenic Growth",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Zur the Enchanter",
+    "life": 7,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 28,
+      "name": "Zur the Enchanter",
+      "mana_cost": "{1}{W}{U}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Zur the Enchanter attacks, you may search your library for an enchantment card with mana value 3 or less, put it onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 25,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 26,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 27,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Merfolk Trickster",
+     "Deprive",
+     "Fatal Push"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Veil of Summer",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Draw a card if an opponent has cast a blue or black spell this turn. Spells you control can't be countered this turn. You and permanents you control gain hexproof from blue and from black until end of turn. (You and they can't be the targets of blue or black spells or abilities your opponents control.)"
+   },
+   {
+    "id": 2,
+    "name": "Giant Growth",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature gets +3/+3 until end of turn."
+   },
+   {
+    "id": 3,
+    "name": "Vines of Vastwood",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Kicker {G} (You may pay an additional {G} as you cast this spell.)\\nTarget creature can't be the target of spells or abilities your opponents control this turn. If this spell was kicked, that creature gets +4/+4 until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Mutagenic Growth": "{G/P} [Instant] ({G/P} can be paid with either {G} or 2 life.)\\nTarget creature gets +2/+2 until end of turn.",
+   "Merfolk Trickster": "{U}{U} [Creature - Merfolk Wizard 2/2] Flash\\nWhen Merfolk Trickster enters, tap target creature an opponent controls. It loses all abilities until end of turn.",
+   "Deprive": "{U}{U} [Instant] As an additional cost to cast this spell, return a land you control to its owner's hand.\\nCounter target spell.",
+   "Fatal Push": "{B} [Instant] Destroy target creature if it has mana value 2 or less.\\nRevolt — Destroy that creature if it has mana value 4 or less instead if a permanent you controlled left the battlefield this turn."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Zur the Enchanter": 7
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 5,
+  "questions": 6,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "4/20"
+ },
+ "measure": {
+  "score": 47.5,
+  "bits": 9.1,
+  "decisions": 14,
+  "losing": 6,
+  "trapped": 6,
+  "plays": 3,
+  "forks": 33,
+  "first": [
+   4,
+   5
+  ],
+  "pages": 360,
+  "unsure": 7
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 2,
+     "Cast Fatal Push {B}": 27,
+     "Pass priority": 106
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": 3,
+     "Pass priority": 10
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Vines of Vastwood {G}",
+    "of": 5,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 9/8 [Hexproof from black, Hexproof from blue, Trample]: Attack Zur the Enchanter, 7 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Trickster 2/2 [Flash]: Block Xenagos's Garruk's Companion 9/8 [Hexproof from black, Hexproof from blue, Trample] (attacking you)": 9,
+     "Merfolk Trickster 2/2 [Flash]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 9 to divide. How much tramples over to Zur the Enchanter, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "7",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 5,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Vines of Vastwood {G}",
+    "of": 4,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": 14,
+     "Pass priority": 16
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": 19,
+     "Pass priority": 20
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 9/8 [Hexproof from black, Hexproof from blue, Trample]: Attack Zur the Enchanter, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": 19,
+     "Pass priority": 21
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 9/8 [Hexproof from black, Hexproof from blue, Trample]: Attack Zur the Enchanter, 7 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": -1,
+     "Pass priority": 23
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Trickster 2/2 [Flash]: Block Xenagos's Garruk's Companion 9/8 [Hexproof from black, Hexproof from blue, Trample] (attacking you)": 24,
+     "Merfolk Trickster 2/2 [Flash]: Don't block": 26
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": -1,
+     "Pass priority": 25
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 9 to divide. How much tramples over to Zur the Enchanter, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "7",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 28,
+     "Cast Deprive {U}{U}, Return a land you control to its owner's hand": 34,
+     "Pass priority": 41
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Vines of Vastwood with Kicker {G}{G}",
+    "of": 5,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 3,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 10/9 [Hexproof from black, Hexproof from blue, Trample]: Attack Zur the Enchanter, 7 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Trickster 2/2 [Flash]: Block Xenagos's Garruk's Companion 10/9 [Hexproof from black, Hexproof from blue, Trample] (attacking you)": 33,
+     "Merfolk Trickster 2/2 [Flash]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 10 to divide. How much tramples over to Zur the Enchanter, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "7",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "MAIN1"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": 35,
+     "Swamp — Basic Land - Swamp": 38
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Vines of Vastwood with Kicker {G}{G}",
+    "of": 5,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 3,
+    "then": 37
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 11/10 [Trample]: Attack Zur the Enchanter, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Vines of Vastwood with Kicker {G}{G}",
+    "of": 5,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 3,
+    "then": 40
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 11/10 [Trample]: Attack Zur the Enchanter, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Vines of Vastwood {G}",
+    "of": 5,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 44,
+     "Cast Deprive {U}{U}, Return a land you control to its owner's hand": 47,
+     "Pass priority": 66
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 3,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deprive",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Xenagos's Vines of Vastwood on the stack": 48,
+     "Zur the Enchanter's Fatal Push on the stack": 57
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "MAIN1"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": 49,
+     "Swamp — Basic Land - Swamp": 53
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 3,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 9/8 [Hexproof from black, Hexproof from blue, Trample]: Attack Zur the Enchanter, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 3,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 56
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 9/8 [Hexproof from black, Hexproof from blue, Trample]: Attack Zur the Enchanter, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "MAIN1"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": 58,
+     "Swamp — Basic Land - Swamp": 62
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 9/8 [Hexproof from black, Hexproof from blue, Trample]: Attack Zur the Enchanter, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 3,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 9/8 [Hexproof from black, Hexproof from blue, Trample]: Attack Zur the Enchanter, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 68,
+     "Cast Deprive {U}{U}, Return a land you control to its owner's hand": 71,
+     "Pass priority": 78
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 3,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "MAIN1"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": 72,
+     "Swamp — Basic Land - Swamp": 75
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 3,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 3,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 3,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 81,
+     "Cast Deprive {U}{U}, Return a land you control to its owner's hand": 83,
+     "Pass priority": 88
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "MAIN1"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": 84,
+     "Swamp — Basic Land - Swamp": 86
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 90,
+     "Pass priority": 92
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 93,
+     "Pass priority": 95
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 7/6 [Trample]: Attack Zur the Enchanter, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 98,
+     "Pass priority": 102
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Trickster 2/2 [Flash]: Block Xenagos's Garruk's Companion 9/8 [Hexproof from black, Hexproof from blue, Trample] (attacking you)": 101,
+     "Merfolk Trickster 2/2 [Flash]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 9 to divide. How much tramples over to Zur the Enchanter, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "7",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 104,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 107,
+     "Cast Fatal Push {B}": 122,
+     "Pass priority": 192
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": 108,
+     "Pass priority": 113
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Vines of Vastwood with Kicker {G}{G}",
+    "of": 5,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 3,
+    "then": 110
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 11/10 [Trample]: Attack Zur the Enchanter, 7 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 111
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Trickster 2/2 [Flash]: Block Xenagos's Garruk's Companion 11/10 [Trample] (attacking you)": 112,
+     "Merfolk Trickster 2/2 [Flash]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 11 to divide. How much tramples over to Zur the Enchanter, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "7",
+    "of": 10,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 5,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Vines of Vastwood {G}",
+    "of": 4,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": 117,
+     "Pass priority": 119
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 123,
+     "Cast Deprive {U}{U}, Return a land you control to its owner's hand": 125,
+     "Pass priority": 130
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Vines of Vastwood with Kicker {G}{G}",
+    "of": 5,
+    "then": 124
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 3,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": 126,
+     "Swamp — Basic Land - Swamp": 128
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Vines of Vastwood with Kicker {G}{G}",
+    "of": 5,
+    "then": 127
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 3,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Vines of Vastwood with Kicker {G}{G}",
+    "of": 5,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 3,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Vines of Vastwood {G}",
+    "of": 5,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 133,
+     "Cast Deprive {U}{U}, Return a land you control to its owner's hand": 136,
+     "Pass priority": 151
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 3,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deprive",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Xenagos's Vines of Vastwood on the stack": 137,
+     "Zur the Enchanter's Fatal Push on the stack": 144
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": 138,
+     "Swamp — Basic Land - Swamp": 141
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 3,
+    "then": 139
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 140
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 3,
+    "then": 142
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": 145,
+     "Swamp — Basic Land - Swamp": 148
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 3,
+    "then": 146
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 3,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 153,
+     "Cast Deprive {U}{U}, Return a land you control to its owner's hand": 156,
+     "Pass priority": 163
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 3,
+    "then": 154
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": 157,
+     "Swamp — Basic Land - Swamp": 160
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 3,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 3,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 165,
+     "Pass priority": 168
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 3,
+    "then": 166
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 167
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 4/3 [Trample]: Attack Zur the Enchanter, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 169
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 170
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 171,
+     "Pass priority": 173
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 3,
+    "then": 172
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 2,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 3,
+    "then": 174
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 175
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 176,
+     "Cast Deprive {U}{U}, Return a land you control to its owner's hand": 179,
+     "Pass priority": 182
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 2,
+    "then": 177
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 178
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mutagenic Growth",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Garruk's Companion 7/6 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": 180,
+     "Swamp — Basic Land - Swamp": 181
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 3,
+    "then": 183
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 184
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 185,
+     "Cast Deprive {U}{U}, Return a land you control to its owner's hand": 186,
+     "Pass priority": 189
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": 187,
+     "Swamp — Basic Land - Swamp": 188
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 190
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 191,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 4/3 [Trample]: Attack Zur the Enchanter, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 193
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 5,
+    "then": 194
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 195
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 196,
+     "Cast Deprive {U}{U}, Return a land you control to its owner's hand": 213,
+     "Cast Fatal Push {B}": 224,
+     "Pass priority": 276
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": 197,
+     "Pass priority": 200
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Vines of Vastwood with Kicker {G}{G}",
+    "of": 4,
+    "then": 198
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Trickster 2/2 [Flash]: Block Xenagos's Garruk's Companion 11/10 [Trample] (attacking you)": 199,
+     "Merfolk Trickster 2/2 [Flash]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 11 to divide. How much tramples over to Zur the Enchanter, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "7",
+    "of": 10,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 4,
+    "then": 201
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 202
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": 203,
+     "Pass priority": 205
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Vines of Vastwood {G}",
+    "of": 2,
+    "then": 204
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 3,
+    "then": 206
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Mutagenic Growth",
+     "What to pay for {G/P}",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {G}",
+    "of": 2,
+    "then": 207
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": -1,
+     "Pass priority": 208
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": -1,
+     "Pass priority": 209
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Trickster 2/2 [Flash]: Block Xenagos's Garruk's Companion 9/8 [Hexproof from black, Hexproof from blue, Trample] (attacking you)": 210,
+     "Merfolk Trickster 2/2 [Flash]: Don't block": 212
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": -1,
+     "Pass priority": 211
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 9 to divide. How much tramples over to Zur the Enchanter, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "7",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": 214,
+     "Swamp — Basic Land - Swamp": 223
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": 215,
+     "Pass priority": 216
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Vines of Vastwood with Kicker {G}{G}",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 4,
+    "then": 217
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 218
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": 219,
+     "Pass priority": 221
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Vines of Vastwood {G}",
+    "of": 2,
+    "then": 220
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 3,
+    "then": 222
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Mutagenic Growth",
+     "What to pay for {G/P}",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {G}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Vines of Vastwood with Kicker {G}{G}",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 225,
+     "Cast Deprive {U}{U}, Return a land you control to its owner's hand": 226,
+     "Pass priority": 233
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Vines of Vastwood with Kicker {G}{G}",
+    "of": 4,
+    "then": 198
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deprive",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Zur the Enchanter's Fatal Push on the stack": 227,
+     "Xenagos's Giant Growth on the stack": 230
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": 228,
+     "Swamp — Basic Land - Swamp": 229
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Vines of Vastwood with Kicker {G}{G}",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Vines of Vastwood with Kicker {G}{G}",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": 231,
+     "Swamp — Basic Land - Swamp": 232
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Vines of Vastwood with Kicker {G}{G}",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Vines of Vastwood with Kicker {G}{G}",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Vines of Vastwood {G}",
+    "of": 4,
+    "then": 234
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 235
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 236,
+     "Cast Deprive {U}{U}, Return a land you control to its owner's hand": 238,
+     "Pass priority": 254
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 237
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deprive",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Xenagos's Vines of Vastwood on the stack": 239,
+     "Zur the Enchanter's Fatal Push on the stack": 244,
+     "Xenagos's Giant Growth on the stack": 249
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": 240,
+     "Swamp — Basic Land - Swamp": 242
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 241
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 243
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": 245,
+     "Swamp — Basic Land - Swamp": 247
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 246
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 248
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": 250,
+     "Swamp — Basic Land - Swamp": 252
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 251
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 253
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 255
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 256,
+     "Cast Deprive {U}{U}, Return a land you control to its owner's hand": 258,
+     "Pass priority": 269
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 257
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deprive",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Zur the Enchanter's Fatal Push on the stack": 259,
+     "Xenagos's Giant Growth on the stack": 264
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": 260,
+     "Swamp — Basic Land - Swamp": 262
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 261
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 263
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": 265,
+     "Swamp — Basic Land - Swamp": 267
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 266
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 268
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 270
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 271,
+     "Cast Deprive {U}{U}, Return a land you control to its owner's hand": 272,
+     "Pass priority": 96
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 204
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": 273,
+     "Swamp — Basic Land - Swamp": 274
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 220
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 275
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 277
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 278,
+     "Cast Fatal Push {B}": 287,
+     "Pass priority": 317
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": 279,
+     "Pass priority": 280
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Vines of Vastwood with Kicker {G}{G}",
+    "of": 4,
+    "then": 198
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Vines of Vastwood {G}",
+    "of": 4,
+    "then": 281
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 282
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": 283,
+     "Pass priority": 285
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 284
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 286
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 288,
+     "Cast Deprive {U}{U}, Return a land you control to its owner's hand": 289,
+     "Pass priority": 292
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Vines of Vastwood with Kicker {G}{G}",
+    "of": 4,
+    "then": 198
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": 290,
+     "Swamp — Basic Land - Swamp": 291
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Vines of Vastwood with Kicker {G}{G}",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Vines of Vastwood with Kicker {G}{G}",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Vines of Vastwood {G}",
+    "of": 4,
+    "then": 293
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 294
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 295,
+     "Cast Deprive {U}{U}, Return a land you control to its owner's hand": 297,
+     "Pass priority": 308
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 296
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deprive",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Xenagos's Vines of Vastwood on the stack": 298,
+     "Zur the Enchanter's Fatal Push on the stack": 303
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": 299,
+     "Swamp — Basic Land - Swamp": 301
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 300
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 302
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": 304,
+     "Swamp — Basic Land - Swamp": 306
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 305
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 307
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 309
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 310,
+     "Cast Deprive {U}{U}, Return a land you control to its owner's hand": 312,
+     "Pass priority": 96
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 311
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": 313,
+     "Swamp — Basic Land - Swamp": 315
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 314
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 316
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 318
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 319,
+     "Cast Fatal Push {B}": 328,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": 320,
+     "Pass priority": 321
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Vines of Vastwood with Kicker {G}{G}",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Vines of Vastwood {G}",
+    "of": 4,
+    "then": 322
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 323
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Fatal Push {B}": 324,
+     "Pass priority": 326
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 325
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 2,
+    "then": 327
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 329,
+     "Cast Deprive {U}{U}, Return a land you control to its owner's hand": 330,
+     "Pass priority": 333
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Vines of Vastwood with Kicker {G}{G}",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": 331,
+     "Swamp — Basic Land - Swamp": 332
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Vines of Vastwood with Kicker {G}{G}",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Vines of Vastwood with Kicker {G}{G}",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Veil of Summer {G}",
+    "of": 4,
+    "then": 334
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 335
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": 336,
+     "Cast Deprive {U}{U}, Return a land you control to its owner's hand": 342,
+     "Pass priority": 351
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 337
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 338
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 339
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 3,
+    "then": 340
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mutagenic Growth",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Garruk's Companion 7/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 341
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Mutagenic Growth",
+     "What to pay for {G/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {G}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deprive",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Xenagos's Veil of Summer on the stack": 343,
+     "Zur the Enchanter's Fatal Push on the stack": 346
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": 344,
+     "Swamp — Basic Land - Swamp": 345
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Vines of Vastwood {G}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Vines of Vastwood {G}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": 347,
+     "Swamp — Basic Land - Swamp": 349
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Vines of Vastwood {G}",
+    "of": 2,
+    "then": 348
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Vines of Vastwood {G}",
+    "of": 2,
+    "then": 350
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 3,
+    "then": 352
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Mutagenic Growth",
+     "What to pay for {G/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {G}",
+    "of": 2,
+    "then": 353
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": -1,
+     "Cast Deprive {U}{U}, Return a land you control to its owner's hand": 354,
+     "Pass priority": 357
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deprive",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Xenagos's Mutagenic Growth on the stack": 355,
+     "Zur the Enchanter's Fatal Push on the stack": 356
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": -1,
+     "Swamp — Basic Land - Swamp": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": -1,
+     "Swamp — Basic Land - Swamp": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": -1,
+     "Cast Deprive {U}{U}, Return a land you control to its owner's hand": 358,
+     "Pass priority": 359
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Island — Basic Land - Island (2 copies)": -1,
+     "Swamp — Basic Land - Swamp": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Merfolk Trickster {U}{U}": -1,
+     "Pass priority": -1
+    }
+   }
+  ],
+  "cards": [
+   "Deprive",
+   "Fatal Push",
+   "Giant Growth",
+   "Merfolk Trickster",
+   "Mutagenic Growth",
+   "Veil of Summer",
+   "Vines of Vastwood"
+  ],
+  "library": "shown",
+  "runs": 325,
+  "opponents_questions": 99,
+  "whole": true
+ },
+ "source": {
+  "designed": "Hold the Veil",
+  "by": "neon-1"
+ },
+ "position": {
+  "names": [
+   "Xenagos",
+   "Zur the Enchanter"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Garruk's Companion|Counters:P1P1=1;Forest;Forest;Forest",
+   "p0hand=Veil of Summer;Giant Growth;Vines of Vastwood",
+   "p0graveyard=",
+   "p0library=Mutagenic Growth",
+   "p0exile=",
+   "p1life=7",
+   "p1battlefield=Island;Island;Swamp",
+   "p1hand=Merfolk Trickster;Deprive;Fatal Push",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Xenagos, God of Revels|IsCommander",
+   "p1command=Zur the Enchanter|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Xenagos, God of Revels",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Zur the Enchanter",
+    "n": 4
+   }
+  ]
+ }
+}

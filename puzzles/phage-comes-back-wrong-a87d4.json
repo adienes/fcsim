@@ -1,0 +1,522 @@
+{
+ "id": "phage-comes-back-wrong-a87d4",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Lazav",
+ "commander": [
+  "Lazav, Dimir Mastermind"
+ ],
+ "theme": "Phage Comes Back Wrong",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Lazav",
+  "priority_player": "Lazav",
+  "viewer": "Lazav",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Lazav",
+    "life": 4,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 16,
+      "name": "Lazav, Dimir Mastermind",
+      "mana_cost": "{U}{U}{B}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Shapeshifter",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Hexproof\\nWhenever a creature card is put into an opponent's graveyard from anywhere, you may have Lazav, Dimir Mastermind become a copy of that card, except its name is Lazav, Dimir Mastermind, it's legendary in addition to its other types, and it has hexproof and this ability."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 10,
+      "name": "Endless Whispers",
+      "types": "Enchantment",
+      "text": "Each creature has \"When this creature dies, choose target opponent. That player puts this card from its owner's graveyard onto the battlefield under their control at the beginning of the next end step.\""
+     },
+     {
+      "id": 11,
+      "name": "Phyrexian Ghoul",
+      "types": "Creature - Phyrexian Zombie",
+      "text": "Sacrifice a creature: Phyrexian Ghoul gets +2/+2 until end of turn.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 12,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 13,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 14,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 15,
+      "name": "Zombie Infestation",
+      "types": "Enchantment",
+      "text": "Discard two cards: Create a 2/2 black Zombie creature token."
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Azusa",
+    "life": 15,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 32,
+      "name": "Azusa, Lost but Seeking",
+      "mana_cost": "{2}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You may play two additional lands on each of your turns."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 29,
+      "name": "Torpor Orb",
+      "types": "Artifact",
+      "text": "Creatures entering don't cause abilities to trigger."
+     },
+     {
+      "id": 30,
+      "name": "Giant Spider",
+      "types": "Creature - Spider",
+      "text": "Reach (This creature can block creatures with flying.)",
+      "power": 2,
+      "toughness": 4,
+      "keywords": [
+       "Reach"
+      ]
+     },
+     {
+      "id": 31,
+      "name": "Wall of Air",
+      "types": "Creature - Wall",
+      "text": "Defender, flying (This creature can't attack, and it can block creatures with flying.)",
+      "power": 1,
+      "toughness": 5,
+      "keywords": [
+       "Flying",
+       "Defender"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Shallow Grave",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Return the top creature card of your graveyard to the battlefield. That creature gains haste until end of turn. Exile it at the beginning of the next end step."
+   },
+   {
+    "id": 2,
+    "name": "Vision Charm",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Choose one —\\n• Target player mills four cards.\\n• Choose a land type and a basic land type. Each land of the first chosen type becomes the second chosen type until end of turn.\\n• Target artifact phases out. (While it's phased out, it's treated as though it doesn't exist. It phases in before its controller untaps during their next untap step.)"
+   },
+   {
+    "id": 3,
+    "name": "Blind Phantasm",
+    "mana_cost": "{2}{U}",
+    "mana_value": 3,
+    "types": "Creature - Illusion",
+    "oracle_text": "",
+    "power": 2,
+    "toughness": 3
+   },
+   {
+    "id": 4,
+    "name": "Phage the Untouchable",
+    "mana_cost": "{3}{B}{B}{B}{B}",
+    "mana_value": 7,
+    "types": "Legendary Creature - Avatar Minion",
+    "oracle_text": "When Phage the Untouchable enters, if you didn't cast it from your hand, you lose the game.\\nWhenever Phage deals combat damage to a creature, destroy that creature. It can't be regenerated.\\nWhenever Phage deals combat damage to a player, that player loses the game.",
+    "power": 4,
+    "toughness": 4
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Azusa": 15
+  },
+  "won_by": [
+   "an effect"
+  ],
+  "plays": 5,
+  "questions": 16,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "1/20"
+ },
+ "measure": {
+  "score": 10.5,
+  "bits": 4.2,
+  "decisions": 9,
+  "losing": 4,
+  "trapped": 1,
+  "plays": 4,
+  "forks": 0,
+  "first": [
+   6,
+   6
+  ],
+  "pages": 20
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Vision Charm {U}",
+    "of": 6,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Vision Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Target artifact phases out. (While it's phased out, it's treated as though it doesn't exist. It phases in before its controller untaps during their next untap step.)",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Zombie Infestation: Discard two cards: Create a 2/2 black Zombie creature token.",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Zombie Infestation",
+     "Discard 2 to pay: Discard two cards",
+     "MAIN1"
+    ],
+    "say": "Blind Phantasm {2}{U} — Creature - Illusion / Phage the Untouchable {3}{B}{B}{B}{B} — Legendary Creature - Avatar Minion",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Shallow Grave {1}{B}",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Phyrexian Ghoul: Sacrifice a creature: CARDNAME gets +2/+2 until end of turn.",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Phyrexian Ghoul",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Phage the Untouchable {3}{B}{B}{B}{B} — Legendary Creature - Avatar Minion",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 13
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Phyrexian Ghoul 4/4: Don't attack",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "END_OF_TURN"
+    ],
+    "say": "Shallow Grave (trigger) / Phage the Untouchable (trigger)",
+    "of": 1,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Phyrexian Ghoul",
+   "Shallow Grave",
+   "Vision Charm",
+   "Zombie Infestation"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "designed": "Phage Comes Back Wrong",
+  "by": "claude"
+ },
+ "position": {
+  "names": [
+   "Lazav",
+   "Azusa"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=4",
+   "p0battlefield=Endless Whispers;Phyrexian Ghoul;Swamp;Swamp;Island;Zombie Infestation",
+   "p0hand=Shallow Grave;Vision Charm;Blind Phantasm;Phage the Untouchable",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=15",
+   "p1battlefield=Torpor Orb;Giant Spider;Wall of Air",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Lazav, Dimir Mastermind|IsCommander",
+   "p1command=Azusa, Lost but Seeking|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Lazav, Dimir Mastermind",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Azusa, Lost but Seeking",
+    "n": 4
+   }
+  ]
+ }
+}

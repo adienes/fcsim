@@ -1,0 +1,482 @@
+{
+ "id": "echo-chamber-161b3",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Mizzix of the Izmagnus",
+ "commander": [
+  "Mizzix of the Izmagnus"
+ ],
+ "theme": "echo-chamber",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Mizzix of the Izmagnus",
+  "priority_player": "Mizzix of the Izmagnus",
+  "viewer": "Mizzix of the Izmagnus",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Mizzix of the Izmagnus",
+    "life": 6,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 13,
+      "name": "Mizzix of the Izmagnus",
+      "mana_cost": "{2}{U}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter.\\nInstant and sorcery spells you cast cost {1} less to cast for each experience counter you have."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 6,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 7,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 8,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 9,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 10,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 11,
+      "name": "Guttersnipe",
+      "types": "Creature - Goblin Shaman",
+      "text": "Whenever you cast an instant or sorcery spell, Guttersnipe deals 2 damage to each opponent.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 12,
+      "name": "Goblin Electromancer",
+      "types": "Creature - Goblin Wizard",
+      "text": "Instant and sorcery spells you cast cost {1} less to cast.",
+      "power": 2,
+      "toughness": 2
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Mountain",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Lathril",
+    "life": 11,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 29,
+      "name": "Lathril, Blade of the Elves",
+      "mana_cost": "{2}{B}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Elf Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Menace\\nWhenever Lathril, Blade of the Elves deals combat damage to a player, create that many 1/1 green Elf Warrior creature tokens.\\n{T}, Tap ten untapped Elves you control: Each opponent loses 10 life and you gain 10 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 27,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 28,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 2,
+    "lands_untapped": 2,
+    "mana_available": 2,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Memory Lapse"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Seething Song",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Add {R}{R}{R}{R}{R}."
+   },
+   {
+    "id": 2,
+    "name": "Reverberate",
+    "mana_cost": "{R}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Copy target instant or sorcery spell. You may choose new targets for the copy."
+   },
+   {
+    "id": 3,
+    "name": "Increasing Vengeance",
+    "mana_cost": "{R}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Copy target instant or sorcery spell you control. If this spell was cast from a graveyard, copy that spell twice instead. You may choose new targets for the copies.\\nFlashback {3}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+   },
+   {
+    "id": 4,
+    "name": "Fireball",
+    "mana_cost": "{X}{R}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "This spell costs {1} more to cast for each target beyond the first.\\nFireball deals X damage divided evenly, rounded down, among any number of targets."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Memory Lapse": "{1}{U} [Instant] Counter target spell. If that spell is countered this way, put it on top of its owner's library instead of into that player's graveyard."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Lathril": 11
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 3,
+  "questions": 7,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 45.6,
+  "bits": 15.2,
+  "decisions": 11,
+  "losing": 9,
+  "trapped": 6,
+  "plays": 2,
+  "forks": 1,
+  "first": [
+   3,
+   3
+  ],
+  "pages": 18
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Goblin Electromancer 2/2: Attack Lathril, 11 life, 0 untapped creature(s) / Guttersnipe 2/2: Attack Lathril, 11 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Fireball {X}{R}",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Fireball",
+     "Choose X",
+     "MAIN2"
+    ],
+    "say": "3",
+    "of": 6,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fireball",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Lathril, 7 life",
+    "of": 16,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Memory Lapse {1}{U}": 9,
+     "Pass priority": 11
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Increasing Vengeance {R}{R}",
+    "of": 4,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fireball",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Lathril, 5 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Memory Lapse {1}{U}": 13,
+     "Pass priority": 15
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Increasing Vengeance {R}{R}",
+    "of": 4,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fireball",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Lathril, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Seething Song {2}{R}",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Memory Lapse {1}{U}": -1,
+     "Pass priority": -1
+    }
+   }
+  ],
+  "cards": [
+   "Fireball",
+   "Increasing Vengeance",
+   "Memory Lapse",
+   "Seething Song"
+  ],
+  "library": "shown",
+  "runs": 12,
+  "opponents_questions": 3,
+  "whole": true
+ },
+ "source": {
+  "designed": "echo-chamber",
+  "by": "claude"
+ },
+ "position": {
+  "names": [
+   "Mizzix of the Izmagnus",
+   "Lathril"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=6",
+   "p0battlefield=Mountain;Mountain;Mountain;Mountain;Island;Guttersnipe;Goblin Electromancer",
+   "p0hand=Seething Song;Reverberate;Increasing Vengeance;Fireball",
+   "p0graveyard=",
+   "p0library=Mountain",
+   "p0exile=",
+   "p1life=11",
+   "p1battlefield=Island;Island",
+   "p1hand=Memory Lapse",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Mizzix of the Izmagnus|IsCommander",
+   "p1command=Lathril, Blade of the Elves|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Mizzix of the Izmagnus",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Lathril, Blade of the Elves",
+    "n": 4
+   }
+  ]
+ }
+}

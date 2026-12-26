@@ -1,0 +1,1061 @@
+{
+ "id": "buried-alive-3d68e",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kenrith",
+ "commander": [
+  "Kenrith, the Returned King"
+ ],
+ "theme": "Buried Alive",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kenrith",
+  "priority_player": "Kenrith",
+  "viewer": "Kenrith",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kenrith",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 15,
+      "name": "Kenrith, the Returned King",
+      "mana_cost": "{4}{W}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{R}: All creatures gain trample and haste until end of turn.\\n{1}{G}: Put a +1/+1 counter on target creature.\\n{2}{W}: Target player gains 5 life.\\n{3}{U}: Target player draws a card.\\n{4}{B}: Put target creature card from a graveyard onto the battlefield under its owner's control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Gurmag Angler",
+      "types": "Creature - Zombie Fish",
+      "text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Delve"
+      ]
+     },
+     {
+      "id": 10,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 11,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 14,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Island: {T}: Add {U}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Nessian Courser",
+      "from_top": 1
+     },
+     {
+      "name": "Typhoid Rats",
+      "from_bottom": 1
+     },
+     {
+      "name": "Runeclaw Bear",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Llanowar Elves",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Sisay",
+    "life": 7,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 35,
+      "name": "Sisay, Weatherlight Captain",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Sisay, Weatherlight Captain gets +1/+1 for each color among other legendary permanents you control.\\n{W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 30,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 31,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 32,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 33,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 34,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Bury in Books",
+     "Spore Cloud"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Azorius Charm",
+    "mana_cost": "{W}{U}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Choose one —\\n• Creatures you control gain lifelink until end of turn.\\n• Draw a card.\\n• Put target attacking or blocking creature on top of its owner's library."
+   },
+   {
+    "id": 2,
+    "name": "Anticipate",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order."
+   },
+   {
+    "id": 3,
+    "name": "Erratic Explosion",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Choose any target. Reveal cards from the top of your library until you reveal a nonland card. Erratic Explosion deals damage equal to that card's mana value to that permanent or player. Put the revealed cards on the bottom of your library in any order."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Nessian Courser": "{2}{G} [Creature - Centaur Warrior 3/3] ",
+   "Runeclaw Bear": "{1}{G} [Creature - Bear 2/2] ",
+   "Llanowar Elves": "{G} [Creature - Elf Druid 1/1] {T}: Add {G}.",
+   "Typhoid Rats": "{B} [Creature - Rat 1/1] Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)",
+   "Bury in Books": "{4}{U} [Instant] This spell costs {2} less to cast if it targets an attacking creature.\\nPut target creature into its owner's library second from the top.",
+   "Spore Cloud": "{1}{G}{G} [Instant] Tap all blocking creatures. Prevent all combat damage that would be dealt this turn. Each attacking creature and each blocking creature doesn't untap during its controller's next untap step."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Sisay": 7
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 2,
+  "questions": 4,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "2/20"
+ },
+ "measure": {
+  "score": 30.6,
+  "bits": 8.3,
+  "decisions": 8,
+  "losing": 7,
+  "trapped": 3,
+  "plays": 2,
+  "forks": 2,
+  "first": [
+   2,
+   4
+  ],
+  "pages": 65
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Bury in Books {4}{U}": 2,
+     "Cast Spore Cloud {1}{G}{G}": 7,
+     "Pass priority": 14
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Azorius Charm {W}{U}",
+    "of": 4,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Draw a card.",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Erratic Explosion {2}{R}",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Erratic Explosion",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 7 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 9
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Gurmag Angler 5/5 [Delve]: Attack Sisay, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Azorius Charm {W}{U}",
+    "of": 3,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Put target attacking or blocking creature on top of its owner's library.",
+    "of": 3,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Erratic Explosion {2}{R}",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Erratic Explosion",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Sisay, 7 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Bury in Books {4}{U}": 15,
+     "Cast Spore Cloud {1}{G}{G}": 21,
+     "Pass priority": 23
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Azorius Charm {W}{U}",
+    "of": 4,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "MAIN2"
+    ],
+    "say": "Draw a card.",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Erratic Explosion {2}{R}",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Erratic Explosion",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Sisay, 7 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 66
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Gurmag Angler 5/5 [Delve]: Attack Sisay, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Gurmag Angler 5/5 [Delve]: Attack Sisay, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Bury in Books {4}{U}": 26,
+     "Cast Spore Cloud {1}{G}{G}": 31,
+     "Pass priority": 33
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Azorius Charm {W}{U}",
+    "of": 3,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Draw a card.",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Erratic Explosion {2}{R}",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Erratic Explosion",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Sisay, 7 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Azorius Charm {W}{U}",
+    "of": 3,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Put target attacking or blocking creature on top of its owner's library.",
+    "of": 3,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Bury in Books {4}{U}": 35,
+     "Cast Spore Cloud {1}{G}{G}": 39,
+     "Pass priority": 41
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Azorius Charm {W}{U}",
+    "of": 3,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put target attacking or blocking creature on top of its owner's library.",
+    "of": 3,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Erratic Explosion {2}{R}",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Erratic Explosion",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Sisay, 7 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Azorius Charm {W}{U}",
+    "of": 3,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put target attacking or blocking creature on top of its owner's library.",
+    "of": 3,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Bury in Books {4}{U}": 42,
+     "Cast Spore Cloud {1}{G}{G}": 46,
+     "Pass priority": 50
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Azorius Charm {W}{U}",
+    "of": 3,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Put target attacking or blocking creature on top of its owner's library.",
+    "of": 3,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Erratic Explosion {2}{R}",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Erratic Explosion",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Sisay, 2 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Azorius Charm {W}{U}",
+    "of": 3,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Put target attacking or blocking creature on top of its owner's library.",
+    "of": 3,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Erratic Explosion {2}{R}",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Erratic Explosion",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Sisay, 2 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Bury in Books {4}{U}": 51,
+     "Cast Spore Cloud {1}{G}{G}": 53,
+     "Pass priority": 55
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Azorius Charm {W}{U}",
+    "of": 3,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "COMBAT_END"
+    ],
+    "say": "Put target attacking or blocking creature on top of its owner's library.",
+    "of": 3,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Azorius Charm {W}{U}",
+    "of": 3,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "COMBAT_END"
+    ],
+    "say": "Put target attacking or blocking creature on top of its owner's library.",
+    "of": 3,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Azorius Charm {W}{U}",
+    "of": 4,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "MAIN2"
+    ],
+    "say": "Draw a card.",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Bury in Books {4}{U}": 58,
+     "Cast Spore Cloud {1}{G}{G}": 60,
+     "Pass priority": 62
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Erratic Explosion {2}{R}",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Erratic Explosion",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Sisay, 2 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Erratic Explosion {2}{R}",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Erratic Explosion",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Sisay, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Erratic Explosion {2}{R}",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Erratic Explosion",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Sisay, 2 life",
+    "of": 3,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Bury in Books {4}{U}": -1,
+     "Cast Spore Cloud {1}{G}{G}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 22
+   }
+  ],
+  "cards": [
+   "Azorius Charm",
+   "Bury in Books",
+   "Erratic Explosion",
+   "Spore Cloud"
+  ],
+  "library": "shown",
+  "runs": 51,
+  "opponents_questions": 8,
+  "whole": true
+ },
+ "source": {
+  "designed": "Buried Alive",
+  "by": "neon-48"
+ },
+ "position": {
+  "names": [
+   "Kenrith",
+   "Sisay"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Gurmag Angler;Plains;Island;Mountain;Mountain;Mountain",
+   "p0hand=Azorius Charm;Anticipate;Erratic Explosion",
+   "p0graveyard=",
+   "p0library=Nessian Courser;Runeclaw Bear;Llanowar Elves;Mountain;Typhoid Rats",
+   "p0exile=",
+   "p1life=7",
+   "p1battlefield=Forest;Forest;Island;Island;Island",
+   "p1hand=Bury in Books;Spore Cloud",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kenrith, the Returned King|IsCommander",
+   "p1command=Sisay, Weatherlight Captain|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kenrith, the Returned King",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Sisay, Weatherlight Captain",
+    "n": 4
+   }
+  ]
+ }
+}

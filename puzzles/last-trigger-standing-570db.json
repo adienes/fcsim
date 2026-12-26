@@ -1,0 +1,8134 @@
+{
+ "id": "last-trigger-standing-570db",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kaalia of the Vast",
+ "commander": [
+  "Kaalia of the Vast"
+ ],
+ "theme": "Last Trigger Standing",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kaalia of the Vast",
+  "priority_player": "Kaalia of the Vast",
+  "viewer": "Kaalia of the Vast",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kaalia of the Vast",
+    "life": 4,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 14,
+      "name": "Kaalia of the Vast",
+      "mana_cost": "{1}{R}{W}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Kaalia of the Vast attacks an opponent, you may put an Angel, Demon, or Dragon creature card from your hand onto the battlefield tapped and attacking that opponent."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 9,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 10,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 11,
+      "name": "Blood Artist",
+      "types": "Creature - Vampire",
+      "text": "Whenever Blood Artist or another creature dies, target player loses 1 life and you gain 1 life.",
+      "power": 0,
+      "toughness": 1
+     },
+     {
+      "id": 12,
+      "name": "Zulaport Cutthroat",
+      "types": "Creature - Human Rogue Ally",
+      "text": "Whenever Zulaport Cutthroat or another creature you control dies, each opponent loses 1 life and you gain 1 life.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 13,
+      "name": "Doomed Traveler",
+      "types": "Creature - Human Soldier",
+      "text": "When Doomed Traveler dies, create a 1/1 white Spirit creature token with flying.",
+      "power": 1,
+      "toughness": 1
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Urza",
+    "life": 4,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 32,
+      "name": "Urza, Lord High Artificer",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Artificer",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 28,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 29,
+      "name": "Blood Artist",
+      "types": "Creature - Vampire",
+      "text": "Whenever Blood Artist or another creature dies, target player loses 1 life and you gain 1 life.",
+      "power": 0,
+      "toughness": 1
+     },
+     {
+      "id": 30,
+      "name": "Wall of Omens",
+      "types": "Creature - Wall",
+      "text": "Defender\\nWhen Wall of Omens enters, draw a card.",
+      "power": 0,
+      "toughness": 4,
+      "keywords": [
+       "Defender"
+      ]
+     },
+     {
+      "id": 31,
+      "name": "Wall of Blossoms",
+      "types": "Creature - Plant Wall",
+      "text": "Defender\\nWhen Wall of Blossoms enters, draw a card.",
+      "power": 0,
+      "toughness": 4,
+      "keywords": [
+       "Defender"
+      ]
+     }
+    ],
+    "lands_total": 1,
+    "lands_untapped": 1,
+    "mana_available": 1,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Snakeskin Veil"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Pyroclasm",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Pyroclasm deals 2 damage to each creature."
+   },
+   {
+    "id": 2,
+    "name": "Disfigure",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature gets -2/-2 until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Snakeskin Veil": "{G} [Instant] Put a +1/+1 counter on target creature you control. It gains hexproof until end of turn."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Urza": 4
+  },
+  "won_by": [
+   "life loss"
+  ],
+  "plays": 2,
+  "questions": 3,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "10/20"
+ },
+ "measure": {
+  "score": 24.6,
+  "bits": 9.2,
+  "decisions": 12,
+  "losing": 8,
+  "trapped": 1,
+  "plays": 2,
+  "forks": 2,
+  "first": [
+   3,
+   3
+  ],
+  "pages": 665
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 2,
+     "Pass priority": 45
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Blood Artist 0/1 (yours, Battlefield)": 3,
+     "Wall of Omens 0/4 (yours, Battlefield)": 17,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": 31
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disfigure",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Blood Artist 0/1 (Urza's, Battlefield)",
+    "of": 6,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Urza (you), 4 life": 7,
+     "Kaalia of the Vast, 4 life": 12
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyroclasm {1}{R}",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Blood Artist (trigger) (3 copies) / Blood Artist (trigger) (3 copies) / Blood Artist (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Doomed Traveler (trigger)",
+    "of": 1,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyroclasm {1}{R}",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Blood Artist (trigger) (3 copies) / Blood Artist (trigger) (3 copies) / Blood Artist (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Doomed Traveler (trigger)",
+    "of": 1,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disfigure",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Blood Artist 0/1 (Urza's, Battlefield)",
+    "of": 6,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Urza (you), 4 life": 21,
+     "Kaalia of the Vast, 4 life": 26
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyroclasm {1}{R}",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Blood Artist (trigger) (3 copies) / Blood Artist (trigger) (3 copies) / Blood Artist (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Doomed Traveler (trigger)",
+    "of": 1,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyroclasm {1}{R}",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Blood Artist (trigger) (3 copies) / Blood Artist (trigger) (3 copies) / Blood Artist (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Doomed Traveler (trigger)",
+    "of": 1,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disfigure",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Blood Artist 0/1 (Urza's, Battlefield)",
+    "of": 6,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Urza (you), 4 life": 35,
+     "Kaalia of the Vast, 4 life": 40
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyroclasm {1}{R}",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Blood Artist (trigger) (3 copies) / Blood Artist (trigger) (3 copies) / Blood Artist (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Doomed Traveler (trigger)",
+    "of": 1,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyroclasm {1}{R}",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Blood Artist (trigger) (3 copies) / Blood Artist (trigger) (3 copies) / Blood Artist (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Doomed Traveler (trigger)",
+    "of": 1,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 46,
+     "Pass priority": 128
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Blood Artist 0/1 (yours, Battlefield)": 47,
+     "Wall of Omens 0/4 (yours, Battlefield)": 96,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": 112
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 665
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blood Artist 0/1: Don't attack / Doomed Traveler 1/1: Don't attack / Zulaport Cutthroat 1/1: Don't attack",
+    "of": 8,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disfigure",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Doomed Traveler 1/1 (yours, Battlefield)",
+    "of": 5,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blood Artist (trigger) / Doomed Traveler (trigger) / Zulaport Cutthroat (trigger)",
+    "of": 6,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": 54,
+     "Kaalia of the Vast, 4 life": 75
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Pyroclasm {1}{R}",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies)",
+    "of": 1,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 2 life",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 2 life",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 2 life",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 2 life",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 61,
+     "Kaalia of the Vast, 6 life": 68
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 62,
+     "Kaalia of the Vast, 6 life": 65
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 63,
+     "Kaalia of the Vast, 6 life": 64
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 66,
+     "Kaalia of the Vast, 6 life": 67
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 69,
+     "Kaalia of the Vast, 6 life": 72
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 70,
+     "Kaalia of the Vast, 6 life": 71
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 73,
+     "Kaalia of the Vast, 6 life": 74
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Pyroclasm {1}{R}",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies)",
+    "of": 1,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 82,
+     "Kaalia of the Vast, 5 life": 89
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 83,
+     "Kaalia of the Vast, 5 life": 86
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 84,
+     "Kaalia of the Vast, 5 life": 85
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 87,
+     "Kaalia of the Vast, 5 life": 88
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 90,
+     "Kaalia of the Vast, 5 life": 93
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 91,
+     "Kaalia of the Vast, 5 life": 92
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 94,
+     "Kaalia of the Vast, 5 life": 95
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 667
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blood Artist 0/1: Don't attack / Doomed Traveler 1/1: Don't attack / Zulaport Cutthroat 1/1: Don't attack",
+    "of": 8,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 2,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disfigure",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blood Artist 0/1 (Urza's, Battlefield)",
+    "of": 5,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": 102,
+     "Kaalia of the Vast, 4 life": 107
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Pyroclasm {1}{R}",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Blood Artist (trigger) (3 copies) / Blood Artist (trigger) (3 copies) / Blood Artist (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Doomed Traveler (trigger)",
+    "of": 1,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Pyroclasm {1}{R}",
+    "of": 2,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Blood Artist (trigger) (3 copies) / Blood Artist (trigger) (3 copies) / Blood Artist (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Doomed Traveler (trigger)",
+    "of": 1,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 666
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blood Artist 0/1: Don't attack / Doomed Traveler 1/1: Don't attack / Zulaport Cutthroat 1/1: Don't attack",
+    "of": 8,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 2,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disfigure",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blood Artist 0/1 (Urza's, Battlefield)",
+    "of": 5,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": 117
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": 118,
+     "Kaalia of the Vast, 4 life": 123
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Pyroclasm {1}{R}",
+    "of": 2,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Blood Artist (trigger) (3 copies) / Blood Artist (trigger) (3 copies) / Blood Artist (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Doomed Traveler (trigger)",
+    "of": 1,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Pyroclasm {1}{R}",
+    "of": 2,
+    "then": 124
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Blood Artist (trigger) (3 copies) / Blood Artist (trigger) (3 copies) / Blood Artist (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Doomed Traveler (trigger)",
+    "of": 1,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": 127
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blood Artist 0/1: Don't attack / Doomed Traveler 1/1: Don't attack / Zulaport Cutthroat 1/1: Don't attack",
+    "of": 8,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 130
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 131,
+     "Pass priority": 151
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Blood Artist 0/1 (yours, Battlefield)": 132,
+     "Wall of Omens 0/4 (yours, Battlefield)": 146,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": 150
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 2,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disfigure",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blood Artist 0/1 (Urza's, Battlefield)",
+    "of": 6,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": 136,
+     "Kaalia of the Vast, 4 life": 141
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Pyroclasm {1}{R}",
+    "of": 2,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Blood Artist (trigger) (3 copies) / Blood Artist (trigger) (3 copies) / Blood Artist (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Doomed Traveler (trigger)",
+    "of": 1,
+    "then": 138
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 139
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 140
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Pyroclasm {1}{R}",
+    "of": 2,
+    "then": 142
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Blood Artist (trigger) (3 copies) / Blood Artist (trigger) (3 copies) / Blood Artist (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Doomed Traveler (trigger)",
+    "of": 1,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 2,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disfigure",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blood Artist 0/1 (Urza's, Battlefield)",
+    "of": 6,
+    "then": 148
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Urza (you), 4 life": 102,
+     "Kaalia of the Vast, 4 life": 107
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 152,
+     "Pass priority": 165
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Blood Artist 0/1 (yours, Battlefield)": 153,
+     "Wall of Omens 0/4 (yours, Battlefield)": 157,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": 161
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 2,
+    "then": 154
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disfigure",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Blood Artist 0/1 (Urza's, Battlefield)",
+    "of": 6,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": 156
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Urza (you), 4 life": 136,
+     "Kaalia of the Vast, 4 life": 141
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 2,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disfigure",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Blood Artist 0/1 (Urza's, Battlefield)",
+    "of": 6,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Urza (you), 4 life": 102,
+     "Kaalia of the Vast, 4 life": 107
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 2,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disfigure",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Blood Artist 0/1 (Urza's, Battlefield)",
+    "of": 6,
+    "then": 163
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Urza (you), 4 life": 118,
+     "Kaalia of the Vast, 4 life": 123
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 3,
+    "then": 166
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disfigure",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Doomed Traveler 1/1 (yours, Battlefield)",
+    "of": 6,
+    "then": 167
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 168,
+     "Pass priority": 262
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Blood Artist 0/1 (yours, Battlefield)": 169,
+     "Wall of Omens 0/4 (yours, Battlefield)": 172,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": 217
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Zulaport Cutthroat (trigger) / Blood Artist (trigger) / Doomed Traveler (trigger)",
+    "of": 6,
+    "then": 170
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 4 life": 54,
+     "Kaalia of the Vast, 4 life": 75
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Zulaport Cutthroat (trigger) / Blood Artist (trigger) / Doomed Traveler (trigger)",
+    "of": 6,
+    "then": 173
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": 174
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 4 life": 175,
+     "Kaalia of the Vast, 4 life": 196
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Pyroclasm {1}{R}",
+    "of": 2,
+    "then": 176
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies)",
+    "of": 1,
+    "then": 177
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 2 life",
+    "of": 2,
+    "then": 178
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 2 life",
+    "of": 2,
+    "then": 179
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 2 life",
+    "of": 2,
+    "then": 180
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 2 life",
+    "of": 2,
+    "then": 181
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 182,
+     "Kaalia of the Vast, 6 life": 189
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 183,
+     "Kaalia of the Vast, 6 life": 186
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 184,
+     "Kaalia of the Vast, 6 life": 185
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 187,
+     "Kaalia of the Vast, 6 life": 188
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 190,
+     "Kaalia of the Vast, 6 life": 193
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 191,
+     "Kaalia of the Vast, 6 life": 192
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 194,
+     "Kaalia of the Vast, 6 life": 195
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Pyroclasm {1}{R}",
+    "of": 2,
+    "then": 197
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies)",
+    "of": 1,
+    "then": 198
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 199
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 200
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 201
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 202
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 203,
+     "Kaalia of the Vast, 5 life": 210
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 204,
+     "Kaalia of the Vast, 5 life": 207
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 205,
+     "Kaalia of the Vast, 5 life": 206
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 208,
+     "Kaalia of the Vast, 5 life": 209
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 211,
+     "Kaalia of the Vast, 5 life": 214
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 212,
+     "Kaalia of the Vast, 5 life": 213
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 215,
+     "Kaalia of the Vast, 5 life": 216
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Zulaport Cutthroat (trigger) / Blood Artist (trigger) / Doomed Traveler (trigger)",
+    "of": 6,
+    "then": 218
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": 219
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 4 life": 220,
+     "Kaalia of the Vast, 4 life": 241
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Pyroclasm {1}{R}",
+    "of": 2,
+    "then": 221
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies)",
+    "of": 1,
+    "then": 222
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 2 life",
+    "of": 2,
+    "then": 223
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 2 life",
+    "of": 2,
+    "then": 224
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 2 life",
+    "of": 2,
+    "then": 225
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 2 life",
+    "of": 2,
+    "then": 226
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 227,
+     "Kaalia of the Vast, 6 life": 234
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 228,
+     "Kaalia of the Vast, 6 life": 231
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 229,
+     "Kaalia of the Vast, 6 life": 230
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 232,
+     "Kaalia of the Vast, 6 life": 233
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 235,
+     "Kaalia of the Vast, 6 life": 238
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 236,
+     "Kaalia of the Vast, 6 life": 237
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 239,
+     "Kaalia of the Vast, 6 life": 240
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Pyroclasm {1}{R}",
+    "of": 2,
+    "then": 242
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies)",
+    "of": 1,
+    "then": 243
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 244
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 245
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 246
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 247
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 248,
+     "Kaalia of the Vast, 5 life": 255
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 249,
+     "Kaalia of the Vast, 5 life": 252
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 250,
+     "Kaalia of the Vast, 5 life": 251
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 253,
+     "Kaalia of the Vast, 5 life": 254
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 256,
+     "Kaalia of the Vast, 5 life": 259
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 257,
+     "Kaalia of the Vast, 5 life": 258
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 260,
+     "Kaalia of the Vast, 5 life": 261
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Blood Artist (trigger) / Zulaport Cutthroat (trigger) / Doomed Traveler (trigger)",
+    "of": 6,
+    "then": 263
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 4 life",
+    "of": 2,
+    "then": 264
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 4 life": 265,
+     "Kaalia of the Vast, 4 life": 500
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 266,
+     "Pass priority": 267
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Blood Artist 0/1 (yours, Battlefield)": 54,
+     "Wall of Omens 0/4 (yours, Battlefield)": 175,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": 220
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 268,
+     "Pass priority": 269
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Blood Artist 0/1 (yours, Battlefield)": 54,
+     "Wall of Omens 0/4 (yours, Battlefield)": 175,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": 220
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 270,
+     "Pass priority": 271
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Blood Artist 0/1 (yours, Battlefield)": 54,
+     "Wall of Omens 0/4 (yours, Battlefield)": 175,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": 220
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 272,
+     "Pass priority": 273
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Blood Artist 0/1 (yours, Battlefield)": 54,
+     "Wall of Omens 0/4 (yours, Battlefield)": 175,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": 220
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Pyroclasm {1}{R}",
+    "of": 2,
+    "then": 274
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 275,
+     "Pass priority": 336
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Blood Artist 0/1 (yours, Battlefield)": 276,
+     "Wall of Omens 0/4 (yours, Battlefield)": 296,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": 316
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies)",
+    "of": 1,
+    "then": 277
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 2 life",
+    "of": 2,
+    "then": 278
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 2 life",
+    "of": 2,
+    "then": 279
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 2 life",
+    "of": 2,
+    "then": 280
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 2 life",
+    "of": 2,
+    "then": 281
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 282,
+     "Kaalia of the Vast, 6 life": 289
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 283,
+     "Kaalia of the Vast, 6 life": 286
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 284,
+     "Kaalia of the Vast, 6 life": 285
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 287,
+     "Kaalia of the Vast, 6 life": 288
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 290,
+     "Kaalia of the Vast, 6 life": 293
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 291,
+     "Kaalia of the Vast, 6 life": 292
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 294,
+     "Kaalia of the Vast, 6 life": 295
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies)",
+    "of": 1,
+    "then": 297
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 2 life",
+    "of": 2,
+    "then": 298
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 2 life",
+    "of": 2,
+    "then": 299
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 2 life",
+    "of": 2,
+    "then": 300
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 2 life",
+    "of": 2,
+    "then": 301
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 302,
+     "Kaalia of the Vast, 6 life": 309
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 303,
+     "Kaalia of the Vast, 6 life": 306
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 304,
+     "Kaalia of the Vast, 6 life": 305
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 307,
+     "Kaalia of the Vast, 6 life": 308
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 310,
+     "Kaalia of the Vast, 6 life": 313
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 311,
+     "Kaalia of the Vast, 6 life": 312
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 314,
+     "Kaalia of the Vast, 6 life": 315
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies)",
+    "of": 1,
+    "then": 317
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 2 life",
+    "of": 2,
+    "then": 318
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 2 life",
+    "of": 2,
+    "then": 319
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 2 life",
+    "of": 2,
+    "then": 320
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 2 life",
+    "of": 2,
+    "then": 321
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 322,
+     "Kaalia of the Vast, 6 life": 329
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 323,
+     "Kaalia of the Vast, 6 life": 326
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 324,
+     "Kaalia of the Vast, 6 life": 325
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 327,
+     "Kaalia of the Vast, 6 life": 328
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 330,
+     "Kaalia of the Vast, 6 life": 333
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 331,
+     "Kaalia of the Vast, 6 life": 332
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 334,
+     "Kaalia of the Vast, 6 life": 335
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": -1,
+     "Kaalia of the Vast, 6 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies)",
+    "of": 1,
+    "then": 337
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 2 life",
+    "of": 2,
+    "then": 338
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 2 life",
+    "of": 2,
+    "then": 339
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 2 life",
+    "of": 2,
+    "then": 340
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 2 life",
+    "of": 2,
+    "then": 341
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 342,
+     "Kaalia of the Vast, 6 life": 429
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 343,
+     "Kaalia of the Vast, 6 life": 392
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 344,
+     "Kaalia of the Vast, 6 life": 371
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 345,
+     "Kaalia of the Vast, 6 life": 357
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 346,
+     "Pass priority": 347
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 348,
+     "Pass priority": 349
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 350,
+     "Pass priority": 351
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 352,
+     "Pass priority": 353
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 354,
+     "Pass priority": 355
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 356,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 358,
+     "Pass priority": 359
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 360,
+     "Pass priority": 361
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 362,
+     "Pass priority": 363
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 364,
+     "Pass priority": 365
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 366,
+     "Pass priority": 367
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 368,
+     "Pass priority": 369
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 370,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 372,
+     "Kaalia of the Vast, 6 life": 376
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 373,
+     "Pass priority": 374
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 375,
+     "Pass priority": 361
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 377,
+     "Pass priority": 378
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 379,
+     "Pass priority": 380
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 381,
+     "Pass priority": 382
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 383,
+     "Pass priority": 384
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 385,
+     "Pass priority": 386
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 387,
+     "Pass priority": 388
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 389,
+     "Pass priority": 390
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 391,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 393,
+     "Kaalia of the Vast, 6 life": 406
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 394,
+     "Kaalia of the Vast, 6 life": 400
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 395,
+     "Pass priority": 396
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 397,
+     "Pass priority": 398
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 399,
+     "Pass priority": 363
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 401,
+     "Pass priority": 402
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 403,
+     "Pass priority": 404
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 405,
+     "Pass priority": 382
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 407,
+     "Kaalia of the Vast, 6 life": 411
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 408,
+     "Pass priority": 409
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 410,
+     "Pass priority": 404
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 412,
+     "Pass priority": 413
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 414,
+     "Pass priority": 415
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 416,
+     "Pass priority": 417
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 418,
+     "Pass priority": 419
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 420,
+     "Pass priority": 421
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 422,
+     "Pass priority": 423
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 424,
+     "Pass priority": 425
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 426,
+     "Pass priority": 427
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 428,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 430,
+     "Kaalia of the Vast, 6 life": 461
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 431,
+     "Kaalia of the Vast, 6 life": 448
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 432,
+     "Kaalia of the Vast, 6 life": 440
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 433,
+     "Pass priority": 434
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 435,
+     "Pass priority": 436
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 437,
+     "Pass priority": 438
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 439,
+     "Pass priority": 365
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 441,
+     "Pass priority": 442
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 443,
+     "Pass priority": 444
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 445,
+     "Pass priority": 446
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 447,
+     "Pass priority": 384
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 449,
+     "Kaalia of the Vast, 6 life": 453
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 450,
+     "Pass priority": 451
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 452,
+     "Pass priority": 444
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 454,
+     "Pass priority": 455
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 456,
+     "Pass priority": 457
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 458,
+     "Pass priority": 459
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 460,
+     "Pass priority": 419
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 462,
+     "Kaalia of the Vast, 6 life": 475
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 463,
+     "Kaalia of the Vast, 6 life": 469
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 464,
+     "Pass priority": 465
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 466,
+     "Pass priority": 467
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 468,
+     "Pass priority": 446
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 470,
+     "Pass priority": 471
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 472,
+     "Pass priority": 473
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 474,
+     "Pass priority": 459
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 2 life": 476,
+     "Kaalia of the Vast, 6 life": 480
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 477,
+     "Pass priority": 478
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 479,
+     "Pass priority": 473
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 481,
+     "Pass priority": 482
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 483,
+     "Pass priority": 484
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 485,
+     "Pass priority": 486
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 487,
+     "Pass priority": 488
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 489,
+     "Pass priority": 490
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 491,
+     "Pass priority": 492
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 493,
+     "Pass priority": 494
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 495,
+     "Pass priority": 496
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 497,
+     "Pass priority": 498
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 499,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 501,
+     "Pass priority": 502
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Blood Artist 0/1 (yours, Battlefield)": 75,
+     "Wall of Omens 0/4 (yours, Battlefield)": 196,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": 241
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 503,
+     "Pass priority": 504
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Blood Artist 0/1 (yours, Battlefield)": 75,
+     "Wall of Omens 0/4 (yours, Battlefield)": 196,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": 241
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 505,
+     "Pass priority": 506
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Blood Artist 0/1 (yours, Battlefield)": 75,
+     "Wall of Omens 0/4 (yours, Battlefield)": 196,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": 241
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 507,
+     "Pass priority": 508
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Blood Artist 0/1 (yours, Battlefield)": 75,
+     "Wall of Omens 0/4 (yours, Battlefield)": 196,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": 241
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Pyroclasm {1}{R}",
+    "of": 2,
+    "then": 509
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 510,
+     "Pass priority": 571
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Blood Artist 0/1 (yours, Battlefield)": 511,
+     "Wall of Omens 0/4 (yours, Battlefield)": 531,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": 551
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies)",
+    "of": 1,
+    "then": 512
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 513
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 514
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 515
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 516
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 517,
+     "Kaalia of the Vast, 5 life": 524
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 518,
+     "Kaalia of the Vast, 5 life": 521
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 519,
+     "Kaalia of the Vast, 5 life": 520
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 522,
+     "Kaalia of the Vast, 5 life": 523
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 525,
+     "Kaalia of the Vast, 5 life": 528
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 526,
+     "Kaalia of the Vast, 5 life": 527
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 529,
+     "Kaalia of the Vast, 5 life": 530
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies)",
+    "of": 1,
+    "then": 532
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 533
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 534
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 535
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 536
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 537,
+     "Kaalia of the Vast, 5 life": 544
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 538,
+     "Kaalia of the Vast, 5 life": 541
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 539,
+     "Kaalia of the Vast, 5 life": 540
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 542,
+     "Kaalia of the Vast, 5 life": 543
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 545,
+     "Kaalia of the Vast, 5 life": 548
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 546,
+     "Kaalia of the Vast, 5 life": 547
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 549,
+     "Kaalia of the Vast, 5 life": 550
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies)",
+    "of": 1,
+    "then": 552
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 553
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 554
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 555
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 556
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 557,
+     "Kaalia of the Vast, 5 life": 564
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 558,
+     "Kaalia of the Vast, 5 life": 561
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 559,
+     "Kaalia of the Vast, 5 life": 560
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 562,
+     "Kaalia of the Vast, 5 life": 563
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 565,
+     "Kaalia of the Vast, 5 life": 568
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 566,
+     "Kaalia of the Vast, 5 life": 567
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 569,
+     "Kaalia of the Vast, 5 life": 570
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": -1,
+     "Kaalia of the Vast, 5 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Blood Artist (trigger) (4 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies) / Zulaport Cutthroat (trigger) (3 copies)",
+    "of": 1,
+    "then": 572
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 573
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 574
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 575
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 3 life",
+    "of": 2,
+    "then": 576
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 577,
+     "Kaalia of the Vast, 5 life": 614
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 578,
+     "Kaalia of the Vast, 5 life": 595
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 579,
+     "Kaalia of the Vast, 5 life": 586
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 580,
+     "Kaalia of the Vast, 5 life": 582
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 581,
+     "Pass priority": 359
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 583,
+     "Pass priority": 584
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 585,
+     "Pass priority": 380
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 587,
+     "Kaalia of the Vast, 5 life": 589
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 588,
+     "Pass priority": 378
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 590,
+     "Pass priority": 591
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 592,
+     "Pass priority": 593
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 594,
+     "Pass priority": 417
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 596,
+     "Kaalia of the Vast, 5 life": 603
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 597,
+     "Kaalia of the Vast, 5 life": 599
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 598,
+     "Pass priority": 402
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 600,
+     "Pass priority": 601
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 602,
+     "Pass priority": 415
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 604,
+     "Kaalia of the Vast, 5 life": 606
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 605,
+     "Pass priority": 413
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 607,
+     "Pass priority": 608
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 609,
+     "Pass priority": 610
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 611,
+     "Pass priority": 612
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 613,
+     "Pass priority": 488
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 615,
+     "Kaalia of the Vast, 5 life": 632
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 616,
+     "Kaalia of the Vast, 5 life": 623
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 617,
+     "Kaalia of the Vast, 5 life": 619
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 618,
+     "Pass priority": 442
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 620,
+     "Pass priority": 621
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 622,
+     "Pass priority": 457
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 624,
+     "Kaalia of the Vast, 5 life": 626
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 625,
+     "Pass priority": 455
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 627,
+     "Pass priority": 628
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 629,
+     "Pass priority": 630
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 631,
+     "Pass priority": 486
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 633,
+     "Kaalia of the Vast, 5 life": 640
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 634,
+     "Kaalia of the Vast, 5 life": 636
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 635,
+     "Pass priority": 471
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 637,
+     "Pass priority": 638
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 639,
+     "Pass priority": 484
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Urza (you), 3 life": 641,
+     "Kaalia of the Vast, 5 life": 643
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 642,
+     "Pass priority": 482
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 644,
+     "Pass priority": 645
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 646,
+     "Pass priority": 647
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 648,
+     "Pass priority": 649
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 650,
+     "Pass priority": 651
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 652,
+     "Pass priority": 653
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 654,
+     "Pass priority": 655
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 656,
+     "Pass priority": 657
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 658,
+     "Pass priority": 659
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 660,
+     "Pass priority": 661
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 662,
+     "Pass priority": 663
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snakeskin Veil {G}": 664,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snakeskin Veil",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Wall of Omens 0/4 (yours, Battlefield)": -1,
+     "Wall of Blossoms 0/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 97
+   }
+  ],
+  "cards": [
+   "Disfigure",
+   "Pyroclasm",
+   "Snakeskin Veil"
+  ],
+  "library": "shown",
+  "runs": 1366,
+  "opponents_questions": 473,
+  "whole": true
+ },
+ "source": {
+  "designed": "Last Trigger Standing",
+  "by": "neon-2"
+ },
+ "position": {
+  "names": [
+   "Kaalia of the Vast",
+   "Urza"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=4",
+   "p0battlefield=Mountain;Swamp;Swamp;Blood Artist;Zulaport Cutthroat;Doomed Traveler",
+   "p0hand=Pyroclasm;Disfigure",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=4",
+   "p1battlefield=Forest;Blood Artist;Wall of Omens;Wall of Blossoms",
+   "p1hand=Snakeskin Veil",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kaalia of the Vast|IsCommander",
+   "p1command=Urza, Lord High Artificer|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kaalia of the Vast",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Urza, Lord High Artificer",
+    "n": 4
+   }
+  ]
+ }
+}

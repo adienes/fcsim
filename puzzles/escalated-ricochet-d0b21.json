@@ -1,0 +1,1296 @@
+{
+ "id": "escalated-ricochet-d0b21",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Rakdos",
+ "commander": [
+  "Rakdos, Lord of Riots"
+ ],
+ "theme": "Escalated Ricochet",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Rakdos",
+  "priority_player": "Rakdos",
+  "viewer": "Rakdos",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Rakdos",
+    "life": 1,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 14,
+      "name": "Rakdos, Lord of Riots",
+      "mana_cost": "{B}{B}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Demon",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You can't cast this spell unless an opponent lost life this turn.\\nFlying, trample\\nCreature spells you cast cost {1} less to cast for each 1 life your opponents have lost this turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 6,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 7,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 8,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 9,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 11,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 8,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Mountain",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Prosper",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 33,
+      "name": "Prosper, Tome-Bound",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Tiefling Warlock",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Deathtouch\\nMystic Arcanum — At the beginning of your end step, exile the top card of your library. Until the end of your next turn, you may play that card.\\nPact Boon — Whenever you play a card from exile, create a Treasure token."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 29,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 30,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 31,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 32,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Undermine",
+     "Hallow"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Collective Brutality",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Escalate—Discard a card. (Pay this cost for each mode chosen beyond the first.)\\nChoose one or more —\\n• Target opponent reveals their hand. You choose an instant or sorcery card from it. That player discards that card.\\n• Target creature gets -2/-2 until end of turn.\\n• Target opponent loses 2 life and you gain 2 life."
+   },
+   {
+    "id": 2,
+    "name": "Flame Jet",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Flame Jet deals 3 damage to target player or planeswalker.\\nCycling {2} ({2}, Discard this card: Draw a card.)"
+   },
+   {
+    "id": 3,
+    "name": "Hammer of Bogardan",
+    "mana_cost": "{1}{R}{R}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Hammer of Bogardan deals 3 damage to any target.\\n{2}{R}{R}{R}: Return Hammer of Bogardan from your graveyard to your hand. Activate only during your upkeep."
+   },
+   {
+    "id": 4,
+    "name": "Wild Ricochet",
+    "mana_cost": "{2}{R}{R}",
+    "mana_value": 4,
+    "types": "Instant",
+    "oracle_text": "You may choose new targets for target instant or sorcery spell. Then copy that spell. You may choose new targets for the copy."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Undermine": "{U}{U}{B} [Instant] Counter target spell. Its controller loses 3 life.",
+   "Hallow": "{W} [Instant] Prevent all damage target spell would deal this turn. You gain life equal to the damage prevented this way."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Prosper": 5
+  },
+  "won_by": [
+   "life loss"
+  ],
+  "plays": 2,
+  "questions": 9,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "4/20"
+ },
+ "measure": {
+  "score": 51.9,
+  "bits": 15.7,
+  "decisions": 15,
+  "losing": 11,
+  "trapped": 6,
+  "plays": 2,
+  "forks": 4,
+  "first": [
+   2,
+   5
+  ],
+  "pages": 89
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Collective Brutality {1}{B}",
+    "of": 5,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Collective Brutality",
+     "Choose modes",
+     "MAIN2"
+    ],
+    "say": "Target opponent loses 2 life and you gain 2 life. / Target opponent reveals their hand. You choose an instant or sorcery card from it. That player discards that card.",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Collective Brutality",
+     "Discard 1 to pay: Discard a card",
+     "MAIN2"
+    ],
+    "say": "Hammer of Bogardan {1}{R}{R} — Sorcery",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Undermine {U}{U}{B}": 7,
+     "Cast Hallow {W}": 52,
+     "Pass priority": 80
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Hallow {W}": 8,
+     "Pass priority": 25
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hallow",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Prosper's Undermine on the stack": 9,
+     "Rakdos's Collective Brutality on the stack": 17
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Wild Ricochet {2}{R}{R}",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wild Ricochet",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Prosper's Undermine on the stack",
+    "of": 3,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "confirm",
+     "Wild Ricochet",
+     "Yes or no",
+     "MAIN2"
+    ],
+    "say": "No",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undermine",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Prosper's Undermine on the stack",
+    "of": 4,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Wild Ricochet {2}{R}{R}",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wild Ricochet",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Prosper's Undermine on the stack",
+    "of": 3,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "confirm",
+     "Wild Ricochet",
+     "Yes or no",
+     "MAIN2"
+    ],
+    "say": "No",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undermine",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Prosper's Undermine on the stack",
+    "of": 4,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Wild Ricochet {2}{R}{R}",
+    "of": 3,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wild Ricochet",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Prosper's Undermine on the stack",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Hallow {W}": 29,
+     "Pass priority": 41
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hallow",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Rakdos's Wild Ricochet on the stack": 30,
+     "Prosper's Undermine on the stack": 35,
+     "Rakdos's Collective Brutality on the stack": 38
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "confirm",
+     "Wild Ricochet",
+     "Yes or no",
+     "MAIN2"
+    ],
+    "say": "No",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undermine",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Prosper's Undermine on the stack",
+    "of": 3,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Flame Jet: Cycling {2} ({2}, Discard this card: Draw a card.)",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "confirm",
+     "Wild Ricochet",
+     "Yes or no",
+     "MAIN2"
+    ],
+    "say": "No",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undermine",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Prosper's Undermine on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Flame Jet: Cycling {2} ({2}, Discard this card: Draw a card.)",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "confirm",
+     "Wild Ricochet",
+     "Yes or no",
+     "MAIN2"
+    ],
+    "say": "No",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undermine",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Prosper's Undermine on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Wild Ricochet",
+     "Yes or no",
+     "MAIN2"
+    ],
+    "say": "No",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undermine",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Prosper's Undermine on the stack",
+    "of": 3,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Hallow {W}": 45,
+     "Pass priority": 49
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hallow",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Rakdos's Undermine (a copy) on the stack": 46,
+     "Prosper's Undermine on the stack": 47,
+     "Rakdos's Collective Brutality on the stack": 48
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Flame Jet: Cycling {2} ({2}, Discard this card: Draw a card.)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Flame Jet: Cycling {2} ({2}, Discard this card: Draw a card.)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Flame Jet: Cycling {2} ({2}, Discard this card: Draw a card.)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Flame Jet: Cycling {2} ({2}, Discard this card: Draw a card.)",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Hallow {W}": -1,
+     "Pass priority": 51
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Hallow {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Undermine {U}{U}{B}": 53,
+     "Pass priority": 66
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undermine",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Prosper's Hallow on the stack": 54,
+     "Rakdos's Collective Brutality on the stack": 60
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Wild Ricochet {2}{R}{R}",
+    "of": 3,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wild Ricochet",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Prosper's Undermine on the stack",
+    "of": 3,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "confirm",
+     "Wild Ricochet",
+     "Yes or no",
+     "MAIN2"
+    ],
+    "say": "No",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undermine",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Prosper's Undermine on the stack",
+    "of": 4,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Wild Ricochet {2}{R}{R}",
+    "of": 3,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wild Ricochet",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Prosper's Undermine on the stack",
+    "of": 3,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "confirm",
+     "Wild Ricochet",
+     "Yes or no",
+     "MAIN2"
+    ],
+    "say": "No",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undermine",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Prosper's Undermine on the stack",
+    "of": 4,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Undermine {U}{U}{B}": 69,
+     "Pass priority": 75
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Wild Ricochet {2}{R}{R}",
+    "of": 3,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wild Ricochet",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Prosper's Undermine on the stack",
+    "of": 2,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "confirm",
+     "Wild Ricochet",
+     "Yes or no",
+     "MAIN2"
+    ],
+    "say": "No",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undermine",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Prosper's Undermine on the stack",
+    "of": 3,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Flame Jet {1}{R}",
+    "of": 3,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flame Jet",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Prosper, 3 life",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Wild Ricochet {2}{R}{R}",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "confirm",
+     "Wild Ricochet",
+     "Yes or no",
+     "MAIN2"
+    ],
+    "say": "No",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flame Jet",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Prosper, 3 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Collective Brutality",
+     "Choose 1 card(s) to discard from Prosper's hand",
+     "MAIN2"
+    ],
+    "say": "Hallow {W} — Instant",
+    "of": 2,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Flame Jet {1}{R}",
+    "of": 3,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flame Jet",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Prosper, 3 life",
+    "of": 2,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Undermine {U}{U}{B}": 85,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Wild Ricochet {2}{R}{R}",
+    "of": 2,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wild Ricochet",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Prosper's Undermine on the stack",
+    "of": 2,
+    "then": 87
+   },
+   {
+    "ask": [
+     "confirm",
+     "Wild Ricochet",
+     "Yes or no",
+     "MAIN2"
+    ],
+    "say": "No",
+    "of": 2,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undermine",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Prosper's Undermine on the stack",
+    "of": 3,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Collective Brutality",
+   "Flame Jet",
+   "Hallow",
+   "Undermine",
+   "Wild Ricochet"
+  ],
+  "library": "shown",
+  "runs": 51,
+  "opponents_questions": 13,
+  "whole": true
+ },
+ "source": {
+  "designed": "Escalated Ricochet",
+  "by": "neon-36"
+ },
+ "position": {
+  "names": [
+   "Rakdos",
+   "Prosper"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=1",
+   "p0battlefield=Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Swamp",
+   "p0hand=Collective Brutality;Flame Jet;Hammer of Bogardan;Wild Ricochet",
+   "p0graveyard=",
+   "p0library=Mountain",
+   "p0exile=",
+   "p1life=5",
+   "p1battlefield=Island;Island;Swamp;Plains",
+   "p1hand=Undermine;Hallow",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Rakdos, Lord of Riots|IsCommander",
+   "p1command=Prosper, Tome-Bound|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Rakdos, Lord of Riots",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Prosper, Tome-Bound",
+    "n": 4
+   }
+  ]
+ }
+}

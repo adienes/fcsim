@@ -1,0 +1,1112 @@
+{
+ "id": "zero-mana-toolbox-3c91b",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Xenagos",
+ "commander": [
+  "Xenagos, God of Revels"
+ ],
+ "theme": "Zero-Mana Toolbox",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Xenagos",
+  "priority_player": "Xenagos",
+  "viewer": "Xenagos",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Xenagos",
+    "life": 10,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 13,
+      "name": "Xenagos, God of Revels",
+      "mana_cost": "{3}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to red and green is less than seven, Xenagos isn't a creature.\\nAt the beginning of combat on your turn, another target creature you control gains haste and gets +X/+X until end of turn, where X is that creature's power."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Vulpine Goliath",
+      "types": "Creature - Fox",
+      "text": "Trample",
+      "power": 6,
+      "toughness": 5,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 9,
+      "name": "Taiga",
+      "types": "Land - Mountain Forest",
+      "text": "({T}: Add {R} or {G}.)"
+     },
+     {
+      "id": 10,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 11,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Taiga: {T}: Add {R}. / {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Scryb Ranger",
+      "from_top": 1
+     },
+     {
+      "name": "Tinder Wall",
+      "from_bottom": 1
+     },
+     {
+      "name": "Zhur-Taa Swine",
+      "from_top": 2
+     },
+     {
+      "name": "Wasteland Viper",
+      "from_bottom": 2
+     },
+     {
+      "name": "Allosaurus Shepherd",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Olivia Voldaren",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 33,
+      "name": "Olivia Voldaren",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Vampire",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\n{1}{R}: Olivia Voldaren deals 1 damage to another target creature. That creature becomes a Vampire in addition to its other types. Put a +1/+1 counter on Olivia Voldaren.\\n{3}{B}{B}: Gain control of target Vampire for as long as you control Olivia Voldaren."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 28,
+      "name": "Royal Assassin",
+      "types": "Creature - Human Assassin",
+      "text": "{T}: Destroy target tapped creature.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 29,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 30,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 31,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 32,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Scatter to the Winds",
+     "Soothing Balm"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Summoner's Pact",
+    "mana_cost": "{0}",
+    "mana_value": 0,
+    "types": "Instant",
+    "oracle_text": "Search your library for a green creature card, reveal it, put it into your hand, then shuffle.\\nAt the beginning of your next upkeep, pay {2}{G}{G}. If you don't, you lose the game."
+   },
+   {
+    "id": 2,
+    "name": "Tail Swipe",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Choose target creature you control and target creature you don't control. If you cast this spell during your main phase, the creature you control gets +1/+1 until end of turn. Then those creatures fight each other. (Each deals damage equal to its power to the other.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Scryb Ranger": "{1}{G} [Creature - Faerie Ranger 1/1] Flash\\nFlying, protection from blue\\nReturn a Forest you control to its owner's hand: Untap target creature. Activate only once each turn.",
+   "Zhur-Taa Swine": "{3}{R}{G} [Creature - Boar 5/4] Bloodrush — {1}{R}{G}, Discard Zhur-Taa Swine: Target attacking creature gets +5/+4 until end of turn.",
+   "Allosaurus Shepherd": "{G} [Creature - Elf Shaman 1/1] Allosaurus Shepherd can't be countered.\\nGreen spells you control can't be countered.\\n{4}{G}{G}: Until end of turn, each Elf creature you control has base power and toughness 5/5 and becomes a Dinosaur in addition to its other creature types.",
+   "Wasteland Viper": "{G} [Creature - Snake 1/2] Deathtouch\\nBloodrush — {G}, Discard Wasteland Viper: Target attacking creature gets +1/+2 and gains deathtouch until end of turn.",
+   "Tinder Wall": "{G} [Creature - Plant Wall 0/3] Defender (This creature can't attack.)\\nSacrifice Tinder Wall: Add {R}{R}.\\n{R}, Sacrifice Tinder Wall: It deals 2 damage to target creature it's blocking.",
+   "Scatter to the Winds": "{1}{U}{U} [Instant] Counter target spell.\\nAwaken 3—{4}{U}{U} (If you cast this spell for {4}{U}{U}, also put three +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)",
+   "Soothing Balm": "{1}{W} [Instant] Target player gains 5 life."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Olivia Voldaren": 5
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 5,
+  "questions": 9,
+  "extra_turns": 0,
+  "shuffles": 1,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "11/20"
+ },
+ "measure": {
+  "score": 20.8,
+  "bits": 6.6,
+  "decisions": 13,
+  "losing": 5,
+  "trapped": 0,
+  "plays": 4,
+  "forks": 8,
+  "first": [
+   3,
+   3
+  ],
+  "pages": 72,
+  "unsure": 3
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tail Swipe {G}",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scatter to the Winds {1}{U}{U}": 3,
+     "Cast Soothing Balm {1}{W}": 29,
+     "Pass priority": 42
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Summoner's Pact {0}",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Summoner's Pact",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Scryb Ranger {1}{G} — Creature - Faerie Ranger",
+    "of": 6,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Vulpine Goliath 6/5 [Trample]: Attack Olivia Voldaren, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Royal Assassin: {T}: Destroy target tapped creature.": 10,
+     "Pass priority": 14
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Scryb Ranger {1}{G}",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Scryb Ranger: Return a Forest you control to its owner's hand: Untap target creature. Activate only once each turn.",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scryb Ranger",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Vulpine Goliath 6/5 (yours, Battlefield)",
+    "of": 3,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Scryb Ranger",
+     "Return 1 to pay: Return a Forest you control to its owner's hand",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Taiga — Land - Mountain Forest",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Royal Assassin 1/1: Block Xenagos's Vulpine Goliath 6/5 [Trample] (attacking you)": 15,
+     "Royal Assassin 1/1: Don't block": 23
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Royal Assassin: {T}: Destroy target tapped creature.": 17,
+     "Pass priority": 22
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Scryb Ranger {1}{G}",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Scryb Ranger: Return a Forest you control to its owner's hand: Untap target creature. Activate only once each turn.",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scryb Ranger",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Vulpine Goliath 6/5 (yours, Battlefield)",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Scryb Ranger",
+     "Return 1 to pay: Return a Forest you control to its owner's hand",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Taiga — Land - Mountain Forest",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Vulpine Goliath",
+     "Combat damage: 6 to divide. How much tramples over to Olivia Voldaren, 5 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "5",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Vulpine Goliath",
+     "Combat damage: 6 to divide. How much tramples over to Olivia Voldaren, 5 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "5",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Royal Assassin: {T}: Destroy target tapped creature.": 25,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Scryb Ranger {1}{G}",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Scryb Ranger: Return a Forest you control to its owner's hand: Untap target creature. Activate only once each turn.",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scryb Ranger",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Vulpine Goliath 6/5 (yours, Battlefield)",
+    "of": 3,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Scryb Ranger",
+     "Return 1 to pay: Return a Forest you control to its owner's hand",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Taiga — Land - Mountain Forest",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Soothing Balm",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 5 life": 30,
+     "Xenagos, 10 life": 34
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Summoner's Pact {0}",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Summoner's Pact",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Zhur-Taa Swine {3}{R}{G} — Creature - Boar",
+    "of": 6,
+    "then": 32
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Vulpine Goliath 7/6 [Trample]: Attack Olivia Voldaren, 10 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Zhur-Taa Swine: Bloodrush — {1}{R}{G}, Discard CARDNAME: Target attacking creature gets +5/+4 until end of turn.",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Summoner's Pact {0}",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Summoner's Pact",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Scryb Ranger {1}{G} — Creature - Faerie Ranger",
+    "of": 6,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Scryb Ranger {1}{G}",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Scryb Ranger: Return a Forest you control to its owner's hand: Untap target creature. Activate only once each turn.",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scryb Ranger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vulpine Goliath 6/5 (yours, Battlefield)",
+    "of": 3,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Scryb Ranger",
+     "Return 1 to pay: Return a Forest you control to its owner's hand",
+     "MAIN1"
+    ],
+    "say": "Taiga — Land - Mountain Forest",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Vulpine Goliath 7/6 [Trample]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Summoner's Pact {0}",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scatter to the Winds {1}{U}{U}": 44,
+     "Cast Soothing Balm {1}{W}": 45,
+     "Pass priority": 53
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Vulpine Goliath 7/6 [Trample]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Soothing Balm",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 5 life": 46,
+     "Xenagos, 10 life": 48
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Summoner's Pact",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Zhur-Taa Swine {3}{R}{G} — Creature - Boar",
+    "of": 6,
+    "then": 47
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Vulpine Goliath 7/6 [Trample]: Attack Olivia Voldaren, 10 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Summoner's Pact",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Scryb Ranger {1}{G} — Creature - Faerie Ranger",
+    "of": 6,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Scryb Ranger {1}{G}",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Scryb Ranger: Return a Forest you control to its owner's hand: Untap target creature. Activate only once each turn.",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scryb Ranger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vulpine Goliath 7/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Scryb Ranger",
+     "Return 1 to pay: Return a Forest you control to its owner's hand",
+     "MAIN1"
+    ],
+    "say": "Taiga — Land - Mountain Forest",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Summoner's Pact",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Zhur-Taa Swine {3}{R}{G} — Creature - Boar",
+    "of": 6,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Soothing Balm {1}{W}": 55,
+     "Pass priority": 59
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Soothing Balm",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 5 life": 56,
+     "Xenagos, 10 life": 57
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Vulpine Goliath 7/6 [Trample]: Attack Olivia Voldaren, 10 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Vulpine Goliath 7/6 [Trample]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Zhur-Taa Swine: Bloodrush — {1}{R}{G}, Discard CARDNAME: Target attacking creature gets +5/+4 until end of turn.",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Soothing Balm {1}{W}": 60,
+     "Pass priority": 61
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Soothing Balm",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 5 life": 56,
+     "Xenagos, 10 life": 57
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Vulpine Goliath 7/6 [Trample]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Soothing Balm {1}{W}": 64,
+     "Pass priority": 67
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Soothing Balm",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 5 life": 65,
+     "Xenagos, 10 life": 66
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Zhur-Taa Swine: Bloodrush — {1}{R}{G}, Discard CARDNAME: Target attacking creature gets +5/+4 until end of turn.",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Zhur-Taa Swine: Bloodrush — {1}{R}{G}, Discard CARDNAME: Target attacking creature gets +5/+4 until end of turn.",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Zhur-Taa Swine: Bloodrush — {1}{R}{G}, Discard CARDNAME: Target attacking creature gets +5/+4 until end of turn.",
+    "of": 2,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Soothing Balm {1}{W}": 69,
+     "Pass priority": 70
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Soothing Balm",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 5 life": -1,
+     "Xenagos, 10 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Soothing Balm {1}{W}": 71,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Soothing Balm",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 5 life": -1,
+     "Xenagos, 10 life": -1
+    }
+   }
+  ],
+  "cards": [
+   "Royal Assassin",
+   "Scatter to the Winds",
+   "Scryb Ranger",
+   "Soothing Balm",
+   "Summoner's Pact",
+   "Tail Swipe",
+   "Zhur-Taa Swine"
+  ],
+  "library": "shown",
+  "runs": 63,
+  "opponents_questions": 18,
+  "whole": true
+ },
+ "source": {
+  "designed": "Zero-Mana Toolbox",
+  "by": "neon-46"
+ },
+ "position": {
+  "names": [
+   "Xenagos",
+   "Olivia Voldaren"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=10",
+   "p0battlefield=Vulpine Goliath;Taiga;Forest;Forest;Mountain",
+   "p0hand=Summoner's Pact;Tail Swipe",
+   "p0graveyard=",
+   "p0library=Scryb Ranger;Zhur-Taa Swine;Allosaurus Shepherd;Wasteland Viper;Tinder Wall",
+   "p0exile=",
+   "p1life=5",
+   "p1battlefield=Royal Assassin;Island;Island;Plains;Plains",
+   "p1hand=Scatter to the Winds;Soothing Balm",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Xenagos, God of Revels|IsCommander",
+   "p1command=Olivia Voldaren|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Xenagos, God of Revels",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Olivia Voldaren",
+    "n": 4
+   }
+  ]
+ }
+}

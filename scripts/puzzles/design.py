@@ -16,9 +16,11 @@ import argparse
 import hashlib
 import json
 import random
+import threading
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 
-from candidates import BASICS
+from candidates import BASICS, LEAST
 from common import DATA, FORGE, LINE, ROOT, quota
 from common import rows as read
 from play import rows
@@ -37,6 +39,7 @@ MAKERS = {"claude": {"claude-haiku-5-5": ("medium", "max"), "claude-sonnet-5-6":
           "codex": {"gpt-6-luna": ("medium", "high", "max"), "gpt-6.2-astra": ("medium", "high")},
           "agy": {"gemini-4-neon": ("medium", "high"), "gemini-helium": ("medium", "high")}}
 EACH = 3  # designs a request asks for
+PROVING = threading.Lock()  # models are asked at the same time, Forge works for one after the other
 
 SYSTEM = "You design Magic: The Gathering puzzles for experts and answer with the JSON asked for."
 BRIEF = """Design @EACH@ puzzles. Each is a position at the start of the solver's first main phase. The solver sees everything (all hands, all boards, the order
@@ -63,7 +66,7 @@ play "Name|Tapped", "Name|SummonSick" or "Name|Counters:P1P1=2" (LOYALTY=3 for a
 @LINE@
 "answers" are the lines against the defences you foresee: {"they": [...], "play": [...]}."""
 AGAIN = """THE PROVER'S WORD on what you handed in is below. Mend what can be mended without losing the idea, or take another idea where it cannot, and hand
-in the whole list again, the good ones unchanged.
+in these again, as many as there are; the others were proved and are kept.
 """
 
 NAMES = {"type": "array", "items": {"type": "string"}}
@@ -95,7 +98,7 @@ class Requests:
         self.against = Counter(p["kind"]["opponents"] for p in self.suite)
 
     def next(self, n: int, maker: tuple[str, str, str]) -> dict:
-        """Request `n`: each part of its context is there or not by a draw of its own."""
+        """Request `n`, and its cards are dealt: each part of its context is there or not by a draw of its own."""
         r = random.Random(n)
 
         def rare(of: Counter) -> object:
@@ -111,7 +114,8 @@ class Requests:
         if r.random() < .3:
             said["example"] = r.choice(sorted(k for k, row in self.pool.items() if row.get("idea") and row.get("design")))
         backend, model, effort = maker
-        return {"n": n, "by": f"{n:04}-{model}-{effort}", "backend": backend, "model": model, "effort": effort, "context": said, "cards": self.left[:said["deal"]]}
+        cards, self.left = self.left[:said["deal"]], self.left[said["deal"]:]
+        return {"n": n, "by": f"{n:04}-{model}-{effort}", "backend": backend, "model": model, "effort": effort, "context": said, "cards": cards}
 
     def text(self, request: dict) -> str:
         said, context = request["context"], []
@@ -147,36 +151,43 @@ def prove(by: str, seconds: float, workers: int) -> dict[str, dict]:
     return verdicts(by)
 
 
-def run(requests: Requests, budgets: dict[str, Budget], maker: tuple[str, str, str], args: argparse.Namespace) -> None:
-    request = requests.next(1 + max((r["n"] for r in requests.made), default=0), maker)
+def run(requests: Requests, budgets: dict[str, Budget], request: dict, args: argparse.Namespace) -> None:
+    """One request and what goes back for another try: what is proved is kept as it is, and only the others are asked for again."""
     named = {"model": f"{request['model']}-{request['effort']}"} if request["backend"] == "agy" else {"model": request["model"], "effort": request["effort"]}
     runner = make_runner(request["backend"], **named, budget=budgets[request["backend"]], timeout=1800)
-    text, cost, found, designs = requests.text(request), 0.0, {}, []
+    first = text = requests.text(request)
+    cost, won, failed, over = 0.0, [], [], None
     for n in range(args.fixes + 1):
         try:
             reply = runner.ask(SYSTEM, text, schema=FORM)
-        except Halt:
-            if not n:
-                raise
-            break
         except RunnerError as exc:
-            print(f"{request['by']}: {str(exc)[:200]}", flush=True)
+            print(f"{request['by']}: {type(exc).__name__} {str(exc)[:200]}", flush=True)
+            cost += getattr(getattr(exc, "reply", None), "cost_usd", 0) or 0
+            over = exc if isinstance(exc, Halt) else None
             break
         cost += reply.cost_usd or 0
-        # its line is where the prover looks first: a board that is won by another is won
-        designs = [d | {"loose": True} for d in reply.data["designs"]]
-        (DATA / f"designs/{request['by']}.json").write_text(json.dumps(designs, ensure_ascii=False, indent=1))
-        found = prove(request["by"], args.seconds, args.workers)
-        for d in designs:
-            print(f"{request['by']}, try {n + 1}: {found.get(d['name'], {}).get('result', d['name'] + ': not proved')[:230]}", flush=True)
-        if all("checked" in found.get(d["name"], {}) for d in designs):
+        taken = {d["name"] for d in won}
+        # the prover plays its line first and says where it fails; at the last try a board that another line wins is won all the same
+        failed = [d | {"loose": n == args.fixes, "name": f"{d['name']} again" if d["name"] in taken else d["name"]} for d in reply.data["designs"]]
+        with PROVING:
+            (DATA / f"designs/{request['by']}.json").write_text(json.dumps([*won, *failed], ensure_ascii=False, indent=1))
+            found = prove(request["by"], args.seconds, args.workers)
+        said = {d["name"]: found.get(d["name"], {}).get("result", f"{d['name']}: not proved") for d in failed}
+        for word in said.values():
+            print(f"{request['by']}, try {n + 1}: {word[:230]}", flush=True)
+        easy = [name for name, r in found.items() if "checked" in r and r["measure"]["score"] < LEAST]
+        said |= {name: f"{said[name]}. It is won, but nearly any way to play it wins: there is a shortcut" for name in easy if name in said}
+        won += [d for d in failed if "checked" in found.get(d["name"], {}) and d["name"] not in easy]
+        failed = [d for d in failed if d not in won]
+        if not failed:
             break
-        text = requests.text(request) + "\n" + AGAIN + json.dumps([{"verdict": found.get(d["name"], {}).get("result", "")[:900]} | d for d in designs], ensure_ascii=False)
-    won = [d["name"] for d in designs if "checked" in found.get(d["name"], {})]
-    row = request | {"cost_usd": round(cost, 4), "designs": [d["name"] for d in designs], "won": won}
-    add_line(DATA / "designs/asked.jsonl", row)
-    requests.made.append(row)
-    requests.left = requests.left[len(request["cards"]):]
+        text = f"{first}\n{AGAIN}{json.dumps([{'verdict': said[d['name']][:900]} | d for d in failed], ensure_ascii=False)}"
+    with PROVING:
+        designs = [*won, *failed]
+        # the cards of a request that nobody answered go back to be dealt
+        add_line(DATA / "designs/asked.jsonl", request | {"cost_usd": round(cost, 4), "designs": [d["name"] for d in designs], "won": [d["name"] for d in won]} | ({} if designs else {"cards": []}))
+    if over:
+        raise over
 
 
 def outcome() -> None:
@@ -198,6 +209,7 @@ if __name__ == "__main__":
     ap.add_argument("n", nargs="?", type=int, default=1)
     ap.add_argument("--calls", type=int, default=12, help="requests")
     ap.add_argument("--max-cost", type=float, default=0, help="dollars for the models that tell their price; the others are held to --calls")
+    ap.add_argument("--at-once", type=int, default=4, help="models asked at the same time")
     ap.add_argument("--fixes", type=int, default=1)
     ap.add_argument("--only", default="", help="a part of the backend's or the model's name")
     ap.add_argument("--effort", default="")
@@ -209,23 +221,17 @@ if __name__ == "__main__":
     elif args.what == "show":
         requests, turn = Requests(), makers(args.only, args.effort)
         request = requests.next(args.n, turn[args.n % len(turn)])
-        print(request["by"], json.dumps(request["context"]), f"; {len(requests.legal)} cards can be dealt, {len(requests.left)} of them are left\n")
+        print(request["by"], json.dumps(request["context"]), f"; {len(requests.legal)} cards can be dealt, {len(requests.left)} of them are left after these\n")
         print(requests.text(request))
     else:
-        requests, turn = Requests(), makers(args.only, args.effort)
-        calls = args.calls * (args.fixes + 1)
-        budgets = {backend: Budget(calls, args.max_cost if backend == "claude" else None) for backend in MAKERS}
-        for n in range(args.calls):
-            maker = turn[(len(requests.made)) % len(turn)]
-            if maker[0] == "agy" and not quota():
-                turn = [m for m in turn if m[0] != "agy"]
-                print("Gemini's week is nearly used up: without it", flush=True)
-                if not turn:
-                    break
-                maker = turn[len(requests.made) % len(turn)]
-            try:
-                run(requests, budgets, maker, args)
-            except Halt as exc:
-                print(str(exc)[:200], flush=True)
-                break
+        requests = Requests()
+        turn = [m for m in makers(args.only, args.effort) if m[0] != "agy" or quota()]
+        budgets = {backend: Budget(args.calls * (args.fixes + 1), args.max_cost if backend == "claude" else None) for backend in MAKERS}
+        begin = 1 + max((r["n"] for r in requests.made), default=0)
+        asked = [requests.next(n, turn[n % len(turn)]) for n in range(begin, begin + args.calls)]
+        with ThreadPoolExecutor(args.at_once) as asking:
+            jobs = [asking.submit(run, requests, budgets, request, args) for request in asked]
+        for request, job in zip(asked, jobs):
+            if (exc := job.exception()) and not isinstance(exc, Halt):
+                print(f"{request['by']}: {type(exc).__name__} {str(exc)[:300]}", flush=True)
         outcome()

@@ -1,0 +1,443 @@
+{
+ "id": "crew-the-sick-copter-72996",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Riku of Two Reflections",
+ "commander": [
+  "Riku of Two Reflections"
+ ],
+ "theme": "Crew the Sick Copter",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Riku of Two Reflections",
+  "priority_player": "Riku of Two Reflections",
+  "viewer": "Riku of Two Reflections",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Riku of Two Reflections",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 14,
+      "name": "Riku of Two Reflections",
+      "mana_cost": "{2}{G}{U}{R}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, you may pay {U}{R}. If you do, copy that spell. You may choose new targets for the copy.\\nWhenever another nontoken creature you control enters, you may pay {G}{U}. If you do, create a token that's a copy of that creature."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 9,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 11,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 12,
+      "name": "Kalamax, the Stormsire",
+      "types": "Legendary Creature - Elemental Dinosaur",
+      "text": "Whenever you cast your first instant spell each turn, if Kalamax, the Stormsire is tapped, copy that spell. You may choose new targets for the copy.\\nWhenever you copy an instant spell, put a +1/+1 counter on Kalamax.",
+      "power": 4,
+      "toughness": 4,
+      "sick": true
+     },
+     {
+      "id": 13,
+      "name": "Smuggler's Copter",
+      "types": "Artifact - Vehicle",
+      "text": "Flying\\nWhenever Smuggler's Copter attacks or blocks, you may draw a card. If you do, discard a card.\\nCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)",
+      "keywords": [
+       "Flying",
+       "Crew 1"
+      ]
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Krenko",
+    "life": 8,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 29,
+      "name": "Krenko, Mob Boss",
+      "mana_cost": "{2}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Warrior",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{T}: Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 28,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 1,
+    "lands_untapped": 1,
+    "mana_available": 1,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Dispel"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Soul's Fire",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Target creature you control deals damage equal to its power to any target."
+   },
+   {
+    "id": 2,
+    "name": "Giant Growth",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature gets +3/+3 until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Dispel": "{U} [Instant] Counter target instant spell."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Krenko": 8
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 3,
+  "questions": 3,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "2/20"
+ },
+ "measure": {
+  "score": 13.9,
+  "bits": 4.2,
+  "decisions": 5,
+  "losing": 4,
+  "trapped": 2,
+  "plays": 3,
+  "forks": 0,
+  "first": [
+   3,
+   4
+  ],
+  "pages": 15
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Smuggler's Copter: Crew 1 (Tap any number of creatures you control with total power 1 or more: CARDNAME becomes an artifact creature until end of turn.)",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Soul's Fire {2}{R}",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Soul's Fire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Krenko, 8 life",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dispel {U}": 5,
+     "Pass priority": 8
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dispel",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Riku of Two Reflections's Giant Growth on the stack": 6,
+     "Riku of Two Reflections's Soul's Fire on the stack": 7
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Soul's Fire",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Krenko, 8 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Soul's Fire",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Krenko, 8 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dispel {U}": 9,
+     "Pass priority": 10
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Soul's Fire",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Krenko, 8 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Soul's Fire",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Krenko, 8 life",
+    "of": 3,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dispel {U}": 12,
+     "Pass priority": 13
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dispel",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Riku of Two Reflections's Soul's Fire (a copy) on the stack": -1,
+     "Riku of Two Reflections's Soul's Fire on the stack": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dispel {U}": 14,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dispel",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Riku of Two Reflections's Soul's Fire (a copy) on the stack": -1,
+     "Riku of Two Reflections's Soul's Fire on the stack": -1
+    }
+   }
+  ],
+  "cards": [
+   "Dispel",
+   "Giant Growth",
+   "Smuggler's Copter",
+   "Soul's Fire"
+  ],
+  "library": "shown",
+  "runs": 24,
+  "opponents_questions": 7,
+  "whole": true
+ },
+ "source": {
+  "designed": "Crew the Sick Copter",
+  "by": "neon-2"
+ },
+ "position": {
+  "names": [
+   "Riku of Two Reflections",
+   "Krenko"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Mountain;Mountain;Mountain;Forest;Kalamax, the Stormsire|SummonSick;Smuggler's Copter|SummonSick",
+   "p0hand=Soul's Fire;Giant Growth",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=8",
+   "p1battlefield=Island",
+   "p1hand=Dispel",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Riku of Two Reflections|IsCommander",
+   "p1command=Krenko, Mob Boss|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Riku of Two Reflections",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Krenko, Mob Boss",
+    "n": 4
+   }
+  ]
+ }
+}

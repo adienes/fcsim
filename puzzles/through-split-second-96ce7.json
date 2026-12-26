@@ -1,0 +1,2430 @@
+{
+ "id": "through-split-second-96ce7",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Riku of Two Reflections",
+ "commander": [
+  "Riku of Two Reflections"
+ ],
+ "theme": "Through Split Second",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Riku of Two Reflections",
+  "priority_player": "Riku of Two Reflections",
+  "viewer": "Riku of Two Reflections",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Riku of Two Reflections",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 4,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 14,
+      "name": "Riku of Two Reflections",
+      "mana_cost": "{2}{G}{U}{R}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, you may pay {U}{R}. If you do, copy that spell. You may choose new targets for the copy.\\nWhenever another nontoken creature you control enters, you may pay {G}{U}. If you do, create a token that's a copy of that creature."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Counterbalance",
+      "types": "Enchantment",
+      "text": "Whenever an opponent casts a spell, you may reveal the top card of your library. If you do, counter that spell if it has the same mana value as the revealed card."
+     },
+     {
+      "id": 9,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 10,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 11,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Divination",
+      "from_top": 1
+     },
+     {
+      "name": "Hill Giant",
+      "from_bottom": 1
+     },
+     {
+      "name": "Llanowar Elves",
+      "from_top": 2
+     },
+     {
+      "name": "Grizzly Bears",
+      "from_bottom": 2
+     }
+    ]
+   },
+   {
+    "name": "Urza",
+    "life": 6,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 32,
+      "name": "Urza, Lord High Artificer",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Artificer",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 29,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 30,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 31,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Spell Pierce",
+     "Sudden Shock"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Sorcerous Sight",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Look at target opponent's hand.\\nDraw a card."
+   },
+   {
+    "id": 2,
+    "name": "Brainstorm",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Draw three cards, then put two cards from your hand on top of your library in any order."
+   },
+   {
+    "id": 3,
+    "name": "Ball Lightning",
+    "mana_cost": "{R}{R}{R}",
+    "mana_value": 3,
+    "types": "Creature - Elemental",
+    "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\\nHaste (This creature can attack and {T} as soon as it comes under your control.)\\nAt the beginning of the end step, sacrifice Ball Lightning.",
+    "power": 6,
+    "toughness": 1
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Divination": "{2}{U} [Sorcery] Draw two cards.",
+   "Llanowar Elves": "{G} [Creature - Elf Druid 1/1] {T}: Add {G}.",
+   "Grizzly Bears": "{1}{G} [Creature - Bear 2/2] ",
+   "Hill Giant": "{3}{R} [Creature - Giant 3/3] ",
+   "Spell Pierce": "{U} [Instant] Counter target noncreature spell unless its controller pays {2}.",
+   "Sudden Shock": "{1}{R} [Instant] Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)\\nSudden Shock deals 2 damage to any target."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Urza": 6
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 5,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "6/20"
+ },
+ "measure": {
+  "score": 39.9,
+  "bits": 6.8,
+  "decisions": 8,
+  "losing": 7,
+  "trapped": 4,
+  "plays": 3,
+  "forks": 17,
+  "first": [
+   3,
+   4
+  ],
+  "pages": 190
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sorcerous Sight {U}",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spell Pierce {U}": 3,
+     "Cast Sudden Shock {1}{R}": 87,
+     "Pass priority": 121
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Sudden Shock {1}{R}": 4,
+     "Pass priority": 24
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sudden Shock",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Urza (you), 6 life": 5,
+     "Riku of Two Reflections, 5 life": 13
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Brainstorm {U}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (1 / 2)",
+     "MAIN1"
+    ],
+    "say": "Divination {2}{U} — Sorcery",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (2 / 2)",
+     "MAIN1"
+    ],
+    "say": "Grizzly Bears {1}{G} — Creature - Bear",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "confirm",
+     "Spell Pierce",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Ball Lightning {R}{R}{R}",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ball Lightning 6/1 [Haste, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "No: skip it",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "No: skip it",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "confirm",
+     "Spell Pierce",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Ball Lightning {R}{R}{R}",
+    "of": 3,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Brainstorm {U}",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (1 / 2)",
+     "MAIN1"
+    ],
+    "say": "Divination {2}{U} — Sorcery",
+    "of": 3,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (2 / 2)",
+     "MAIN1"
+    ],
+    "say": "Grizzly Bears {1}{G} — Creature - Bear",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ball Lightning 6/1 [Haste, Trample]: Attack Urza, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Brainstorm {U}",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Sudden Shock {1}{R}": 26,
+     "Pass priority": 41
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sudden Shock",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Urza (you), 6 life": 27,
+     "Riku of Two Reflections, 5 life": 34
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (1 / 2)",
+     "MAIN1"
+    ],
+    "say": "Grizzly Bears {1}{G} — Creature - Bear",
+    "of": 4,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (2 / 2)",
+     "MAIN1"
+    ],
+    "say": "Divination {2}{U} — Sorcery",
+    "of": 3,
+    "then": 30
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "confirm",
+     "Spell Pierce",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Ball Lightning {R}{R}{R}",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ball Lightning 6/1 [Haste, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (1 / 2)",
+     "MAIN1"
+    ],
+    "say": "Grizzly Bears {1}{G} — Creature - Bear",
+    "of": 4,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (2 / 2)",
+     "MAIN1"
+    ],
+    "say": "Divination {2}{U} — Sorcery",
+    "of": 3,
+    "then": 37
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "confirm",
+     "Spell Pierce",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Ball Lightning {R}{R}{R}",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ball Lightning 6/1 [Haste, Trample]: Attack Urza, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (1 / 2)",
+     "MAIN1"
+    ],
+    "say": "Llanowar Elves {G} — Creature - Elf Druid",
+    "of": 4,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (2 / 2)",
+     "MAIN1"
+    ],
+    "say": "Grizzly Bears {1}{G} — Creature - Bear",
+    "of": 3,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Sudden Shock {1}{R}": 44,
+     "Pass priority": 53
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sudden Shock",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Urza (you), 6 life": 45,
+     "Riku of Two Reflections, 5 life": 49
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Ball Lightning {R}{R}{R}",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ball Lightning 6/1 [Haste, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Ball Lightning {R}{R}{R}",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ball Lightning 6/1 [Haste, Trample]: Attack Urza, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Sudden Shock {1}{R}": 55,
+     "Pass priority": 58
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sudden Shock",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Urza (you), 6 life": 56,
+     "Riku of Two Reflections, 5 life": 57
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Ball Lightning {R}{R}{R}",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Sudden Shock {1}{R}": 60,
+     "Pass priority": 65
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sudden Shock",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Urza (you), 6 life": 61,
+     "Riku of Two Reflections, 5 life": 63
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ball Lightning 6/1 [Haste, Trample]: Attack Urza, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ball Lightning 6/1 [Haste, Trample]: Attack Urza, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Sudden Shock {1}{R}": 66,
+     "Pass priority": 71
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sudden Shock",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Urza (you), 6 life": 67,
+     "Riku of Two Reflections, 5 life": 68,
+     "Ball Lightning 6/1 (Riku of Two Reflections's, Battlefield)": 69
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ball Lightning 6/1 [Haste, Trample]: Attack Urza, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Sudden Shock {1}{R}": 72,
+     "Pass priority": 76
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sudden Shock",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Urza (you), 6 life": 73,
+     "Riku of Two Reflections, 5 life": 74,
+     "Ball Lightning 6/1 (Riku of Two Reflections's, Battlefield)": 75
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ball Lightning 6/1 [Haste, Trample]: Attack Urza, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Sudden Shock {1}{R}": 78,
+     "Pass priority": 82
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sudden Shock",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Urza (you), 6 life": 79,
+     "Riku of Two Reflections, 5 life": 80,
+     "Ball Lightning 6/1 (Riku of Two Reflections's, Battlefield)": 81
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Sudden Shock {1}{R}": 83,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sudden Shock",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Urza (you), 6 life": 84,
+     "Riku of Two Reflections, 5 life": 85,
+     "Ball Lightning 6/1 (Riku of Two Reflections's, Battlefield)": 86
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sudden Shock",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Urza (you), 6 life": 88,
+     "Riku of Two Reflections, 5 life": 111
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spell Pierce {U}": 91,
+     "Pass priority": 101
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 92
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 94
+   },
+   {
+    "ask": [
+     "confirm",
+     "Spell Pierce",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Ball Lightning {R}{R}{R}",
+    "of": 3,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Brainstorm {U}",
+    "of": 2,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (1 / 2)",
+     "MAIN1"
+    ],
+    "say": "Divination {2}{U} — Sorcery",
+    "of": 3,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (2 / 2)",
+     "MAIN1"
+    ],
+    "say": "Grizzly Bears {1}{G} — Creature - Bear",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ball Lightning 6/1 [Haste, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Ball Lightning {R}{R}{R}",
+    "of": 4,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Brainstorm {U}",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spell Pierce {U}": 104,
+     "Pass priority": 108
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (1 / 2)",
+     "MAIN1"
+    ],
+    "say": "Hill Giant {3}{R} — Creature - Giant",
+    "of": 4,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (2 / 2)",
+     "MAIN1"
+    ],
+    "say": "Divination {2}{U} — Sorcery",
+    "of": 3,
+    "then": 107
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ball Lightning 6/1 [Haste, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (1 / 2)",
+     "MAIN1"
+    ],
+    "say": "Hill Giant {3}{R} — Creature - Giant",
+    "of": 4,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (2 / 2)",
+     "MAIN1"
+    ],
+    "say": "Divination {2}{U} — Sorcery",
+    "of": 3,
+    "then": 110
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ball Lightning 6/1 [Haste, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spell Pierce {U}": 114,
+     "Pass priority": 115
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Ball Lightning {R}{R}{R}",
+    "of": 4,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 117
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 118
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ball Lightning 6/1 [Haste, Trample]: Attack Urza, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Ball Lightning {R}{R}{R}",
+    "of": 4,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Brainstorm {U}",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spell Pierce {U}": 124,
+     "Cast Sudden Shock {1}{R}": 149,
+     "Pass priority": 160
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Sudden Shock {1}{R}": 125,
+     "Pass priority": 136
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sudden Shock",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Urza (you), 6 life": 126,
+     "Riku of Two Reflections, 5 life": 131
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 127
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (1 / 2)",
+     "MAIN1"
+    ],
+    "say": "Hill Giant {3}{R} — Creature - Giant",
+    "of": 4,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (2 / 2)",
+     "MAIN1"
+    ],
+    "say": "Divination {2}{U} — Sorcery",
+    "of": 3,
+    "then": 130
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ball Lightning 6/1 [Haste, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 132
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (1 / 2)",
+     "MAIN1"
+    ],
+    "say": "Hill Giant {3}{R} — Creature - Giant",
+    "of": 4,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (2 / 2)",
+     "MAIN1"
+    ],
+    "say": "Divination {2}{U} — Sorcery",
+    "of": 3,
+    "then": 135
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ball Lightning 6/1 [Haste, Trample]: Attack Urza, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Sudden Shock {1}{R}": 138,
+     "Pass priority": 147
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sudden Shock",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Urza (you), 6 life": 139,
+     "Riku of Two Reflections, 5 life": 143
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 140
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (1 / 2)",
+     "MAIN1"
+    ],
+    "say": "Hill Giant {3}{R} — Creature - Giant",
+    "of": 4,
+    "then": 141
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (2 / 2)",
+     "MAIN1"
+    ],
+    "say": "Divination {2}{U} — Sorcery",
+    "of": 3,
+    "then": 142
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ball Lightning 6/1 [Haste, Trample]: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (1 / 2)",
+     "MAIN1"
+    ],
+    "say": "Hill Giant {3}{R} — Creature - Giant",
+    "of": 4,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (2 / 2)",
+     "MAIN1"
+    ],
+    "say": "Divination {2}{U} — Sorcery",
+    "of": 3,
+    "then": 146
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ball Lightning 6/1 [Haste, Trample]: Attack Urza, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (1 / 2)",
+     "MAIN1"
+    ],
+    "say": "Grizzly Bears {1}{G} — Creature - Bear",
+    "of": 4,
+    "then": 148
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (2 / 2)",
+     "MAIN1"
+    ],
+    "say": "Hill Giant {3}{R} — Creature - Giant",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sudden Shock",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Urza (you), 6 life": 150,
+     "Riku of Two Reflections, 5 life": 151
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spell Pierce {U}": 153,
+     "Pass priority": 157
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 154
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (1 / 2)",
+     "MAIN1"
+    ],
+    "say": "Hill Giant {3}{R} — Creature - Giant",
+    "of": 4,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (2 / 2)",
+     "MAIN1"
+    ],
+    "say": "Divination {2}{U} — Sorcery",
+    "of": 3,
+    "then": 156
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ball Lightning 6/1 [Haste, Trample]: Attack Urza, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (1 / 2)",
+     "MAIN1"
+    ],
+    "say": "Hill Giant {3}{R} — Creature - Giant",
+    "of": 4,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (2 / 2)",
+     "MAIN1"
+    ],
+    "say": "Divination {2}{U} — Sorcery",
+    "of": 3,
+    "then": 159
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ball Lightning 6/1 [Haste, Trample]: Attack Urza, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (1 / 2)",
+     "MAIN1"
+    ],
+    "say": "Grizzly Bears {1}{G} — Creature - Bear",
+    "of": 4,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (2 / 2)",
+     "MAIN1"
+    ],
+    "say": "Divination {2}{U} — Sorcery",
+    "of": 3,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Sudden Shock {1}{R}": 163,
+     "Pass priority": 168
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sudden Shock",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Urza (you), 6 life": 164,
+     "Riku of Two Reflections, 5 life": 166
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 165
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ball Lightning 6/1 [Haste, Trample]: Attack Urza, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 167
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ball Lightning 6/1 [Haste, Trample]: Attack Urza, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Sudden Shock {1}{R}": 169,
+     "Pass priority": 174
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sudden Shock",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Urza (you), 6 life": 170,
+     "Riku of Two Reflections, 5 life": 171,
+     "Ball Lightning 6/1 (Riku of Two Reflections's, Battlefield)": 172
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 165
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 167
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 173
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ball Lightning 6/1 [Haste, Trample]: Attack Urza, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Sudden Shock {1}{R}": 175,
+     "Pass priority": 179
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sudden Shock",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Urza (you), 6 life": 176,
+     "Riku of Two Reflections, 5 life": 177,
+     "Ball Lightning 6/1 (Riku of Two Reflections's, Battlefield)": 178
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 165
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 167
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 173
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ball Lightning 6/1 [Haste, Trample]: Attack Urza, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 180
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Sudden Shock {1}{R}": 181,
+     "Pass priority": 185
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sudden Shock",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Urza (you), 6 life": 182,
+     "Riku of Two Reflections, 5 life": 183,
+     "Ball Lightning 6/1 (Riku of Two Reflections's, Battlefield)": 184
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Sudden Shock {1}{R}": 186,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sudden Shock",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Urza (you), 6 life": 187,
+     "Riku of Two Reflections, 5 life": 188,
+     "Ball Lightning 6/1 (Riku of Two Reflections's, Battlefield)": 189
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Counterbalance",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Ball Lightning",
+   "Brainstorm",
+   "Sorcerous Sight",
+   "Spell Pierce",
+   "Sudden Shock"
+  ],
+  "library": "shown",
+  "runs": 198,
+  "opponents_questions": 40,
+  "whole": true
+ },
+ "source": {
+  "designed": "Through Split Second",
+  "by": "neon-1"
+ },
+ "position": {
+  "names": [
+   "Riku of Two Reflections",
+   "Urza"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Counterbalance;Island;Island;Mountain;Mountain;Mountain",
+   "p0hand=Sorcerous Sight;Brainstorm;Ball Lightning",
+   "p0graveyard=",
+   "p0library=Divination;Llanowar Elves;Grizzly Bears;Hill Giant",
+   "p0exile=",
+   "p1life=6",
+   "p1battlefield=Island;Mountain;Mountain",
+   "p1hand=Spell Pierce;Sudden Shock",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Riku of Two Reflections|IsCommander",
+   "p1command=Urza, Lord High Artificer|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Riku of Two Reflections",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Urza, Lord High Artificer",
+    "n": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,652 @@
+{
+ "id": "the-fourth-charge-af9cd",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Mizzix of the Izmagnus",
+ "commander": [
+  "Mizzix of the Izmagnus"
+ ],
+ "theme": "The Fourth Charge",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Mizzix of the Izmagnus",
+  "priority_player": "Mizzix of the Izmagnus",
+  "viewer": "Mizzix of the Izmagnus",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Mizzix of the Izmagnus",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 17,
+      "name": "Mizzix of the Izmagnus",
+      "mana_cost": "{2}{U}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter.\\nInstant and sorcery spells you cast cost {1} less to cast for each experience counter you have."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Primal Amulet",
+      "types": "Artifact",
+      "text": "Instant and sorcery spells you cast cost {1} less to cast.\\nWhenever you cast an instant or sorcery spell, put a charge counter on Primal Amulet. Then if there are four or more charge counters on it, you may remove those counters and transform it.",
+      "counters": {
+       "Charge": 3
+      }
+     },
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 11,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 14,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 15,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 16,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 7,
+    "mana_available": 7,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Tymna the Weaver",
+    "life": 8,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 36,
+      "name": "Tymna the Weaver",
+      "mana_cost": "{1}{W}{B}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Lifelink\\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\\nPartner (You can have two commanders if both have partner.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 32,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 33,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 34,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 35,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Tear Asunder",
+     "Disdainful Stroke"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Collective Defiance",
+    "mana_cost": "{1}{R}{R}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Escalate {1} (Pay this cost for each mode chosen beyond the first.)\\nChoose one or more —\\n• Target player discards all the cards in their hand, then draws that many cards.\\n• Collective Defiance deals 4 damage to target creature.\\n• Collective Defiance deals 3 damage to target opponent or planeswalker."
+   },
+   {
+    "id": 2,
+    "name": "Spikefield Hazard",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Spikefield Hazard deals 1 damage to any target. If a permanent dealt damage this way would die this turn, exile it instead.",
+    "faces": [
+     {
+      "name": "Spikefield Hazard",
+      "mana_cost": "{R}",
+      "types": "Instant",
+      "oracle_text": "Spikefield Hazard deals 1 damage to any target. If a permanent dealt damage this way would die this turn, exile it instead."
+     },
+     {
+      "name": "Spikefield Cave",
+      "mana_cost": "no cost",
+      "types": "Land",
+      "oracle_text": "Spikefield Cave enters tapped.\\n{T}: Add {R}."
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "Chandra's Fury",
+    "mana_cost": "{4}{R}",
+    "mana_value": 5,
+    "types": "Instant",
+    "oracle_text": "Chandra's Fury deals 4 damage to target player or planeswalker and 1 damage to each creature that player or that planeswalker's controller controls."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Tear Asunder": "{1}{G} [Instant] Kicker {1}{B} (You may pay an additional {1}{B} as you cast this spell.)\\nExile target artifact or enchantment. If this spell was kicked, exile target nonland permanent instead.",
+   "Disdainful Stroke": "{1}{U} [Instant] Counter target spell with mana value 4 or greater."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Tymna the Weaver": 8
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 3,
+  "questions": 5,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "1/20"
+ },
+ "measure": {
+  "score": 31.4,
+  "bits": 8.8,
+  "decisions": 11,
+  "losing": 6,
+  "trapped": 4,
+  "plays": 3,
+  "forks": 1,
+  "first": [
+   5,
+   5
+  ],
+  "pages": 29
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Collective Defiance {1}{R}{R}",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Collective Defiance",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "CARDNAME deals 3 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Tear Asunder {1}{G}": 4,
+     "Pass priority": 17
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tear Asunder",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "": 5
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Spikefield Hazard {R}",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spikefield Hazard",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 8 life",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "confirm",
+     "Primal Amulet",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Chandra's Fury {4}{R}",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Fury",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 8 life",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Disdainful Stroke {1}{U}": 12,
+     "Pass priority": 13
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Fury",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 8 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Fury",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 8 life",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Disdainful Stroke {1}{U}": 15,
+     "Pass priority": 16
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disdainful Stroke",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Mizzix of the Izmagnus's Chandra's Fury (a copy) on the stack": -1,
+     "Mizzix of the Izmagnus's Chandra's Fury on the stack": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Disdainful Stroke {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Primal Amulet",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Spikefield Hazard {R}",
+    "of": 3,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spikefield Hazard",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 8 life",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Chandra's Fury {4}{R}",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Fury",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 4 life",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Disdainful Stroke {1}{U}": 25,
+     "Pass priority": 26
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Fury",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 4 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Fury",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 4 life",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Disdainful Stroke {1}{U}": 28,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disdainful Stroke",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Mizzix of the Izmagnus's Chandra's Fury (a copy) on the stack": -1,
+     "Mizzix of the Izmagnus's Chandra's Fury on the stack": -1
+    }
+   }
+  ],
+  "cards": [
+   "Chandra's Fury",
+   "Collective Defiance",
+   "Disdainful Stroke",
+   "Spikefield Hazard",
+   "Tear Asunder"
+  ],
+  "library": "shown",
+  "runs": 27,
+  "opponents_questions": 8,
+  "whole": true
+ },
+ "source": {
+  "designed": "The Fourth Charge",
+  "by": "neon-51"
+ },
+ "position": {
+  "names": [
+   "Mizzix of the Izmagnus",
+   "Tymna the Weaver"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Primal Amulet|Counters:CHARGE=3;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain",
+   "p0hand=Collective Defiance;Spikefield Hazard;Chandra's Fury",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=8",
+   "p1battlefield=Forest;Forest;Island;Island",
+   "p1hand=Tear Asunder;Disdainful Stroke",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Mizzix of the Izmagnus|IsCommander",
+   "p1command=Tymna the Weaver|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Mizzix of the Izmagnus",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Tymna the Weaver",
+    "n": 4
+   }
+  ]
+ }
+}

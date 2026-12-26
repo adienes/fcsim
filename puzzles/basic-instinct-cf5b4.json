@@ -1,0 +1,4691 @@
+{
+ "id": "basic-instinct-cf5b4",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Xenagos",
+ "commander": [
+  "Xenagos, God of Revels"
+ ],
+ "theme": "Basic Instinct",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Xenagos",
+  "priority_player": "Xenagos",
+  "viewer": "Xenagos",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Xenagos",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 15,
+      "name": "Xenagos, God of Revels",
+      "mana_cost": "{3}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to red and green is less than seven, Xenagos isn't a creature.\\nAt the beginning of combat on your turn, another target creature you control gains haste and gets +X/+X until end of turn, where X is that creature's power."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 11,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 12,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 13,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 14,
+      "name": "Garruk's Companion",
+      "types": "Creature - Beast",
+      "text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Trample"
+      ]
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "mana_sources": [
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [
+     "Titanic Growth",
+     "Hashep Oasis",
+     "Forest"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Titanic Growth",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Hashep Oasis",
+      "types": "Land - Desert",
+      "mana_value": 0
+     },
+     {
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "mana_value": 0
+     }
+    ],
+    "graveyard_count": 3,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Krenko",
+    "life": 4,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 33,
+      "name": "Krenko, Mob Boss",
+      "mana_cost": "{2}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Warrior",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{T}: Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 30,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 31,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 32,
+      "name": "Nessian Courser",
+      "types": "Creature - Centaur Warrior",
+      "power": 3,
+      "toughness": 3
+     }
+    ],
+    "lands_total": 2,
+    "lands_untapped": 2,
+    "mana_available": 2,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Surgical Extraction",
+     "Daze"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Regrowth",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Return target card from your graveyard to your hand."
+   },
+   {
+    "id": 2,
+    "name": "Groundswell",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature gets +2/+2 until end of turn.\\nLandfall — If you had a land enter the battlefield under your control this turn, that creature gets +4/+4 until end of turn instead."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Titanic Growth": "{1}{G} [Instant] Target creature gets +4/+4 until end of turn.",
+   "Hashep Oasis": "[Land - Desert] {T}: Add {C}.\\n{T}, Pay 1 life: Add {G}.\\n{1}{G}{G}, {T}, Sacrifice a Desert: Target creature gets +3/+3 until end of turn. Activate only as a sorcery.",
+   "Surgical Extraction": "{B/P} [Instant] ({B/P} can be paid with either {B} or 2 life.)\\nChoose target card in a graveyard other than a basic land card. Search its owner's graveyard, hand, and library for any number of cards with the same name as that card and exile them. Then that player shuffles.",
+   "Daze": "{1}{U} [Instant] You may return an Island you control to its owner's hand rather than pay this spell's mana cost.\\nCounter target spell unless its controller pays {1}."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Krenko": 4
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 2,
+  "questions": 5,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "4/20"
+ },
+ "measure": {
+  "score": 10.2,
+  "bits": 3.3,
+  "decisions": 6,
+  "losing": 2,
+  "trapped": 0,
+  "plays": 1,
+  "forks": 60,
+  "first": [
+   3,
+   3
+  ],
+  "pages": 381,
+  "unsure": 5
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Surgical Extraction {B/P}": 2,
+     "Pass priority": 96
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Surgical Extraction",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Titanic Growth (Xenagos's, Graveyard)": 3,
+     "Hashep Oasis (Xenagos's, Graveyard)": 56
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "MAIN1"
+    ],
+    "if": {
+     "Pay {B}": 4,
+     "Pay 2 life": 23
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 5,
+     "Pass priority": 12
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 3/2 [Trample]: Attack Krenko, 4 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Groundswell {G}",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Groundswell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 3/2 (yours, Battlefield)",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Nessian Courser 3/3: Block Xenagos's Garruk's Companion 7/6 [Trample] (attacking you)": 11,
+     "Nessian Courser 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 3/2 [Trample]: Attack Krenko, 4 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Groundswell {G}",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Groundswell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 3/2 (yours, Battlefield)",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 18,
+     "Pass priority": 21
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Nessian Courser 3/3: Block Xenagos's Garruk's Companion 7/6 [Trample] (attacking you)": 20,
+     "Nessian Courser 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Nessian Courser 3/3: Block Xenagos's Garruk's Companion 7/6 [Trample] (attacking you)": 22,
+     "Nessian Courser 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Daze {1}{U}": 24,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 31,
+     "Pass priority": 42
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 26
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 3/2 [Trample]: Attack Krenko, 2 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Groundswell {G}",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Groundswell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 3/2 (yours, Battlefield)",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Nessian Courser 3/3: Block Xenagos's Garruk's Companion 7/6 [Trample] (attacking you)": 30,
+     "Nessian Courser 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Groundswell {G}",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Groundswell",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Garruk's Companion 3/2 (yours, Battlefield)",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Pay {1}": 34,
+     "Don't pay": 38
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 7/6 [Trample]: Attack Krenko, 2 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Nessian Courser 3/3: Block Xenagos's Garruk's Companion 7/6 [Trample] (attacking you)": 37,
+     "Nessian Courser 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 7/6 [Trample]: Attack Krenko, 2 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Nessian Courser 3/3: Block Xenagos's Garruk's Companion 7/6 [Trample] (attacking you)": 41,
+     "Nessian Courser 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 44
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 3/2 [Trample]: Attack Krenko, 2 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Groundswell {G}",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Groundswell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 3/2 (yours, Battlefield)",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Daze {1}{U}": 48,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 51,
+     "Pass priority": 54
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Nessian Courser 3/3: Block Xenagos's Garruk's Companion 7/6 [Trample] (attacking you)": 50,
+     "Nessian Courser 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Nessian Courser 3/3: Block Xenagos's Garruk's Companion 7/6 [Trample] (attacking you)": 53,
+     "Nessian Courser 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Nessian Courser 3/3: Block Xenagos's Garruk's Companion 7/6 [Trample] (attacking you)": 55,
+     "Nessian Courser 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "MAIN1"
+    ],
+    "if": {
+     "Pay {B}": 57,
+     "Pay 2 life": 70
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 58,
+     "Pass priority": 59
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 61
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 3/2 [Trample]: Attack Krenko, 4 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Groundswell {G}",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Groundswell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 3/2 (yours, Battlefield)",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 65,
+     "Pass priority": 68
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Nessian Courser 3/3: Block Xenagos's Garruk's Companion 7/6 [Trample] (attacking you)": 67,
+     "Nessian Courser 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Nessian Courser 3/3: Block Xenagos's Garruk's Companion 7/6 [Trample] (attacking you)": 69,
+     "Nessian Courser 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Daze {1}{U}": 71,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 72,
+     "Pass priority": 82
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Pay {1}": 74,
+     "Don't pay": 80
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Groundswell {G}",
+    "of": 2,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Groundswell",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Garruk's Companion 3/2 (yours, Battlefield)",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 7/6 [Trample]: Attack Krenko, 2 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Nessian Courser 3/3: Block Xenagos's Garruk's Companion 7/6 [Trample] (attacking you)": 79,
+     "Nessian Courser 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Groundswell {G}",
+    "of": 3,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Groundswell",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Garruk's Companion 3/2 (yours, Battlefield)",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 84
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 3/2 [Trample]: Attack Krenko, 2 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Groundswell {G}",
+    "of": 2,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Groundswell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 3/2 (yours, Battlefield)",
+    "of": 2,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Daze {1}{U}": 88,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 91,
+     "Pass priority": 94
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 89
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Nessian Courser 3/3: Block Xenagos's Garruk's Companion 7/6 [Trample] (attacking you)": 90,
+     "Nessian Courser 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 92
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Nessian Courser 3/3: Block Xenagos's Garruk's Companion 7/6 [Trample] (attacking you)": 93,
+     "Nessian Courser 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Nessian Courser 3/3: Block Xenagos's Garruk's Companion 7/6 [Trample] (attacking you)": 95,
+     "Nessian Courser 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Surgical Extraction {B/P}": 97,
+     "Pass priority": 146
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Surgical Extraction",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Titanic Growth (Xenagos's, Graveyard)": 98,
+     "Hashep Oasis (Xenagos's, Graveyard)": 127
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Pay {B}": 99,
+     "Pay 2 life": 106
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 100,
+     "Pass priority": 103
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 102
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 3/2 [Trample]: Attack Krenko, 4 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 105
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 3/2 [Trample]: Attack Krenko, 4 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Daze {1}{U}": 107,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 110,
+     "Pass priority": 124
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 3/2 [Trample]: Attack Krenko, 2 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 111
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Pay {1}": 112,
+     "Don't pay": 118
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Groundswell {G}",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Groundswell",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Garruk's Companion 3/2 (yours, Battlefield)",
+    "of": 2,
+    "then": 115
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 7/6 [Trample]: Attack Krenko, 2 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 116
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Nessian Courser 3/3: Block Xenagos's Garruk's Companion 7/6 [Trample] (attacking you)": 117,
+     "Nessian Courser 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 119
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 3/2 [Trample]: Attack Krenko, 2 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Groundswell {G}",
+    "of": 2,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Groundswell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 3/2 (yours, Battlefield)",
+    "of": 2,
+    "then": 122
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Nessian Courser 3/3: Block Xenagos's Garruk's Companion 7/6 [Trample] (attacking you)": 123,
+     "Nessian Courser 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 126
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 3/2 [Trample]: Attack Krenko, 2 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Pay {B}": 128,
+     "Pay 2 life": 133
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 129,
+     "Pass priority": 130
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 132
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 3/2 [Trample]: Attack Krenko, 4 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Daze {1}{U}": 134,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 135,
+     "Pass priority": 143
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 136
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Pay {1}": 137,
+     "Don't pay": 118
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 138
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Groundswell {G}",
+    "of": 2,
+    "then": 139
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Groundswell",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Garruk's Companion 3/2 (yours, Battlefield)",
+    "of": 2,
+    "then": 140
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 7/6 [Trample]: Attack Krenko, 2 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 141
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Nessian Courser 3/3: Block Xenagos's Garruk's Companion 7/6 [Trample] (attacking you)": 142,
+     "Nessian Courser 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 145
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 3/2 [Trample]: Attack Krenko, 2 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 3/2 [Trample]: Attack Krenko, 4 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 148
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Surgical Extraction {B/P}": 149,
+     "Pass priority": 176
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Surgical Extraction",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Titanic Growth (Xenagos's, Graveyard)": 150,
+     "Hashep Oasis (Xenagos's, Graveyard)": 164
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Pay {B}": 151,
+     "Pay 2 life": 154
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 152,
+     "Pass priority": 153
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Daze {1}{U}": 155,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 156,
+     "Pass priority": 163
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Groundswell {G}",
+    "of": 2,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Groundswell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 3/2 (yours, Battlefield)",
+    "of": 2,
+    "then": 158
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Pay {1}": 159,
+     "Don't pay": 161
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Nessian Courser 3/3: Block Xenagos's Garruk's Companion 7/6 [Trample] (attacking you)": 160,
+     "Nessian Courser 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Nessian Courser 3/3: Block Xenagos's Garruk's Companion 7/6 [Trample] (attacking you)": 162,
+     "Nessian Courser 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Pay {B}": 165,
+     "Pay 2 life": 168
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 166,
+     "Pass priority": 167
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Daze {1}{U}": 169,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 170,
+     "Pass priority": 175
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Groundswell {G}",
+    "of": 2,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Groundswell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk's Companion 3/2 (yours, Battlefield)",
+    "of": 2,
+    "then": 172
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Pay {1}": 173,
+     "Don't pay": 161
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Nessian Courser 3/3: Block Xenagos's Garruk's Companion 7/6 [Trample] (attacking you)": 174,
+     "Nessian Courser 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Nessian Courser 3/3: Block Xenagos's Garruk's Companion 3/2 [Trample] (attacking you)": 177,
+     "Nessian Courser 3/3: Don't block": 304
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Groundswell {G}",
+    "of": 2,
+    "then": 178
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Groundswell",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Garruk's Companion 3/2 (yours, Battlefield)",
+    "of": 2,
+    "then": 179
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Surgical Extraction {B/P}": 180,
+     "Cast Daze {1}{U}": 232,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 248,
+     "Pass priority": 281
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Surgical Extraction",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Titanic Growth (Xenagos's, Graveyard)": 181,
+     "Hashep Oasis (Xenagos's, Graveyard)": 208
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {B}": 182,
+     "Pay 2 life": 191
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 183,
+     "Pass priority": 187
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Daze",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Krenko's Surgical Extraction on the stack": 184,
+     "Xenagos's Groundswell on the stack": 185
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 186
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 188,
+     "Pass priority": 190
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 189
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Daze {1}{U}": 192,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 196,
+     "Pass priority": 202
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Daze",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Krenko's Surgical Extraction on the stack": 193,
+     "Xenagos's Groundswell on the stack": 194
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 195
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Daze",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Krenko's Surgical Extraction on the stack": 197,
+     "Xenagos's Groundswell on the stack": 200
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {1}": 198,
+     "Don't pay": 199
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 201
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Daze {1}{U}": 203,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 205,
+     "Pass priority": 207
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 204
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 206
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {B}": 209,
+     "Pay 2 life": 217
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 210,
+     "Pass priority": 213
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Daze",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Krenko's Surgical Extraction on the stack": 184,
+     "Xenagos's Groundswell on the stack": 211
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 212
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 214,
+     "Pass priority": 216
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 215
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Daze {1}{U}": 218,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 221,
+     "Pass priority": 226
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Daze",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Krenko's Surgical Extraction on the stack": 193,
+     "Xenagos's Groundswell on the stack": 219
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 220
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Daze",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Krenko's Surgical Extraction on the stack": 222,
+     "Xenagos's Groundswell on the stack": 224
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {1}": 223,
+     "Don't pay": 199
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 225
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Daze {1}{U}": 227,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 229,
+     "Pass priority": 231
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 228
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 230
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Surgical Extraction {B/P}": 233,
+     "Pass priority": 238
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Surgical Extraction",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Titanic Growth (Xenagos's, Graveyard)": 234,
+     "Hashep Oasis (Xenagos's, Graveyard)": 236
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 235
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 237
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 239
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Surgical Extraction {B/P}": 240,
+     "Pass priority": 244
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Surgical Extraction",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Daze (yours, Graveyard)": 241,
+     "Titanic Growth (Xenagos's, Graveyard)": 242,
+     "Hashep Oasis (Xenagos's, Graveyard)": 243
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Surgical Extraction {B/P}": 245,
+     "Pass priority": 247
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Surgical Extraction",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Daze (yours, Graveyard)": 241,
+     "Titanic Growth (Xenagos's, Graveyard)": 242,
+     "Hashep Oasis (Xenagos's, Graveyard)": 243,
+     "Groundswell (Xenagos's, Graveyard)": 246
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Surgical Extraction {B/P}": 249,
+     "Pass priority": 260
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Surgical Extraction",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Titanic Growth (Xenagos's, Graveyard)": 250,
+     "Hashep Oasis (Xenagos's, Graveyard)": 255
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {B}": 251,
+     "Pay 2 life": 253
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 252
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 254
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {B}": 256,
+     "Pay 2 life": 258
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 257
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 259
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 261
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Surgical Extraction {B/P}": 262,
+     "Pass priority": 272
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Surgical Extraction",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Daze (yours, Graveyard)": 263,
+     "Titanic Growth (Xenagos's, Graveyard)": 266,
+     "Hashep Oasis (Xenagos's, Graveyard)": 269
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {B}": 264,
+     "Pay 2 life": 265
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {B}": 267,
+     "Pay 2 life": 268
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {B}": 270,
+     "Pay 2 life": 271
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Surgical Extraction {B/P}": 273,
+     "Pass priority": 280
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Surgical Extraction",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Daze (yours, Graveyard)": 274,
+     "Titanic Growth (Xenagos's, Graveyard)": 275,
+     "Hashep Oasis (Xenagos's, Graveyard)": 276,
+     "Groundswell (Xenagos's, Graveyard)": 277
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {B}": 264,
+     "Pay 2 life": 265
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {B}": 267,
+     "Pay 2 life": 268
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {B}": 270,
+     "Pay 2 life": 271
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {B}": 278,
+     "Pay 2 life": 279
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Surgical Extraction {B/P}": 282,
+     "Pass priority": 303
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Surgical Extraction",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Titanic Growth (Xenagos's, Graveyard)": 283,
+     "Hashep Oasis (Xenagos's, Graveyard)": 291,
+     "Groundswell (Xenagos's, Graveyard)": 296
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {B}": 284,
+     "Pay 2 life": 286
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 285,
+     "Pass priority": 190
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Daze {1}{U}": 287,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 288,
+     "Pass priority": 207
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {1}": 289,
+     "Don't pay": 290
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {B}": 292,
+     "Pay 2 life": 293
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 285,
+     "Pass priority": 216
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Daze {1}{U}": 287,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 294,
+     "Pass priority": 231
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {1}": 295,
+     "Don't pay": 290
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {B}": 297,
+     "Pay 2 life": 299
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 285,
+     "Pass priority": 298
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Daze {1}{U}": 287,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 300,
+     "Pass priority": 302
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {1}": 301,
+     "Don't pay": 290
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Garruk's Companion",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Groundswell {G}",
+    "of": 2,
+    "then": 305
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Groundswell",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Garruk's Companion 3/2 (yours, Battlefield)",
+    "of": 2,
+    "then": 306
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Surgical Extraction {B/P}": 307,
+     "Cast Daze {1}{U}": 338,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 347,
+     "Pass priority": 367
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Surgical Extraction",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Titanic Growth (Xenagos's, Graveyard)": 308,
+     "Hashep Oasis (Xenagos's, Graveyard)": 323
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {B}": 309,
+     "Pay 2 life": 314
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 310,
+     "Pass priority": 312
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Daze",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Krenko's Surgical Extraction on the stack": -1,
+     "Xenagos's Groundswell on the stack": 311
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 313,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Daze {1}{U}": 315,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 317,
+     "Pass priority": 320
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Daze",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Krenko's Surgical Extraction on the stack": -1,
+     "Xenagos's Groundswell on the stack": 316
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Daze",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Krenko's Surgical Extraction on the stack": 318,
+     "Xenagos's Groundswell on the stack": 319
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {1}": -1,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Daze {1}{U}": 321,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 322,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {B}": 324,
+     "Pay 2 life": 329
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 325,
+     "Pass priority": 327
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Daze",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Krenko's Surgical Extraction on the stack": -1,
+     "Xenagos's Groundswell on the stack": 326
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 328,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Daze {1}{U}": 330,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 332,
+     "Pass priority": 335
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Daze",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Krenko's Surgical Extraction on the stack": -1,
+     "Xenagos's Groundswell on the stack": 331
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Daze",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Krenko's Surgical Extraction on the stack": 333,
+     "Xenagos's Groundswell on the stack": 334
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {1}": -1,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Daze {1}{U}": 336,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 337,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Surgical Extraction {B/P}": 339,
+     "Pass priority": 342
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Surgical Extraction",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Titanic Growth (Xenagos's, Graveyard)": 340,
+     "Hashep Oasis (Xenagos's, Graveyard)": 341
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 343
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Surgical Extraction {B/P}": 344,
+     "Pass priority": 345
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Surgical Extraction",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Daze (yours, Graveyard)": -1,
+     "Titanic Growth (Xenagos's, Graveyard)": -1,
+     "Hashep Oasis (Xenagos's, Graveyard)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Surgical Extraction {B/P}": 346,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Surgical Extraction",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Daze (yours, Graveyard)": -1,
+     "Titanic Growth (Xenagos's, Graveyard)": -1,
+     "Hashep Oasis (Xenagos's, Graveyard)": -1,
+     "Groundswell (Xenagos's, Graveyard)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Surgical Extraction {B/P}": 348,
+     "Pass priority": 355
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Surgical Extraction",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Titanic Growth (Xenagos's, Graveyard)": 349,
+     "Hashep Oasis (Xenagos's, Graveyard)": 352
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {B}": 350,
+     "Pay 2 life": 351
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {B}": 353,
+     "Pay 2 life": 354
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 356
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Surgical Extraction {B/P}": 357,
+     "Pass priority": 361
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Surgical Extraction",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Daze (yours, Graveyard)": 358,
+     "Titanic Growth (Xenagos's, Graveyard)": 359,
+     "Hashep Oasis (Xenagos's, Graveyard)": 360
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {B}": -1,
+     "Pay 2 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {B}": -1,
+     "Pay 2 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {B}": -1,
+     "Pay 2 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Surgical Extraction {B/P}": 362,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Surgical Extraction",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Daze (yours, Graveyard)": 363,
+     "Titanic Growth (Xenagos's, Graveyard)": 364,
+     "Hashep Oasis (Xenagos's, Graveyard)": 365,
+     "Groundswell (Xenagos's, Graveyard)": 366
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {B}": -1,
+     "Pay 2 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {B}": -1,
+     "Pay 2 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {B}": -1,
+     "Pay 2 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {B}": -1,
+     "Pay 2 life": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Surgical Extraction {B/P}": 368,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Surgical Extraction",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Titanic Growth (Xenagos's, Graveyard)": 369,
+     "Hashep Oasis (Xenagos's, Graveyard)": 373,
+     "Groundswell (Xenagos's, Graveyard)": 377
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {B}": 370,
+     "Pay 2 life": 371
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Daze {1}{U}": -1,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 372,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {1}": -1,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {B}": 374,
+     "Pay 2 life": 375
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Daze {1}{U}": -1,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 376,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {1}": -1,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Surgical Extraction",
+     "What to pay for {B/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {B}": 378,
+     "Pay 2 life": 379
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Daze {1}{U}": -1,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 380,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {1}": -1,
+     "Don't pay": -1
+    }
+   }
+  ],
+  "cards": [
+   "Daze",
+   "Groundswell",
+   "Surgical Extraction"
+  ],
+  "library": "shown",
+  "runs": 412,
+  "opponents_questions": 166,
+  "whole": true
+ },
+ "source": {
+  "designed": "Basic Instinct",
+  "by": "neon-13"
+ },
+ "position": {
+  "names": [
+   "Xenagos",
+   "Krenko"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Forest;Forest;Forest;Garruk's Companion",
+   "p0hand=Regrowth;Groundswell",
+   "p0graveyard=Titanic Growth;Hashep Oasis;Forest",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=4",
+   "p1battlefield=Swamp;Island;Nessian Courser",
+   "p1hand=Surgical Extraction;Daze",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Xenagos, God of Revels|IsCommander",
+   "p1command=Krenko, Mob Boss|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Xenagos, God of Revels",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Krenko, Mob Boss",
+    "n": 4
+   }
+  ]
+ }
+}

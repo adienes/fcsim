@@ -1,0 +1,916 @@
+{
+ "id": "grandeur-foreclosed-c611c",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Rafiq of the Many",
+ "commander": [
+  "Rafiq of the Many"
+ ],
+ "theme": "Grandeur Foreclosed",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Rafiq of the Many",
+  "priority_player": "Rafiq of the Many",
+  "viewer": "Rafiq of the Many",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Rafiq of the Many",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 16,
+      "name": "Rafiq of the Many",
+      "mana_cost": "{1}{G}{W}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Knight",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\\nWhenever a creature you control attacks alone, it gains double strike until end of turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Silverback Ape",
+      "types": "Creature - Ape",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 10,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 11,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 12,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 13,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 14,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 15,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Heliod",
+    "life": 20,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 39,
+      "name": "Heliod, Sun-Crowned",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to white is less than five, Heliod isn't a creature.\\nWhenever you gain life, put a +1/+1 counter on target creature or enchantment you control.\\n{1}{W}: Another target creature gains lifelink until end of turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 31,
+      "name": "Illusions of Grandeur",
+      "types": "Enchantment",
+      "text": "Cumulative upkeep {2} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)\\nWhen Illusions of Grandeur enters, you gain 20 life.\\nWhen Illusions of Grandeur leaves the battlefield, you lose 20 life.",
+      "keywords": [
+       "Cumulative upkeep {2}"
+      ]
+     },
+     {
+      "id": 32,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 33,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 34,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 35,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 36,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 37,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 38,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 7,
+    "mana_available": 7,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Summary Dismissal",
+     "Riot Control"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Destroy Evil",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Choose one —\\n• Destroy target creature with toughness 4 or greater.\\n• Destroy target enchantment."
+   },
+   {
+    "id": 2,
+    "name": "Back to Nature",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Destroy all enchantments."
+   },
+   {
+    "id": 3,
+    "name": "Disdainful Stroke",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Counter target spell with mana value 4 or greater."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Summary Dismissal": "{2}{U}{U} [Instant] Exile all other spells and counter all abilities.",
+   "Riot Control": "{2}{W} [Instant] You gain 1 life for each creature your opponents control. Prevent all damage that would be dealt to you this turn."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Heliod": 20
+  },
+  "won_by": [
+   "life loss"
+  ],
+  "plays": 3,
+  "questions": 4,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "14/20"
+ },
+ "measure": {
+  "score": 30.0,
+  "bits": 6.0,
+  "decisions": 7,
+  "losing": 6,
+  "trapped": 2,
+  "plays": 3,
+  "forks": 8,
+  "first": [
+   3,
+   4
+  ],
+  "pages": 51
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Destroy Evil {1}{W}",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Destroy Evil",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Destroy target creature with toughness 4 or greater.",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Summary Dismissal {2}{U}{U}": 4,
+     "Cast Riot Control {2}{W}": 22,
+     "Pass priority": 30
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Riot Control {2}{W}": 5,
+     "Pass priority": 7
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Back to Nature {1}{G}",
+    "of": 4,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disdainful Stroke {1}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disdainful Stroke {1}{U}",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Riot Control {2}{W}": 10,
+     "Pass priority": 11
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Back to Nature {1}{G}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Riot Control {2}{W}": 13,
+     "Pass priority": 14
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Back to Nature {1}{G}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Riot Control {2}{W}": 16,
+     "Pass priority": 17
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Back to Nature {1}{G}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Riot Control {2}{W}": 18,
+     "Pass priority": 19
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Back to Nature {1}{G}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Back to Nature {1}{G}",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Riot Control {2}{W}": -1,
+     "Pass priority": 21
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Riot Control {2}{W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Summary Dismissal {2}{U}{U}": 23,
+     "Pass priority": 25
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Back to Nature {1}{G}",
+    "of": 4,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disdainful Stroke {1}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Back to Nature {1}{G}",
+    "of": 3,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Summary Dismissal {2}{U}{U}": 27,
+     "Pass priority": 28
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disdainful Stroke {1}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Summary Dismissal {2}{U}{U}": 29,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disdainful Stroke {1}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Back to Nature {1}{G}",
+    "of": 3,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Summary Dismissal {2}{U}{U}": 32,
+     "Cast Riot Control {2}{W}": 38,
+     "Pass priority": 44
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Riot Control {2}{W}": 33,
+     "Pass priority": 34
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disdainful Stroke {1}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disdainful Stroke {1}{U}",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Riot Control {2}{W}": -1,
+     "Pass priority": 36
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Riot Control {2}{W}": -1,
+     "Pass priority": 37
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Riot Control {2}{W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Summary Dismissal {2}{U}{U}": 39,
+     "Pass priority": 40
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disdainful Stroke {1}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Summary Dismissal {2}{U}{U}": 41,
+     "Pass priority": 42
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disdainful Stroke {1}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Summary Dismissal {2}{U}{U}": 43,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disdainful Stroke {1}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Summary Dismissal {2}{U}{U}": 45,
+     "Cast Riot Control {2}{W}": 49,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Riot Control {2}{W}": 46,
+     "Pass priority": 47
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disdainful Stroke {1}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disdainful Stroke {1}{U}",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Riot Control {2}{W}": -1,
+     "Pass priority": 37
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Summary Dismissal {2}{U}{U}": 50,
+     "Pass priority": 42
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disdainful Stroke {1}{U}",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Back to Nature",
+   "Destroy Evil",
+   "Disdainful Stroke",
+   "Riot Control",
+   "Summary Dismissal"
+  ],
+  "library": "shown",
+  "runs": 87,
+  "opponents_questions": 23,
+  "whole": true
+ },
+ "source": {
+  "designed": "Grandeur Foreclosed",
+  "by": "neon-57"
+ },
+ "position": {
+  "names": [
+   "Rafiq of the Many",
+   "Heliod"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Silverback Ape;Plains;Plains;Forest;Forest;Island;Island",
+   "p0hand=Destroy Evil;Back to Nature;Disdainful Stroke",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=20",
+   "p1battlefield=Illusions of Grandeur;Island;Island;Island;Plains;Plains;Plains;Plains",
+   "p1hand=Summary Dismissal;Riot Control",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Rafiq of the Many|IsCommander",
+   "p1command=Heliod, Sun-Crowned|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Rafiq of the Many",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Heliod, Sun-Crowned",
+    "n": 4
+   }
+  ]
+ }
+}

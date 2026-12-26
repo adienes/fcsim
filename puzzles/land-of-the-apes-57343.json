@@ -1,0 +1,4666 @@
+{
+ "id": "land-of-the-apes-57343",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Riku of Two Reflections",
+ "commander": [
+  "Riku of Two Reflections"
+ ],
+ "theme": "Land of the Apes",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Riku of Two Reflections",
+  "priority_player": "Riku of Two Reflections",
+  "viewer": "Riku of Two Reflections",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Riku of Two Reflections",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 2,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 13,
+      "name": "Riku of Two Reflections",
+      "mana_cost": "{2}{G}{U}{R}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, you may pay {U}{R}. If you do, copy that spell. You may choose new targets for the copy.\\nWhenever another nontoken creature you control enters, you may pay {G}{U}. If you do, create a token that's a copy of that creature."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 5,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 6,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 7,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 8,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 9,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 11,
+      "name": "Treetop Village",
+      "types": "Land",
+      "text": "Treetop Village enters tapped.\\n{T}: Add {G}.\\n{1}{G}: Treetop Village becomes a 3/3 green Ape creature with trample until end of turn. It's still a land. (It can deal excess combat damage to the player or planeswalker it's attacking.)"
+     },
+     {
+      "id": 12,
+      "name": "Trained Armodon",
+      "types": "Creature - Elephant",
+      "power": 3,
+      "toughness": 3
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 7,
+    "mana_available": 7,
+    "mana_sources": [
+     "Forest: {T}: Add {G}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Treetop Village: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Enormous Baloth",
+      "from_top": 1
+     },
+     {
+      "name": "Durkwood Boars",
+      "from_bottom": 1
+     }
+    ]
+   },
+   {
+    "name": "Zur the Enchanter",
+    "life": 6,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 32,
+      "name": "Zur the Enchanter",
+      "mana_cost": "{1}{W}{U}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Zur the Enchanter attacks, you may search your library for an enchantment card with mana value 3 or less, put it onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 28,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 29,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 30,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 31,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Smother",
+     "Submerge"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Teferi's Response",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Counter target spell or ability an opponent controls that targets a land you control. If a permanent's ability is countered this way, destroy that permanent.\\nDraw two cards."
+   },
+   {
+    "id": 2,
+    "name": "Blood Lust",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "If target creature has toughness 5 or greater, it gets +4/-4 until end of turn. Otherwise, it gets +4/-X until end of turn, where X is its toughness minus 1."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "Enormous Baloth": "{6}{G} [Creature - Beast 7/7] ",
+   "Durkwood Boars": "{4}{G} [Creature - Boar 4/4] ",
+   "Smother": "{1}{B} [Instant] Destroy target creature with mana value 3 or less. It can't be regenerated.",
+   "Submerge": "{4}{U} [Instant] If an opponent controls a Forest and you control an Island, you may cast this spell without paying its mana cost.\\nPut target creature on top of its owner's library."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Zur the Enchanter": 6
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 9,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "7/20"
+ },
+ "measure": {
+  "score": 51.4,
+  "bits": 10.8,
+  "decisions": 11,
+  "losing": 10,
+  "trapped": 6,
+  "plays": 3,
+  "forks": 40,
+  "first": [
+   2,
+   3
+  ],
+  "pages": 388,
+  "unsure": 3
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Treetop Village: {1}{G}: CARDNAME becomes a 3/3 green Ape creature with trample until end of turn. It's still a land. (It can deal excess combat damage to the player or planeswalker it's attacking.)",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 3,
+     "Cast Submerge with AltCost {0}": 28,
+     "Pass priority": 53
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 4,
+     "Pass priority": 11
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Treetop Village 7/1 [Trample]: Attack Zur the Enchanter, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 16,
+     "Pass priority": 18
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Treetop Village 7/1 [Trample]: Attack Zur the Enchanter, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 20,
+     "Pass priority": 21
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 22,
+     "Pass priority": 23
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Treetop Village 7/1 [Trample]: Attack Zur the Enchanter, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 25,
+     "Pass priority": 26
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 27,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 29,
+     "Pass priority": 36
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Treetop Village 7/1 [Trample]: Attack Zur the Enchanter, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 41,
+     "Pass priority": 43
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 3,
+    "then": 42
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Treetop Village 7/1 [Trample]: Attack Zur the Enchanter, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 45,
+     "Pass priority": 46
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 3,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 47,
+     "Pass priority": 48
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 3,
+    "then": 42
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Treetop Village 7/1 [Trample]: Attack Zur the Enchanter, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 50,
+     "Pass priority": 51
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 52,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 55,
+     "Cast Submerge with AltCost {0}": 117,
+     "Pass priority": 176
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Smother",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 56,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 105
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 57,
+     "Pass priority": 67
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Submerge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 58,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 63
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 4,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Teferi's Response",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Zur the Enchanter's Smother on the stack",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 7/1: Attack Zur the Enchanter, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 4,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Treetop Village 7/1 [Trample]: Attack Zur the Enchanter, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 4,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 70,
+     "Pass priority": 77
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Submerge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 71,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 74
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 7/1: Attack Zur the Enchanter, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Treetop Village 7/1 [Trample]: Attack Zur the Enchanter, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 79,
+     "Pass priority": 84
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Submerge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 80,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 82
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 85,
+     "Pass priority": 90
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Submerge",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 86,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 88
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 3/3: Attack Zur the Enchanter, 6 life, 0 untapped creature(s) / Treetop Village 3/3 [Trample]: Attack Zur the Enchanter, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 93,
+     "Pass priority": 98
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Submerge",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 94,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 96
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 100,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Submerge",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 101,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 103
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 106,
+     "Pass priority": 116
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Submerge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 107,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 111
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 4,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 110
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Treetop Village 7/1 [Trample]: Attack Zur the Enchanter, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Submerge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 118,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 165
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 119,
+     "Pass priority": 127
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Smother",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 120,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 124
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 4,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Teferi's Response",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Zur the Enchanter's Smother on the stack",
+    "of": 2,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 4,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 4,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 130,
+     "Pass priority": 136
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Smother",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 131,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 134
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 133
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 7/1: Attack Zur the Enchanter, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 138,
+     "Pass priority": 144
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Smother",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 139,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 142
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 140
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 141
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 7/1: Attack Zur the Enchanter, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 145,
+     "Pass priority": 150
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Smother",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 146,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 148
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 141
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 110
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 3/3: Attack Zur the Enchanter, 6 life, 0 untapped creature(s) / Treetop Village 3/3 [Trample]: Attack Zur the Enchanter, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 151
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 153,
+     "Pass priority": 158
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Smother",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 154,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 156
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 160,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Smother",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 161,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 163
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 166,
+     "Pass priority": 175
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Smother",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 167,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 170
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 4,
+    "then": 168
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 169
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 172
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 173
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 174
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 177,
+     "Cast Submerge with AltCost {0}": 218,
+     "Pass priority": 259
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Smother",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 178,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 196
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 179,
+     "Pass priority": 187
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Submerge",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 180,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 184
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 4,
+    "then": 181
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Teferi's Response",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Zur the Enchanter's Smother on the stack",
+    "of": 2,
+    "then": 182
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 183
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 4,
+    "then": 185
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 186
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 4,
+    "then": 188
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 189
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 190,
+     "Pass priority": 195
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Submerge",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 191,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 193
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 192
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 194
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 197,
+     "Pass priority": 208
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Submerge",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 198,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 201
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 4,
+    "then": 199
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 200
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 202
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 203
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 204
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 205
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 206
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 207
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Treetop Village 7/1 [Trample]: Attack Zur the Enchanter, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 209
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 210
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 211,
+     "Pass priority": 214
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 4,
+    "then": 212
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 213
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Treetop Village 7/1 [Trample]: Attack Zur the Enchanter, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Treetop Village 3/3 [Trample]: Attack Zur the Enchanter, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 215
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 216
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 217,
+     "Pass priority": 24
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Submerge",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 219,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 237
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 220,
+     "Pass priority": 228
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Smother",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 221,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 225
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 4,
+    "then": 222
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Teferi's Response",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Zur the Enchanter's Smother on the stack",
+    "of": 2,
+    "then": 223
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 224
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 4,
+    "then": 226
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 227
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 4,
+    "then": 229
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 230
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 231,
+     "Pass priority": 236
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Smother",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 232,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 234
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 233
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 235
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 238,
+     "Pass priority": 249
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Smother",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 239,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 242
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 4,
+    "then": 240
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 241
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 243
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 244
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 245
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 246
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 247
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 248
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Treetop Village 7/1 [Trample]: Attack Zur the Enchanter, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 250
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 251
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 252,
+     "Pass priority": 255
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 4,
+    "then": 253
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 3,
+    "then": 254
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Treetop Village 7/1 [Trample]: Attack Zur the Enchanter, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Treetop Village 3/3 [Trample]: Attack Zur the Enchanter, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 256
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 257
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 258,
+     "Pass priority": 49
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 3/3: Attack Zur the Enchanter, 6 life, 0 untapped creature(s) / Treetop Village 3/3 [Trample]: Attack Zur the Enchanter, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 260
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 261
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 262,
+     "Cast Submerge with AltCost {0}": 295,
+     "Pass priority": 328
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Smother",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 263,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 280
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 264,
+     "Pass priority": 272
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Submerge",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 265,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 269
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 3,
+    "then": 266
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Teferi's Response",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Zur the Enchanter's Smother on the stack",
+    "of": 2,
+    "then": 267
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 268
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 3,
+    "then": 270
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 271
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 3,
+    "then": 273
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 274
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 275,
+     "Pass priority": 91
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Submerge",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 276,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 278
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 277
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 279
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 281,
+     "Pass priority": 287
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Submerge",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 282,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 285
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 3,
+    "then": 283
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 284
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 286
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 288
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 289
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 290,
+     "Pass priority": 291
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 292,
+     "Pass priority": 293
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 294,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Submerge",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 296,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 313
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 297,
+     "Pass priority": 305
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Smother",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 298,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 302
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 3,
+    "then": 299
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Teferi's Response",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Zur the Enchanter's Smother on the stack",
+    "of": 2,
+    "then": 300
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 301
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 3,
+    "then": 303
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 304
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 3,
+    "then": 306
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 307
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 308,
+     "Pass priority": 151
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Smother",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 309,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 311
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 310
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 312
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 314,
+     "Pass priority": 320
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Smother",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 315,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 318
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 3,
+    "then": 316
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 317
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 319
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 321
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 322
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 323,
+     "Pass priority": 324
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 325,
+     "Pass priority": 326
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 327,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 329
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 330,
+     "Cast Submerge with AltCost {0}": 359,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Smother",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 331,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 348
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 332,
+     "Pass priority": 340
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Submerge",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 333,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 337
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 3,
+    "then": 334
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Teferi's Response",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Zur the Enchanter's Smother on the stack",
+    "of": 2,
+    "then": 335
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 336
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 3,
+    "then": 338
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 339
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 3,
+    "then": 341
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 342
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 343,
+     "Pass priority": 98
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Submerge",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 344,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 346
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 345
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 347
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 349,
+     "Pass priority": 355
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Submerge",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 350,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 353
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 3,
+    "then": 351
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 352
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 354
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 356
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 357
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 358,
+     "Pass priority": 293
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Submerge",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 360,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 377
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 361,
+     "Pass priority": 369
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Smother",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 362,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 366
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 3,
+    "then": 363
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Teferi's Response",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Zur the Enchanter's Smother on the stack",
+    "of": 2,
+    "then": 364
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 365
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 3,
+    "then": 367
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 368
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 3,
+    "then": 370
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 371
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 372,
+     "Pass priority": 158
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Smother",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 373,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 375
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 374
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 376
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 378,
+     "Pass priority": 384
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Smother",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Treetop Village 3/3 (Riku of Two Reflections's, Battlefield)": 379,
+     "Trained Armodon 3/3 (Riku of Two Reflections's, Battlefield)": 382
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 3,
+    "then": 380
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 381
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 383
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Lust",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Treetop Village 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 385
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blood Lust {1}{R}",
+    "of": 2,
+    "then": 386
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Smother {1}{B}": 387,
+     "Pass priority": 326
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Teferi's Response {1}{U}",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Blood Lust",
+   "Smother",
+   "Submerge",
+   "Teferi's Response",
+   "Treetop Village"
+  ],
+  "library": "shown",
+  "runs": 307,
+  "opponents_questions": 101,
+  "whole": true
+ },
+ "source": {
+  "designed": "Land of the Apes",
+  "by": "neon-31"
+ },
+ "position": {
+  "names": [
+   "Riku of Two Reflections",
+   "Zur the Enchanter"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Forest;Island;Island;Mountain;Mountain;Mountain;Treetop Village;Trained Armodon",
+   "p0hand=Teferi's Response;Blood Lust",
+   "p0graveyard=",
+   "p0library=Enormous Baloth;Durkwood Boars",
+   "p0exile=",
+   "p1life=6",
+   "p1battlefield=Swamp;Swamp;Island;Island",
+   "p1hand=Smother;Submerge",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Riku of Two Reflections|IsCommander",
+   "p1command=Zur the Enchanter|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Riku of Two Reflections",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Zur the Enchanter",
+    "n": 4
+   }
+  ]
+ }
+}

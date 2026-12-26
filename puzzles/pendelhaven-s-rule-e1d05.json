@@ -1,0 +1,2339 @@
+{
+ "id": "pendelhaven-s-rule-e1d05",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kynaios and Tiro of Meletis",
+ "commander": [
+  "Kynaios and Tiro of Meletis"
+ ],
+ "theme": "Pendelhaven's Rule",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kynaios and Tiro of Meletis",
+  "priority_player": "Kynaios and Tiro of Meletis",
+  "viewer": "Kynaios and Tiro of Meletis",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kynaios and Tiro of Meletis",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 15,
+      "name": "Kynaios and Tiro of Meletis",
+      "mana_cost": "{R}{G}{W}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "At the beginning of your end step, draw a card. Each player may put a land card from their hand onto the battlefield, then each opponent who didn't draws a card."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Eager Cadet",
+      "types": "Creature - Human Soldier",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 9,
+      "name": "Pendelhaven",
+      "types": "Legendary Land",
+      "text": "{T}: Add {G}.\\n{T}: Target 1/1 creature gets +1/+2 until end of turn."
+     },
+     {
+      "id": 10,
+      "name": "Slayers' Stronghold",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{R}{W}, {T}: Target creature gets +2/+0 and gains vigilance and haste until end of turn."
+     },
+     {
+      "id": 11,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 12,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 13,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 14,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Pendelhaven: {T}: Add {G}.",
+     "Slayers' Stronghold: {T}: Add {C}.",
+     "Mountain: {T}: Add {R}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Lathril",
+    "life": 4,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 37,
+      "name": "Lathril, Blade of the Elves",
+      "mana_cost": "{2}{B}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Elf Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Menace\\nWhenever Lathril, Blade of the Elves deals combat damage to a player, create that many 1/1 green Elf Warrior creature tokens.\\n{T}, Tap ten untapped Elves you control: Each opponent loses 10 life and you gain 10 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 31,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 32,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 33,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 34,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 35,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 36,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Swift Response",
+     "Terror",
+     "Dragon's Fire"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Emerge Unscathed",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature you control gains protection from the color of your choice until end of turn.\\nRebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)"
+   },
+   {
+    "id": 2,
+    "name": "Intervene",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Counter target spell that targets a creature."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Swift Response": "{1}{W} [Instant] Destroy target tapped creature.",
+   "Terror": "{1}{B} [Instant] Destroy target nonartifact, nonblack creature. It can't be regenerated.",
+   "Dragon's Fire": "{1}{R} [Instant] As an additional cost to cast this spell, you may reveal a Dragon card from your hand or choose a Dragon you control.\\nDragon's Fire deals 3 damage to target creature or planeswalker. If you revealed a Dragon card or chose a Dragon as you cast this spell, Dragon's Fire deals damage equal to the power of that card or creature instead."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Lathril": 4
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 5,
+  "questions": 7,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "1/20"
+ },
+ "measure": {
+  "score": 53.0,
+  "bits": 14.1,
+  "decisions": 13,
+  "losing": 12,
+  "trapped": 6,
+  "plays": 4,
+  "forks": 26,
+  "first": [
+   4,
+   4
+  ],
+  "pages": 181,
+  "unsure": 3
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Slayers' Stronghold: {R}{W}, {T}: Target creature gets +2/+0 and gains vigilance and haste until end of turn.",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Pendelhaven: {T}: Target 1/1 creature gets +1/+2 until end of turn.",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Terror {1}{B}": 4,
+     "Cast Dragon's Fire {1}{R}": 21,
+     "Pass priority": 37
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dragon's Fire {1}{R}": 5,
+     "Pass priority": 11
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Intervene",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Lathril's Dragon's Fire on the stack",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Emerge Unscathed {W}",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 10
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Eager Cadet 4/3 [Haste, Protection from from black, Vigilance]: Attack Lathril, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Emerge Unscathed {W}",
+    "of": 3,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dragon's Fire {1}{R}": 14,
+     "Pass priority": 18
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Intervene",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Lathril's Dragon's Fire on the stack",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 17
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Eager Cadet 4/3 [Haste, Protection from from black, Vigilance]: Attack Lathril, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Eager Cadet 4/3 [Haste, Protection from from red, Vigilance]: Attack Lathril, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Terror {1}{B}": 22,
+     "Pass priority": 27
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Intervene",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Lathril's Dragon's Fire on the stack",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Emerge Unscathed {W}",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 26
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Eager Cadet 4/3 [Haste, Protection from from black, Vigilance]: Attack Lathril, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Emerge Unscathed {W}",
+    "of": 3,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Terror {1}{B}": 30,
+     "Pass priority": 34
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Intervene",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Lathril's Terror on the stack",
+    "of": 3,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 33
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Eager Cadet 4/3 [Haste, Protection from from red, Vigilance]: Attack Lathril, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Eager Cadet 4/3 [Haste, Protection from from black, Vigilance]: Attack Lathril, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Terror {1}{B}": 39,
+     "Cast Dragon's Fire {1}{R}": 52,
+     "Pass priority": 66
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dragon's Fire {1}{R}": 40,
+     "Pass priority": 44
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 3,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Intervene",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Lathril's Dragon's Fire on the stack",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Emerge Unscathed {W}",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Emerge Unscathed {W}",
+    "of": 3,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dragon's Fire {1}{R}": 47,
+     "Pass priority": 50
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Intervene",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Lathril's Dragon's Fire on the stack",
+    "of": 3,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Terror {1}{B}": 53,
+     "Pass priority": 58
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 3,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Intervene",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Lathril's Terror on the stack",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Emerge Unscathed {W}",
+    "of": 2,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 57
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Eager Cadet 4/3 [Haste, Protection from from red, Vigilance]: Attack Lathril, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Emerge Unscathed {W}",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Terror {1}{B}": 61,
+     "Pass priority": 64
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Intervene",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Lathril's Terror on the stack",
+    "of": 3,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Terror {1}{B}": 68,
+     "Cast Dragon's Fire {1}{R}": 81,
+     "Pass priority": 94
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dragon's Fire {1}{R}": 69,
+     "Pass priority": 73
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 3,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Intervene",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Lathril's Dragon's Fire on the stack",
+    "of": 2,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Emerge Unscathed {W}",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Emerge Unscathed {W}",
+    "of": 3,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dragon's Fire {1}{R}": 76,
+     "Pass priority": 79
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Intervene",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Lathril's Dragon's Fire on the stack",
+    "of": 3,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Terror {1}{B}": 82,
+     "Pass priority": 86
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 3,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Intervene",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Lathril's Terror on the stack",
+    "of": 2,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Emerge Unscathed {W}",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Emerge Unscathed {W}",
+    "of": 3,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Terror {1}{B}": 89,
+     "Pass priority": 92
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 2,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Intervene",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Lathril's Terror on the stack",
+    "of": 3,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Terror {1}{B}": 95,
+     "Cast Dragon's Fire {1}{R}": 109,
+     "Pass priority": 122
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Dragon's Fire {1}{R}": 96,
+     "Pass priority": 101
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 3,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Intervene",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Lathril's Terror on the stack",
+    "of": 2,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Emerge Unscathed {W}",
+    "of": 2,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "COMBAT_BEGIN"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 100
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Eager Cadet 4/3 [Haste, Protection from from red, Vigilance]: Attack Lathril, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Emerge Unscathed {W}",
+    "of": 3,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Dragon's Fire {1}{R}": 104,
+     "Pass priority": 107
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 2,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Intervene",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Lathril's Dragon's Fire on the stack",
+    "of": 3,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "COMBAT_BEGIN"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "COMBAT_BEGIN"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Terror {1}{B}": 110,
+     "Pass priority": 114
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 3,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Intervene",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Lathril's Terror on the stack",
+    "of": 2,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Emerge Unscathed {W}",
+    "of": 2,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "COMBAT_BEGIN"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Emerge Unscathed {W}",
+    "of": 3,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Terror {1}{B}": 117,
+     "Pass priority": 120
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 2,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Intervene",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Lathril's Terror on the stack",
+    "of": 3,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "COMBAT_BEGIN"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "COMBAT_BEGIN"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Eager Cadet 4/3 [Haste, Vigilance]: Attack Lathril, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 124
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Terror {1}{B}": 125,
+     "Cast Dragon's Fire {1}{R}": 138,
+     "Pass priority": 156
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Dragon's Fire {1}{R}": 126,
+     "Pass priority": 130
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 3,
+    "then": 127
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Intervene",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Lathril's Dragon's Fire on the stack",
+    "of": 2,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Emerge Unscathed {W}",
+    "of": 2,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Emerge Unscathed {W}",
+    "of": 3,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Dragon's Fire {1}{R}": 133,
+     "Pass priority": 136
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 2,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Intervene",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Lathril's Dragon's Fire on the stack",
+    "of": 3,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Terror {1}{B}": 139,
+     "Pass priority": 143
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 3,
+    "then": 140
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Intervene",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Lathril's Dragon's Fire on the stack",
+    "of": 2,
+    "then": 141
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Emerge Unscathed {W}",
+    "of": 2,
+    "then": 142
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 3,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Terror {1}{B}": 146,
+     "Pass priority": 148
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Emerge Unscathed {W}",
+    "of": 2,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Terror {1}{B}": 150,
+     "Pass priority": 152
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Emerge Unscathed {W}",
+    "of": 2,
+    "then": 151
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 153
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Terror {1}{B}": 154,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Emerge Unscathed {W}",
+    "of": 2,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Terror {1}{B}": 158,
+     "Cast Dragon's Fire {1}{R}": 171,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Dragon's Fire {1}{R}": 159,
+     "Pass priority": 163
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 3,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Intervene",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Lathril's Dragon's Fire on the stack",
+    "of": 2,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Emerge Unscathed {W}",
+    "of": 2,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Emerge Unscathed {W}",
+    "of": 3,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 165
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Dragon's Fire {1}{R}": 166,
+     "Pass priority": 169
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 2,
+    "then": 167
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Intervene",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Lathril's Dragon's Fire on the stack",
+    "of": 3,
+    "then": 168
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 170
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Terror {1}{B}": 172,
+     "Pass priority": 176
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 3,
+    "then": 173
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Intervene",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Lathril's Dragon's Fire on the stack",
+    "of": 2,
+    "then": 174
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Emerge Unscathed {W}",
+    "of": 2,
+    "then": 175
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Intervene {U}",
+    "of": 3,
+    "then": 177
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 178
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Terror {1}{B}": 179,
+     "Pass priority": 152
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Emerge Unscathed {W}",
+    "of": 2,
+    "then": 180
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Emerge Unscathed",
+     "Choose protection from",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Dragon's Fire",
+   "Emerge Unscathed",
+   "Intervene",
+   "Pendelhaven",
+   "Slayers' Stronghold",
+   "Terror"
+  ],
+  "library": "shown",
+  "runs": 120,
+  "opponents_questions": 32,
+  "whole": true
+ },
+ "source": {
+  "designed": "Pendelhaven's Rule",
+  "by": "neon-21"
+ },
+ "position": {
+  "names": [
+   "Kynaios and Tiro of Meletis",
+   "Lathril"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Eager Cadet;Pendelhaven;Slayers' Stronghold;Mountain;Plains;Plains;Island",
+   "p0hand=Emerge Unscathed;Intervene",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=4",
+   "p1battlefield=Plains;Plains;Mountain;Mountain;Swamp;Swamp",
+   "p1hand=Swift Response;Terror;Dragon's Fire",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kynaios and Tiro of Meletis|IsCommander",
+   "p1command=Lathril, Blade of the Elves|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kynaios and Tiro of Meletis",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Lathril, Blade of the Elves",
+    "n": 4
+   }
+  ]
+ }
+}

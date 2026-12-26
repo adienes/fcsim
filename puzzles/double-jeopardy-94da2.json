@@ -1,0 +1,8596 @@
+{
+ "id": "double-jeopardy-94da2",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kenrith",
+ "commander": [
+  "Kenrith, the Returned King"
+ ],
+ "theme": "Double Jeopardy",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kenrith",
+  "priority_player": "Kenrith",
+  "viewer": "Kenrith",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kenrith",
+    "life": 10,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 16,
+      "name": "Kenrith, the Returned King",
+      "mana_cost": "{4}{W}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{R}: All creatures gain trample and haste until end of turn.\\n{1}{G}: Put a +1/+1 counter on target creature.\\n{2}{W}: Target player gains 5 life.\\n{3}{U}: Target player draws a card.\\n{4}{B}: Put target creature card from a graveyard onto the battlefield under its owner's control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Wound Reflection",
+      "types": "Enchantment",
+      "text": "At the beginning of each end step, each opponent loses life equal to the life they lost this turn. (Damage causes loss of life.)"
+     },
+     {
+      "id": 9,
+      "name": "Tusked Colossodon",
+      "types": "Creature - Beast",
+      "power": 6,
+      "toughness": 5
+     },
+     {
+      "id": 10,
+      "name": "Vulpine Goliath",
+      "types": "Creature - Fox",
+      "text": "Trample",
+      "power": 6,
+      "toughness": 5,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 11,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 12,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 13,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 14,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 15,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Mountain: {T}: Add {R}.",
+     "Plains: {T}: Add {W}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Chulane",
+    "life": 21,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 36,
+      "name": "Chulane, Teller of Tales",
+      "mana_cost": "{2}{G}{W}{U}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Druid",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Vigilance\\nWhenever you cast a creature spell, draw a card, then you may put a land card from your hand onto the battlefield.\\n{3}, {T}: Return target creature you control to its owner's hand."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 32,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 33,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 34,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 35,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Witchstalker Frenzy",
+     "Return to Nature",
+     "Nourish"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Jeskai Charm",
+    "mana_cost": "{U}{R}{W}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Choose one —\\n• Put target creature on top of its owner's library.\\n• Jeskai Charm deals 4 damage to target opponent or planeswalker.\\n• Creatures you control get +1/+1 and gain lifelink until end of turn."
+   },
+   {
+    "id": 2,
+    "name": "Counterspell",
+    "mana_cost": "{U}{U}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Counter target spell."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Witchstalker Frenzy": "{3}{R} [Instant] This spell costs {1} less to cast for each creature that attacked this turn.\\nWitchstalker Frenzy deals 5 damage to target creature.",
+   "Return to Nature": "{1}{G} [Instant] Choose one —\\n• Destroy target artifact.\\n• Destroy target enchantment.\\n• Exile target card from a graveyard.",
+   "Nourish": "{G}{G} [Instant] You gain 6 life."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Chulane": 21
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 4,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "6/20"
+ },
+ "measure": {
+  "score": 30.8,
+  "bits": 7.6,
+  "decisions": 12,
+  "losing": 6,
+  "trapped": 2,
+  "plays": 1,
+  "forks": 38,
+  "first": [
+   2,
+   2
+  ],
+  "pages": 732
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 2,
+     "Cast Return to Nature {1}{G}": 11,
+     "Cast Nourish {G}{G}": 48,
+     "Pass priority": 77
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 3,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 7
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tusked Colossodon 7/6 [Lifelink]: Attack Chulane, 21 life, 0 untapped creature(s) / Vulpine Goliath 7/6 [Lifelink, Trample]: Attack Chulane, 21 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tusked Colossodon 6/5: Attack Chulane, 21 life, 0 untapped creature(s) / Vulpine Goliath 6/5 [Trample]: Attack Chulane, 21 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 17,
+     "Pass priority": 22
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 18,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 20
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 24,
+     "Pass priority": 29
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 25,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 27
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 30,
+     "Pass priority": 35
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 31,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 33
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 36,
+     "Pass priority": 41
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 37,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 39
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_END"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_END"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "MAIN2"
+    ],
+    "say": "Put target creature on top of its owner's library.",
+    "of": 3,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Jeskai Charm",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Vulpine Goliath 6/5 (yours, Battlefield)",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 45,
+     "Pass priority": 46
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": -1,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": -1,
+     "Pass priority": 47
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tusked Colossodon 6/5: Attack Chulane, 23 life, 0 untapped creature(s) / Vulpine Goliath 6/5 [Trample]: Attack Chulane, 23 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 54,
+     "Pass priority": 57
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 55,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 56
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 58,
+     "Pass priority": 61
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 59,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 60
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 62,
+     "Pass priority": 65
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 63,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 64
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 66,
+     "Pass priority": 69
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 67,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 68
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 70,
+     "Pass priority": 73
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 71,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 72
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 74,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 75,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 76
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 78,
+     "Cast Return to Nature {1}{G}": 90,
+     "Cast Nourish {G}{G}": 94,
+     "Pass priority": 98
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 79,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 88
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 82
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tusked Colossodon 6/5: Attack Chulane, 21 life, 0 untapped creature(s) / Vulpine Goliath 6/5 [Trample]: Attack Chulane, 21 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "MAIN2"
+    ],
+    "say": "Put target creature on top of its owner's library.",
+    "of": 3,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Jeskai Charm",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Vulpine Goliath 6/5 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 93
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tusked Colossodon 6/5: Attack Chulane, 21 life, 0 untapped creature(s) / Vulpine Goliath 6/5 [Trample]: Attack Chulane, 21 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_BEGIN"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tusked Colossodon 6/5: Attack Chulane, 21 life, 0 untapped creature(s) / Vulpine Goliath 6/5 [Trample]: Attack Chulane, 21 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 101,
+     "Cast Return to Nature {1}{G}": 238,
+     "Cast Nourish {G}{G}": 256,
+     "Pass priority": 276
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 102,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 170
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 103,
+     "Cast Nourish {G}{G}": 107,
+     "Pass priority": 111
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 3,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 3,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 115,
+     "Cast Nourish {G}{G}": 117,
+     "Pass priority": 119
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 121,
+     "Cast Nourish {G}{G}": 126,
+     "Pass priority": 128
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Return to Nature",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Destroy target enchantment.": 122,
+     "Exile target card fom a graveyard.": 124
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 127
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 129,
+     "Cast Nourish {G}{G}": 134,
+     "Pass priority": 135
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Return to Nature",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Destroy target enchantment.": 130,
+     "Exile target card fom a graveyard.": 131
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Return to Nature",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Witchstalker Frenzy (yours, Graveyard)": 132,
+     "Jeskai Charm (Kenrith's, Graveyard)": 133
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 136,
+     "Cast Nourish {G}{G}": 141,
+     "Pass priority": 142
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Return to Nature",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Destroy target enchantment.": 137,
+     "Exile target card fom a graveyard.": 138
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Return to Nature",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Witchstalker Frenzy (yours, Graveyard)": 139,
+     "Jeskai Charm (Kenrith's, Graveyard)": 140
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 143,
+     "Cast Nourish {G}{G}": 148,
+     "Pass priority": 149
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Return to Nature",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Destroy target enchantment.": 144,
+     "Exile target card fom a graveyard.": 145
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Return to Nature",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Witchstalker Frenzy (yours, Graveyard)": 146,
+     "Jeskai Charm (Kenrith's, Graveyard)": 147
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 150,
+     "Cast Nourish {G}{G}": 155,
+     "Pass priority": 156
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Return to Nature",
+     "Choose modes",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Destroy target enchantment.": 151,
+     "Exile target card fom a graveyard.": 152
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Return to Nature",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Witchstalker Frenzy (yours, Graveyard)": 153,
+     "Jeskai Charm (Kenrith's, Graveyard)": 154
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 157,
+     "Cast Nourish {G}{G}": 162,
+     "Pass priority": 163
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Return to Nature",
+     "Choose modes",
+     "MAIN2"
+    ],
+    "if": {
+     "Destroy target enchantment.": 158,
+     "Exile target card fom a graveyard.": 159
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Return to Nature",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Witchstalker Frenzy (yours, Graveyard)": 160,
+     "Jeskai Charm (Kenrith's, Graveyard)": 161
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 164,
+     "Cast Nourish {G}{G}": 169,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Return to Nature",
+     "Choose modes",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Destroy target enchantment.": 165,
+     "Exile target card fom a graveyard.": 166
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Return to Nature",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Witchstalker Frenzy (yours, Graveyard)": 167,
+     "Jeskai Charm (Kenrith's, Graveyard)": 168
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 171,
+     "Cast Nourish {G}{G}": 175,
+     "Pass priority": 179
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 3,
+    "then": 172
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": 173
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 174
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 176
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 2,
+    "then": 177
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 178
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 3,
+    "then": 180
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": 181
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 182
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 183,
+     "Cast Nourish {G}{G}": 185,
+     "Pass priority": 187
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 184
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 186
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 188
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 189,
+     "Cast Nourish {G}{G}": 194,
+     "Pass priority": 196
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Return to Nature",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Destroy target enchantment.": 190,
+     "Exile target card fom a graveyard.": 192
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 191
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 193
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 195
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 197,
+     "Cast Nourish {G}{G}": 202,
+     "Pass priority": 203
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Return to Nature",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Destroy target enchantment.": 198,
+     "Exile target card fom a graveyard.": 199
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Return to Nature",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Witchstalker Frenzy (yours, Graveyard)": 200,
+     "Jeskai Charm (Kenrith's, Graveyard)": 201
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 204,
+     "Cast Nourish {G}{G}": 209,
+     "Pass priority": 210
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Return to Nature",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Destroy target enchantment.": 205,
+     "Exile target card fom a graveyard.": 206
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Return to Nature",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Witchstalker Frenzy (yours, Graveyard)": 207,
+     "Jeskai Charm (Kenrith's, Graveyard)": 208
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 211,
+     "Cast Nourish {G}{G}": 216,
+     "Pass priority": 217
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Return to Nature",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Destroy target enchantment.": 212,
+     "Exile target card fom a graveyard.": 213
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Return to Nature",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Witchstalker Frenzy (yours, Graveyard)": 214,
+     "Jeskai Charm (Kenrith's, Graveyard)": 215
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 218,
+     "Cast Nourish {G}{G}": 223,
+     "Pass priority": 224
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Return to Nature",
+     "Choose modes",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Destroy target enchantment.": 219,
+     "Exile target card fom a graveyard.": 220
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Return to Nature",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Witchstalker Frenzy (yours, Graveyard)": 221,
+     "Jeskai Charm (Kenrith's, Graveyard)": 222
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 225,
+     "Cast Nourish {G}{G}": 230,
+     "Pass priority": 231
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Return to Nature",
+     "Choose modes",
+     "MAIN2"
+    ],
+    "if": {
+     "Destroy target enchantment.": 226,
+     "Exile target card fom a graveyard.": 227
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Return to Nature",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Witchstalker Frenzy (yours, Graveyard)": 228,
+     "Jeskai Charm (Kenrith's, Graveyard)": 229
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 232,
+     "Cast Nourish {G}{G}": 237,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Return to Nature",
+     "Choose modes",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Destroy target enchantment.": 233,
+     "Exile target card fom a graveyard.": 234
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Return to Nature",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Witchstalker Frenzy (yours, Graveyard)": 235,
+     "Jeskai Charm (Kenrith's, Graveyard)": 236
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 239,
+     "Pass priority": 248
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 240,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 244
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 3,
+    "then": 241
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": 242
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 243
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 245
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 2,
+    "then": 246
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 247
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 249
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 250
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 251,
+     "Pass priority": 15
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 252,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 254
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 253
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 255
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 257,
+     "Pass priority": 266
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 258,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 262
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 259
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 2,
+    "then": 260
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 261
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 263
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 2,
+    "then": 264
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 265
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 267
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 268
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": 269
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 270
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 271,
+     "Pass priority": 53
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 272,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 274
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 273
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 275
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 277
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 278,
+     "Cast Return to Nature {1}{G}": 331,
+     "Cast Nourish {G}{G}": 349,
+     "Pass priority": 375
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 279,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 305
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 280,
+     "Cast Nourish {G}{G}": 284,
+     "Pass priority": 288
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 3,
+    "then": 281
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": 282
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 283
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 285
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 2,
+    "then": 286
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 287
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 3,
+    "then": 289
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": 290
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 291
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 292,
+     "Cast Nourish {G}{G}": 294,
+     "Pass priority": 296
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 293
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 295
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 297
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 298,
+     "Cast Nourish {G}{G}": 303,
+     "Pass priority": 135
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Return to Nature",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Destroy target enchantment.": 299,
+     "Exile target card fom a graveyard.": 301
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 300
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 302
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 304
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 306,
+     "Cast Nourish {G}{G}": 310,
+     "Pass priority": 314
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 3,
+    "then": 307
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": 308
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 309
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 311
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 2,
+    "then": 312
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 313
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 3,
+    "then": 315
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": 316
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 317
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 318,
+     "Cast Nourish {G}{G}": 320,
+     "Pass priority": 322
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 319
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 321
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 323
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 324,
+     "Cast Nourish {G}{G}": 329,
+     "Pass priority": 203
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Return to Nature",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Destroy target enchantment.": 325,
+     "Exile target card fom a graveyard.": 327
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 326
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 328
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 330
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 332,
+     "Pass priority": 341
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 333,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 337
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 3,
+    "then": 334
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": 335
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 336
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 3,
+    "then": 338
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": 339
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 340
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 342
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 343
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 344,
+     "Pass priority": 22
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 345,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 347
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 346
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 348
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 350,
+     "Pass priority": 359
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 351,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 355
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 352
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 2,
+    "then": 353
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 354
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 356
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 2,
+    "then": 357
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 358
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 3,
+    "then": 360
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": 361
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 362
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 363,
+     "Pass priority": 368
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 364,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 366
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 365
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 367
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 369
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 370,
+     "Pass priority": 57
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 371,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 373
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 372
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 374
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 376,
+     "Cast Return to Nature {1}{G}": 522,
+     "Cast Nourish {G}{G}": 540,
+     "Pass priority": 561
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 377,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 450
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 378,
+     "Cast Nourish {G}{G}": 382,
+     "Pass priority": 386
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 379
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 2,
+    "then": 380
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 381
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 383
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 2,
+    "then": 384
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 385
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 387
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 388,
+     "Cast Nourish {G}{G}": 399,
+     "Pass priority": 402
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Return to Nature",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Destroy target enchantment.": 389,
+     "Exile target card fom a graveyard.": 392
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 390
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 391
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Return to Nature",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Witchstalker Frenzy (yours, Graveyard)": 393,
+     "Tusked Colossodon 6/5 (Kenrith's, Graveyard)": 396
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 394
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 395
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 397
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 398
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 400
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 401
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 403,
+     "Cast Nourish {G}{G}": 414,
+     "Pass priority": 417
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Return to Nature",
+     "Choose modes",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Destroy target enchantment.": 404,
+     "Exile target card fom a graveyard.": 407
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 405
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 406
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_END"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Return to Nature",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Witchstalker Frenzy (yours, Graveyard)": 408,
+     "Tusked Colossodon 6/5 (Kenrith's, Graveyard)": 411
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 409
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 410
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_END"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 412
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 413
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_END"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 415
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 416
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_END"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 418
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 419,
+     "Cast Nourish {G}{G}": 431,
+     "Pass priority": 435
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Return to Nature",
+     "Choose modes",
+     "MAIN2"
+    ],
+    "if": {
+     "Destroy target enchantment.": 420,
+     "Exile target card fom a graveyard.": 424
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 421
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 422
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 423
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "MAIN2"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Return to Nature",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Witchstalker Frenzy (yours, Graveyard)": 425,
+     "Tusked Colossodon 6/5 (Kenrith's, Graveyard)": 429
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 426
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 427
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 428
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "MAIN2"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 430
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 422
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 432
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 433
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 434
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "MAIN2"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 436
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 437,
+     "Cast Nourish {G}{G}": 446,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Return to Nature",
+     "Choose modes",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Destroy target enchantment.": 438,
+     "Exile target card fom a graveyard.": 441
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 439
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 440
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Return to Nature",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Witchstalker Frenzy (yours, Graveyard)": 442,
+     "Tusked Colossodon 6/5 (Kenrith's, Graveyard)": 444
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 443
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 445
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 447
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 448
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "END_OF_TURN"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": 449
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 451,
+     "Cast Nourish {G}{G}": 455,
+     "Pass priority": 459
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 452
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 2,
+    "then": 453
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 454
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 456
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 2,
+    "then": 457
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 458
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 460
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 461,
+     "Cast Nourish {G}{G}": 473,
+     "Pass priority": 476
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Return to Nature",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Destroy target enchantment.": 462,
+     "Exile target card fom a graveyard.": 465
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 463
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 464
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Return to Nature",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Witchstalker Frenzy (yours, Graveyard)": 466,
+     "Vulpine Goliath 6/5 (Kenrith's, Graveyard)": 470
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 467
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 468
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 469
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "MAIN2"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 471
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 472
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 474
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 475
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 477,
+     "Cast Nourish {G}{G}": 488,
+     "Pass priority": 491
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Return to Nature",
+     "Choose modes",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Destroy target enchantment.": 478,
+     "Exile target card fom a graveyard.": 481
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 479
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 480
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_END"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Return to Nature",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Witchstalker Frenzy (yours, Graveyard)": 482,
+     "Vulpine Goliath 6/5 (Kenrith's, Graveyard)": 485
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 483
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 484
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_END"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 486
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 487
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_END"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 489
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 490
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_END"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 492
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 493,
+     "Cast Nourish {G}{G}": 503,
+     "Pass priority": 507
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Return to Nature",
+     "Choose modes",
+     "MAIN2"
+    ],
+    "if": {
+     "Destroy target enchantment.": 494,
+     "Exile target card fom a graveyard.": 498
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 495
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 496
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 497
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "MAIN2"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Return to Nature",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Witchstalker Frenzy (yours, Graveyard)": 499,
+     "Vulpine Goliath 6/5 (Kenrith's, Graveyard)": 501
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 500
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 468
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 502
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 496
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 504
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 505
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 506
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "MAIN2"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 508
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 509,
+     "Cast Nourish {G}{G}": 518,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Return to Nature",
+     "Choose modes",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Destroy target enchantment.": 510,
+     "Exile target card fom a graveyard.": 513
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 511
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 512
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Return to Nature",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Witchstalker Frenzy (yours, Graveyard)": 514,
+     "Vulpine Goliath 6/5 (Kenrith's, Graveyard)": 516
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 515
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 517
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 519
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 520
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "END_OF_TURN"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": 521
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 523,
+     "Pass priority": 532
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 524,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 528
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 525
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 2,
+    "then": 526
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 527
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 529
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 2,
+    "then": 530
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 531
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Creatures you control get +1/+1 and gain lifelink until end of turn.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 533
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 534
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 535,
+     "Pass priority": 29
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 536,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 538
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 537
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 422
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 539
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 496
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 541,
+     "Pass priority": 550
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 542,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 546
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 3,
+    "then": 543
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": 544
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 545
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 3,
+    "then": 547
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": 548
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 549
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 551
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 552
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Put target creature on top of its owner's library.",
+    "of": 3,
+    "then": 553
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Jeskai Charm",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Tusked Colossodon 6/5 (yours, Battlefield)",
+    "of": 2,
+    "then": 554
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 555,
+     "Pass priority": 556
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": -1,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": -1,
+     "Pass priority": 557
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": -1,
+     "Pass priority": 558
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": -1,
+     "Pass priority": 559
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": -1,
+     "Pass priority": 560
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 562,
+     "Cast Return to Nature {1}{G}": 583,
+     "Cast Nourish {G}{G}": 601,
+     "Pass priority": 618
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 563,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 573
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 564,
+     "Cast Nourish {G}{G}": 568,
+     "Pass priority": 572
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 565
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 2,
+    "then": 566
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 567
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_END"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 569
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 2,
+    "then": 570
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 571
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_END"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 402
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 574,
+     "Cast Nourish {G}{G}": 578,
+     "Pass priority": 582
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 575
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 2,
+    "then": 576
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 577
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_END"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 579
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 2,
+    "then": 580
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 581
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_END"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 476
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 584,
+     "Pass priority": 593
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 585,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 589
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 586
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 2,
+    "then": 587
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 588
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_END"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 590
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 2,
+    "then": 591
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 592
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_END"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 594
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 595
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 596,
+     "Pass priority": 35
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 597,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 599
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 598
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 422
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 600
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 496
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 602,
+     "Pass priority": 611
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 603,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 607
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 3,
+    "then": 604
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_END"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": 605
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 2,
+    "then": 606
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 608
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 2,
+    "then": 609
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 610
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_END"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 612
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 613
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "COMBAT_END"
+    ],
+    "say": "Put target creature on top of its owner's library.",
+    "of": 3,
+    "then": 614
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Jeskai Charm",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Tusked Colossodon 6/5 (yours, Battlefield)",
+    "of": 2,
+    "then": 615
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 616,
+     "Pass priority": 617
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": -1,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": -1,
+     "Pass priority": 558
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 619
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 620,
+     "Cast Return to Nature {1}{G}": 641,
+     "Cast Nourish {G}{G}": 659,
+     "Pass priority": 685
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 621,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 631
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 622,
+     "Cast Nourish {G}{G}": 626,
+     "Pass priority": 630
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 623
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 2,
+    "then": 624
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 625
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "MAIN2"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 627
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 2,
+    "then": 628
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 629
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "MAIN2"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 417
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 632,
+     "Cast Nourish {G}{G}": 636,
+     "Pass priority": 640
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 633
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 2,
+    "then": 634
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 635
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "MAIN2"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 637
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 2,
+    "then": 638
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 639
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "MAIN2"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 491
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 642,
+     "Pass priority": 651
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 643,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 647
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 644
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 2,
+    "then": 645
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 646
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "MAIN2"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 648
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Chulane's Return to Nature on the stack",
+    "of": 2,
+    "then": 649
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 650
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "MAIN2"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 652
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 653
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 654,
+     "Pass priority": 41
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 655,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 657
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 656
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 422
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 658
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 496
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 660,
+     "Pass priority": 669
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 661,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 665
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 662
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 2,
+    "then": 663
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 664
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "MAIN2"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 666
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 2,
+    "then": 667
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 668
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "MAIN2"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 3,
+    "then": 670
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "MAIN2"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": 671
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 672
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 673,
+     "Pass priority": 680
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 674,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 677
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 675
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 676
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 678
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 679
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 681
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 682,
+     "Pass priority": 69
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 683,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 684
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 676
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 679
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 686
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 687,
+     "Cast Return to Nature {1}{G}": 706,
+     "Cast Nourish {G}{G}": 718,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 688,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 698
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 689,
+     "Cast Nourish {G}{G}": 692,
+     "Pass priority": 697
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 690
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 691
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 693
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 2,
+    "then": 694
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 695
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 696
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "END_OF_TURN"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 435
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Return to Nature {1}{G}": 699,
+     "Cast Nourish {G}{G}": 702,
+     "Pass priority": 705
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 700
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 701
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Counterspell {U}{U}",
+    "of": 3,
+    "then": 703
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Counterspell",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Chulane's Witchstalker Frenzy on the stack",
+    "of": 2,
+    "then": 704
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 695
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 507
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 707,
+     "Pass priority": 712
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 708,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 710
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 709
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 691
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 711
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 701
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 713
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 714
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 715,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 716,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 717
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 691
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 701
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 719,
+     "Pass priority": 724
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 720,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 722
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 721
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 447
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 723
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 519
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 725
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Jeskai Charm {U}{R}{W}",
+    "of": 2,
+    "then": 726
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Jeskai Charm",
+     "Choose modes",
+     "END_OF_TURN"
+    ],
+    "say": "CARDNAME deals 4 damage to target opponent or planeswalker.",
+    "of": 3,
+    "then": 727
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 728
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Witchstalker Frenzy {3}{R}": 729,
+     "Pass priority": 73
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Tusked Colossodon 6/5 (Kenrith's, Battlefield)": 730,
+     "Vulpine Goliath 6/5 (Kenrith's, Battlefield)": 731
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 449
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 521
+   }
+  ],
+  "cards": [
+   "Counterspell",
+   "Jeskai Charm",
+   "Nourish",
+   "Return to Nature",
+   "Witchstalker Frenzy"
+  ],
+  "library": "shown",
+  "runs": 582,
+  "opponents_questions": 182,
+  "whole": true
+ },
+ "source": {
+  "designed": "Double Jeopardy",
+  "by": "neon-4"
+ },
+ "position": {
+  "names": [
+   "Kenrith",
+   "Chulane"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=10",
+   "p0battlefield=Wound Reflection;Tusked Colossodon;Vulpine Goliath;Island;Island;Island;Mountain;Plains",
+   "p0hand=Jeskai Charm;Counterspell",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=21",
+   "p1battlefield=Forest;Forest;Mountain;Mountain",
+   "p1hand=Witchstalker Frenzy;Return to Nature;Nourish",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kenrith, the Returned King|IsCommander",
+   "p1command=Chulane, Teller of Tales|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kenrith, the Returned King",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Chulane, Teller of Tales",
+    "n": 4
+   }
+  ]
+ }
+}

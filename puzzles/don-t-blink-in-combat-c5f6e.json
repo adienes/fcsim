@@ -1,0 +1,2219 @@
+{
+ "id": "don-t-blink-in-combat-c5f6e",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Narset",
+ "commander": [
+  "Narset, Enlightened Master"
+ ],
+ "theme": "Don't Blink in Combat",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Narset",
+  "priority_player": "Narset",
+  "viewer": "Narset",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Narset",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 13,
+      "name": "Narset, Enlightened Master",
+      "mana_cost": "{3}{U}{R}{W}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "First strike, hexproof\\nWhenever Narset, Enlightened Master attacks, exile the top four cards of your library. Until end of turn, you may cast noncreature spells from among those cards without paying their mana costs."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 10,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 11,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 12,
+      "name": "Talruum Minotaur",
+      "types": "Creature - Minotaur Berserker",
+      "text": "Haste",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Haste"
+      ]
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "mana_sources": [
+     "Island: {T}: Add {U}.",
+     "Plains: {T}: Add {W}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Talrand",
+    "life": 3,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 32,
+      "name": "Talrand, Sky Summoner",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Merfolk Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, create a 2/2 blue Drake creature token with flying."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 29,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 30,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 31,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Send to Sleep",
+     "Ambush Viper",
+     "Condemn"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Essence Flux",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Exile target creature you control, then return that card to the battlefield under its owner's control. If it's a Spirit, put a +1/+1 counter on it."
+   },
+   {
+    "id": 2,
+    "name": "Blessed Breath",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant - Arcane",
+    "oracle_text": "Target creature you control gains protection from the color of your choice until end of turn.\\nSplice onto Arcane {W} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)"
+   },
+   {
+    "id": 3,
+    "name": "Falter",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Creatures without flying can't block this turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Send to Sleep": "{1}{U} [Instant] Tap up to two target creatures.\\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, those creatures don't untap during their controllers' next untap steps.",
+   "Ambush Viper": "{1}{G} [Creature - Snake 2/1] Flash\\nDeathtouch",
+   "Condemn": "{W} [Instant] Put target attacking creature on the bottom of its owner's library. Its controller gains life equal to its toughness."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Talrand": 3
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 6,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "11/20"
+ },
+ "measure": {
+  "score": 37.9,
+  "bits": 7.7,
+  "decisions": 9,
+  "losing": 8,
+  "trapped": 3,
+  "plays": 2,
+  "forks": 20,
+  "first": [
+   3,
+   4
+  ],
+  "pages": 171,
+  "unsure": 3
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Send to Sleep {1}{U}": 2,
+     "Cast Ambush Viper {1}{G}": 13,
+     "Pass priority": 17
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Send to Sleep",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talruum Minotaur 3/3 (Narset's, Battlefield)": 3,
+     "": 9
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Essence Flux {U}",
+    "of": 4,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": 8
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talruum Minotaur 3/3 [Haste, Protection from from white]: Attack Talrand, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 4,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": 12
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talruum Minotaur 3/3 [Haste, Protection from from white]: Attack Talrand, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 4,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": 16
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talruum Minotaur 3/3 [Haste, Protection from from white]: Attack Talrand, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Send to Sleep {1}{U}": 18,
+     "Cast Ambush Viper {1}{G}": 26,
+     "Pass priority": 29
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Send to Sleep",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Talruum Minotaur 3/3 (Narset's, Battlefield)": 19,
+     "": 23
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Essence Flux {U}",
+    "of": 4,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 3,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_BEGIN"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 4,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_BEGIN"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 4,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_BEGIN"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": 16
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talruum Minotaur 3/3 [Haste]: Attack Talrand, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Send to Sleep {1}{U}": 32,
+     "Cast Ambush Viper {1}{G}": 63,
+     "Cast Condemn {W}": 81,
+     "Pass priority": 120
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Send to Sleep",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Talruum Minotaur 3/3 (Narset's, Battlefield)": 33,
+     "": 48
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Condemn {W}": 34,
+     "Pass priority": 37
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 4,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Condemn {W}": 40,
+     "Pass priority": 43
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 4,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Condemn {W}": 45,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 4,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Condemn {W}": 49,
+     "Pass priority": 52
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 4,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Condemn {W}": 55,
+     "Pass priority": 58
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 4,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Condemn {W}": 60,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 4,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Condemn {W}": 64,
+     "Pass priority": 67
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 4,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 4,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Condemn {W}": 71,
+     "Pass priority": 73
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Condemn {W}": 75,
+     "Pass priority": 77
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Condemn {W}": 79,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 2,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Send to Sleep {1}{U}": 82,
+     "Cast Ambush Viper {1}{G}": 89,
+     "Pass priority": 92
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Send to Sleep",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Talruum Minotaur 3/3 (Narset's, Battlefield)": 83,
+     "": 86
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 4,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 4,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 2,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 4,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 2,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 4,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Send to Sleep {1}{U}": 95,
+     "Cast Ambush Viper {1}{G}": 100,
+     "Pass priority": 102
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Send to Sleep",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Talruum Minotaur 3/3 (Narset's, Battlefield)": 96,
+     "": 98
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 3,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 3,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 3,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Send to Sleep {1}{U}": 105,
+     "Cast Ambush Viper {1}{G}": 108,
+     "Pass priority": 109
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Send to Sleep",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Talruum Minotaur 3/3 (Narset's, Battlefield)": 106,
+     "": 107
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Send to Sleep {1}{U}": 111,
+     "Cast Ambush Viper {1}{G}": 114,
+     "Pass priority": 115
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Send to Sleep",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Talruum Minotaur 3/3 (Narset's, Battlefield)": 112,
+     "": 113
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 3,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Send to Sleep {1}{U}": 117,
+     "Cast Ambush Viper {1}{G}": -1,
+     "Pass priority": 118
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Send to Sleep",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Talruum Minotaur 3/3 (Narset's, Battlefield)": -1,
+     "": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Send to Sleep {1}{U}": 119,
+     "Cast Ambush Viper {1}{G}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Send to Sleep",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Talruum Minotaur 3/3 (Narset's, Battlefield)": -1,
+     "": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Send to Sleep {1}{U}": 122,
+     "Cast Ambush Viper {1}{G}": 133,
+     "Cast Condemn {W}": 143,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Send to Sleep",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Talruum Minotaur 3/3 (Narset's, Battlefield)": 123,
+     "": 128
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Condemn {W}": 124,
+     "Pass priority": 127
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 4,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 2,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Condemn {W}": 129,
+     "Pass priority": 132
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 4,
+    "then": 130
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 2,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Condemn {W}": 134,
+     "Pass priority": 137
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 4,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 2,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 138
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 139
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Condemn {W}": 140,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 4,
+    "then": 141
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 2,
+    "then": 142
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Send to Sleep {1}{U}": 144,
+     "Cast Ambush Viper {1}{G}": 151,
+     "Pass priority": 154
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Send to Sleep",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Talruum Minotaur 3/3 (Narset's, Battlefield)": 145,
+     "": 148
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 4,
+    "then": 146
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 2,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 4,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 2,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 4,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 2,
+    "then": 153
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 4,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 156
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Send to Sleep {1}{U}": 157,
+     "Cast Ambush Viper {1}{G}": 162,
+     "Pass priority": 164
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Send to Sleep",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Talruum Minotaur 3/3 (Narset's, Battlefield)": 158,
+     "": 160
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 3,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 3,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 3,
+    "then": 163
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": 165
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 166
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Send to Sleep {1}{U}": 167,
+     "Cast Ambush Viper {1}{G}": 170,
+     "Pass priority": 115
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Send to Sleep",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Talruum Minotaur 3/3 (Narset's, Battlefield)": 168,
+     "": 169
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Falter {1}{R}",
+    "of": 3,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Ambush Viper",
+   "Blessed Breath",
+   "Condemn",
+   "Essence Flux",
+   "Falter",
+   "Send to Sleep"
+  ],
+  "library": "shown",
+  "runs": 192,
+  "opponents_questions": 40,
+  "whole": true
+ },
+ "source": {
+  "designed": "Don't Blink in Combat",
+  "by": "neon-35"
+ },
+ "position": {
+  "names": [
+   "Narset",
+   "Talrand"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Island;Plains;Mountain;Talruum Minotaur",
+   "p0hand=Essence Flux;Blessed Breath;Falter",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=3",
+   "p1battlefield=Island;Plains;Forest",
+   "p1hand=Send to Sleep;Ambush Viper;Condemn",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Narset, Enlightened Master|IsCommander",
+   "p1command=Talrand, Sky Summoner|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Narset, Enlightened Master",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Talrand, Sky Summoner",
+    "n": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,4144 @@
+{
+ "id": "garruk-s-untap-f3166",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Riku of Two Reflections",
+ "commander": [
+  "Riku of Two Reflections"
+ ],
+ "theme": "Garruk's Untap",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Riku of Two Reflections",
+  "priority_player": "Riku of Two Reflections",
+  "viewer": "Riku of Two Reflections",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Riku of Two Reflections",
+    "life": 1,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 15,
+      "name": "Riku of Two Reflections",
+      "mana_cost": "{2}{G}{U}{R}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, you may pay {U}{R}. If you do, copy that spell. You may choose new targets for the copy.\\nWhenever another nontoken creature you control enters, you may pay {G}{U}. If you do, create a token that's a copy of that creature."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Garruk Wildspeaker",
+      "types": "Legendary Planeswalker - Garruk",
+      "text": "[+1]: Untap two target lands.\\n[-1]: Create a 3/3 green Beast creature token.\\n[-4]: Creatures you control get +3/+3 and gain trample until end of turn.",
+      "counters": {
+       "Loyalty": 4
+      }
+     },
+     {
+      "id": 10,
+      "name": "Leatherback Baloth",
+      "types": "Creature - Beast",
+      "power": 4,
+      "toughness": 5
+     },
+     {
+      "id": 11,
+      "name": "Nessian Courser",
+      "types": "Creature - Centaur Warrior",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 14,
+      "name": "Volcanic Island",
+      "types": "Land - Island Mountain",
+      "text": "({T}: Add {U} or {R}.)"
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Volcanic Island: {T}: Add {U}. / {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Talrand",
+    "life": 8,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 35,
+      "name": "Talrand, Sky Summoner",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Merfolk Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, create a 2/2 blue Drake creature token with flying."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 31,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 32,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 33,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 34,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Disallow",
+     "Bitter Triumph",
+     "Darkness"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Reckless Abandon",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\\nReckless Abandon deals 4 damage to any target."
+   },
+   {
+    "id": 2,
+    "name": "Slaying Fire",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Slaying Fire deals 3 damage to any target.\\nAdamant — If at least three red mana was spent to cast this spell, it deals 4 damage instead."
+   },
+   {
+    "id": 3,
+    "name": "Mental Misstep",
+    "mana_cost": "{U/P}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "({U/P} can be paid with either {U} or 2 life.)\\nCounter target spell with mana value 1."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "Disallow": "{1}{U}{U} [Instant] Counter target spell, activated ability, or triggered ability. (Mana abilities can't be targeted.)",
+   "Bitter Triumph": "{1}{B} [Instant] As an additional cost to cast this spell, discard a card or pay 3 life.\\nDestroy target creature or planeswalker.",
+   "Darkness": "{B} [Instant] Prevent all combat damage that would be dealt this turn."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Talrand": 8
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 5,
+  "questions": 7,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "4/20"
+ },
+ "measure": {
+  "score": 53.8,
+  "bits": 15.5,
+  "decisions": 12,
+  "losing": 11,
+  "trapped": 6,
+  "plays": 4,
+  "forks": 56,
+  "first": [
+   3,
+   4
+  ],
+  "pages": 334
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Reckless Abandon {R}, Sacrifice a creature",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Reckless Abandon",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 8 life",
+    "of": 5,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Reckless Abandon",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Nessian Courser {2}{G} — Creature - Centaur Warrior",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Disallow {1}{U}{U}": 5,
+     "Cast Bitter Triumph {1}{B}, Pay 3 life": 41,
+     "Cast Bitter Triumph {1}{B}, Discard a card": 95,
+     "Cast Darkness {B}": 160,
+     "Pass priority": 211
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 6,
+     "Pass priority": 14
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mental Misstep",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Darkness on the stack",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Garruk Wildspeaker: +1: Untap two target lands.",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Garruk Wildspeaker",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mountain (yours, Battlefield) [tapped] / Volcanic Island (yours, Battlefield)",
+    "of": 12,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Leatherback Baloth 4/5: Attack Talrand, 8 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Slaying Fire {2}{R}",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Slaying Fire",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talrand, 8 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 17,
+     "Pass priority": 18
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Darkness {B}": 19,
+     "Pass priority": 25
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Leatherback Baloth 4/5: Attack Talrand, 8 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Garruk Wildspeaker: +1: Untap two target lands.",
+    "of": 3,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Garruk Wildspeaker",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Mountain (yours, Battlefield) [tapped] / Volcanic Island (yours, Battlefield)",
+    "of": 12,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Slaying Fire {2}{R}",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Slaying Fire",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Leatherback Baloth 4/5: Attack Talrand, 8 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": 27,
+     "Pass priority": 28
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": 29,
+     "Pass priority": 30
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Darkness {B}": 31,
+     "Pass priority": 32
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Darkness {B}": 33,
+     "Pass priority": 34
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Garruk Wildspeaker: +1: Untap two target lands.",
+    "of": 3,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Garruk Wildspeaker",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Mountain (yours, Battlefield) [tapped] / Volcanic Island (yours, Battlefield)",
+    "of": 16,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Darkness {B}": 37,
+     "Pass priority": 38
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Slaying Fire {2}{R}",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Slaying Fire",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 4,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Darkness {B}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 42,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 61
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 43,
+     "Pass priority": 46
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mental Misstep",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Darkness on the stack",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Leatherback Baloth 4/5: Attack Talrand, 1 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 49,
+     "Pass priority": 51
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mental Misstep",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Darkness on the stack",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 52,
+     "Pass priority": 54
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Leatherback Baloth 4/5: Attack Talrand, 1 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Darkness {B}": 55,
+     "Pass priority": 56
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Leatherback Baloth 4/5: Attack Talrand, 1 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": 58,
+     "Pass priority": 59
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": 60,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 62,
+     "Pass priority": 69
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mental Misstep",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Darkness on the stack",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Garruk Wildspeaker: +1: Untap two target lands.",
+    "of": 3,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Garruk Wildspeaker",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mountain (yours, Battlefield) [tapped] / Volcanic Island (yours, Battlefield)",
+    "of": 16,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Slaying Fire {2}{R}",
+    "of": 2,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Slaying Fire",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talrand, 1 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 72,
+     "Pass priority": 74
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mental Misstep",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Darkness on the stack",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 76,
+     "Pass priority": 77
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Darkness {B}": 78,
+     "Pass priority": 84
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Garruk Wildspeaker: +1: Untap two target lands.",
+    "of": 3,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Garruk Wildspeaker",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Mountain (yours, Battlefield) [tapped] / Volcanic Island (yours, Battlefield)",
+    "of": 16,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Slaying Fire {2}{R}",
+    "of": 2,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Slaying Fire",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Talrand, 1 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": 85,
+     "Pass priority": 86
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Darkness {B}": 87,
+     "Pass priority": 88
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Garruk Wildspeaker: +1: Untap two target lands.",
+    "of": 3,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Garruk Wildspeaker",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Mountain (yours, Battlefield) [tapped] / Volcanic Island (yours, Battlefield)",
+    "of": 21,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Darkness {B}": 91,
+     "Pass priority": 92
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Slaying Fire {2}{R}",
+    "of": 2,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Slaying Fire",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Talrand, 1 life",
+    "of": 3,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Darkness {B}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 96,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 119
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Bitter Triumph",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "if": {
+     "Disallow {1}{U}{U} — Instant": 97,
+     "Darkness {B} — Instant": 116
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 98,
+     "Pass priority": 101
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mental Misstep",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Darkness on the stack",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Leatherback Baloth 4/5: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 104,
+     "Pass priority": 106
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mental Misstep",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Darkness on the stack",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 107,
+     "Pass priority": 109
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 108
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Leatherback Baloth 4/5: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Darkness {B}": 110,
+     "Pass priority": 111
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 108
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Leatherback Baloth 4/5: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": 113,
+     "Pass priority": 114
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": 115,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 117
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 118
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Leatherback Baloth 4/5: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Bitter Triumph",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "if": {
+     "Disallow {1}{U}{U} — Instant": 120,
+     "Darkness {B} — Instant": 153
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 121,
+     "Pass priority": 127
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mental Misstep",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Darkness on the stack",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Garruk Wildspeaker: +1: Untap two target lands.",
+    "of": 3,
+    "then": 124
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Garruk Wildspeaker",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mountain (yours, Battlefield) [tapped] / Volcanic Island (yours, Battlefield)",
+    "of": 16,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Slaying Fire {2}{R}",
+    "of": 2,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Slaying Fire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 130,
+     "Pass priority": 132
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mental Misstep",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Darkness on the stack",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 134,
+     "Pass priority": 135
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Darkness {B}": 136,
+     "Pass priority": 142
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Garruk Wildspeaker: +1: Untap two target lands.",
+    "of": 3,
+    "then": 138
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Garruk Wildspeaker",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Mountain (yours, Battlefield) [tapped] / Volcanic Island (yours, Battlefield)",
+    "of": 16,
+    "then": 139
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 140
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Slaying Fire {2}{R}",
+    "of": 2,
+    "then": 141
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Slaying Fire",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": 143,
+     "Pass priority": 144
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Darkness {B}": 145,
+     "Pass priority": 146
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Garruk Wildspeaker: +1: Untap two target lands.",
+    "of": 3,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Garruk Wildspeaker",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Mountain (yours, Battlefield) [tapped] / Volcanic Island (yours, Battlefield)",
+    "of": 21,
+    "then": 148
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Darkness {B}": 149,
+     "Pass priority": 150
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 139
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Slaying Fire {2}{R}",
+    "of": 2,
+    "then": 151
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Slaying Fire",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 3,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Darkness {B}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 154
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Garruk Wildspeaker: +1: Untap two target lands.",
+    "of": 3,
+    "then": 156
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Garruk Wildspeaker",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mountain (yours, Battlefield) [tapped] / Volcanic Island (yours, Battlefield)",
+    "of": 21,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Slaying Fire {2}{R}",
+    "of": 2,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Slaying Fire",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Disallow {1}{U}{U}": 161,
+     "Cast Bitter Triumph {1}{B}, Pay 3 life": 172,
+     "Cast Bitter Triumph {1}{B}, Discard a card": 177,
+     "Pass priority": 182
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disallow",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand's Darkness on the stack": 162,
+     "Riku of Two Reflections's Reckless Abandon on the stack": 170
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 163
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mental Misstep",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Darkness on the stack",
+    "of": 2,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Garruk Wildspeaker: +1: Untap two target lands.",
+    "of": 3,
+    "then": 165
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Garruk Wildspeaker",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mountain (yours, Battlefield) [tapped] / Volcanic Island (yours, Battlefield)",
+    "of": 12,
+    "then": 166
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 167
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Leatherback Baloth 4/5: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 168
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Slaying Fire {2}{R}",
+    "of": 2,
+    "then": 169
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Slaying Fire",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mental Misstep",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Darkness on the stack",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 173,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 175
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 174
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mental Misstep",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Darkness on the stack",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 176
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mental Misstep",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Darkness on the stack",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 178,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 180
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 179
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mental Misstep",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Darkness on the stack",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 181
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mental Misstep",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Darkness on the stack",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 183
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mental Misstep",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Darkness on the stack",
+    "of": 2,
+    "then": 184
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Disallow {1}{U}{U}": 185,
+     "Cast Bitter Triumph {1}{B}, Pay 3 life": 190,
+     "Cast Bitter Triumph {1}{B}, Discard a card": 192,
+     "Pass priority": 194
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disallow",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Riku of Two Reflections's Mental Misstep on the stack": 186,
+     "Talrand's Darkness on the stack": 164,
+     "Riku of Two Reflections's Reckless Abandon on the stack": 8
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Garruk Wildspeaker: +1: Untap two target lands.",
+    "of": 3,
+    "then": 187
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Garruk Wildspeaker",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mountain (yours, Battlefield) [tapped] / Volcanic Island (yours, Battlefield)",
+    "of": 12,
+    "then": 188
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Slaying Fire {2}{R}",
+    "of": 2,
+    "then": 189
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Slaying Fire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 191,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 64
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Leatherback Baloth 4/5: Attack Talrand, 1 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 193,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 123
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Leatherback Baloth 4/5: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Disallow {1}{U}{U}": 8,
+     "Cast Bitter Triumph {1}{B}, Pay 3 life": 195,
+     "Cast Bitter Triumph {1}{B}, Discard a card": 196,
+     "Pass priority": 197
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 191,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 64
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 193,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 123
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 198
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Bitter Triumph {1}{B}, Pay 3 life": 199,
+     "Cast Bitter Triumph {1}{B}, Discard a card": 200,
+     "Pass priority": 201
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 191,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 64
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 193,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 123
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Bitter Triumph {1}{B}, Pay 3 life": 202,
+     "Cast Bitter Triumph {1}{B}, Discard a card": 203,
+     "Pass priority": 204
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 191,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 79
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 193,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 137
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Leatherback Baloth 4/5: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 205
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Bitter Triumph {1}{B}, Pay 3 life": 206,
+     "Cast Bitter Triumph {1}{B}, Discard a card": 207,
+     "Pass priority": 208
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": -1,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 79
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": -1,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 137
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Bitter Triumph {1}{B}, Pay 3 life": 209,
+     "Cast Bitter Triumph {1}{B}, Discard a card": 210,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": -1,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 79
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": -1,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 137
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 212
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Bitter Triumph {1}{B}, Pay 3 life": 213,
+     "Cast Bitter Triumph {1}{B}, Discard a card": 218,
+     "Cast Darkness {B}": 226,
+     "Pass priority": 239
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 214,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 216
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 215,
+     "Pass priority": 51
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 217,
+     "Pass priority": 74
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 219,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 223
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Bitter Triumph",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "if": {
+     "Disallow {1}{U}{U} — Instant": 220,
+     "Darkness {B} — Instant": 222
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 221,
+     "Pass priority": 106
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 108
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Leatherback Baloth 4/5: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Bitter Triumph",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "if": {
+     "Disallow {1}{U}{U} — Instant": 224,
+     "Darkness {B} — Instant": 155
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 225,
+     "Pass priority": 132
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Disallow {1}{U}{U}": 227,
+     "Cast Bitter Triumph {1}{B}, Pay 3 life": 228,
+     "Cast Bitter Triumph {1}{B}, Discard a card": 231,
+     "Pass priority": 234
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 229,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 230
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 232,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 233
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 235
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Disallow {1}{U}{U}": 236,
+     "Cast Bitter Triumph {1}{B}, Pay 3 life": 237,
+     "Cast Bitter Triumph {1}{B}, Discard a card": 238,
+     "Pass priority": 197
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disallow",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Riku of Two Reflections's Mental Misstep on the stack": 186,
+     "Talrand's Darkness on the stack": 164
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 191,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 64
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 193,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 123
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Bitter Triumph {1}{B}, Pay 3 life": 240,
+     "Cast Bitter Triumph {1}{B}, Discard a card": 245,
+     "Cast Darkness {B}": 257,
+     "Pass priority": 277
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 241,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 243
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Darkness {B}": 242,
+     "Pass priority": 54
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Darkness {B}": 244,
+     "Pass priority": 77
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 246,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 249
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Bitter Triumph",
+     "Discard 1 to pay: Discard a card",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Disallow {1}{U}{U} — Instant": 247,
+     "Darkness {B} — Instant": 222
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Darkness {B}": 248,
+     "Pass priority": 109
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Bitter Triumph",
+     "Discard 1 to pay: Discard a card",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Disallow {1}{U}{U} — Instant": 250,
+     "Darkness {B} — Instant": 252
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Darkness {B}": 251,
+     "Pass priority": 135
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Garruk Wildspeaker: +1: Untap two target lands.",
+    "of": 3,
+    "then": 253
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Garruk Wildspeaker",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Mountain (yours, Battlefield) [tapped] / Volcanic Island (yours, Battlefield)",
+    "of": 21,
+    "then": 254
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 255
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Slaying Fire {2}{R}",
+    "of": 2,
+    "then": 256
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Slaying Fire",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Disallow {1}{U}{U}": 258,
+     "Cast Bitter Triumph {1}{B}, Pay 3 life": 260,
+     "Cast Bitter Triumph {1}{B}, Discard a card": 263,
+     "Pass priority": 266
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 259
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Leatherback Baloth 4/5: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 261,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 262
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 264,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 265
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 267
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Disallow {1}{U}{U}": 268,
+     "Cast Bitter Triumph {1}{B}, Pay 3 life": 275,
+     "Cast Bitter Triumph {1}{B}, Discard a card": 276,
+     "Pass priority": 201
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disallow",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Riku of Two Reflections's Mental Misstep on the stack": 269,
+     "Talrand's Darkness on the stack": 274
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Leatherback Baloth 4/5: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 270
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Garruk Wildspeaker: +1: Untap two target lands.",
+    "of": 3,
+    "then": 271
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Garruk Wildspeaker",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Mountain (yours, Battlefield) [tapped] / Volcanic Island (yours, Battlefield)",
+    "of": 12,
+    "then": 272
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Slaying Fire {2}{R}",
+    "of": 2,
+    "then": 273
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Slaying Fire",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Leatherback Baloth 4/5: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 191,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 79
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 193,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 137
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Leatherback Baloth 4/5: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 278
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Bitter Triumph {1}{B}, Pay 3 life": 279,
+     "Cast Bitter Triumph {1}{B}, Discard a card": 284,
+     "Cast Darkness {B}": 291,
+     "Pass priority": 304
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 280,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 282
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": 281,
+     "Pass priority": 57
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": 283,
+     "Pass priority": 84
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 285,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 288
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Bitter Triumph",
+     "Discard 1 to pay: Discard a card",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Disallow {1}{U}{U} — Instant": 286,
+     "Darkness {B} — Instant": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": 287,
+     "Pass priority": 112
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Bitter Triumph",
+     "Discard 1 to pay: Discard a card",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Disallow {1}{U}{U} — Instant": 289,
+     "Darkness {B} — Instant": 252
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": 290,
+     "Pass priority": 142
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Disallow {1}{U}{U}": 292,
+     "Cast Bitter Triumph {1}{B}, Pay 3 life": 293,
+     "Cast Bitter Triumph {1}{B}, Discard a card": 296,
+     "Pass priority": 299
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 294,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 295
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 297,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 298
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 300
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Disallow {1}{U}{U}": 301,
+     "Cast Bitter Triumph {1}{B}, Pay 3 life": 302,
+     "Cast Bitter Triumph {1}{B}, Discard a card": 303,
+     "Pass priority": 205
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disallow",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Riku of Two Reflections's Mental Misstep on the stack": 270,
+     "Talrand's Darkness on the stack": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": -1,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 79
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": -1,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 137
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Bitter Triumph {1}{B}, Pay 3 life": 305,
+     "Cast Bitter Triumph {1}{B}, Discard a card": 312,
+     "Cast Darkness {B}": 321,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 306,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 308
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": 307,
+     "Pass priority": 59
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": 309,
+     "Pass priority": 310
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": 311,
+     "Pass priority": 86
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 313,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 316
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Bitter Triumph",
+     "Discard 1 to pay: Discard a card",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Disallow {1}{U}{U} — Instant": 314,
+     "Darkness {B} — Instant": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": 315,
+     "Pass priority": 114
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Bitter Triumph",
+     "Discard 1 to pay: Discard a card",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Disallow {1}{U}{U} — Instant": 317,
+     "Darkness {B} — Instant": 252
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": 318,
+     "Pass priority": 319
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": 320,
+     "Pass priority": 144
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Disallow {1}{U}{U}": 322,
+     "Cast Bitter Triumph {1}{B}, Pay 3 life": 323,
+     "Cast Bitter Triumph {1}{B}, Discard a card": 326,
+     "Pass priority": 329
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 324,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 325
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": 327,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 328
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mental Misstep {U/P}",
+    "of": 2,
+    "then": 330
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Disallow {1}{U}{U}": 331,
+     "Cast Bitter Triumph {1}{B}, Pay 3 life": 332,
+     "Cast Bitter Triumph {1}{B}, Discard a card": 333,
+     "Pass priority": 208
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disallow",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Riku of Two Reflections's Mental Misstep on the stack": 270,
+     "Talrand's Darkness on the stack": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": -1,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 79
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bitter Triumph",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Garruk Wildspeaker (Riku of Two Reflections's, Battlefield)": -1,
+     "Leatherback Baloth 4/5 (Riku of Two Reflections's, Battlefield)": 137
+    }
+   }
+  ],
+  "cards": [
+   "Bitter Triumph",
+   "Darkness",
+   "Disallow",
+   "Garruk Wildspeaker",
+   "Mental Misstep",
+   "Reckless Abandon",
+   "Slaying Fire"
+  ],
+  "library": "shown",
+  "runs": 426,
+  "opponents_questions": 131,
+  "whole": true
+ },
+ "source": {
+  "designed": "Garruk's Untap",
+  "by": "neon-22"
+ },
+ "position": {
+  "names": [
+   "Riku of Two Reflections",
+   "Talrand"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=1",
+   "p0battlefield=Garruk Wildspeaker|Counters:LOYALTY=4;Leatherback Baloth;Nessian Courser;Mountain;Mountain;Volcanic Island",
+   "p0hand=Reckless Abandon;Slaying Fire;Mental Misstep",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=8",
+   "p1battlefield=Island;Island;Swamp;Swamp",
+   "p1hand=Disallow;Bitter Triumph;Darkness",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Riku of Two Reflections|IsCommander",
+   "p1command=Talrand, Sky Summoner|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Riku of Two Reflections",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Talrand, Sky Summoner",
+    "n": 4
+   }
+  ]
+ }
+}

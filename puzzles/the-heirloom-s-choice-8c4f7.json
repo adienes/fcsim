@@ -1,0 +1,3892 @@
+{
+ "id": "the-heirloom-s-choice-8c4f7",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kaalia of the Vast",
+ "commander": [
+  "Kaalia of the Vast"
+ ],
+ "theme": "The Heirloom's Choice",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kaalia of the Vast",
+  "priority_player": "Kaalia of the Vast",
+  "viewer": "Kaalia of the Vast",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kaalia of the Vast",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 15,
+      "name": "Kaalia of the Vast",
+      "mana_cost": "{1}{R}{W}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Kaalia of the Vast attacks an opponent, you may put an Angel, Demon, or Dragon creature card from your hand onto the battlefield tapped and attacking that opponent."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 10,
+      "name": "Alseid of Life's Bounty",
+      "types": "Enchantment Creature - Nymph",
+      "text": "Lifelink\\n{1}, Sacrifice Alseid of Life's Bounty: Target creature or enchantment you control gains protection from the color of your choice until end of turn.",
+      "power": 1,
+      "toughness": 1,
+      "sick": true,
+      "keywords": [
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 11,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 14,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [
+     "Bloodghast",
+     "Shambling Remains"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Bloodghast",
+      "types": "Creature - Vampire Spirit",
+      "mana_value": 2
+     },
+     {
+      "name": "Shambling Remains",
+      "types": "Creature - Zombie Horror",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 2,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Olivia Voldaren",
+    "life": 3,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 35,
+      "name": "Olivia Voldaren",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Vampire",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\n{1}{R}: Olivia Voldaren deals 1 damage to another target creature. That creature becomes a Vampire in addition to its other types. Put a +1/+1 counter on Olivia Voldaren.\\n{3}{B}{B}: Gain control of target Vampire for as long as you control Olivia Voldaren."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 30,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 31,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 32,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 33,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 34,
+      "name": "Honored Heirloom",
+      "types": "Artifact",
+      "text": "{T}: Add one mana of any color.\\n{2}, {T}: Exile target card from a graveyard."
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 5,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Grasp of Darkness",
+     "Radiant Purge"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Mountain",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Mountain",
+    "oracle_text": "({T}: Add {R}.)"
+   },
+   {
+    "id": 2,
+    "name": "Screaming Fury",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Target creature gets +5/+0 and gains haste until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Bloodghast": "{B}{B} [Creature - Vampire Spirit 2/1] Bloodghast can't block.\\nBloodghast has haste as long as an opponent has 10 or less life.\\nLandfall — Whenever a land you control enters, you may return Bloodghast from your graveyard to the battlefield.",
+   "Shambling Remains": "{1}{B}{R} [Creature - Zombie Horror 4/3] Shambling Remains can't block.\\nUnearth {B}{R} ({B}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+   "Grasp of Darkness": "{B}{B} [Instant] Target creature gets -4/-4 until end of turn.",
+   "Radiant Purge": "{1}{W} [Instant] Exile target multicolored creature or multicolored enchantment."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Olivia Voldaren": 3
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 5,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "4/20"
+ },
+ "measure": {
+  "score": 54.0,
+  "bits": 16.2,
+  "decisions": 14,
+  "losing": 13,
+  "trapped": 7,
+  "plays": 3,
+  "forks": 25,
+  "first": [
+   2,
+   5
+  ],
+  "pages": 312,
+  "unsure": 1
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Mountain",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Grasp of Darkness {B}{B}": 3,
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 59,
+     "Pass priority": 76
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 4,
+     "Pass priority": 14
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Bloodghast 2/1 (Kaalia of the Vast's, Graveyard)": 5,
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 9
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Alseid of Life's Bounty: {1}, Sacrifice CARDNAME: Target creature or enchantment you control gains protection from the color of your choice until end of turn.",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bloodghast",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "No: skip it",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Shambling Remains from graveyard: Unearth {B}{R} ({B}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Shambling Remains 4/3 [Haste, Unearth {B}{R}]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bloodghast",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Screaming Fury {2}{R}",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 16,
+     "Pass priority": 30
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Grasp of Darkness (yours, Graveyard)": 17,
+     "Bloodghast 2/1 (Kaalia of the Vast's, Graveyard)": 21,
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 25,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": 26
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bloodghast",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Screaming Fury {2}{R}",
+    "of": 3,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Shambling Remains from graveyard: Unearth {B}{R} ({B}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s) / Shambling Remains 4/3 [Haste, Unearth {B}{R}]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bloodghast",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Shambling Remains from graveyard: Unearth {B}{R} ({B}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Screaming Fury {2}{R}",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Shambling Remains 9/3 [Haste, Unearth {B}{R}]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bloodghast",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bloodghast",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Screaming Fury {2}{R}",
+    "of": 3,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Shambling Remains from graveyard: Unearth {B}{R} ({B}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s) / Shambling Remains 4/3 [Haste, Unearth {B}{R}]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bloodghast",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Shambling Remains from graveyard: Unearth {B}{R} ({B}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+    "of": 3,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 33,
+     "Pass priority": 42
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Grasp of Darkness (yours, Graveyard)": 34,
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 37,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": 39
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Screaming Fury {2}{R}",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Screaming Fury",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bloodghast 2/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s) / Shambling Remains 4/3 [Haste, Unearth {B}{R}]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Screaming Fury {2}{R}",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Screaming Fury {2}{R}",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Screaming Fury",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bloodghast 2/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s) / Shambling Remains 4/3 [Haste, Unearth {B}{R}]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Screaming Fury {2}{R}",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Screaming Fury",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bloodghast 2/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Radiant Purge {1}{W}": 45,
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 46,
+     "Pass priority": 49
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Grasp of Darkness (yours, Graveyard)": 47,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": 48
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s) / Shambling Remains 4/3 [Haste, Unearth {B}{R}]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s) / Shambling Remains 4/3 [Haste, Unearth {B}{R}]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Radiant Purge {1}{W}": 45,
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 50,
+     "Pass priority": 52
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Grasp of Darkness (yours, Graveyard)": 47,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": 48,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": 51
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s) / Shambling Remains 4/3 [Haste, Unearth {B}{R}]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Radiant Purge {1}{W}": 45,
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 53,
+     "Pass priority": 54
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Grasp of Darkness (yours, Graveyard)": 47,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": 48,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": 51
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s) / Shambling Remains 4/3 [Haste, Unearth {B}{R}]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Radiant Purge {1}{W}": -1,
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 56,
+     "Pass priority": 57
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Grasp of Darkness (yours, Graveyard)": -1,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": -1,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Radiant Purge {1}{W}": -1,
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 58,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Grasp of Darkness (yours, Graveyard)": -1,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": -1,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Bloodghast 2/1 (Kaalia of the Vast's, Graveyard)": 60,
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 72
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bloodghast",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Screaming Fury {2}{R}",
+    "of": 4,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Shambling Remains from graveyard: Unearth {B}{R} ({B}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+    "of": 3,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Radiant Purge {1}{W}": 67,
+     "Pass priority": 68
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Alseid of Life's Bounty 6/1 [Haste, Lifelink]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Radiant Purge {1}{W}": 67,
+     "Pass priority": 69
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Alseid of Life's Bounty 6/1 [Haste, Lifelink]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s) / Shambling Remains 4/3 [Haste, Unearth {B}{R}]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Radiant Purge {1}{W}": -1,
+     "Pass priority": 71
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Radiant Purge {1}{W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Alseid of Life's Bounty: {1}, Sacrifice CARDNAME: Target creature or enchantment you control gains protection from the color of your choice until end of turn.",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bloodghast",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Screaming Fury {2}{R}",
+    "of": 2,
+    "then": 75
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bloodghast",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Screaming Fury {2}{R}",
+    "of": 4,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Screaming Fury",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bloodghast 2/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Grasp of Darkness {B}{B}": 81,
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 127,
+     "Pass priority": 133
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Grasp of Darkness",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Battlefield)": 82,
+     "Bloodghast 2/1 (Kaalia of the Vast's, Battlefield)": 112
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 83,
+     "Pass priority": 86
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Alseid of Life's Bounty: {1}, Sacrifice CARDNAME: Target creature or enchantment you control gains protection from the color of your choice until end of turn.",
+    "of": 2,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Alseid of Life's Bounty",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bloodghast 2/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 89,
+     "Pass priority": 94
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 90,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": 92
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 91
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste, Protection from from black]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 93
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste, Protection from from black]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 96,
+     "Pass priority": 99
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 97,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": 98
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste, Protection from from black]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste, Protection from from black]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 100,
+     "Pass priority": 102
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Grasp of Darkness (yours, Graveyard)": 101,
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 97,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": 98
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste, Protection from from black]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 103,
+     "Pass priority": 105
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Grasp of Darkness (yours, Graveyard)": 101,
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 97,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": 98,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": 104
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste, Protection from from black]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 106,
+     "Pass priority": 107
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Grasp of Darkness (yours, Graveyard)": 101,
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 97,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": 98,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": 104
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste, Protection from from black]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 109,
+     "Pass priority": 110
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Grasp of Darkness (yours, Graveyard)": -1,
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": -1,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": -1,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 111,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Grasp of Darkness (yours, Graveyard)": -1,
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": -1,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": -1,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 113,
+     "Pass priority": 118
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Alseid of Life's Bounty: {1}, Sacrifice CARDNAME: Target creature or enchantment you control gains protection from the color of your choice until end of turn.",
+    "of": 2,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Alseid of Life's Bounty",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bloodghast 2/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 117
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste, Protection from from black]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Alseid of Life's Bounty: {1}, Sacrifice CARDNAME: Target creature or enchantment you control gains protection from the color of your choice until end of turn.",
+    "of": 2,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Alseid of Life's Bounty",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bloodghast 2/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 121,
+     "Pass priority": 124
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 122,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": 123
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 126,
+     "Pass priority": 99
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 97,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": 98
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Alseid of Life's Bounty: {1}, Sacrifice CARDNAME: Target creature or enchantment you control gains protection from the color of your choice until end of turn.",
+    "of": 2,
+    "then": 130
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Alseid of Life's Bounty",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bloodghast 7/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": 132
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste, Protection from from white]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Grasp of Darkness {B}{B}": 135,
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 176,
+     "Pass priority": 186
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Grasp of Darkness",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Battlefield)": 136,
+     "Bloodghast 7/1 (Kaalia of the Vast's, Battlefield)": 155
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 137,
+     "Pass priority": 144
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 138,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": 140
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 139
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 141
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 142
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Shambling Remains from graveyard: Unearth {B}{R} ({B}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+    "of": 2,
+    "then": 143
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s) / Shambling Remains 4/3 [Haste, Unearth {B}{R}]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Alseid of Life's Bounty: {1}, Sacrifice CARDNAME: Target creature or enchantment you control gains protection from the color of your choice until end of turn.",
+    "of": 2,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Alseid of Life's Bounty",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bloodghast 7/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 146
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 147,
+     "Pass priority": 152
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 148,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": 149,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": 151
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 150
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste, Protection from from black]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 153
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 154,
+     "Pass priority": 102
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 97,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": 104,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": 98
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 156,
+     "Pass priority": 166
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 157,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": 162
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Alseid of Life's Bounty: {1}, Sacrifice CARDNAME: Target creature or enchantment you control gains protection from the color of your choice until end of turn.",
+    "of": 2,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Alseid of Life's Bounty",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bloodghast 7/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 161
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste, Protection from from black]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 163
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Shambling Remains from graveyard: Unearth {B}{R} ({B}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+    "of": 3,
+    "then": 165
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Shambling Remains 4/3 [Haste, Unearth {B}{R}]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Alseid of Life's Bounty: {1}, Sacrifice CARDNAME: Target creature or enchantment you control gains protection from the color of your choice until end of turn.",
+    "of": 2,
+    "then": 167
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Alseid of Life's Bounty",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bloodghast 7/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 168
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 169,
+     "Pass priority": 173
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 170,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": 171,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": 172
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 174
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 175,
+     "Pass priority": 102
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 97,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": 104,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": 98
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 177,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": 178
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 179
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Shambling Remains from graveyard: Unearth {B}{R} ({B}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+    "of": 3,
+    "then": 180
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Radiant Purge {1}{W}": 181,
+     "Pass priority": 182
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Radiant Purge {1}{W}": 181,
+     "Pass priority": 183
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s) / Shambling Remains 4/3 [Haste, Unearth {B}{R}]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 184
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Radiant Purge {1}{W}": -1,
+     "Pass priority": 185
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Radiant Purge {1}{W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Grasp of Darkness {B}{B}": 187,
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 225,
+     "Pass priority": 236
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Grasp of Darkness",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Battlefield)": 188,
+     "Bloodghast 7/1 (Kaalia of the Vast's, Battlefield)": 205
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 189,
+     "Pass priority": 195
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 190,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": 192
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 191
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 193
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 194
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Activate Alseid of Life's Bounty: {1}, Sacrifice CARDNAME: Target creature or enchantment you control gains protection from the color of your choice until end of turn.",
+    "of": 2,
+    "then": 196
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Alseid of Life's Bounty",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Bloodghast 7/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 197
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 198,
+     "Pass priority": 202
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 199,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": 200,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": 201
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "COMBAT_BEGIN"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "COMBAT_BEGIN"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "COMBAT_BEGIN"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "COMBAT_BEGIN"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 203
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 204,
+     "Pass priority": 105
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 97,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": 104,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": 98
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 206,
+     "Pass priority": 215
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 207,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": 211
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 208
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Activate Alseid of Life's Bounty: {1}, Sacrifice CARDNAME: Target creature or enchantment you control gains protection from the color of your choice until end of turn.",
+    "of": 2,
+    "then": 209
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Alseid of Life's Bounty",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Bloodghast 7/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 210
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "COMBAT_BEGIN"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Activate Alseid of Life's Bounty: {1}, Sacrifice CARDNAME: Target creature or enchantment you control gains protection from the color of your choice until end of turn.",
+    "of": 2,
+    "then": 212
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Alseid of Life's Bounty",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Bloodghast 7/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 213
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "COMBAT_BEGIN"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 214
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste, Protection from from black]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Activate Alseid of Life's Bounty: {1}, Sacrifice CARDNAME: Target creature or enchantment you control gains protection from the color of your choice until end of turn.",
+    "of": 2,
+    "then": 216
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Alseid of Life's Bounty",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Bloodghast 7/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 217
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 218,
+     "Pass priority": 222
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 219,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": 220,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": 221
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "COMBAT_BEGIN"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "COMBAT_BEGIN"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "COMBAT_BEGIN"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "COMBAT_BEGIN"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 223
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 224,
+     "Pass priority": 105
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 97,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": 104,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": 98
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 226,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": 231
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 227
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 228
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 229
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 230
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 232
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 233
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 234
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 235
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 [Haste]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 237
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 238
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Grasp of Darkness {B}{B}": 239,
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 275,
+     "Pass priority": 278
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Grasp of Darkness",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Battlefield)": 240,
+     "Bloodghast 7/1 (Kaalia of the Vast's, Battlefield)": 256
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 241,
+     "Pass priority": 246
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 242,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": 244
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 243
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 245
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Alseid of Life's Bounty: {1}, Sacrifice CARDNAME: Target creature or enchantment you control gains protection from the color of your choice until end of turn.",
+    "of": 2,
+    "then": 247
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Alseid of Life's Bounty",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 248
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 249,
+     "Pass priority": 253
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 250,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": 251,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": 252
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 254
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 255,
+     "Pass priority": 108
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": -1,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": -1,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 257,
+     "Pass priority": 265
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 258,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": 262
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 259
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Alseid of Life's Bounty: {1}, Sacrifice CARDNAME: Target creature or enchantment you control gains protection from the color of your choice until end of turn.",
+    "of": 2,
+    "then": 260
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Alseid of Life's Bounty",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 261
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Alseid of Life's Bounty: {1}, Sacrifice CARDNAME: Target creature or enchantment you control gains protection from the color of your choice until end of turn.",
+    "of": 2,
+    "then": 263
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Alseid of Life's Bounty",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 264
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Alseid of Life's Bounty: {1}, Sacrifice CARDNAME: Target creature or enchantment you control gains protection from the color of your choice until end of turn.",
+    "of": 2,
+    "then": 266
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Alseid of Life's Bounty",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 7/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 267
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 268,
+     "Pass priority": 272
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 269,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": 270,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": 271
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 273
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 274,
+     "Pass priority": 108
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": -1,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": -1,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 276,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": 277
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 229
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 234
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 279
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Grasp of Darkness {B}{B}": 280,
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 309,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Grasp of Darkness",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Battlefield)": 281,
+     "Bloodghast 7/1 (Kaalia of the Vast's, Battlefield)": 290
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 282,
+     "Pass priority": 287
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 283,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": 285
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 284
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 286
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 288
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 289,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Grasp of Darkness (yours, Graveyard)": -1,
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": -1,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": -1,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 291,
+     "Pass priority": 299
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 292,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": 296
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 293
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Alseid of Life's Bounty: {1}, Sacrifice CARDNAME: Target creature or enchantment you control gains protection from the color of your choice until end of turn.",
+    "of": 2,
+    "then": 294
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Alseid of Life's Bounty",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Bloodghast 7/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 295
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Alseid of Life's Bounty: {1}, Sacrifice CARDNAME: Target creature or enchantment you control gains protection from the color of your choice until end of turn.",
+    "of": 2,
+    "then": 297
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Alseid of Life's Bounty",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Bloodghast 7/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 298
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Alseid of Life's Bounty: {1}, Sacrifice CARDNAME: Target creature or enchantment you control gains protection from the color of your choice until end of turn.",
+    "of": 2,
+    "then": 300
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Alseid of Life's Bounty",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Bloodghast 7/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 301
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 302,
+     "Pass priority": 306
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 303,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": 304,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": 305
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Alseid of Life's Bounty",
+     "Choose protection from",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 307
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Honored Heirloom: {2}, {T}: Exile target card from a graveyard.": 308,
+     "Pass priority": 110
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": -1,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": -1,
+     "Alseid of Life's Bounty 1/1 (Kaalia of the Vast's, Graveyard)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Honored Heirloom",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Shambling Remains 4/3 (Kaalia of the Vast's, Graveyard)": 310,
+     "Screaming Fury (Kaalia of the Vast's, Graveyard)": 311
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 230
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 235
+   }
+  ],
+  "cards": [
+   "Alseid of Life's Bounty",
+   "Grasp of Darkness",
+   "Honored Heirloom",
+   "Mountain",
+   "Radiant Purge",
+   "Screaming Fury",
+   "Shambling Remains"
+  ],
+  "library": "shown",
+  "runs": 405,
+  "opponents_questions": 106,
+  "whole": true
+ },
+ "source": {
+  "designed": "The Heirloom's Choice",
+  "by": "neon-47"
+ },
+ "position": {
+  "names": [
+   "Kaalia of the Vast",
+   "Olivia Voldaren"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Alseid of Life's Bounty|SummonSick;Swamp;Mountain;Mountain;Mountain",
+   "p0hand=Mountain;Screaming Fury",
+   "p0graveyard=Bloodghast;Shambling Remains",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=3",
+   "p1battlefield=Swamp;Swamp;Plains;Mountain;Honored Heirloom",
+   "p1hand=Grasp of Darkness;Radiant Purge",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kaalia of the Vast|IsCommander",
+   "p1command=Olivia Voldaren|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kaalia of the Vast",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Olivia Voldaren",
+    "n": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,1206 @@
+{
+ "id": "colossal-transfer-9906f",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kinnan",
+ "commander": [
+  "Kinnan, Bonder Prodigy"
+ ],
+ "theme": "Colossal Transfer",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kinnan",
+  "priority_player": "Kinnan",
+  "viewer": "Kinnan",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kinnan",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 14,
+      "name": "Kinnan, Bonder Prodigy",
+      "mana_cost": "{G}{U}",
+      "mana_value": 2,
+      "types": "Legendary Creature - Human Druid",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you tap a nonland permanent for mana, add one mana of any type that permanent produced.\\n{5}{G}{U}: Look at the top five cards of your library. You may put a non-Human creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 4,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 5,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 6,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 7,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 8,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 9,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 10,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 11,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 12,
+      "name": "Darksteel Sentinel",
+      "types": "Artifact Creature - Golem",
+      "text": "Flash (You may cast this spell any time you could cast an instant.)\\nVigilance\\nIndestructible (Damage and effects that say \"destroy\" don't destroy this creature. If its toughness is 0 or less, it still dies.)",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Vigilance",
+       "Indestructible",
+       "Flash"
+      ]
+     },
+     {
+      "id": 13,
+      "name": "Runeclaw Bear",
+      "types": "Creature - Bear",
+      "power": 2,
+      "toughness": 2
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 8,
+    "mana_sources": [
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Island",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Chulane",
+    "life": 23,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 34,
+      "name": "Chulane, Teller of Tales",
+      "mana_cost": "{2}{G}{W}{U}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Druid",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Vigilance\\nWhenever you cast a creature spell, draw a card, then you may put a land card from your hand onto the battlefield.\\n{3}, {T}: Return target creature you control to its owner's hand."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 29,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 30,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 31,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 32,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 33,
+      "name": "Darksteel Myr",
+      "types": "Artifact Creature - Myr",
+      "text": "Indestructible (Damage and effects that say \"destroy\" don't destroy this creature. If its toughness is 0 or less, it still dies.)",
+      "power": 0,
+      "toughness": 1,
+      "keywords": [
+       "Indestructible"
+      ]
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Seal Away",
+     "Reprisal"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Colossification",
+    "mana_cost": "{5}{G}{G}",
+    "mana_value": 7,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature\\nWhen Colossification enters, tap enchanted creature.\\nEnchanted creature gets +20/+20."
+   },
+   {
+    "id": 2,
+    "name": "Aura Finesse",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Attach target Aura you control to target creature.\\nDraw a card."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Seal Away": "{1}{W} [Enchantment] Flash\\nWhen Seal Away enters, exile target tapped creature an opponent controls until Seal Away leaves the battlefield.",
+   "Reprisal": "{1}{W} [Instant] Destroy target creature with power 4 or greater. It can't be regenerated."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Chulane": 23
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 7,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "1/20"
+ },
+ "measure": {
+  "score": 24.1,
+  "bits": 8.2,
+  "decisions": 11,
+  "losing": 8,
+  "trapped": 1,
+  "plays": 2,
+  "forks": 2,
+  "first": [
+   2,
+   2
+  ],
+  "pages": 77
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Colossification {5}{G}{G}",
+    "of": 2,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Colossification",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Darksteel Myr 0/1 (Chulane's, Battlefield)",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Seal Away {1}{W}": 3,
+     "Pass priority": 25
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Reprisal {1}{W}": 5,
+     "Pass priority": 11
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Aura Finesse {U}",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Aura Finesse",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Darksteel Sentinel 3/3 (yours, Battlefield)",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Darksteel Sentinel 23/23 [Flash, Indestructible, Vigilance]: Attack Chulane, 23 life, 0 untapped creature(s) / Runeclaw Bear 2/2: Attack Chulane, 23 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Reprisal {1}{W}": 13,
+     "Pass priority": 15
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Aura Finesse {U}",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Aura Finesse",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Darksteel Sentinel 3/3 (yours, Battlefield)",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Reprisal {1}{W}": 16,
+     "Pass priority": 19
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Aura Finesse {U}",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Aura Finesse",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Darksteel Sentinel 3/3 (yours, Battlefield)",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Darksteel Sentinel 23/23 [Flash, Indestructible, Vigilance]: Attack Chulane, 23 life, 0 untapped creature(s) / Runeclaw Bear 2/2: Attack Chulane, 23 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Darksteel Sentinel 3/3 [Flash, Indestructible, Vigilance]: Attack Chulane, 23 life, 0 untapped creature(s) / Runeclaw Bear 2/2: Attack Chulane, 23 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Aura Finesse {U}",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Aura Finesse",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Darksteel Sentinel 3/3 (yours, Battlefield)",
+    "of": 3,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Reprisal {1}{W}": -1,
+     "Pass priority": 23
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Reprisal {1}{W}": -1,
+     "Pass priority": 24
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Reprisal {1}{W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Seal Away {1}{W}": 27,
+     "Cast Reprisal {1}{W}": 31,
+     "Pass priority": 48
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Reprisal {1}{W}": 28,
+     "Pass priority": 30
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Seal Away {1}{W}": 32,
+     "Pass priority": 34
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Seal Away {1}{W}": 37,
+     "Pass priority": 38
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Aura Finesse {U}",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Aura Finesse",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Darksteel Sentinel 3/3 (yours, Battlefield)",
+    "of": 3,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Seal Away {1}{W}": 9,
+     "Pass priority": 41
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Seal Away {1}{W}": 9,
+     "Pass priority": 43
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Seal Away {1}{W}": 44,
+     "Pass priority": 45
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Darksteel Sentinel 23/23 [Flash, Indestructible, Vigilance]: Attack Chulane, 23 life, 0 untapped creature(s) / Runeclaw Bear 2/2: Attack Chulane, 23 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Darksteel Sentinel 23/23 [Flash, Indestructible, Vigilance]: Attack Chulane, 23 life, 0 untapped creature(s) / Runeclaw Bear 2/2: Attack Chulane, 23 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Seal Away {1}{W}": -1,
+     "Pass priority": 47
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Seal Away {1}{W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Aura Finesse {U}",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Aura Finesse",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Darksteel Sentinel 3/3 (yours, Battlefield)",
+    "of": 3,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Seal Away {1}{W}": 51,
+     "Cast Reprisal {1}{W}": 58,
+     "Pass priority": 59
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Reprisal {1}{W}": 9,
+     "Pass priority": 52
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Reprisal {1}{W}": 9,
+     "Pass priority": 53
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Reprisal {1}{W}": 9,
+     "Pass priority": 55
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Reprisal {1}{W}": 56,
+     "Pass priority": 57
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Darksteel Sentinel 23/23 [Flash, Indestructible, Vigilance]: Attack Chulane, 23 life, 0 untapped creature(s) / Runeclaw Bear 2/2: Attack Chulane, 23 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Darksteel Sentinel 23/23 [Flash, Indestructible, Vigilance]: Attack Chulane, 23 life, 0 untapped creature(s) / Runeclaw Bear 2/2: Attack Chulane, 23 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Seal Away {1}{W}": 9,
+     "Pass priority": 40
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Seal Away {1}{W}": 61,
+     "Cast Reprisal {1}{W}": 62,
+     "Pass priority": 63
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Reprisal {1}{W}": 9,
+     "Pass priority": 53
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Seal Away {1}{W}": 9,
+     "Pass priority": 41
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Seal Away {1}{W}": 64,
+     "Cast Reprisal {1}{W}": 65,
+     "Pass priority": 66
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Reprisal {1}{W}": 56,
+     "Pass priority": 55
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Seal Away {1}{W}": 44,
+     "Pass priority": 43
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Darksteel Sentinel 23/23 [Flash, Indestructible, Vigilance]: Attack Chulane, 23 life, 0 untapped creature(s) / Runeclaw Bear 2/2: Don't attack",
+    "of": 4,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Seal Away {1}{W}": 68,
+     "Cast Reprisal {1}{W}": 71,
+     "Pass priority": 74
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Reprisal {1}{W}": -1,
+     "Pass priority": 69
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Reprisal {1}{W}": -1,
+     "Pass priority": 70
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Reprisal {1}{W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Seal Away {1}{W}": -1,
+     "Pass priority": 72
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Seal Away {1}{W}": -1,
+     "Pass priority": 73
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Seal Away {1}{W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Seal Away {1}{W}": 75,
+     "Cast Reprisal {1}{W}": 76,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Reprisal {1}{W}": -1,
+     "Pass priority": 70
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Seal Away {1}{W}": -1,
+     "Pass priority": 73
+    }
+   }
+  ],
+  "cards": [
+   "Aura Finesse",
+   "Colossification",
+   "Reprisal",
+   "Seal Away"
+  ],
+  "library": "shown",
+  "runs": 222,
+  "opponents_questions": 38,
+  "whole": true
+ },
+ "source": {
+  "designed": "Colossal Transfer",
+  "by": "neon-20"
+ },
+ "position": {
+  "names": [
+   "Kinnan",
+   "Chulane"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Forest;Forest;Forest;Forest;Forest;Forest;Island;Island;Darksteel Sentinel;Runeclaw Bear",
+   "p0hand=Colossification;Aura Finesse",
+   "p0graveyard=",
+   "p0library=Island",
+   "p0exile=",
+   "p1life=23",
+   "p1battlefield=Plains;Plains;Plains;Plains;Darksteel Myr",
+   "p1hand=Seal Away;Reprisal",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kinnan, Bonder Prodigy|IsCommander",
+   "p1command=Chulane, Teller of Tales|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kinnan, Bonder Prodigy",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Chulane, Teller of Tales",
+    "n": 4
+   }
+  ]
+ }
+}

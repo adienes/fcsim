@@ -1,0 +1,3201 @@
+{
+ "id": "port-authority-ee791",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Riku of Two Reflections",
+ "commander": [
+  "Riku of Two Reflections"
+ ],
+ "theme": "Port Authority",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Riku of Two Reflections",
+  "priority_player": "Riku of Two Reflections",
+  "viewer": "Riku of Two Reflections",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Riku of Two Reflections",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 15,
+      "name": "Riku of Two Reflections",
+      "mana_cost": "{2}{G}{U}{R}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, you may pay {U}{R}. If you do, copy that spell. You may choose new targets for the copy.\\nWhenever another nontoken creature you control enters, you may pay {G}{U}. If you do, create a token that's a copy of that creature."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Centaur Courser",
+      "types": "Creature - Centaur Warrior",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 9,
+      "name": "Forest Bear",
+      "types": "Creature - Bear",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 10,
+      "name": "Rishadan Port",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{1}, {T}: Tap target land."
+     },
+     {
+      "id": 11,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 12,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 14,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Rishadan Port: {T}: Add {C}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Talrand",
+    "life": 4,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 37,
+      "name": "Talrand, Sky Summoner",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Merfolk Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, create a 2/2 blue Drake creature token with flying."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 31,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 32,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 33,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 34,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 35,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 36,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Aetherize",
+     "Mana Leak",
+     "Heartless Act"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Early Frost",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Tap up to three target lands."
+   },
+   {
+    "id": 2,
+    "name": "Barge In",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target attacking creature gets +2/+2 until end of turn. Each attacking non-Human creature gains trample until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Aetherize": "{3}{U} [Instant] Return all attacking creatures to their owner's hand.",
+   "Mana Leak": "{1}{U} [Instant] Counter target spell unless its controller pays {3}.",
+   "Heartless Act": "{1}{B} [Instant] Choose one —\\n• Destroy target creature with no counters on it.\\n• Remove up to three counters from target creature."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Talrand": 4
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 5,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "7/20"
+ },
+ "measure": {
+  "score": 0.8,
+  "bits": 0.3,
+  "decisions": 12,
+  "losing": 1,
+  "trapped": 0,
+  "plays": 2,
+  "forks": 17,
+  "first": [
+   3,
+   3
+  ],
+  "pages": 257,
+  "unsure": 38
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Early Frost {1}{U}",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Early Frost",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Island (Talrand's, Battlefield) (4 copies) / Island (Talrand's, Battlefield) (4 copies) / Island (Talrand's, Battlefield) (4 copies)",
+    "of": 47,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Aetherize {3}{U}": 4,
+     "Cast Mana Leak {1}{U}": 59,
+     "Cast Heartless Act {1}{B}": 98,
+     "Pass priority": 181
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Mana Leak {1}{U}": 5,
+     "Cast Heartless Act {1}{B}": 16,
+     "Pass priority": 39
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mana Leak",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand's Aetherize on the stack": 6,
+     "Riku of Two Reflections's Early Frost on the stack": 11
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rishadan Port (yours, Battlefield)",
+    "of": 8,
+    "then": 8
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s) / Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Barge In",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rishadan Port (yours, Battlefield)",
+    "of": 8,
+    "then": 13
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s) / Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Barge In",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Heartless Act",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Destroy target creature with no counters on it.": 17,
+     "Remove up to three counters from target creature.": 31
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heartless Act",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Centaur Courser 3/3 (Riku of Two Reflections's, Battlefield)": 18,
+     "Forest Bear 2/2 (Riku of Two Reflections's, Battlefield)": 27
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 3,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) (2 copies)",
+    "of": 8,
+    "then": 29
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heartless Act",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Centaur Courser 3/3 (Riku of Two Reflections's, Battlefield)": 32,
+     "Forest Bear 2/2 (Riku of Two Reflections's, Battlefield)": 37
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rishadan Port (yours, Battlefield)",
+    "of": 8,
+    "then": 34
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s) / Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rishadan Port (yours, Battlefield)",
+    "of": 8,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swamp (Talrand's, Battlefield)",
+    "of": 9,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Mana Leak {1}{U}": 43,
+     "Cast Heartless Act {1}{B}": 46,
+     "Pass priority": 56
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s) / Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Barge In",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Heartless Act",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Destroy target creature with no counters on it.": 47,
+     "Remove up to three counters from target creature.": 51
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heartless Act",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Centaur Courser 3/3 (Riku of Two Reflections's, Battlefield)": 48,
+     "Forest Bear 2/2 (Riku of Two Reflections's, Battlefield)": 50
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heartless Act",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Centaur Courser 3/3 (Riku of Two Reflections's, Battlefield)": 52,
+     "Forest Bear 2/2 (Riku of Two Reflections's, Battlefield)": 55
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s) / Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Barge In",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s) / Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 53
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s) / Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Barge In",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Aetherize {3}{U}": 60,
+     "Cast Heartless Act {1}{B}": 63,
+     "Pass priority": 81
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) (2 copies)",
+    "of": 8,
+    "then": 62
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s) / Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Heartless Act",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Destroy target creature with no counters on it.": 64,
+     "Remove up to three counters from target creature.": 73
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heartless Act",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Centaur Courser 3/3 (Riku of Two Reflections's, Battlefield)": 65,
+     "Forest Bear 2/2 (Riku of Two Reflections's, Battlefield)": 69
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rishadan Port (yours, Battlefield)",
+    "of": 9,
+    "then": 67
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) (2 copies)",
+    "of": 9,
+    "then": 71
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heartless Act",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Centaur Courser 3/3 (Riku of Two Reflections's, Battlefield)": 74,
+     "Forest Bear 2/2 (Riku of Two Reflections's, Battlefield)": 79
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) (2 copies)",
+    "of": 9,
+    "then": 76
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s) / Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Barge In",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) (2 copies)",
+    "of": 9,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 82
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mana Leak",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swamp (Talrand's, Battlefield)",
+    "of": 9,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Aetherize {3}{U}": 86,
+     "Cast Heartless Act {1}{B}": 87,
+     "Pass priority": 95
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s) / Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Heartless Act",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Destroy target creature with no counters on it.": 88,
+     "Remove up to three counters from target creature.": 92
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heartless Act",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Centaur Courser 3/3 (Riku of Two Reflections's, Battlefield)": 89,
+     "Forest Bear 2/2 (Riku of Two Reflections's, Battlefield)": 91
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heartless Act",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Centaur Courser 3/3 (Riku of Two Reflections's, Battlefield)": 93,
+     "Forest Bear 2/2 (Riku of Two Reflections's, Battlefield)": 94
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s) / Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 77
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s) / Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 77
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s) / Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 2,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Barge In",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Heartless Act",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Destroy target creature with no counters on it.": 99,
+     "Remove up to three counters from target creature.": 144
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heartless Act",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Centaur Courser 3/3 (Riku of Two Reflections's, Battlefield)": 100,
+     "Forest Bear 2/2 (Riku of Two Reflections's, Battlefield)": 124
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Aetherize {3}{U}": 101,
+     "Cast Mana Leak {1}{U}": 104,
+     "Pass priority": 114
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) (2 copies)",
+    "of": 8,
+    "then": 103
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mana Leak",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand's Heartless Act on the stack": 105,
+     "Riku of Two Reflections's Early Frost on the stack": 110
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) [tapped]",
+    "of": 9,
+    "then": 107
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s) / Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Barge In",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rishadan Port (yours, Battlefield)",
+    "of": 9,
+    "then": 112
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swamp (Talrand's, Battlefield)",
+    "of": 10,
+    "then": 117
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Aetherize {3}{U}": 118,
+     "Cast Mana Leak {1}{U}": 119,
+     "Pass priority": 121
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Mana Leak {1}{U}": 119,
+     "Pass priority": 122
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Aetherize {3}{U}": 125,
+     "Cast Mana Leak {1}{U}": 127,
+     "Pass priority": 134
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) (2 copies)",
+    "of": 8,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mana Leak",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand's Heartless Act on the stack": 128,
+     "Riku of Two Reflections's Early Frost on the stack": 130
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) [tapped]",
+    "of": 9,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) [tapped]",
+    "of": 9,
+    "then": 132
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swamp (Talrand's, Battlefield)",
+    "of": 10,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Aetherize {3}{U}": 138,
+     "Cast Mana Leak {1}{U}": 139,
+     "Pass priority": 141
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 140
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Mana Leak {1}{U}": 139,
+     "Pass priority": 142
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heartless Act",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Centaur Courser 3/3 (Riku of Two Reflections's, Battlefield)": 145,
+     "Forest Bear 2/2 (Riku of Two Reflections's, Battlefield)": 172
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Aetherize {3}{U}": 146,
+     "Cast Mana Leak {1}{U}": 149,
+     "Pass priority": 160
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) (2 copies)",
+    "of": 8,
+    "then": 148
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s) / Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mana Leak",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand's Heartless Act on the stack": 150,
+     "Riku of Two Reflections's Early Frost on the stack": 155
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 151
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) [tapped]",
+    "of": 9,
+    "then": 152
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s) / Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 153
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 2,
+    "then": 154
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Barge In",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 156
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) [tapped]",
+    "of": 9,
+    "then": 157
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s) / Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 2,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Barge In",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swamp (Talrand's, Battlefield)",
+    "of": 10,
+    "then": 163
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Aetherize {3}{U}": 164,
+     "Cast Mana Leak {1}{U}": 165,
+     "Pass priority": 168
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s) / Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 53
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s) / Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 166
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 2,
+    "then": 167
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Barge In",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Mana Leak {1}{U}": 165,
+     "Pass priority": 169
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s) / Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 170
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 2,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Barge In",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Aetherize {3}{U}": 173,
+     "Cast Mana Leak {1}{U}": 175,
+     "Pass priority": 180
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 174
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rishadan Port (yours, Battlefield)",
+    "of": 8,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mana Leak",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand's Heartless Act on the stack": 176,
+     "Riku of Two Reflections's Early Frost on the stack": 178
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 177
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) [tapped]",
+    "of": 9,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 179
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) [tapped]",
+    "of": 9,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 182
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Heartless Act {1}{B}": 183,
+     "Pass priority": 201
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Heartless Act",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Destroy target creature with no counters on it.": 184,
+     "Remove up to three counters from target creature.": 195
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heartless Act",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Centaur Courser 3/3 (Riku of Two Reflections's, Battlefield)": 185,
+     "Forest Bear 2/2 (Riku of Two Reflections's, Battlefield)": 192
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 186
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 187
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 188
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 3,
+    "then": 189
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 190
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 191
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 193
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) (2 copies)",
+    "of": 8,
+    "then": 194
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heartless Act",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Centaur Courser 3/3 (Riku of Two Reflections's, Battlefield)": 196,
+     "Forest Bear 2/2 (Riku of Two Reflections's, Battlefield)": 199
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 197
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) (2 copies)",
+    "of": 8,
+    "then": 198
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s) / Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 170
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 200
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) (2 copies)",
+    "of": 8,
+    "then": 198
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Heartless Act {1}{B}": 202,
+     "Pass priority": 214
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Heartless Act",
+     "Choose modes",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Destroy target creature with no counters on it.": 203,
+     "Remove up to three counters from target creature.": 209
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heartless Act",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Centaur Courser 3/3 (Riku of Two Reflections's, Battlefield)": 204,
+     "Forest Bear 2/2 (Riku of Two Reflections's, Battlefield)": 207
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 205
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) (2 copies)",
+    "of": 8,
+    "then": 206
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 208
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) (2 copies)",
+    "of": 8,
+    "then": 194
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heartless Act",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Centaur Courser 3/3 (Riku of Two Reflections's, Battlefield)": 210,
+     "Forest Bear 2/2 (Riku of Two Reflections's, Battlefield)": 212
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 211
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) (2 copies)",
+    "of": 8,
+    "then": 198
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 213
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) (2 copies)",
+    "of": 8,
+    "then": 198
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3: Attack Talrand, 4 life, 0 untapped creature(s) / Forest Bear 2/2: Attack Talrand, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 215
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 216
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Heartless Act {1}{B}": 217,
+     "Pass priority": 236
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Heartless Act",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Destroy target creature with no counters on it.": 218,
+     "Remove up to three counters from target creature.": 227
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heartless Act",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Centaur Courser 3/3 (Riku of Two Reflections's, Battlefield)": 219,
+     "Forest Bear 2/2 (Riku of Two Reflections's, Battlefield)": 223
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 3,
+    "then": 220
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Barge In",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Forest Bear 2/2 (yours, Battlefield)",
+    "of": 2,
+    "then": 221
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 222
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) (2 copies)",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 3,
+    "then": 224
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Barge In",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 225
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 226
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) (2 copies)",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heartless Act",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Centaur Courser 3/3 (Riku of Two Reflections's, Battlefield)": 228,
+     "Forest Bear 2/2 (Riku of Two Reflections's, Battlefield)": 232
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 3,
+    "then": 229
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Barge In",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 230
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 231
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) (2 copies)",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 3,
+    "then": 233
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Barge In",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Centaur Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 234
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 235
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) (2 copies)",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 237
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Heartless Act {1}{B}": 238,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Heartless Act",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Destroy target creature with no counters on it.": 239,
+     "Remove up to three counters from target creature.": 248
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heartless Act",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Centaur Courser 3/3 (Riku of Two Reflections's, Battlefield)": 240,
+     "Forest Bear 2/2 (Riku of Two Reflections's, Battlefield)": 244
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 3,
+    "then": 241
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Barge In",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Forest Bear 2/2 (yours, Battlefield)",
+    "of": 2,
+    "then": 242
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 243
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) (2 copies)",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 3,
+    "then": 245
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Barge In",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Centaur Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 246
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 247
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) (2 copies)",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heartless Act",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Centaur Courser 3/3 (Riku of Two Reflections's, Battlefield)": 249,
+     "Forest Bear 2/2 (Riku of Two Reflections's, Battlefield)": 253
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 3,
+    "then": 250
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Barge In",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Centaur Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 251
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 252
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) (2 copies)",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Barge In {R}",
+    "of": 3,
+    "then": 254
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Barge In",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Centaur Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 255
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Rishadan Port: {1}, {T}: Tap target land.",
+    "of": 2,
+    "then": 256
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rishadan Port",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Swamp (Talrand's, Battlefield) (2 copies)",
+    "of": 7,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Aetherize",
+   "Barge In",
+   "Early Frost",
+   "Heartless Act",
+   "Mana Leak",
+   "Rishadan Port"
+  ],
+  "library": "shown",
+  "runs": 204,
+  "opponents_questions": 51,
+  "whole": true
+ },
+ "source": {
+  "designed": "Port Authority",
+  "by": "neon-21"
+ },
+ "position": {
+  "names": [
+   "Riku of Two Reflections",
+   "Talrand"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Centaur Courser;Forest Bear;Rishadan Port;Island;Island;Mountain;Mountain",
+   "p0hand=Early Frost;Barge In",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=4",
+   "p1battlefield=Island;Island;Island;Island;Swamp;Swamp",
+   "p1hand=Aetherize;Mana Leak;Heartless Act",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Riku of Two Reflections|IsCommander",
+   "p1command=Talrand, Sky Summoner|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Riku of Two Reflections",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Talrand, Sky Summoner",
+    "n": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,1672 @@
+{
+ "id": "humble-the-angel-27ec1",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Marath",
+ "commander": [
+  "Marath, Will of the Wild"
+ ],
+ "theme": "Humble the Angel",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Marath",
+  "priority_player": "Marath",
+  "viewer": "Marath",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Marath",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 15,
+      "name": "Marath, Will of the Wild",
+      "mana_cost": "{R}{G}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Elemental Beast",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Marath, Will of the Wild enters with a number of +1/+1 counters on it equal to the amount of mana spent to cast it.\\n{X}, Remove X +1/+1 counters from Marath: Choose one —\\n• Put X +1/+1 counters on target creature. X can't be 0.\\n• Marath deals X damage to any target. X can't be 0.\\n• Create an X/X green Elemental creature token. X can't be 0."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 10,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 11,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 12,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 13,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 14,
+      "name": "Baneslayer Angel",
+      "types": "Creature - Angel",
+      "text": "Flying, first strike, lifelink, protection from Demons and from Dragons",
+      "lost_abilities": true,
+      "power": 1,
+      "toughness": 1
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Sisay",
+    "life": 4,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 36,
+      "name": "Sisay, Weatherlight Captain",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Sisay, Weatherlight Captain gets +1/+1 for each color among other legendary permanents you control.\\n{W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 30,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 31,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 32,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 33,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 34,
+      "name": "Humility",
+      "types": "Enchantment",
+      "text": "All creatures lose all abilities and have base power and toughness 1/1."
+     },
+     {
+      "id": 35,
+      "name": "Platinum Angel",
+      "types": "Artifact Creature - Angel",
+      "text": "Flying\\nYou can't lose the game and your opponents can't win the game.",
+      "lost_abilities": true,
+      "power": 1,
+      "toughness": 1
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Decommission",
+     "Cut Down"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Wilt",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Destroy target artifact or enchantment.\\nCycling {2} ({2}, Discard this card: Draw a card.)"
+   },
+   {
+    "id": 2,
+    "name": "Fiery Impulse",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Fiery Impulse deals 2 damage to target creature.\\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, Fiery Impulse deals 3 damage instead."
+   },
+   {
+    "id": 3,
+    "name": "Bull's Strength",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Target creature gets +2/+2 and gains trample until end of turn. Untap it."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Decommission": "{2}{W} [Instant] Destroy target artifact or enchantment.\\nRevolt — If a permanent you controlled left the battlefield this turn, you gain 3 life.",
+   "Cut Down": "{B} [Instant] Destroy target creature with total power and toughness 5 or less."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Sisay": 4
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 6,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 28.1,
+  "bits": 7.2,
+  "decisions": 9,
+  "losing": 7,
+  "trapped": 1,
+  "plays": 3,
+  "forks": 19,
+  "first": [
+   5,
+   5
+  ],
+  "pages": 121,
+  "unsure": 11
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Bull's Strength {1}{G}",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bull's Strength",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Baneslayer Angel 1/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Decommission {2}{W}": 4,
+     "Cast Cut Down {B}": 43,
+     "Pass priority": 85
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Decommission",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Humility (yours, Battlefield)": 5,
+     "Platinum Angel 1/1 (yours, Battlefield)": 22
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Cut Down {B}": 6,
+     "Pass priority": 17
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cut Down",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Platinum Angel 1/1 (yours, Battlefield)": 7,
+     "Baneslayer Angel 1/1 (Marath's, Battlefield)": 12
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Wilt: Cycling {2} ({2}, Discard this card: Draw a card.)",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fiery Impulse {R}",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fiery Impulse",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Platinum Angel 1/1 (Sisay's, Battlefield)",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Baneslayer Angel 7/7 [First Strike, Flying, Lifelink, Protection from Demon, Protection from Dragon]: Attack Sisay, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wilt {1}{G}",
+    "of": 4,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wilt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Humility (Sisay's, Battlefield)",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fiery Impulse {R}",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fiery Impulse",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Platinum Angel 1/1 (Sisay's, Battlefield)",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Baneslayer Angel 7/7 [First Strike, Flying, Lifelink, Protection from Demon, Protection from Dragon]: Attack Sisay, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wilt {1}{G}",
+    "of": 4,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fiery Impulse {R}",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fiery Impulse",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Baneslayer Angel 5/5 (yours, Battlefield)",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Baneslayer Angel 7/7 [First Strike, Flying, Lifelink, Protection from Demon, Protection from Dragon]: Attack Sisay, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Cut Down {B}": 23,
+     "Pass priority": 34
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cut Down",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Platinum Angel 1/1 (yours, Battlefield)": 24,
+     "Baneslayer Angel 1/1 (Marath's, Battlefield)": 29
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wilt {1}{G}",
+    "of": 4,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wilt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Humility (Sisay's, Battlefield)",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fiery Impulse {R}",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fiery Impulse",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Platinum Angel 1/1 (Sisay's, Battlefield)",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Baneslayer Angel 7/7 [First Strike, Flying, Lifelink, Protection from Demon, Protection from Dragon]: Attack Sisay, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fiery Impulse {R}",
+    "of": 4,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fiery Impulse",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Baneslayer Angel 1/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wilt {1}{G}",
+    "of": 3,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wilt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Humility (Sisay's, Battlefield)",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Baneslayer Angel 7/7 [First Strike, Flying, Lifelink, Protection from Demon, Protection from Dragon]: Attack Sisay, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Cut Down {B}": 37,
+     "Pass priority": 40
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fiery Impulse {R}",
+    "of": 4,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wilt {1}{G}",
+    "of": 3,
+    "then": 39
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Baneslayer Angel 7/7 [First Strike, Flying, Lifelink, Protection from Demon, Protection from Dragon]: Attack Sisay, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wilt {1}{G}",
+    "of": 4,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fiery Impulse {R}",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Baneslayer Angel 7/7 [First Strike, Flying, Lifelink, Protection from Demon, Protection from Dragon]: Attack Sisay, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cut Down",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Platinum Angel 1/1 (yours, Battlefield)": 44,
+     "Baneslayer Angel 1/1 (Marath's, Battlefield)": 60
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Decommission {2}{W}": 45,
+     "Pass priority": 54
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Decommission",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Humility (yours, Battlefield)": 46,
+     "Platinum Angel 1/1 (yours, Battlefield)": 49
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Wilt: Cycling {2} ({2}, Discard this card: Draw a card.)",
+    "of": 4,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fiery Impulse {R}",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fiery Impulse",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Platinum Angel 1/1 (Sisay's, Battlefield)",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fiery Impulse {R}",
+    "of": 4,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fiery Impulse",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Baneslayer Angel 1/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wilt {1}{G}",
+    "of": 3,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wilt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Humility (Sisay's, Battlefield)",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Baneslayer Angel 7/7 [First Strike, Flying, Lifelink, Protection from Demon, Protection from Dragon]: Attack Sisay, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fiery Impulse {R}",
+    "of": 4,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wilt {1}{G}",
+    "of": 3,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Decommission {2}{W}": 58,
+     "Pass priority": 59
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Baneslayer Angel 7/7 [First Strike, Flying, Lifelink, Protection from Demon, Protection from Dragon]: Attack Sisay, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Baneslayer Angel 7/7 [First Strike, Flying, Lifelink, Protection from Demon, Protection from Dragon]: Attack Sisay, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Decommission {2}{W}": 61,
+     "Pass priority": 70
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Decommission",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Humility (yours, Battlefield)": 62,
+     "Platinum Angel 1/1 (yours, Battlefield)": 66
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wilt {1}{G}",
+    "of": 4,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wilt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Humility (Sisay's, Battlefield)",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fiery Impulse {R}",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fiery Impulse",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Platinum Angel 1/1 (Sisay's, Battlefield)",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wilt {1}{G}",
+    "of": 4,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wilt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Humility (Sisay's, Battlefield)",
+    "of": 2,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fiery Impulse {R}",
+    "of": 2,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fiery Impulse",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Platinum Angel 1/1 (Sisay's, Battlefield)",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fiery Impulse {R}",
+    "of": 4,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fiery Impulse",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Platinum Angel 1/1 (Sisay's, Battlefield)",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Decommission {2}{W}": 74,
+     "Pass priority": 81
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Decommission",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Humility (yours, Battlefield)": 75,
+     "Platinum Angel 1/1 (yours, Battlefield)": 78
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wilt {1}{G}",
+    "of": 3,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wilt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Platinum Angel 1/1 (Sisay's, Battlefield)",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Baneslayer Angel 7/7 [First Strike, Flying, Lifelink, Protection from Demon, Protection from Dragon]: Attack Sisay, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wilt {1}{G}",
+    "of": 3,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wilt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Humility (Sisay's, Battlefield)",
+    "of": 2,
+    "then": 80
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Baneslayer Angel 7/7 [First Strike, Flying, Lifelink, Protection from Demon, Protection from Dragon]: Attack Sisay, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wilt {1}{G}",
+    "of": 3,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Decommission {2}{W}": 83,
+     "Pass priority": 84
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Baneslayer Angel 7/7 [First Strike, Flying, Lifelink, Protection from Demon, Protection from Dragon]: Attack Sisay, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Baneslayer Angel 7/7 [First Strike, Flying, Lifelink, Protection from Demon, Protection from Dragon]: Attack Sisay, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fiery Impulse {R}",
+    "of": 4,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fiery Impulse",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Platinum Angel 1/1 (Sisay's, Battlefield)",
+    "of": 2,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Decommission {2}{W}": 89,
+     "Cast Cut Down {B}": 105,
+     "Pass priority": 117
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Decommission",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Humility (yours, Battlefield)": 90,
+     "Platinum Angel 1/1 (yours, Battlefield)": 97
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Cut Down {B}": 91,
+     "Pass priority": 92
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Wilt: Cycling {2} ({2}, Discard this card: Draw a card.)",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wilt {1}{G}",
+    "of": 3,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wilt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Platinum Angel 1/1 (Sisay's, Battlefield)",
+    "of": 2,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Cut Down {B}": 95,
+     "Pass priority": 96
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Baneslayer Angel 7/7 [First Strike, Flying, Lifelink, Protection from Demon, Protection from Dragon]: Attack Sisay, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Baneslayer Angel 7/7 [First Strike, Flying, Lifelink, Protection from Demon, Protection from Dragon]: Attack Sisay, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Cut Down {B}": 98,
+     "Pass priority": 101
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wilt {1}{G}",
+    "of": 3,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wilt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Humility (Sisay's, Battlefield)",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Baneslayer Angel 7/7 [First Strike, Flying, Lifelink, Protection from Demon, Protection from Dragon]: Attack Sisay, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wilt {1}{G}",
+    "of": 3,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wilt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Humility (Sisay's, Battlefield)",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Cut Down {B}": 104,
+     "Pass priority": 96
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Baneslayer Angel 7/7 [First Strike, Flying, Lifelink, Protection from Demon, Protection from Dragon]: Attack Sisay, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Decommission {2}{W}": 106,
+     "Pass priority": 112
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Decommission",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Humility (yours, Battlefield)": 107,
+     "Platinum Angel 1/1 (yours, Battlefield)": 110
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wilt {1}{G}",
+    "of": 3,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wilt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Platinum Angel 1/1 (Sisay's, Battlefield)",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Baneslayer Angel 7/7 [First Strike, Flying, Lifelink, Protection from Demon, Protection from Dragon]: Attack Sisay, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wilt {1}{G}",
+    "of": 3,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wilt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Humility (Sisay's, Battlefield)",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wilt {1}{G}",
+    "of": 3,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Decommission {2}{W}": 115,
+     "Pass priority": 116
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Baneslayer Angel 7/7 [First Strike, Flying, Lifelink, Protection from Demon, Protection from Dragon]: Attack Sisay, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Baneslayer Angel 7/7 [First Strike, Flying, Lifelink, Protection from Demon, Protection from Dragon]: Attack Sisay, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wilt {1}{G}",
+    "of": 3,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Decommission {2}{W}": 119,
+     "Pass priority": 120
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Baneslayer Angel 7/7 [First Strike, Flying, Lifelink, Protection from Demon, Protection from Dragon]: Attack Sisay, 7 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Baneslayer Angel 7/7 [First Strike, Flying, Lifelink, Protection from Demon, Protection from Dragon]: Attack Sisay, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Bull's Strength",
+   "Cut Down",
+   "Decommission",
+   "Fiery Impulse",
+   "Wilt"
+  ],
+  "library": "shown",
+  "runs": 87,
+  "opponents_questions": 26,
+  "whole": true
+ },
+ "source": {
+  "designed": "Humble the Angel",
+  "by": "neon-44"
+ },
+ "position": {
+  "names": [
+   "Marath",
+   "Sisay"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Mountain;Forest;Forest;Forest;Forest;Baneslayer Angel",
+   "p0hand=Wilt;Fiery Impulse;Bull's Strength",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=4",
+   "p1battlefield=Plains;Plains;Plains;Swamp;Humility;Platinum Angel",
+   "p1hand=Decommission;Cut Down",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Marath, Will of the Wild|IsCommander",
+   "p1command=Sisay, Weatherlight Captain|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Marath, Will of the Wild",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Sisay, Weatherlight Captain",
+    "n": 4
+   }
+  ]
+ }
+}

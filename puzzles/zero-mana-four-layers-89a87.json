@@ -1,0 +1,3092 @@
+{
+ "id": "zero-mana-four-layers-89a87",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Mizzix of the Izmagnus",
+ "commander": [
+  "Mizzix of the Izmagnus"
+ ],
+ "theme": "Zero Mana, Four Layers",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Mizzix of the Izmagnus",
+  "priority_player": "Mizzix of the Izmagnus",
+  "viewer": "Mizzix of the Izmagnus",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Mizzix of the Izmagnus",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 15,
+      "name": "Mizzix of the Izmagnus",
+      "mana_cost": "{2}{U}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter.\\nInstant and sorcery spells you cast cost {1} less to cast for each experience counter you have."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 11,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 14,
+      "name": "Fanatical Firebrand",
+      "types": "Creature - Goblin Pirate",
+      "text": "Haste\\n{T}, Sacrifice Fanatical Firebrand: It deals 1 damage to any target.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Haste"
+      ]
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Olivia Voldaren",
+    "life": 3,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 34,
+      "name": "Olivia Voldaren",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Vampire",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\n{1}{R}: Olivia Voldaren deals 1 damage to another target creature. That creature becomes a Vampire in addition to its other types. Put a +1/+1 counter on Olivia Voldaren.\\n{3}{B}{B}: Gain control of target Vampire for as long as you control Olivia Voldaren."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 31,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 32,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 33,
+      "name": "Judge's Familiar",
+      "types": "Creature - Bird",
+      "text": "Flying\\nSacrifice Judge's Familiar: Counter target instant or sorcery spell unless its controller pays {1}.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 2,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Pact of Negation",
+     "Force of Negation",
+     "Daze"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Ember Hauler",
+    "mana_cost": "{R}{R}",
+    "mana_value": 2,
+    "types": "Creature - Goblin",
+    "oracle_text": "{1}, Sacrifice Ember Hauler: It deals 2 damage to any target.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 2,
+    "name": "Firebolt",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Firebolt deals 2 damage to any target.\\nFlashback {4}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+   },
+   {
+    "id": 3,
+    "name": "Minor Misstep",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Counter target spell with mana value 1 or less."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Pact of Negation": "{0} [Instant] Counter target spell.\\nAt the beginning of your next upkeep, pay {3}{U}{U}. If you don't, you lose the game.",
+   "Force of Negation": "{1}{U}{U} [Instant] If it's not your turn, you may exile a blue card from your hand rather than pay this spell's mana cost.\\nCounter target noncreature spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.",
+   "Daze": "{1}{U} [Instant] You may return an Island you control to its owner's hand rather than pay this spell's mana cost.\\nCounter target spell unless its controller pays {1}."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Olivia Voldaren": 3
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 3,
+  "questions": 6,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "2/20"
+ },
+ "measure": {
+  "score": 30.0,
+  "bits": 6.0,
+  "decisions": 10,
+  "losing": 6,
+  "trapped": 2,
+  "plays": 3,
+  "forks": 55,
+  "first": [
+   4,
+   4
+  ],
+  "pages": 245
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Fanatical Firebrand: {T}, Sacrifice CARDNAME: It deals 1 damage to any target.",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fanatical Firebrand",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 3 life",
+    "of": 4,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Ember Hauler {R}{R}",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Pact of Negation {0}": 4,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 185,
+     "Pass priority": 243
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Force of Negation with AltCost {0}, Exile a Card.Blue+Other card from your hand": 5,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 18,
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 52,
+     "Pass priority": 68
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 6,
+     "Pass priority": 15
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Judge's Familiar",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren's Force of Negation on the stack": 7,
+     "Olivia Voldaren's Pact of Negation on the stack": 12
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Firebolt {R}",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Firebolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ember Hauler: {1}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ember Hauler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ember Hauler: {1}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ember Hauler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Daze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren's Pact of Negation on the stack": 19,
+     "Mizzix of the Izmagnus's Ember Hauler on the stack": 32
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 20,
+     "Pass priority": 29
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Judge's Familiar",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren's Daze on the stack": 21,
+     "Olivia Voldaren's Pact of Negation on the stack": 26
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Firebolt {R}",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Firebolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ember Hauler: {1}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 3,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ember Hauler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ember Hauler: {1}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 3,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ember Hauler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 33,
+     "Pass priority": 40
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Judge's Familiar",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren's Daze on the stack": 34,
+     "Olivia Voldaren's Pact of Negation on the stack": 35
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Firebolt {R}",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Firebolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 44,
+     "Pass priority": 45
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Firebolt {R}",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Firebolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 3,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 49,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "confirm",
+     "Judge's Familiar",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Force of Negation with AltCost {0}, Exile a Card.Blue+Other card from your hand": 53,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 56,
+     "Pass priority": 63
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ember Hauler: {1}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 3,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ember Hauler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Daze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren's Pact of Negation on the stack": 57,
+     "Mizzix of the Izmagnus's Ember Hauler on the stack": 58
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ember Hauler: {1}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 3,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ember Hauler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 65,
+     "Pass priority": 66
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ember Hauler: {1}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 3,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ember Hauler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Minor Misstep {U}",
+    "of": 2,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Force of Negation with AltCost {0}, Exile a Card.Blue+Other card from your hand": 70,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 97,
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 134,
+     "Pass priority": 178
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force of Negation",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Mizzix of the Izmagnus's Minor Misstep on the stack": 71,
+     "Olivia Voldaren's Pact of Negation on the stack": 88
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 72,
+     "Pass priority": 82
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Judge's Familiar",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren's Force of Negation on the stack": 73,
+     "Mizzix of the Izmagnus's Minor Misstep on the stack": 77,
+     "Olivia Voldaren's Pact of Negation on the stack": 80
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Firebolt {R}",
+    "of": 3,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Firebolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 3,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ember Hauler: {1}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ember Hauler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Judge's Familiar",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Firebolt {R}",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Firebolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ember Hauler: {1}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 3,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ember Hauler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 80,
+     "Pass priority": 83
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Firebolt {R}",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Firebolt",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 3,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 87,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Judge's Familiar",
+     "Pay to prevent an effect",
+     "MAIN2"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 89,
+     "Pass priority": 93
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Judge's Familiar",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren's Force of Negation on the stack": 73,
+     "Mizzix of the Izmagnus's Minor Misstep on the stack": 90,
+     "Olivia Voldaren's Pact of Negation on the stack": 73
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Judge's Familiar",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ember Hauler: {1}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 3,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ember Hauler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 94,
+     "Pass priority": 95
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Judge's Familiar",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ember Hauler: {1}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 3,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ember Hauler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Daze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Mizzix of the Izmagnus's Minor Misstep on the stack": 98,
+     "Olivia Voldaren's Pact of Negation on the stack": 112,
+     "Mizzix of the Izmagnus's Ember Hauler on the stack": 119
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 99,
+     "Pass priority": 106
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Judge's Familiar",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren's Daze on the stack": 100,
+     "Mizzix of the Izmagnus's Minor Misstep on the stack": 102,
+     "Olivia Voldaren's Pact of Negation on the stack": 105
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ember Hauler: {1}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 3,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ember Hauler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Judge's Familiar",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Firebolt {R}",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Firebolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 100,
+     "Pass priority": 108
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Firebolt {R}",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Firebolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 3,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 111,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Judge's Familiar",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 113,
+     "Pass priority": 115
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Judge's Familiar",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren's Daze on the stack": 100,
+     "Mizzix of the Izmagnus's Minor Misstep on the stack": 114,
+     "Olivia Voldaren's Pact of Negation on the stack": 100
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Judge's Familiar",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 116,
+     "Pass priority": 117
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Judge's Familiar",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ember Hauler: {1}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 3,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ember Hauler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 120,
+     "Pass priority": 126
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Judge's Familiar",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren's Daze on the stack": 100,
+     "Mizzix of the Izmagnus's Minor Misstep on the stack": 121,
+     "Olivia Voldaren's Pact of Negation on the stack": 125
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Judge's Familiar",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 122
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Firebolt {R}",
+    "of": 2,
+    "then": 124
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Firebolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 127
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 128,
+     "Pass priority": 130
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Judge's Familiar",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Mizzix of the Izmagnus's Minor Misstep on the stack": 129,
+     "Olivia Voldaren's Pact of Negation on the stack": 123
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Judge's Familiar",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Firebolt {R}",
+    "of": 2,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Firebolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 3,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 133,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Judge's Familiar",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Judge's Familiar",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Mizzix of the Izmagnus's Minor Misstep on the stack": 135,
+     "Olivia Voldaren's Pact of Negation on the stack": 165
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Force of Negation with AltCost {0}, Exile a Card.Blue+Other card from your hand": 136,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 140,
+     "Pass priority": 145
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force of Negation",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Mizzix of the Izmagnus's Minor Misstep on the stack": 137,
+     "Olivia Voldaren's Pact of Negation on the stack": 139
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Firebolt {R}",
+    "of": 2,
+    "then": 138
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Firebolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Judge's Familiar",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Daze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Mizzix of the Izmagnus's Minor Misstep on the stack": 141,
+     "Olivia Voldaren's Pact of Negation on the stack": 142,
+     "Mizzix of the Izmagnus's Ember Hauler on the stack": 143
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "confirm",
+     "Judge's Familiar",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 144
+   },
+   {
+    "ask": [
+     "confirm",
+     "Judge's Familiar",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "confirm",
+     "Judge's Familiar",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 146
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Force of Negation with AltCost {0}, Exile a Card.Blue+Other card from your hand": 147,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 152,
+     "Pass priority": 161
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force of Negation",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Mizzix of the Izmagnus's Minor Misstep on the stack": 148,
+     "Olivia Voldaren's Pact of Negation on the stack": 150
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Firebolt {R}",
+    "of": 2,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Firebolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ember Hauler: {1}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 3,
+    "then": 151
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ember Hauler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Daze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Mizzix of the Izmagnus's Minor Misstep on the stack": 153,
+     "Olivia Voldaren's Pact of Negation on the stack": 156,
+     "Mizzix of the Izmagnus's Ember Hauler on the stack": 158
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 154
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Firebolt {R}",
+    "of": 2,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Firebolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ember Hauler: {1}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 3,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ember Hauler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Firebolt {R}",
+    "of": 2,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Firebolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 162,
+     "Pass priority": 163
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ember Hauler: {1}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 3,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ember Hauler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Force of Negation with AltCost {0}, Exile a Card.Blue+Other card from your hand": 166,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 167,
+     "Pass priority": 170
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force of Negation",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Mizzix of the Izmagnus's Minor Misstep on the stack": 80,
+     "Olivia Voldaren's Pact of Negation on the stack": 91
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Daze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Mizzix of the Izmagnus's Minor Misstep on the stack": 168,
+     "Olivia Voldaren's Pact of Negation on the stack": 100,
+     "Mizzix of the Izmagnus's Ember Hauler on the stack": 169
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Force of Negation with AltCost {0}, Exile a Card.Blue+Other card from your hand": 80,
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 171,
+     "Pass priority": 174
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Daze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Mizzix of the Izmagnus's Minor Misstep on the stack": 172,
+     "Mizzix of the Izmagnus's Ember Hauler on the stack": 173
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 175,
+     "Pass priority": 176
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ember Hauler: {1}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 3,
+    "then": 177
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ember Hauler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Daze with AltCost {0}, Return an Island you control to its owner's hand": 179,
+     "Pass priority": 183
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 100,
+     "Pass priority": 180
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 181
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ember Hauler: {1}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 3,
+    "then": 182
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ember Hauler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ember Hauler: {1}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 3,
+    "then": 184
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ember Hauler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Pact of Negation {0}": 186,
+     "Cast Force of Negation with AltCost {0}, Exile a Card.Blue+Other card from your hand": 208,
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 218,
+     "Pass priority": 230
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pact of Negation",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren's Daze on the stack": 187,
+     "Mizzix of the Izmagnus's Ember Hauler on the stack": 195
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 188,
+     "Pass priority": 192
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Judge's Familiar",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren's Pact of Negation on the stack": 189,
+     "Olivia Voldaren's Daze on the stack": 190
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 191
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 193
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ember Hauler: {1}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 3,
+    "then": 194
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ember Hauler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 196,
+     "Pass priority": 199
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Judge's Familiar",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren's Pact of Negation on the stack": 197,
+     "Olivia Voldaren's Daze on the stack": 198
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 200
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 23,
+     "Pass priority": 201
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Firebolt {R}",
+    "of": 2,
+    "then": 202
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Firebolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 3,
+    "then": 203
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 204
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 205,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 206
+   },
+   {
+    "ask": [
+     "confirm",
+     "Judge's Familiar",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 207
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 209,
+     "Pass priority": 216
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Judge's Familiar",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren's Force of Negation on the stack": 210,
+     "Olivia Voldaren's Daze on the stack": 214
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 211
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Firebolt {R}",
+    "of": 2,
+    "then": 212
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Firebolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 2,
+    "then": 213
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ember Hauler: {1}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 3,
+    "then": 215
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ember Hauler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ember Hauler: {1}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 3,
+    "then": 217
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ember Hauler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Pact of Negation {0}": 219,
+     "Cast Force of Negation with AltCost {0}, Exile a Card.Blue+Other card from your hand": 224,
+     "Pass priority": 226
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pact of Negation",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren's Daze on the stack": 220,
+     "Mizzix of the Izmagnus's Ember Hauler on the stack": 223
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 221
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ember Hauler: {1}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 3,
+    "then": 222
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ember Hauler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Minor Misstep {U}",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ember Hauler: {1}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 3,
+    "then": 225
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ember Hauler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Pact of Negation {0}": 227,
+     "Pass priority": 228
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ember Hauler: {1}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 3,
+    "then": 229
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ember Hauler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Daze",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 231
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Pact of Negation {0}": 232,
+     "Pass priority": 241
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 233,
+     "Pass priority": 234
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 235
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Firebolt {R}",
+    "of": 2,
+    "then": 236
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Firebolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 3,
+    "then": 237
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 238
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.": 239,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 240
+   },
+   {
+    "ask": [
+     "confirm",
+     "Judge's Familiar",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ember Hauler: {1}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 3,
+    "then": 242
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ember Hauler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ember Hauler: {1}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 3,
+    "then": 244
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ember Hauler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 4,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Daze",
+   "Ember Hauler",
+   "Fanatical Firebrand",
+   "Firebolt",
+   "Force of Negation",
+   "Judge's Familiar",
+   "Minor Misstep",
+   "Pact of Negation"
+  ],
+  "library": "shown",
+  "runs": 251,
+  "opponents_questions": 68,
+  "whole": true
+ },
+ "source": {
+  "designed": "Zero Mana, Four Layers",
+  "by": "neon-r2"
+ },
+ "position": {
+  "names": [
+   "Mizzix of the Izmagnus",
+   "Olivia Voldaren"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Mountain;Mountain;Mountain;Mountain;Island;Fanatical Firebrand",
+   "p0hand=Ember Hauler;Firebolt;Minor Misstep",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=3",
+   "p1battlefield=Island|Tapped;Island|Tapped;Judge's Familiar",
+   "p1hand=Pact of Negation;Force of Negation;Daze",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Mizzix of the Izmagnus|IsCommander",
+   "p1command=Olivia Voldaren|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Mizzix of the Izmagnus",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Olivia Voldaren",
+    "n": 4
+   }
+  ]
+ }
+}

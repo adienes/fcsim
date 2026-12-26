@@ -1,0 +1,7538 @@
+{
+ "id": "split-the-grave-02f37",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kaalia of the Vast",
+ "commander": [
+  "Kaalia of the Vast"
+ ],
+ "theme": "Split the Grave",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kaalia of the Vast",
+  "priority_player": "Kaalia of the Vast",
+  "viewer": "Kaalia of the Vast",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kaalia of the Vast",
+    "life": 5,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 18,
+      "name": "Kaalia of the Vast",
+      "mana_cost": "{1}{R}{W}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Kaalia of the Vast attacks an opponent, you may put an Angel, Demon, or Dragon creature card from your hand onto the battlefield tapped and attacking that opponent."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 11,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 14,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 15,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 16,
+      "name": "Feldon of the Third Path",
+      "types": "Legendary Creature - Human Artificer",
+      "text": "{2}{R}, {T}: Create a token that's a copy of target creature card in your graveyard, except it's an artifact in addition to its other types. It gains haste. Sacrifice it at the beginning of the next end step.",
+      "power": 2,
+      "toughness": 3
+     },
+     {
+      "id": 17,
+      "name": "Rings of Brighthearth",
+      "types": "Artifact",
+      "text": "Whenever you activate an ability, if it isn't a mana ability, you may pay {2}. If you do, copy that ability. You may choose new targets for the copy."
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [
+     "Lightning Skelemental",
+     "Zealous Conscripts",
+     "Guardian Seraph"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Lightning Skelemental",
+      "types": "Creature - Elemental Skeleton",
+      "mana_value": 3
+     },
+     {
+      "name": "Zealous Conscripts",
+      "types": "Creature - Human Warrior",
+      "mana_value": 5
+     },
+     {
+      "name": "Guardian Seraph",
+      "types": "Creature - Angel",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 3,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Azusa",
+    "life": 6,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 38,
+      "name": "Azusa, Lost but Seeking",
+      "mana_cost": "{2}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You may play two additional lands on each of your turns."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 34,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 35,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 36,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 37,
+      "name": "Craw Wurm",
+      "types": "Creature - Wurm",
+      "power": 6,
+      "toughness": 4
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Coffin Purge",
+     "Scorching Dragonfire",
+     "Reprisal"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Skewer the Critics",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Spectacle {R} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)\\nSkewer the Critics deals 3 damage to any target."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Lightning Skelemental": "{B}{R}{R} [Creature - Elemental Skeleton 6/1] Trample, haste\\nWhenever Lightning Skelemental deals combat damage to a player, that player discards two cards.\\nAt the beginning of the end step, sacrifice Lightning Skelemental.",
+   "Zealous Conscripts": "{4}{R} [Creature - Human Warrior 3/3] Haste\\nWhen Zealous Conscripts enters, gain control of target permanent until end of turn. Untap that permanent. It gains haste until end of turn.",
+   "Guardian Seraph": "{2}{W}{W} [Creature - Angel 3/4] Flying\\nIf a source an opponent controls would deal damage to you, prevent 1 of that damage.",
+   "Coffin Purge": "{B} [Instant] Exile target card from a graveyard.\\nFlashback {B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+   "Scorching Dragonfire": "{1}{R} [Instant] Scorching Dragonfire deals 3 damage to target creature or planeswalker. If that creature or planeswalker would die this turn, exile it instead.",
+   "Reprisal": "{1}{W} [Instant] Destroy target creature with power 4 or greater. It can't be regenerated."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Azusa": 6
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 3,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 38.9,
+  "bits": 7.8,
+  "decisions": 8,
+  "losing": 6,
+  "trapped": 4,
+  "plays": 2,
+  "forks": 77,
+  "first": [
+   2,
+   3
+  ],
+  "pages": 614
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Feldon of the Third Path: {2}{R}, {T}: Create a token that's a copy of target creature card in your graveyard, except it's an artifact in addition to its other types. It gains haste. Sacrifice it at the beginning of the next end step.",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Zealous Conscripts 3/3 (yours, Graveyard)",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 3,
+     "Cast Scorching Dragonfire {1}{R}": 168,
+     "Cast Reprisal {1}{W}": 291,
+     "Pass priority": 342
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 4,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 59,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 111
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 5,
+     "Cast Reprisal {1}{W}": 16,
+     "Pass priority": 20
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 6,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 12
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Guardian Seraph 3/4 (yours, Graveyard)",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Plains (Azusa's, Battlefield)",
+    "of": 10,
+    "then": 9
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Guardian Seraph 3/4 (yours, Graveyard)",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craw Wurm 6/4 (Azusa's, Battlefield)",
+    "of": 9,
+    "then": 15
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Guardian Seraph 3/4 (yours, Graveyard)",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mountain (Azusa's, Battlefield)",
+    "of": 9,
+    "then": 19
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 21,
+     "Cast Reprisal {1}{W}": 16,
+     "Pass priority": 22
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 6,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 12
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Guardian Seraph 3/4 (yours, Graveyard)",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 25,
+     "Cast Reprisal {1}{W}": 34,
+     "Pass priority": 36
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 26,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 30
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rings of Brighthearth (yours, Battlefield)",
+    "of": 10,
+    "then": 27
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swamp (Azusa's, Battlefield)",
+    "of": 9,
+    "then": 31
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rings of Brighthearth (yours, Battlefield)",
+    "of": 9,
+    "then": 35
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 37,
+     "Cast Reprisal {1}{W}": 34,
+     "Pass priority": 40
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 26,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 30,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Battlefield)": 38
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craw Wurm 6/4 (Azusa's, Battlefield)",
+    "of": 10,
+    "then": 39
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mountain (Azusa's, Battlefield)",
+    "of": 10,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 42,
+     "Cast Reprisal {1}{W}": 55,
+     "Pass priority": 56
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 43,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 46,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Battlefield)": 49,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Battlefield)": 52
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 60,
+     "Cast Reprisal {1}{W}": 73,
+     "Pass priority": 76
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 61,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 68
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Lightning Skelemental 6/1 (yours, Graveyard)",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Lightning Skelemental 6/1 [Haste, Trample]: Attack Azusa, 6 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Craw Wurm 6/4: Block Kaalia of the Vast's Lightning Skelemental 6/1 [Haste, Trample] (attacking you)": 65,
+     "Craw Wurm 6/4: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lightning Skelemental",
+     "Combat damage: 6 to divide. How much tramples over to Azusa, 6 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "5",
+    "of": 6,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 1 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Guardian Seraph 3/4 (yours, Graveyard)",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Lightning Skelemental 6/1 (yours, Graveyard)",
+    "of": 2,
+    "then": 75
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Lightning Skelemental 6/1 [Haste, Trample]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 77,
+     "Cast Reprisal {1}{W}": 73,
+     "Pass priority": 78
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 61,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 68
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Guardian Seraph 3/4 (yours, Graveyard)",
+    "of": 2,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 81,
+     "Cast Reprisal {1}{W}": 86,
+     "Pass priority": 89
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 82,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 85
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 71
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 90,
+     "Cast Reprisal {1}{W}": 86,
+     "Pass priority": 94
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 82,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 85,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Battlefield)": 91
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 95,
+     "Cast Reprisal {1}{W}": 86,
+     "Pass priority": 96
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 82,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 85,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Battlefield)": 91
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 97,
+     "Cast Reprisal {1}{W}": 86,
+     "Pass priority": 98
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 82,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 85,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Battlefield)": 91
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 100,
+     "Cast Reprisal {1}{W}": 87,
+     "Pass priority": 101
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 83,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 71,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Battlefield)": 92
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 102,
+     "Cast Reprisal {1}{W}": 87,
+     "Pass priority": 103
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 83,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 71,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Battlefield)": 92
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 104,
+     "Cast Reprisal {1}{W}": 87,
+     "Pass priority": 105
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 83,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 71,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Battlefield)": 92
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 106,
+     "Cast Reprisal {1}{W}": 87,
+     "Pass priority": 107
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 83,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 71,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Battlefield)": 92
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 5,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 110,
+     "Cast Reprisal {1}{W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": -1,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": -1,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 112,
+     "Cast Reprisal {1}{W}": 121,
+     "Pass priority": 125
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 113,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 117
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Lightning Skelemental 6/1 (yours, Graveyard)",
+    "of": 2,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craw Wurm 6/4 (Azusa's, Battlefield)",
+    "of": 10,
+    "then": 116
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Lightning Skelemental 6/1 [Haste, Trample]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Lightning Skelemental 6/1 (yours, Graveyard)",
+    "of": 2,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craw Wurm 6/4 (Azusa's, Battlefield)",
+    "of": 9,
+    "then": 120
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Lightning Skelemental 6/1 [Haste, Trample]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Lightning Skelemental 6/1 (yours, Graveyard)",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rings of Brighthearth (yours, Battlefield)",
+    "of": 9,
+    "then": 124
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Lightning Skelemental 6/1 [Haste, Trample]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 126,
+     "Cast Reprisal {1}{W}": 121,
+     "Pass priority": 127
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 113,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 117
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Zealous Conscripts 3/3 (yours, Graveyard)",
+    "of": 2,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 130,
+     "Cast Reprisal {1}{W}": 143,
+     "Pass priority": 146
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 131,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 137
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rings of Brighthearth (yours, Battlefield)",
+    "of": 9,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Zealous Conscripts 3/3 (yours, Battlefield) (2 copies)",
+    "of": 9,
+    "then": 133
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 1 untapped creature(s)",
+    "of": 3,
+    "then": 134
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Craw Wurm 6/4: Block Kaalia of the Vast's Zealous Conscripts 3/3 [Haste] #1 (attacking you)": 135,
+     "Craw Wurm 6/4: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mountain (Azusa's, Battlefield)",
+    "of": 8,
+    "then": 138
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Zealous Conscripts 3/3 (yours, Battlefield) (2 copies)",
+    "of": 8,
+    "then": 139
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 1 untapped creature(s)",
+    "of": 3,
+    "then": 140
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Craw Wurm 6/4: Block Kaalia of the Vast's Zealous Conscripts 3/3 [Haste] #1 (attacking you)": 141,
+     "Craw Wurm 6/4: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 142
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rings of Brighthearth (yours, Battlefield)",
+    "of": 8,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Zealous Conscripts 3/3 (yours, Battlefield) (2 copies)",
+    "of": 8,
+    "then": 145
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Plains (Azusa's, Battlefield)",
+    "of": 9,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 148,
+     "Cast Reprisal {1}{W}": 161,
+     "Pass priority": 163
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 149,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 154,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Battlefield)": 159
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Zealous Conscripts 3/3 (yours, Battlefield) (2 copies)",
+    "of": 9,
+    "then": 150
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 1 untapped creature(s)",
+    "of": 3,
+    "then": 151
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Craw Wurm 6/4: Block Kaalia of the Vast's Zealous Conscripts 3/3 [Haste] #1 (attacking you)": 152,
+     "Craw Wurm 6/4: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 153
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Zealous Conscripts 3/3 (yours, Battlefield) (2 copies)",
+    "of": 8,
+    "then": 155
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 1 untapped creature(s)",
+    "of": 3,
+    "then": 156
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Craw Wurm 6/4: Block Kaalia of the Vast's Zealous Conscripts 3/3 [Haste] #1 (attacking you)": 157,
+     "Craw Wurm 6/4: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craw Wurm 6/4 (Azusa's, Battlefield)",
+    "of": 9,
+    "then": 160
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Zealous Conscripts 3/3 (yours, Battlefield) (2 copies)",
+    "of": 8,
+    "then": 162
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Zealous Conscripts 3/3 (yours, Battlefield) (2 copies)",
+    "of": 9,
+    "then": 164
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 1 untapped creature(s)",
+    "of": 3,
+    "then": 165
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Craw Wurm 6/4: Block Kaalia of the Vast's Zealous Conscripts 3/3 [Haste] #1 (attacking you)": 166,
+     "Craw Wurm 6/4: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 167
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 169,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 237
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 170,
+     "Pass priority": 184
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 171,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 175,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 180
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 172
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Guardian Seraph 3/4 (yours, Graveyard)",
+    "of": 2,
+    "then": 173
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rings of Brighthearth (yours, Battlefield)",
+    "of": 10,
+    "then": 174
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 28
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 176
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Lightning Skelemental 6/1 (yours, Graveyard)",
+    "of": 2,
+    "then": 177
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Lightning Skelemental 6/1 [Haste, Trample]: Attack Azusa, 6 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 178
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Craw Wurm 6/4: Block Kaalia of the Vast's Lightning Skelemental 6/1 [Haste, Trample] (attacking you)": 179,
+     "Craw Wurm 6/4: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lightning Skelemental",
+     "Combat damage: 6 to divide. How much tramples over to Azusa, 6 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "5",
+    "of": 6,
+    "then": 66
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 181
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Lightning Skelemental 6/1 (yours, Graveyard)",
+    "of": 2,
+    "then": 182
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craw Wurm 6/4 (Azusa's, Battlefield)",
+    "of": 10,
+    "then": 183
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Lightning Skelemental 6/1 [Haste, Trample]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 185,
+     "Pass priority": 190
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 186,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 171,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 175,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 180
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 187
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Lightning Skelemental 6/1 (yours, Graveyard)",
+    "of": 3,
+    "then": 188
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craw Wurm 6/4 (Azusa's, Battlefield)",
+    "of": 10,
+    "then": 189
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Lightning Skelemental 6/1 [Haste, Trample]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 191
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Guardian Seraph 3/4 (yours, Graveyard)",
+    "of": 3,
+    "then": 192
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 193,
+     "Pass priority": 201
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 194,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 196,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 198,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 199
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craw Wurm 6/4 (Azusa's, Battlefield)",
+    "of": 10,
+    "then": 195
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rings of Brighthearth (yours, Battlefield)",
+    "of": 10,
+    "then": 197
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 28
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craw Wurm 6/4 (Azusa's, Battlefield)",
+    "of": 9,
+    "then": 200
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 202,
+     "Pass priority": 207
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 194,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 196,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 198,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 203
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rings of Brighthearth (yours, Battlefield)",
+    "of": 10,
+    "then": 204
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 205
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 206
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mountain (Azusa's, Battlefield)",
+    "of": 10,
+    "then": 208
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 209,
+     "Pass priority": 220
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 210,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 213,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 214,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 217
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 211
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 212
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 44
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 215
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 216
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 218
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 219
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 221,
+     "Pass priority": 222
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 210,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 213,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 214,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 217
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 223,
+     "Pass priority": 224
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 210,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 213,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 214,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 217
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 225
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 226,
+     "Pass priority": 227
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 211,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 44,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 215,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 218
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 228,
+     "Pass priority": 229
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 211,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 44,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 215,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 218
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 230,
+     "Pass priority": 231
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 211,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 44,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 215,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 218
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 232,
+     "Pass priority": 233
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 211,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 44,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 215,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 218
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 234
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 6,
+    "then": 235
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 236,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": -1,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": -1,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": -1,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 238,
+     "Pass priority": 252
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 239,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 245,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 248
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 240
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Guardian Seraph 3/4 (yours, Graveyard)",
+    "of": 2,
+    "then": 241
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Plains (Azusa's, Battlefield)",
+    "of": 9,
+    "then": 242
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 243
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 244
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 246
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Guardian Seraph 3/4 (yours, Graveyard)",
+    "of": 2,
+    "then": 247
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 71
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 249
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Lightning Skelemental 6/1 (yours, Graveyard)",
+    "of": 2,
+    "then": 250
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craw Wurm 6/4 (Azusa's, Battlefield)",
+    "of": 9,
+    "then": 251
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Lightning Skelemental 6/1 [Haste, Trample]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 253,
+     "Pass priority": 258
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 254,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 239,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 245,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 248
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 255
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Lightning Skelemental 6/1 (yours, Graveyard)",
+    "of": 3,
+    "then": 256
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craw Wurm 6/4 (Azusa's, Battlefield)",
+    "of": 9,
+    "then": 257
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Lightning Skelemental 6/1 [Haste, Trample]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 259
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Guardian Seraph 3/4 (yours, Graveyard)",
+    "of": 3,
+    "then": 260
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 261,
+     "Pass priority": 269
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 262,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 264,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 266,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 267
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craw Wurm 6/4 (Azusa's, Battlefield)",
+    "of": 9,
+    "then": 263
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mountain (Azusa's, Battlefield)",
+    "of": 9,
+    "then": 265
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 47
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craw Wurm 6/4 (Azusa's, Battlefield)",
+    "of": 8,
+    "then": 268
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 270,
+     "Pass priority": 275
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 262,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 264,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 266,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 271
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rings of Brighthearth (yours, Battlefield)",
+    "of": 9,
+    "then": 272
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 273
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 274
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swamp (Azusa's, Battlefield)",
+    "of": 9,
+    "then": 276
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 277,
+     "Pass priority": 288
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 278,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 281,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 282,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 285
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 279
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 280
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 32
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 283
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 284
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 286
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 287
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 289
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 290
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 292,
+     "Pass priority": 304
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 293,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 297,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 300
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 294
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Guardian Seraph 3/4 (yours, Graveyard)",
+    "of": 2,
+    "then": 295
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mountain (Azusa's, Battlefield)",
+    "of": 9,
+    "then": 296
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 298
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Lightning Skelemental 6/1 (yours, Graveyard)",
+    "of": 2,
+    "then": 299
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Lightning Skelemental 6/1 [Haste, Trample]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 301
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Lightning Skelemental 6/1 (yours, Graveyard)",
+    "of": 2,
+    "then": 302
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rings of Brighthearth (yours, Battlefield)",
+    "of": 9,
+    "then": 303
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Lightning Skelemental 6/1 [Haste, Trample]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 305,
+     "Pass priority": 314
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Graveyard)": 306,
+     "Reprisal (yours, Graveyard)": 310,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 293,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 297,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 300
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 307
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Lightning Skelemental 6/1 (yours, Graveyard)",
+    "of": 3,
+    "then": 308
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rings of Brighthearth (yours, Battlefield)",
+    "of": 9,
+    "then": 309
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Lightning Skelemental 6/1 [Haste, Trample]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 311
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Lightning Skelemental 6/1 (yours, Graveyard)",
+    "of": 3,
+    "then": 312
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rings of Brighthearth (yours, Battlefield)",
+    "of": 9,
+    "then": 313
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Lightning Skelemental 6/1 [Haste, Trample]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 315
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Guardian Seraph 3/4 (yours, Graveyard)",
+    "of": 3,
+    "then": 316
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 317,
+     "Pass priority": 329
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Graveyard)": 318,
+     "Reprisal (yours, Graveyard)": 320,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 322,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 324,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 325
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rings of Brighthearth (yours, Battlefield)",
+    "of": 9,
+    "then": 319
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rings of Brighthearth (yours, Battlefield)",
+    "of": 9,
+    "then": 321
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rings of Brighthearth (yours, Battlefield)",
+    "of": 9,
+    "then": 323
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rings of Brighthearth (yours, Battlefield)",
+    "of": 8,
+    "then": 326
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 327
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 328
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 330,
+     "Pass priority": 333
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Graveyard)": 318,
+     "Reprisal (yours, Graveyard)": 320,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 322,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 324,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 331
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rings of Brighthearth (yours, Battlefield)",
+    "of": 9,
+    "then": 332
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swamp (Azusa's, Battlefield)",
+    "of": 9,
+    "then": 334
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 335,
+     "Pass priority": 341
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Graveyard)": 336,
+     "Reprisal (yours, Graveyard)": 337,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 338,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 339,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 340
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rings of Brighthearth",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 343
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feldon of the Third Path",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Guardian Seraph 3/4 (yours, Graveyard)",
+    "of": 3,
+    "then": 344
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 345,
+     "Cast Scorching Dragonfire {1}{R}": 386,
+     "Cast Reprisal {1}{W}": 391,
+     "Pass priority": 393
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 346,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 348,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 350
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 347,
+     "Cast Reprisal {1}{W}": 34,
+     "Pass priority": 24
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 26,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 30
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 349,
+     "Cast Reprisal {1}{W}": 86,
+     "Pass priority": 80
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 82,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 85
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 351,
+     "Cast Reprisal {1}{W}": 356,
+     "Pass priority": 358
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 352,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 354
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craw Wurm 6/4 (Azusa's, Battlefield)",
+    "of": 9,
+    "then": 353
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craw Wurm 6/4 (Azusa's, Battlefield)",
+    "of": 8,
+    "then": 355
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rings of Brighthearth (yours, Battlefield)",
+    "of": 8,
+    "then": 357
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 327
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 359,
+     "Cast Reprisal {1}{W}": 356,
+     "Pass priority": 360
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 352,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 354
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 361,
+     "Cast Reprisal {1}{W}": 356,
+     "Pass priority": 362
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 352,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 354
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craw Wurm 6/4 (Azusa's, Battlefield)",
+    "of": 9,
+    "then": 363
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 364,
+     "Cast Reprisal {1}{W}": 368,
+     "Pass priority": 371
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 365,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 366,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Battlefield)": 367
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 369
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 370
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 372,
+     "Cast Reprisal {1}{W}": 374,
+     "Pass priority": 377
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 366,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Battlefield)": 367,
+     "Craw Wurm 6/4 (Kaalia of the Vast's, Battlefield)": 373
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 375
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 376
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 378,
+     "Cast Reprisal {1}{W}": 374,
+     "Pass priority": 379
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 366,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Battlefield)": 367,
+     "Craw Wurm 6/4 (Kaalia of the Vast's, Battlefield)": 373
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 380
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 381,
+     "Cast Reprisal {1}{W}": 382,
+     "Pass priority": 384
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": -1,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Battlefield)": -1,
+     "Craw Wurm 6/4 (Kaalia of the Vast's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 383
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 385,
+     "Cast Reprisal {1}{W}": 382,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": -1,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Battlefield)": -1,
+     "Craw Wurm 6/4 (Kaalia of the Vast's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 387,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 389
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 388,
+     "Pass priority": 192
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 196,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 198,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 199
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 390,
+     "Pass priority": 260
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 264,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 266,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 267
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 392,
+     "Pass priority": 316
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 322,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 324,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 325
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 394,
+     "Cast Scorching Dragonfire {1}{R}": 428,
+     "Cast Reprisal {1}{W}": 462,
+     "Pass priority": 464
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 395,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 397,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 399
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 396,
+     "Cast Reprisal {1}{W}": 34,
+     "Pass priority": 36
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 26,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 30,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Battlefield)": 38
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 398,
+     "Cast Reprisal {1}{W}": 86,
+     "Pass priority": 89
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 82,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 85,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Battlefield)": 91
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 400,
+     "Cast Reprisal {1}{W}": 407,
+     "Pass priority": 409
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 401,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 403,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Battlefield)": 405
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rings of Brighthearth (yours, Battlefield)",
+    "of": 10,
+    "then": 402
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 205
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rings of Brighthearth (yours, Battlefield)",
+    "of": 9,
+    "then": 404
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 273
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craw Wurm 6/4 (Azusa's, Battlefield)",
+    "of": 10,
+    "then": 406
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rings of Brighthearth (yours, Battlefield)",
+    "of": 9,
+    "then": 408
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 410,
+     "Cast Reprisal {1}{W}": 407,
+     "Pass priority": 411
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 401,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 403,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Battlefield)": 405
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mountain (Azusa's, Battlefield)",
+    "of": 10,
+    "then": 412
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 413,
+     "Cast Reprisal {1}{W}": 424,
+     "Pass priority": 425
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 414,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 415,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Battlefield)": 418,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Battlefield)": 421
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 218
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 416
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 417
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 419
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 420
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 422
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 423
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 426
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 427
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 429,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 431,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Battlefield)": 433
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 430,
+     "Pass priority": 201
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 196,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 198,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 203
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 432,
+     "Pass priority": 269
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 264,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 266,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 271
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 434,
+     "Pass priority": 440
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 435,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 437,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 438
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craw Wurm 6/4 (Azusa's, Battlefield)",
+    "of": 10,
+    "then": 436
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craw Wurm 6/4 (Azusa's, Battlefield)",
+    "of": 10,
+    "then": 439
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 441,
+     "Pass priority": 444
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 442,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 435,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 437,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 438
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craw Wurm 6/4 (Azusa's, Battlefield)",
+    "of": 10,
+    "then": 443
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Craw Wurm 6/4 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swamp (Azusa's, Battlefield)",
+    "of": 10,
+    "then": 445
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 446,
+     "Pass priority": 459
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 447,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 450,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 453,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 456
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 448
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 449
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 451
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 452
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 454
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 455
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 457
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 458
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 460
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 461
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 463,
+     "Pass priority": 329
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 322,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 324,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 331
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Zealous Conscripts",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mountain (Azusa's, Battlefield)",
+    "of": 10,
+    "then": 465
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 466,
+     "Cast Scorching Dragonfire {1}{R}": 489,
+     "Cast Reprisal {1}{W}": 573,
+     "Pass priority": 591
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 467,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 469,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 487
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 468,
+     "Cast Reprisal {1}{W}": 55,
+     "Pass priority": 41
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 43,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 46,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Battlefield)": 49,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Battlefield)": 52
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 470,
+     "Cast Reprisal {1}{W}": 481,
+     "Pass priority": 482
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 471,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 472,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Battlefield)": 475,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Battlefield)": 478
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 215
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 473
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 474
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 476
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 477
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 479
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 480
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 483,
+     "Cast Reprisal {1}{W}": 481,
+     "Pass priority": 484
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 471,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 472,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Battlefield)": 475,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Battlefield)": 478
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 485
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 486
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Scorching Dragonfire {1}{R}": 488,
+     "Cast Reprisal {1}{W}": 424,
+     "Pass priority": 412
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 414,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 415,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Battlefield)": 418,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Battlefield)": 421
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scorching Dragonfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Battlefield)": 490,
+     "Feldon of the Third Path 2/3 (Kaalia of the Vast's, Battlefield)": 492,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Battlefield)": 519,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Battlefield)": 546
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 491,
+     "Pass priority": 208
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 213,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 214,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 217
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 493,
+     "Pass priority": 497
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 494,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 495,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 496
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 47
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 473
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 416
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 498,
+     "Pass priority": 502
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 499,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 494,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 495,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 496
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 500
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 501
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 503,
+     "Pass priority": 504
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 499,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 494,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 495,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 496
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 505,
+     "Pass priority": 506
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 499,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 494,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 495,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 496
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 507
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 508,
+     "Pass priority": 509
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 500,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 47,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 473,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 416
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 510,
+     "Pass priority": 511
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 500,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 47,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 473,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 416
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 512,
+     "Pass priority": 513
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 500,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 47,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 473,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 416
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 514,
+     "Pass priority": 515
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 500,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 47,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 473,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 416
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 516
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 5,
+    "then": 517
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 518,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": -1,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": -1,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": -1,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 520,
+     "Pass priority": 524
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 521,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 522,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 523
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 50
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 476
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 419
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 525,
+     "Pass priority": 529
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 526,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 521,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 522,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 523
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 527
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 528
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 530,
+     "Pass priority": 531
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 526,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 521,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 522,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 523
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 532,
+     "Pass priority": 533
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 526,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 521,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 522,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 523
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 534
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 535,
+     "Pass priority": 536
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 527,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 50,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 476,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 419
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 537,
+     "Pass priority": 538
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 527,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 50,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 476,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 419
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 539,
+     "Pass priority": 540
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 527,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 50,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 476,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 419
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 541,
+     "Pass priority": 542
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 527,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 50,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 476,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 419
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 543
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 6,
+    "then": 544
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 545,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": -1,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": -1,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": -1,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 547,
+     "Pass priority": 551
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 548,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 549,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 550
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 479
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 422
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 552,
+     "Pass priority": 556
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 553,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 548,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 549,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 550
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 554
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 555
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 557,
+     "Pass priority": 558
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 553,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 548,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 549,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 550
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 559,
+     "Pass priority": 560
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 553,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 548,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 549,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 550
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 561
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 562,
+     "Pass priority": 563
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 554,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 53,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 479,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 422
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 564,
+     "Pass priority": 565
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 554,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 53,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 479,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 422
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 566,
+     "Pass priority": 567
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 554,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 53,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 479,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 422
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 568,
+     "Pass priority": 569
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": 554,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 53,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 479,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 422
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 570
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 5,
+    "then": 571
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 572,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Scorching Dragonfire (yours, Graveyard)": -1,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": -1,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": -1,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 574,
+     "Pass priority": 578
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 575,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 576,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 577
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 579,
+     "Pass priority": 582
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Graveyard)": 580,
+     "Reprisal (yours, Graveyard)": 581,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 575,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 576,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 577
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 583,
+     "Pass priority": 584
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Graveyard)": 580,
+     "Reprisal (yours, Graveyard)": 581,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 575,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 576,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 577
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 585,
+     "Pass priority": 586
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Graveyard)": 580,
+     "Reprisal (yours, Graveyard)": 581,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 575,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 576,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 577
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 587
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 588,
+     "Pass priority": 589
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Graveyard)": -1,
+     "Reprisal (yours, Graveyard)": -1,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": -1,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": -1,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 590,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Craw Wurm 6/4 (yours, Graveyard)": -1,
+     "Reprisal (yours, Graveyard)": -1,
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": -1,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": -1,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 592,
+     "Cast Reprisal {1}{W}": 596,
+     "Pass priority": 597
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 593,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 594,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 595
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 57
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 485
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 426
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 0 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Attack Azusa, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 598,
+     "Cast Reprisal {1}{W}": 596,
+     "Pass priority": 599
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 593,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 594,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 595
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Guardian Seraph 3/4 [Flying, Haste]: Attack Azusa, 6 life, 1 untapped creature(s) / Zealous Conscripts 3/3 [Haste]: Don't attack",
+    "of": 4,
+    "then": 600
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 601,
+     "Cast Reprisal {1}{W}": 602,
+     "Pass priority": 604
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 57,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 485,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 426
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 603
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 605,
+     "Cast Reprisal {1}{W}": 602,
+     "Pass priority": 606
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 57,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 485,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 426
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 607,
+     "Cast Reprisal {1}{W}": 602,
+     "Pass priority": 608
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 57,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 485,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 426
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 609,
+     "Cast Reprisal {1}{W}": 602,
+     "Pass priority": 610
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": 57,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": 485,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": 426
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skewer the Critics {R}",
+    "of": 2,
+    "then": 611
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skewer the Critics",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 6,
+    "then": 612
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kaalia of the Vast's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Coffin Purge {B}": 613,
+     "Cast Reprisal {1}{W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coffin Purge",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Lightning Skelemental 6/1 (Kaalia of the Vast's, Graveyard)": -1,
+     "Zealous Conscripts 3/3 (Kaalia of the Vast's, Graveyard)": -1,
+     "Guardian Seraph 3/4 (Kaalia of the Vast's, Graveyard)": -1
+    }
+   }
+  ],
+  "cards": [
+   "Coffin Purge",
+   "Feldon of the Third Path",
+   "Reprisal",
+   "Scorching Dragonfire",
+   "Skewer the Critics"
+  ],
+  "library": "shown",
+  "runs": 878,
+  "opponents_questions": 241,
+  "whole": true
+ },
+ "source": {
+  "designed": "Split the Grave",
+  "by": "neon-23"
+ },
+ "position": {
+  "names": [
+   "Kaalia of the Vast",
+   "Azusa"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Feldon of the Third Path;Rings of Brighthearth",
+   "p0hand=Skewer the Critics",
+   "p0graveyard=Lightning Skelemental;Zealous Conscripts;Guardian Seraph",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=6",
+   "p1battlefield=Swamp;Mountain;Plains;Craw Wurm",
+   "p1hand=Coffin Purge;Scorching Dragonfire;Reprisal",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kaalia of the Vast|IsCommander",
+   "p1command=Azusa, Lost but Seeking|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kaalia of the Vast",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Azusa, Lost but Seeking",
+    "n": 4
+   }
+  ]
+ }
+}

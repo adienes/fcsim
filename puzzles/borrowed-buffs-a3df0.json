@@ -1,0 +1,7870 @@
+{
+ "id": "borrowed-buffs-a3df0",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Rafiq of the Many",
+ "commander": [
+  "Rafiq of the Many"
+ ],
+ "theme": "Borrowed Buffs",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Rafiq of the Many",
+  "priority_player": "Rafiq of the Many",
+  "viewer": "Rafiq of the Many",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Rafiq of the Many",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 14,
+      "name": "Rafiq of the Many",
+      "mana_cost": "{1}{G}{W}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Knight",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\\nWhenever a creature you control attacks alone, it gains double strike until end of turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Rumbling Baloth",
+      "types": "Creature - Beast",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 10,
+      "name": "Trained Armodon",
+      "types": "Creature - Elephant",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 11,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 12,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 13,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Olivia Voldaren",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 35,
+      "name": "Olivia Voldaren",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Vampire",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\n{1}{R}: Olivia Voldaren deals 1 damage to another target creature. That creature becomes a Vampire in addition to its other types. Put a +1/+1 counter on Olivia Voldaren.\\n{3}{B}{B}: Gain control of target Vampire for as long as you control Olivia Voldaren."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 29,
+      "name": "Horobi, Death's Wail",
+      "types": "Legendary Creature - Spirit",
+      "text": "Flying\\nWhenever a creature becomes the target of a spell or ability, destroy that creature.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 30,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 31,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 32,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 33,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 34,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Act of Heroism",
+     "Spidery Grasp"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Shielded Passage",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Prevent all damage that would be dealt to target creature this turn."
+   },
+   {
+    "id": 2,
+    "name": "Act of Heroism",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Untap target creature. It gets +2/+2 until end of turn and can block an additional creature this turn."
+   },
+   {
+    "id": 3,
+    "name": "Consign to Memory",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Replicate {1} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)\\nCounter target triggered ability or colorless spell."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Act of Heroism": "{1}{W} [Instant] Untap target creature. It gets +2/+2 until end of turn and can block an additional creature this turn.",
+   "Spidery Grasp": "{2}{G} [Instant] Untap target creature. It gets +2/+4 and gains reach until end of turn. (It can block creatures with flying.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Olivia Voldaren": 5
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 4,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "5/20"
+ },
+ "measure": {
+  "score": 13.0,
+  "bits": 2.6,
+  "decisions": 12,
+  "losing": 3,
+  "trapped": 2,
+  "plays": 2,
+  "forks": 56,
+  "first": [
+   2,
+   3
+  ],
+  "pages": 662
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Shielded Passage {W}",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shielded Passage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Horobi, Death's Wail 4/4 (Olivia Voldaren's, Battlefield)",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 4,
+     "Cast Spidery Grasp {2}{G}": 137,
+     "Pass priority": 283
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Horobi, Death's Wail 4/4 (yours, Battlefield)": 5,
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 39,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 88
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 6,
+     "Pass priority": 19
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Horobi, Death's Wail 4/4 (yours, Battlefield)": 7,
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 11,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 15
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Consign to Memory {U}",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Consign to Memory",
+     "How many times to pay Replicate ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Consign to Memory",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Horobi, Death's Wail on the stack",
+    "of": 1,
+    "then": 10
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 4/4: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 3/3: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Consign to Memory {U}",
+    "of": 3,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Consign to Memory",
+     "How many times to pay Replicate ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Consign to Memory",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Horobi, Death's Wail on the stack",
+    "of": 1,
+    "then": 14
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 6/8 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 3/3: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Consign to Memory {U}",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Consign to Memory",
+     "How many times to pay Replicate ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Consign to Memory",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Horobi, Death's Wail on the stack",
+    "of": 1,
+    "then": 18
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 4/4: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 5/7 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Consign to Memory {U}",
+    "of": 3,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Consign to Memory",
+     "How many times to pay Replicate ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 23,
+     "Pass priority": 26
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 24,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 25
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 6/8 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 3/3: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 4/4: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 5/7 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 27,
+     "Pass priority": 28
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 24,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 25
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 29,
+     "Pass priority": 30
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 24,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 25
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 31,
+     "Pass priority": 32
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 24,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 25
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 33,
+     "Pass priority": 34
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 24,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 25
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 4/4: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 3/3: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 36,
+     "Pass priority": 37
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": -1,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 38,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": -1,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 40,
+     "Pass priority": 57
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Horobi, Death's Wail 4/4 (yours, Battlefield)": 41,
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 46,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 53
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Consign to Memory {U}",
+    "of": 3,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Consign to Memory",
+     "How many times to pay Replicate ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Consign to Memory",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Horobi, Death's Wail on the stack",
+    "of": 1,
+    "then": 45
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 6/6: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 3/3: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 5/5: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Consign to Memory {U}",
+    "of": 3,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Consign to Memory",
+     "How many times to pay Replicate ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Consign to Memory",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Horobi, Death's Wail on the stack",
+    "of": 1,
+    "then": 56
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 5/7 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 60,
+     "Pass priority": 66
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Horobi, Death's Wail 4/4 (yours, Battlefield)": 61,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 63
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 3,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Consign to Memory {U}",
+    "of": 3,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Consign to Memory",
+     "How many times to pay Replicate ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Consign to Memory",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Horobi, Death's Wail on the stack",
+    "of": 1,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 68,
+     "Pass priority": 74
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Horobi, Death's Wail 4/4 (yours, Battlefield)": 69,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 71
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 3,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Consign to Memory {U}",
+    "of": 3,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Consign to Memory",
+     "How many times to pay Replicate ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Consign to Memory",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Horobi, Death's Wail on the stack",
+    "of": 1,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 76,
+     "Pass priority": 78
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 7/9 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 80,
+     "Pass priority": 81
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 82,
+     "Pass priority": 83
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 3/3: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": -1,
+     "Pass priority": 86
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": -1,
+     "Pass priority": 87
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 89,
+     "Pass priority": 106
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Horobi, Death's Wail 4/4 (yours, Battlefield)": 90,
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 95,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 99
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Consign to Memory {U}",
+    "of": 3,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Consign to Memory",
+     "How many times to pay Replicate ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Consign to Memory",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Horobi, Death's Wail on the stack",
+    "of": 1,
+    "then": 94
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 4/4: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 5/5: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Consign to Memory {U}",
+    "of": 3,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Consign to Memory",
+     "How many times to pay Replicate ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Consign to Memory",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Horobi, Death's Wail on the stack",
+    "of": 1,
+    "then": 98
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 6/8 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 105
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 6/6: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 109,
+     "Pass priority": 115
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Horobi, Death's Wail 4/4 (yours, Battlefield)": 110,
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 112
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 3,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Consign to Memory {U}",
+    "of": 3,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Consign to Memory",
+     "How many times to pay Replicate ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Consign to Memory",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Horobi, Death's Wail on the stack",
+    "of": 1,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 117,
+     "Pass priority": 123
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Horobi, Death's Wail 4/4 (yours, Battlefield)": 118,
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 120
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 3,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Consign to Memory {U}",
+    "of": 3,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Consign to Memory",
+     "How many times to pay Replicate ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Consign to Memory",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Horobi, Death's Wail on the stack",
+    "of": 1,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 124
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 125,
+     "Pass priority": 127
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 126
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 8/10 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 129,
+     "Pass priority": 130
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 131,
+     "Pass priority": 132
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 126
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 4/4: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": -1,
+     "Pass priority": 135
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": -1,
+     "Pass priority": 136
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Horobi, Death's Wail 4/4 (yours, Battlefield)": 138,
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 203,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 243
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 139,
+     "Pass priority": 149
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Horobi, Death's Wail 4/4 (yours, Battlefield)": 140,
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 143,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 146
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Consign to Memory {U}",
+    "of": 3,
+    "then": 141
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Consign to Memory",
+     "How many times to pay Replicate ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 142
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Consign to Memory",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Horobi, Death's Wail on the stack",
+    "of": 1,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Consign to Memory {U}",
+    "of": 3,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Consign to Memory",
+     "How many times to pay Replicate ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Consign to Memory",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Horobi, Death's Wail on the stack",
+    "of": 1,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Consign to Memory {U}",
+    "of": 3,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Consign to Memory",
+     "How many times to pay Replicate ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 148
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Consign to Memory",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Horobi, Death's Wail on the stack",
+    "of": 1,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 151
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 152,
+     "Pass priority": 159
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 153,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 156
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Consign to Memory {U}",
+    "of": 3,
+    "then": 154
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Consign to Memory",
+     "How many times to pay Replicate ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 155
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 6/6: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 3/3: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Consign to Memory {U}",
+    "of": 3,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Consign to Memory",
+     "How many times to pay Replicate ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 158
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 4/4: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 5/5: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 161,
+     "Pass priority": 166
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 162,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 164
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Consign to Memory {U}",
+    "of": 3,
+    "then": 163
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Consign to Memory",
+     "How many times to pay Replicate ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Consign to Memory {U}",
+    "of": 3,
+    "then": 165
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Consign to Memory",
+     "How many times to pay Replicate ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 167
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 168,
+     "Pass priority": 175
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 169,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 172
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 170
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 171
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 6/6: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 5/5: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 173
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 174
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 4/4: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 7/7: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 176
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 177,
+     "Pass priority": 182
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 178,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 180
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 179
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 181
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 174
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 183,
+     "Pass priority": 188
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 184,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 186
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 185
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 187
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 174
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 4/4: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 3/3: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 189
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 190
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 191,
+     "Pass priority": 196
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 192,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 194
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 193
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 195
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 197
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 198,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 199,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 201
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 200
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 202
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 204,
+     "Pass priority": 217
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Horobi, Death's Wail 4/4 (yours, Battlefield)": 205,
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 209,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 213
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 206
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Consign to Memory {U}",
+    "of": 3,
+    "then": 207
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Consign to Memory",
+     "How many times to pay Replicate ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 208
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Consign to Memory",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Horobi, Death's Wail on the stack",
+    "of": 1,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 210
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 211
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 212
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Consign to Memory {U}",
+    "of": 3,
+    "then": 214
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Consign to Memory",
+     "How many times to pay Replicate ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 215
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Consign to Memory",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Horobi, Death's Wail on the stack",
+    "of": 1,
+    "then": 216
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 5/5: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 218
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 219
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 220,
+     "Pass priority": 226
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Horobi, Death's Wail 4/4 (yours, Battlefield)": 221,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 223
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 222
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 3,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Consign to Memory {U}",
+    "of": 3,
+    "then": 224
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Consign to Memory",
+     "How many times to pay Replicate ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 225
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Consign to Memory",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Horobi, Death's Wail on the stack",
+    "of": 1,
+    "then": 216
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 227
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 228,
+     "Pass priority": 234
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Horobi, Death's Wail 4/4 (yours, Battlefield)": 229,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 231
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 230
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 3,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Consign to Memory {U}",
+    "of": 3,
+    "then": 232
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Consign to Memory",
+     "How many times to pay Replicate ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 233
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Consign to Memory",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Horobi, Death's Wail on the stack",
+    "of": 1,
+    "then": 216
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 235
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 236,
+     "Pass priority": 237
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 7/7: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 236,
+     "Pass priority": 238
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 236,
+     "Pass priority": 239
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 236,
+     "Pass priority": 240
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 5/5: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 241
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": -1,
+     "Pass priority": 242
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 244,
+     "Pass priority": 257
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Horobi, Death's Wail 4/4 (yours, Battlefield)": 245,
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 249,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 253
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 246
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Consign to Memory {U}",
+    "of": 3,
+    "then": 247
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Consign to Memory",
+     "How many times to pay Replicate ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 248
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Consign to Memory",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Horobi, Death's Wail on the stack",
+    "of": 1,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Consign to Memory {U}",
+    "of": 3,
+    "then": 250
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Consign to Memory",
+     "How many times to pay Replicate ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 251
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Consign to Memory",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Horobi, Death's Wail on the stack",
+    "of": 1,
+    "then": 252
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 6/6: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 254
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 255
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 256
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 258
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 259
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 260,
+     "Pass priority": 266
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Horobi, Death's Wail 4/4 (yours, Battlefield)": 261,
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 263
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 262
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 3,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Consign to Memory {U}",
+    "of": 3,
+    "then": 264
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Consign to Memory",
+     "How many times to pay Replicate ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 265
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Consign to Memory",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Horobi, Death's Wail on the stack",
+    "of": 1,
+    "then": 252
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 267
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 268,
+     "Pass priority": 274
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Horobi, Death's Wail 4/4 (yours, Battlefield)": 269,
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 271
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 270
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 3,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Consign to Memory {U}",
+    "of": 3,
+    "then": 272
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Consign to Memory",
+     "How many times to pay Replicate ({1} each)",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 273
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Consign to Memory",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Horobi, Death's Wail on the stack",
+    "of": 1,
+    "then": 252
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 275
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 276,
+     "Pass priority": 277
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 8/8: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 276,
+     "Pass priority": 278
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 276,
+     "Pass priority": 279
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 276,
+     "Pass priority": 280
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 6/6: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 281
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": -1,
+     "Pass priority": 282
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 284
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 285,
+     "Cast Spidery Grasp {2}{G}": 376,
+     "Pass priority": 436
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 286,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 331
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 287,
+     "Pass priority": 294
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 288,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 291
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 289
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 290
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 8/10 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 5/5: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 292
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 293
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 6/6: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 7/9 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 295
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 296
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 297,
+     "Pass priority": 304
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 6/6 (Rafiq of the Many's, Battlefield)": 298,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 301
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 299
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rumbling Baloth 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 300
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 10/12 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 3/3: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 302
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rumbling Baloth 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 303
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 8/8: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 5/7 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 305
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 306,
+     "Pass priority": 311
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 6/6 (Rafiq of the Many's, Battlefield)": 307,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 309
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 308
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rumbling Baloth 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 300
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 310
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rumbling Baloth 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 303
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 312,
+     "Pass priority": 317
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Rumbling Baloth 6/6 (Rafiq of the Many's, Battlefield)": 313,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 315
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 314
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Rumbling Baloth 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 300
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 316
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Rumbling Baloth 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 303
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 6/6: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 3/3: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 318
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 319
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 320,
+     "Pass priority": 325
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 6/6 (Rafiq of the Many's, Battlefield)": 321,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 323
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 322
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 324
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 326
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Rumbling Baloth 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 327
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 328,
+     "Pass priority": 329
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 6/6 (Rafiq of the Many's, Battlefield)": -1,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 330,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 8/8 (Rafiq of the Many's, Battlefield)": -1,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 332,
+     "Pass priority": 339
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 333,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 336
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 334
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 335
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 6/8 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 7/7: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 337
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 338
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 4/4: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 9/11 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 340
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 341
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 342,
+     "Pass priority": 349
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 343,
+     "Trained Armodon 5/5 (Rafiq of the Many's, Battlefield)": 346
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 344
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trained Armodon 5/5 (yours, Battlefield)",
+    "of": 2,
+    "then": 345
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 6/8 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 7/7: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 347
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trained Armodon 5/5 (yours, Battlefield)",
+    "of": 2,
+    "then": 348
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 4/4: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 9/11 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 350
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 351,
+     "Pass priority": 356
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 352,
+     "Trained Armodon 5/5 (Rafiq of the Many's, Battlefield)": 354
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 353
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trained Armodon 5/5 (yours, Battlefield)",
+    "of": 2,
+    "then": 345
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 355
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trained Armodon 5/5 (yours, Battlefield)",
+    "of": 2,
+    "then": 348
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 357,
+     "Pass priority": 362
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 358,
+     "Trained Armodon 5/5 (Rafiq of the Many's, Battlefield)": 360
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 359
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Trained Armodon 5/5 (yours, Battlefield)",
+    "of": 2,
+    "then": 345
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 361
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Trained Armodon 5/5 (yours, Battlefield)",
+    "of": 2,
+    "then": 348
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 4/4: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 5/5: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 363
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 364
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 365,
+     "Pass priority": 370
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 366,
+     "Trained Armodon 5/5 (Rafiq of the Many's, Battlefield)": 368
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 367
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 5/5 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 369
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 5/5 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 371
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Trained Armodon 5/5 (yours, Battlefield)",
+    "of": 2,
+    "then": 372
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 373,
+     "Pass priority": 374
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": -1,
+     "Trained Armodon 5/5 (Rafiq of the Many's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 375,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": -1,
+     "Trained Armodon 7/7 (Rafiq of the Many's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 377,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 409
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 378,
+     "Pass priority": 383
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 379,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 381
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 380
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 290
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 382
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 335
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 384
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 385
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 386,
+     "Pass priority": 393
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 6/8 (Rafiq of the Many's, Battlefield)": 387,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 390
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 388
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rumbling Baloth 6/8 (yours, Battlefield)",
+    "of": 2,
+    "then": 389
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 10/12 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 3/3: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 391
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rumbling Baloth 6/8 (yours, Battlefield)",
+    "of": 2,
+    "then": 392
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 8/10 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 5/5: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 394
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 395
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 396,
+     "Pass priority": 399
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 6/8 (Rafiq of the Many's, Battlefield)": 397,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 398
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 8/10 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 5/5: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 6/8 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 7/7: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 400,
+     "Pass priority": 402
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 6/8 (Rafiq of the Many's, Battlefield)": 397,
+     "Trained Armodon 5/5 (Rafiq of the Many's, Battlefield)": 401
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 6/8 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 7/7: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 403,
+     "Pass priority": 404
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Rumbling Baloth 6/8 (Rafiq of the Many's, Battlefield)": 397,
+     "Trained Armodon 5/5 (Rafiq of the Many's, Battlefield)": 401
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 6/8 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 5/5: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 405
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 406,
+     "Pass priority": 407
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 6/8 (Rafiq of the Many's, Battlefield)": -1,
+     "Trained Armodon 5/5 (Rafiq of the Many's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 408,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 6/8 (Rafiq of the Many's, Battlefield)": -1,
+     "Trained Armodon 5/5 (Rafiq of the Many's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 410,
+     "Pass priority": 415
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 411,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 413
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 412
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 293
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 414
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 338
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 416
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 417
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 418,
+     "Pass priority": 421
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 419,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 420
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 6/6: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 7/9 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 4/4: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 9/11 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 422,
+     "Pass priority": 424
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 419,
+     "Trained Armodon 5/5 (Rafiq of the Many's, Battlefield)": 423
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 4/4: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 9/11 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 425,
+     "Pass priority": 427
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 419,
+     "Trained Armodon 7/9 (Rafiq of the Many's, Battlefield)": 426
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 4/4: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 9/11 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 428,
+     "Pass priority": 429
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 419,
+     "Trained Armodon 7/9 (Rafiq of the Many's, Battlefield)": 426
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 430,
+     "Pass priority": 431
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 419,
+     "Trained Armodon 7/9 (Rafiq of the Many's, Battlefield)": 426
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 4/4: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 7/9 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 432
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 433,
+     "Pass priority": 434
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": -1,
+     "Trained Armodon 7/9 (Rafiq of the Many's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 435,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": -1,
+     "Trained Armodon 7/9 (Rafiq of the Many's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 437
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 438,
+     "Cast Spidery Grasp {2}{G}": 457,
+     "Pass priority": 477
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 439,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 448
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 440,
+     "Pass priority": 447
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 441,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 444
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 442
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rumbling Baloth 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 443
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 10/12 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 3/3: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 445
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rumbling Baloth 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 446
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 8/8: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 5/7 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 304
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 449,
+     "Pass priority": 456
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 450,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 453
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 451
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rumbling Baloth 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 452
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 8/10 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 5/5: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 454
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rumbling Baloth 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 455
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 6/6: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 7/9 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 349
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 458,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 465
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 459,
+     "Pass priority": 464
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 460,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 462
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 461
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rumbling Baloth 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 443
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 463
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rumbling Baloth 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 452
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 393
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 466,
+     "Pass priority": 471
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 467,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 469
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 468
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rumbling Baloth 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 446
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 470
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rumbling Baloth 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 455
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 472
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 473
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trained Armodon 5/7 (yours, Battlefield)",
+    "of": 2,
+    "then": 474
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 475,
+     "Pass priority": 427
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 419,
+     "Trained Armodon 5/7 (Rafiq of the Many's, Battlefield)": 476
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 4/4: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 9/11 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 478,
+     "Cast Spidery Grasp {2}{G}": 493,
+     "Pass priority": 550
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 479,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 486
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 480,
+     "Pass priority": 485
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 481,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 483
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 482
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Rumbling Baloth 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 443
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 484
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Rumbling Baloth 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 446
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 662
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 487,
+     "Pass priority": 492
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 488,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 490
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 489
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Rumbling Baloth 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 452
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 491
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Rumbling Baloth 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 455
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 663
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 494,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 521
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 495,
+     "Pass priority": 500
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 496,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 498
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 497
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Rumbling Baloth 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 443
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 499
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Rumbling Baloth 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 452
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 664
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 502,
+     "Pass priority": 507
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Rumbling Baloth 6/8 (Rafiq of the Many's, Battlefield)": 503,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 505
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 504
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Rumbling Baloth 6/8 (yours, Battlefield)",
+    "of": 2,
+    "then": 389
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 506
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Rumbling Baloth 6/8 (yours, Battlefield)",
+    "of": 2,
+    "then": 392
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 6/8 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 3/3: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 508
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 509
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 510,
+     "Pass priority": 515
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 6/8 (Rafiq of the Many's, Battlefield)": 511,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 513
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 512
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 6/8 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 514
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 6/8 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 516
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Rumbling Baloth 6/8 (yours, Battlefield)",
+    "of": 2,
+    "then": 517
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 518,
+     "Pass priority": 519
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 6/8 (Rafiq of the Many's, Battlefield)": -1,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 520,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 8/10 (Rafiq of the Many's, Battlefield)": -1,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 522,
+     "Pass priority": 527
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 523,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 525
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 524
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Rumbling Baloth 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 446
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 526
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Rumbling Baloth 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 455
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 665
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 529,
+     "Pass priority": 536
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 530,
+     "Trained Armodon 5/7 (Rafiq of the Many's, Battlefield)": 533
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 531
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Trained Armodon 5/7 (yours, Battlefield)",
+    "of": 2,
+    "then": 532
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 6/6: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 7/9 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 534
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Trained Armodon 5/7 (yours, Battlefield)",
+    "of": 2,
+    "then": 535
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 4/4: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 9/11 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 4/4: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 5/7 [Reach]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 537
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 538
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 539,
+     "Pass priority": 544
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 540,
+     "Trained Armodon 5/7 (Rafiq of the Many's, Battlefield)": 542
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 541
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 5/7 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 543
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 5/7 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 545
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Trained Armodon 5/7 (yours, Battlefield)",
+    "of": 2,
+    "then": 546
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 547,
+     "Pass priority": 548
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": -1,
+     "Trained Armodon 5/7 (Rafiq of the Many's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 549,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": -1,
+     "Trained Armodon 7/9 (Rafiq of the Many's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 4/4: Attack Olivia Voldaren, 5 life, 0 untapped creature(s) / Trained Armodon 3/3: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 551
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 552
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 553,
+     "Cast Spidery Grasp {2}{G}": 588,
+     "Pass priority": 622
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 554,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 567
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 555,
+     "Pass priority": 560
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 556,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 558
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 557
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 559
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 561
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 562
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 563
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 564,
+     "Pass priority": 565
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 6/6 (Rafiq of the Many's, Battlefield)": -1,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 566,
+     "Pass priority": 329
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 8/8 (Rafiq of the Many's, Battlefield)": -1,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 568,
+     "Pass priority": 573
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 569,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 571
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 570
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 572
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 574
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 575
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 576,
+     "Pass priority": 581
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 577,
+     "Trained Armodon 5/5 (Rafiq of the Many's, Battlefield)": 579
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 578
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 5/5 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 580
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 5/5 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 582
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 583,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 584,
+     "Trained Armodon 5/5 (Rafiq of the Many's, Battlefield)": 586
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 585
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Trained Armodon 5/5 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 587
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 589,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 602
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 590,
+     "Pass priority": 595
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 591,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 593
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 592
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 594
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 596
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 597
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 6/8 (yours, Battlefield)",
+    "of": 2,
+    "then": 598
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 599,
+     "Pass priority": 600
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 6/8 (Rafiq of the Many's, Battlefield)": -1,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 601,
+     "Pass priority": 519
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 8/10 (Rafiq of the Many's, Battlefield)": -1,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 603,
+     "Pass priority": 608
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 604,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 606
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 605
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 607
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 609
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 610
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 611,
+     "Pass priority": 616
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 612,
+     "Trained Armodon 5/7 (Rafiq of the Many's, Battlefield)": 614
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 613
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 5/7 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 615
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 5/7 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 617
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 618,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 619,
+     "Trained Armodon 5/7 (Rafiq of the Many's, Battlefield)": 621
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 620
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Trained Armodon 5/7 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 587
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 623
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 624,
+     "Cast Spidery Grasp {2}{G}": 643,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 625,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 636
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 626,
+     "Pass priority": 631
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 627,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 629
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 628
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 630
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 632
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 633
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Rumbling Baloth 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 634
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 635,
+     "Pass priority": 329
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 6/6 (Rafiq of the Many's, Battlefield)": -1,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Spidery Grasp {2}{G}": 637,
+     "Pass priority": 642
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 638,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 640
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 639
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 641
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 581
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spidery Grasp",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 644,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 655
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 645,
+     "Pass priority": 650
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 646,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 648
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 647
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 649
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 651
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 652
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Rumbling Baloth 6/8 (yours, Battlefield)",
+    "of": 2,
+    "then": 653
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 654,
+     "Pass priority": 519
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 6/8 (Rafiq of the Many's, Battlefield)": -1,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Act of Heroism {1}{W}": 656,
+     "Pass priority": 661
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Rafiq of the Many's, Battlefield)": 657,
+     "Trained Armodon 3/3 (Rafiq of the Many's, Battlefield)": 659
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 658
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Act of Heroism {1}{W}",
+    "of": 2,
+    "then": 660
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Heroism",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Trained Armodon 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 616
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 311
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 356
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 501
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 528
+   }
+  ],
+  "cards": [
+   "Act of Heroism",
+   "Consign to Memory",
+   "Shielded Passage",
+   "Spidery Grasp"
+  ],
+  "library": "shown",
+  "runs": 467,
+  "opponents_questions": 226,
+  "whole": true
+ },
+ "source": {
+  "designed": "Borrowed Buffs",
+  "by": "neon-54"
+ },
+ "position": {
+  "names": [
+   "Rafiq of the Many",
+   "Olivia Voldaren"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Rumbling Baloth;Trained Armodon;Plains;Plains;Island",
+   "p0hand=Shielded Passage;Act of Heroism;Consign to Memory",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=5",
+   "p1battlefield=Horobi, Death's Wail;Plains;Plains;Forest;Forest;Forest",
+   "p1hand=Act of Heroism;Spidery Grasp",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Rafiq of the Many|IsCommander",
+   "p1command=Olivia Voldaren|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Rafiq of the Many",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Olivia Voldaren",
+    "n": 4
+   }
+  ]
+ }
+}

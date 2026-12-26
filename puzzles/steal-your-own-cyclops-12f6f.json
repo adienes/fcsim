@@ -1,0 +1,7426 @@
+{
+ "id": "steal-your-own-cyclops-12f6f",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Riku of Two Reflections",
+ "commander": [
+  "Riku of Two Reflections"
+ ],
+ "theme": "Steal Your Own Cyclops",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Riku of Two Reflections",
+  "priority_player": "Riku of Two Reflections",
+  "viewer": "Riku of Two Reflections",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Riku of Two Reflections",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 15,
+      "name": "Riku of Two Reflections",
+      "mana_cost": "{2}{G}{U}{R}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, you may pay {U}{R}. If you do, copy that spell. You may choose new targets for the copy.\\nWhenever another nontoken creature you control enters, you may pay {G}{U}. If you do, create a token that's a copy of that creature."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 9,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 11,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Nivix Cyclops",
+      "types": "Creature - Cyclops",
+      "text": "Defender\\nWhenever you cast an instant or sorcery spell, Nivix Cyclops gets +3/+0 until end of turn and can attack this turn as though it didn't have defender.",
+      "power": 1,
+      "toughness": 4,
+      "sick": true,
+      "keywords": [
+       "Defender"
+      ]
+     },
+     {
+      "id": 14,
+      "name": "Alpine Grizzly",
+      "types": "Creature - Bear",
+      "power": 4,
+      "toughness": 2
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Prosper",
+    "life": 10,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 33,
+      "name": "Prosper, Tome-Bound",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Tiefling Warlock",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Deathtouch\\nMystic Arcanum — At the beginning of your end step, exile the top card of your library. Until the end of your next turn, you may play that card.\\nPact Boon — Whenever you play a card from exile, create a Treasure token."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 29,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 30,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 31,
+      "name": "Homeward Path",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Each player gains control of all creatures they own."
+     },
+     {
+      "id": 32,
+      "name": "Serra Angel",
+      "types": "Creature - Angel",
+      "text": "Flying, vigilance",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Vigilance"
+      ]
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Lightning Strike"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Act of Treason",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. (It can attack and {T} this turn.)"
+   },
+   {
+    "id": 2,
+    "name": "Temur Battle Rage",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Target creature gains double strike until end of turn.\\nFerocious — That creature also gains trample until end of turn if you control a creature with power 4 or greater."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Lightning Strike": "{1}{R} [Instant] Lightning Strike deals 3 damage to any target."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Prosper": 10
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 4,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 20.3,
+  "bits": 5.6,
+  "decisions": 12,
+  "losing": 5,
+  "trapped": 0,
+  "plays": 2,
+  "forks": 42,
+  "first": [
+   3,
+   3
+  ],
+  "pages": 606
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Treason {2}{R}",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Treason",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 1/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 4,
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 203,
+     "Pass priority": 325
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Prosper (you), 10 life": 5,
+     "Riku of Two Reflections, 5 life": 44,
+     "Serra Angel 4/4 (yours, Battlefield)": 86,
+     "Nivix Cyclops 1/4 (Riku of Two Reflections's, Battlefield)": 126,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 174
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 6,
+     "Pass priority": 11
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 1/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Alpine Grizzly 4/2: Don't attack / Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample]: Attack Prosper, 7 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 9
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample] (attacking you)": 10,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 7 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 14,
+     "Pass priority": 16
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 1/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 18,
+     "Pass priority": 23
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Alpine Grizzly 4/2: Don't attack / Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample]: Attack Prosper, 7 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 21
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample] (attacking you)": 22,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 7 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 25,
+     "Pass priority": 27
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 28,
+     "Pass priority": 30
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Alpine Grizzly 4/2: Don't attack / Nivix Cyclops 4/4 [Defender, Haste]: Attack Prosper, 7 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 34,
+     "Pass priority": 36
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample] (attacking you)": 35,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 7 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 34,
+     "Pass priority": 37
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 34,
+     "Pass priority": 38
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample] (attacking you)": 39,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": 43
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 40,
+     "Pass priority": 41
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 7 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 7 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 45,
+     "Pass priority": 50
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 1/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 47
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Alpine Grizzly 4/2: Don't attack / Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample]: Attack Prosper, 10 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 48
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample] (attacking you)": 49,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 53,
+     "Pass priority": 55
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 1/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 57,
+     "Pass priority": 62
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Alpine Grizzly 4/2: Don't attack / Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample]: Attack Prosper, 10 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 60
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample] (attacking you)": 61,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 64,
+     "Pass priority": 66
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 67,
+     "Pass priority": 69
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Alpine Grizzly 4/2: Attack Prosper, 10 life, 1 untapped creature(s) / Nivix Cyclops 4/4 [Defender, Haste]: Attack Prosper, 10 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 73,
+     "Pass priority": 75
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample] (attacking you)": 74,
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Alpine Grizzly 4/2 (attacking you)": -1,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 73,
+     "Pass priority": 76
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 73,
+     "Pass priority": 77
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample] (attacking you)": 78,
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Alpine Grizzly 4/2 (attacking you)": 82,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": 84
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 79,
+     "Pass priority": 80
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 83
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 85
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 87,
+     "Pass priority": 92
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 1/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 89
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Alpine Grizzly 4/2: Don't attack / Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample]: Attack Prosper, 10 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 90
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample] (attacking you)": 91,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 95,
+     "Pass priority": 97
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 1/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 99,
+     "Pass priority": 104
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 101
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Alpine Grizzly 4/2: Don't attack / Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample]: Attack Prosper, 10 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 102
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample] (attacking you)": 103,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 106,
+     "Pass priority": 108
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 109,
+     "Pass priority": 111
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 101
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Alpine Grizzly 4/2: Don't attack / Nivix Cyclops 4/4 [Defender, Haste]: Attack Prosper, 10 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 115,
+     "Pass priority": 117
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample] (attacking you)": 116,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 115,
+     "Pass priority": 118
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 115,
+     "Pass priority": 119
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample] (attacking you)": 120,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": 124
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 121,
+     "Pass priority": 122
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 7,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 125
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 127,
+     "Pass priority": 137
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 130
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 132
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Alpine Grizzly 4/2: Don't attack / Nivix Cyclops 4/4 [Defender, Haste]: Attack Prosper, 10 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 135
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample] (attacking you)": 136,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 138
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 139
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 140,
+     "Pass priority": 145
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 141
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 1/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 142
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Alpine Grizzly 4/2: Don't attack / Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample]: Attack Prosper, 10 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 143
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample] (attacking you)": 144,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 146
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 147,
+     "Pass priority": 152
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 148
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 149
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Alpine Grizzly 4/2: Don't attack / Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample]: Attack Prosper, 10 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 150
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample] (attacking you)": 151,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 153
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 154,
+     "Pass priority": 156
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 157,
+     "Pass priority": 159
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 149
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Alpine Grizzly 4/2: Don't attack / Nivix Cyclops 4/4 [Defender, Haste]: Attack Prosper, 10 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 163,
+     "Pass priority": 165
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample] (attacking you)": 164,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 163,
+     "Pass priority": 166
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 163,
+     "Pass priority": 167
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample] (attacking you)": 168,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": 172
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 169,
+     "Pass priority": 170
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 173
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 175,
+     "Pass priority": 180
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 176
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 1/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 177
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample]: Attack Prosper, 10 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 178
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample] (attacking you)": 179,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 181
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 182
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 1/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 183
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 184,
+     "Pass priority": 187
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample]: Attack Prosper, 10 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 185
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample] (attacking you)": 186,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 184,
+     "Pass priority": 188
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 184,
+     "Pass priority": 189
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 184,
+     "Pass priority": 190
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 184,
+     "Pass priority": 191
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 184,
+     "Pass priority": 192
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample]: Attack Prosper, 10 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 193
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 194,
+     "Pass priority": 196
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample] (attacking you)": 195,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample] (attacking you)": 197,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": 201
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 198,
+     "Pass priority": 199
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 200
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 202
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 204,
+     "Pass priority": 215
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Prosper (you), 10 life": 205,
+     "Riku of Two Reflections, 5 life": 207,
+     "Serra Angel 4/4 (yours, Battlefield)": 209,
+     "Nivix Cyclops 1/4 (Riku of Two Reflections's, Battlefield)": 211,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 213
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 206
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 1/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 208
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 1/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 210
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 1/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 212
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 1/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 142
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 214
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 1/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 177
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 216
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 217
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 218,
+     "Pass priority": 229
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Prosper (you), 10 life": 219,
+     "Riku of Two Reflections, 5 life": 221,
+     "Serra Angel 4/4 (yours, Battlefield)": 223,
+     "Nivix Cyclops 1/4 (Riku of Two Reflections's, Battlefield)": 225,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 227
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 220
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 1/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 222
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 1/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 224
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 1/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 226
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 1/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 142
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 228
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 1/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 177
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 230
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 231,
+     "Pass priority": 245
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Prosper (you), 10 life": 232,
+     "Riku of Two Reflections, 5 life": 234,
+     "Serra Angel 4/4 (yours, Battlefield)": 236,
+     "Nivix Cyclops 4/4 (Riku of Two Reflections's, Battlefield)": 238,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 240
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 233
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 235
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 237
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 239
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 241
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 242
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample]: Attack Prosper, 10 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 243
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample] (attacking you)": 244,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 246
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 247,
+     "Pass priority": 258
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Prosper (you), 10 life": 248,
+     "Riku of Two Reflections, 5 life": 250,
+     "Serra Angel 4/4 (yours, Battlefield)": 252,
+     "Nivix Cyclops 4/4 (Riku of Two Reflections's, Battlefield)": 254,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 256
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 249
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 251
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 253
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 255
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 257
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 242
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 259,
+     "Pass priority": 270
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Prosper (you), 10 life": 260,
+     "Riku of Two Reflections, 5 life": 262,
+     "Serra Angel 4/4 (yours, Battlefield)": 264,
+     "Nivix Cyclops 4/4 (Riku of Two Reflections's, Battlefield)": 266,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 268
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 261
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 263
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 265
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 267
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 269
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 242
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Alpine Grizzly 4/2: Don't attack / Nivix Cyclops 4/4 [Defender, Haste]: Attack Prosper, 10 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 271
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 272
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 273,
+     "Pass priority": 297
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Prosper (you), 10 life": 274,
+     "Riku of Two Reflections, 5 life": 279,
+     "Serra Angel 4/4 (yours, Battlefield)": 284,
+     "Nivix Cyclops 4/4 (Riku of Two Reflections's, Battlefield)": 292,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 293
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 275
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 276
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 277
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample] (attacking you)": 278,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 7 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 280
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 281
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 282
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample] (attacking you)": 283,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 285
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 286
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 4/4 [Defender, Haste] (attacking you)": 287,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": 290
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 288
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 289
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 291
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 294
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 295
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample] (attacking you)": 296,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 4/4 [Defender, Haste] (attacking you)": 298,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": 315
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 299
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 300
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 301,
+     "Pass priority": 307
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prosper (you), 10 life": 302,
+     "Riku of Two Reflections, 5 life": 303,
+     "Serra Angel 4/4 (yours, Battlefield)": 304,
+     "Nivix Cyclops 4/4 (Riku of Two Reflections's, Battlefield)": 305,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 306
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 7 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 308,
+     "Pass priority": 310
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prosper (you), 10 life": 302,
+     "Riku of Two Reflections, 5 life": 303,
+     "Serra Angel 4/4 (yours, Battlefield)": 304,
+     "Nivix Cyclops 7/4 (Riku of Two Reflections's, Battlefield)": 309,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 306
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 311,
+     "Pass priority": 312
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prosper (you), 10 life": 302,
+     "Riku of Two Reflections, 5 life": 303,
+     "Serra Angel 4/4 (yours, Battlefield)": 304,
+     "Nivix Cyclops 7/4 (Riku of Two Reflections's, Battlefield)": 309,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 306
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 313
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 314,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Prosper (you), 7 life": -1,
+     "Riku of Two Reflections, 5 life": -1,
+     "Nivix Cyclops 7/4 (Riku of Two Reflections's, Battlefield)": -1,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 316
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 317
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 318,
+     "Pass priority": 319
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prosper (you), 10 life": -1,
+     "Riku of Two Reflections, 5 life": -1,
+     "Serra Angel 4/4 (yours, Battlefield)": -1,
+     "Nivix Cyclops 4/4 (Riku of Two Reflections's, Battlefield)": -1,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 320,
+     "Pass priority": 321
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prosper (you), 10 life": -1,
+     "Riku of Two Reflections, 5 life": -1,
+     "Serra Angel 4/4 (yours, Battlefield)": -1,
+     "Nivix Cyclops 7/4 (Riku of Two Reflections's, Battlefield)": -1,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 322,
+     "Pass priority": 323
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prosper (you), 10 life": -1,
+     "Riku of Two Reflections, 5 life": -1,
+     "Serra Angel 4/4 (yours, Battlefield)": -1,
+     "Nivix Cyclops 7/4 (Riku of Two Reflections's, Battlefield)": -1,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 324,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Prosper (you), 3 life": -1,
+     "Riku of Two Reflections, 5 life": -1,
+     "Serra Angel 4/4 (yours, Battlefield)": -1,
+     "Nivix Cyclops 7/4 (Riku of Two Reflections's, Battlefield)": -1,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 326
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 327,
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 352,
+     "Pass priority": 365
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Prosper (you), 10 life": 328,
+     "Riku of Two Reflections, 5 life": 332,
+     "Serra Angel 4/4 (yours, Battlefield)": 336,
+     "Nivix Cyclops 4/4 (Riku of Two Reflections's, Battlefield)": 340,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 344
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 329,
+     "Pass priority": 331
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 330
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 333,
+     "Pass priority": 335
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 334
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 337,
+     "Pass priority": 339
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 338
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 341,
+     "Pass priority": 343
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 342
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 345,
+     "Pass priority": 347
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 346
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 242
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 348
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 349
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 184,
+     "Pass priority": 350
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 184,
+     "Pass priority": 351
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 184,
+     "Pass priority": 189
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 353,
+     "Pass priority": 364
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Prosper (you), 10 life": 354,
+     "Riku of Two Reflections, 5 life": 356,
+     "Serra Angel 4/4 (yours, Battlefield)": 358,
+     "Nivix Cyclops 4/4 (Riku of Two Reflections's, Battlefield)": 360,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 362
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 355
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 357
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 359
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 361
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 363
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 242
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 229
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 366
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 367,
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 392,
+     "Pass priority": 405
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Prosper (you), 10 life": 368,
+     "Riku of Two Reflections, 5 life": 372,
+     "Serra Angel 4/4 (yours, Battlefield)": 376,
+     "Nivix Cyclops 4/4 (Riku of Two Reflections's, Battlefield)": 380,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 384
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 369,
+     "Pass priority": 371
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 370
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 373,
+     "Pass priority": 375
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 374
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 377,
+     "Pass priority": 379
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 378
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 381,
+     "Pass priority": 383
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 382
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 385,
+     "Pass priority": 387
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 386
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 242
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 388
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 389
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 184,
+     "Pass priority": 390
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 184,
+     "Pass priority": 391
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 184,
+     "Pass priority": 190
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 393,
+     "Pass priority": 404
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Prosper (you), 10 life": 394,
+     "Riku of Two Reflections, 5 life": 396,
+     "Serra Angel 4/4 (yours, Battlefield)": 398,
+     "Nivix Cyclops 4/4 (Riku of Two Reflections's, Battlefield)": 400,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 402
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 395
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 397
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 399
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 401
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 403
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 242
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 245
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 406,
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 431,
+     "Pass priority": 444
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Prosper (you), 10 life": 407,
+     "Riku of Two Reflections, 5 life": 411,
+     "Serra Angel 4/4 (yours, Battlefield)": 415,
+     "Nivix Cyclops 4/4 (Riku of Two Reflections's, Battlefield)": 419,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 423
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 408,
+     "Pass priority": 410
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 409
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 606
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 412,
+     "Pass priority": 414
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 413
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 609
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 416,
+     "Pass priority": 418
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 417
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 608
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 420,
+     "Pass priority": 422
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 421
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 607
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 424,
+     "Pass priority": 426
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 425
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 242
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 427
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 428
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 184,
+     "Pass priority": 429
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 184,
+     "Pass priority": 430
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 184,
+     "Pass priority": 191
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 432,
+     "Pass priority": 443
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Prosper (you), 10 life": 433,
+     "Riku of Two Reflections, 5 life": 435,
+     "Serra Angel 4/4 (yours, Battlefield)": 437,
+     "Nivix Cyclops 4/4 (Riku of Two Reflections's, Battlefield)": 439,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 441
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 434
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 436
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 438
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 440
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 442
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 242
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 610
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Alpine Grizzly 4/2: Don't attack / Nivix Cyclops 4/4 [Defender, Haste]: Attack Prosper, 10 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 445
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 446
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 447,
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 496,
+     "Pass priority": 509
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Prosper (you), 10 life": 448,
+     "Riku of Two Reflections, 5 life": 452,
+     "Serra Angel 4/4 (yours, Battlefield)": 470,
+     "Nivix Cyclops 4/4 (Riku of Two Reflections's, Battlefield)": 480,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 488
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 449,
+     "Pass priority": 451
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 450
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 277
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 453,
+     "Pass priority": 455
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 454
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 282
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 456
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 457
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 458
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 459,
+     "Pass priority": 461
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample] (attacking you)": 460,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 459,
+     "Pass priority": 462
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 459,
+     "Pass priority": 463
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample] (attacking you)": 464,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": 468
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 465,
+     "Pass priority": 466
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 467
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 469
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 471,
+     "Pass priority": 475
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 472
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 473
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 7/4 [Defender, Double Strike, Haste, Trample] (attacking you)": 474,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 476
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 477
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 115,
+     "Pass priority": 478
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 115,
+     "Pass priority": 479
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 115,
+     "Pass priority": 118
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 481,
+     "Pass priority": 483
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 482
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 484
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 485
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 163,
+     "Pass priority": 486
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 163,
+     "Pass priority": 487
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 163,
+     "Pass priority": 166
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 489,
+     "Pass priority": 491
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 490
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 295
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 492
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 493
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 194,
+     "Pass priority": 494
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 194,
+     "Pass priority": 495
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 194,
+     "Pass priority": 193
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 497,
+     "Pass priority": 508
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Prosper (you), 10 life": 498,
+     "Riku of Two Reflections, 5 life": 500,
+     "Serra Angel 4/4 (yours, Battlefield)": 502,
+     "Nivix Cyclops 4/4 (Riku of Two Reflections's, Battlefield)": 504,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 506
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 499
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 277
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 501
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 282
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 503
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 473
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 505
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 507
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 295
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 271
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Serra Angel 4/4 [Flying, Vigilance]: Block Riku of Two Reflections's Nivix Cyclops 4/4 [Defender, Haste] (attacking you)": 510,
+     "Serra Angel 4/4 [Flying, Vigilance]: Don't block": 558
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 511
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 512
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 513,
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 529,
+     "Pass priority": 531
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prosper (you), 10 life": 514,
+     "Riku of Two Reflections, 5 life": 517,
+     "Serra Angel 4/4 (yours, Battlefield)": 520,
+     "Nivix Cyclops 4/4 (Riku of Two Reflections's, Battlefield)": 523,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 526
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 40,
+     "Pass priority": 515
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 40,
+     "Pass priority": 516
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 40,
+     "Pass priority": 39
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 465,
+     "Pass priority": 518
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 465,
+     "Pass priority": 519
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 465,
+     "Pass priority": 464
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 121,
+     "Pass priority": 521
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 121,
+     "Pass priority": 522
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 121,
+     "Pass priority": 120
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 169,
+     "Pass priority": 524
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 169,
+     "Pass priority": 525
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 169,
+     "Pass priority": 168
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 198,
+     "Pass priority": 527
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 198,
+     "Pass priority": 528
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 198,
+     "Pass priority": 197
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 530,
+     "Pass priority": 300
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prosper (you), 10 life": 302,
+     "Riku of Two Reflections, 5 life": 303,
+     "Serra Angel 4/4 (yours, Battlefield)": 304,
+     "Nivix Cyclops 4/4 (Riku of Two Reflections's, Battlefield)": 305,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 306
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 532,
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 538,
+     "Pass priority": 540
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prosper (you), 10 life": 533,
+     "Riku of Two Reflections, 5 life": 534,
+     "Serra Angel 4/4 (yours, Battlefield)": 535,
+     "Nivix Cyclops 7/4 (Riku of Two Reflections's, Battlefield)": 536,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 537
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 40,
+     "Pass priority": 516
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 465,
+     "Pass priority": 519
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 121,
+     "Pass priority": 522
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 169,
+     "Pass priority": 525
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 198,
+     "Pass priority": 528
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 539,
+     "Pass priority": 307
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prosper (you), 10 life": 302,
+     "Riku of Two Reflections, 5 life": 303,
+     "Serra Angel 4/4 (yours, Battlefield)": 304,
+     "Nivix Cyclops 7/4 (Riku of Two Reflections's, Battlefield)": 309,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 306
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 541,
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 547,
+     "Pass priority": 549
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prosper (you), 10 life": 542,
+     "Riku of Two Reflections, 5 life": 543,
+     "Serra Angel 4/4 (yours, Battlefield)": 544,
+     "Nivix Cyclops 7/4 (Riku of Two Reflections's, Battlefield)": 545,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 546
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 40,
+     "Pass priority": 39
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 465,
+     "Pass priority": 464
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 121,
+     "Pass priority": 120
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 169,
+     "Pass priority": 168
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 198,
+     "Pass priority": 197
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 548,
+     "Pass priority": 310
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prosper (you), 10 life": 302,
+     "Riku of Two Reflections, 5 life": 303,
+     "Serra Angel 4/4 (yours, Battlefield)": 304,
+     "Nivix Cyclops 7/4 (Riku of Two Reflections's, Battlefield)": 309,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 306
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nivix Cyclops",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 550
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 551,
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 556,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Prosper (you), 7 life": 552,
+     "Riku of Two Reflections, 5 life": 553,
+     "Nivix Cyclops 7/4 (Riku of Two Reflections's, Battlefield)": 554,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 555
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 42
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 467
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 171
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 200
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 557,
+     "Pass priority": 313
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Prosper (you), 7 life": -1,
+     "Riku of Two Reflections, 5 life": -1,
+     "Nivix Cyclops 7/4 (Riku of Two Reflections's, Battlefield)": -1,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 2,
+    "then": 559
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Nivix Cyclops 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 560
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 561,
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 577,
+     "Pass priority": 579
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prosper (you), 10 life": 562,
+     "Riku of Two Reflections, 5 life": 565,
+     "Serra Angel 4/4 (yours, Battlefield)": 568,
+     "Nivix Cyclops 4/4 (Riku of Two Reflections's, Battlefield)": 571,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 574
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 563
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 564
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 43
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 566
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 567
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 468
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 569
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 570
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 124
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 572
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 573
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 172
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 575
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 576
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 201
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 578,
+     "Pass priority": 317
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prosper (you), 10 life": -1,
+     "Riku of Two Reflections, 5 life": -1,
+     "Serra Angel 4/4 (yours, Battlefield)": -1,
+     "Nivix Cyclops 4/4 (Riku of Two Reflections's, Battlefield)": -1,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 580,
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 586,
+     "Pass priority": 588
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prosper (you), 10 life": 581,
+     "Riku of Two Reflections, 5 life": 582,
+     "Serra Angel 4/4 (yours, Battlefield)": 583,
+     "Nivix Cyclops 7/4 (Riku of Two Reflections's, Battlefield)": 584,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 585
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 564
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 567
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 570
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 573
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 576
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 587,
+     "Pass priority": 319
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prosper (you), 10 life": -1,
+     "Riku of Two Reflections, 5 life": -1,
+     "Serra Angel 4/4 (yours, Battlefield)": -1,
+     "Nivix Cyclops 7/4 (Riku of Two Reflections's, Battlefield)": -1,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 589,
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 595,
+     "Pass priority": 597
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prosper (you), 10 life": 590,
+     "Riku of Two Reflections, 5 life": 591,
+     "Serra Angel 4/4 (yours, Battlefield)": 592,
+     "Nivix Cyclops 7/4 (Riku of Two Reflections's, Battlefield)": 593,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 594
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 43
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 468
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 124
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 172
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 201
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 596,
+     "Pass priority": 321
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prosper (you), 10 life": -1,
+     "Riku of Two Reflections, 5 life": -1,
+     "Serra Angel 4/4 (yours, Battlefield)": -1,
+     "Nivix Cyclops 7/4 (Riku of Two Reflections's, Battlefield)": -1,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 598,
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": 604,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Prosper (you), 3 life": 599,
+     "Riku of Two Reflections, 5 life": 600,
+     "Serra Angel 4/4 (yours, Battlefield)": 601,
+     "Nivix Cyclops 7/4 (Riku of Two Reflections's, Battlefield)": 602,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": 603
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 469
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 125
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 173
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Activate Homeward Path: {T}: Each player gains control of all creatures they own.": -1,
+     "Pass priority": 202
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Cast Lightning Strike {1}{R}": 605,
+     "Pass priority": 323
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Prosper (you), 3 life": -1,
+     "Riku of Two Reflections, 5 life": -1,
+     "Serra Angel 4/4 (yours, Battlefield)": -1,
+     "Nivix Cyclops 7/4 (Riku of Two Reflections's, Battlefield)": -1,
+     "Alpine Grizzly 4/2 (Riku of Two Reflections's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 156
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 258
+   }
+  ],
+  "cards": [
+   "Act of Treason",
+   "Homeward Path",
+   "Lightning Strike",
+   "Temur Battle Rage"
+  ],
+  "library": "shown",
+  "runs": 1364,
+  "opponents_questions": 274,
+  "whole": true
+ },
+ "source": {
+  "designed": "Steal Your Own Cyclops",
+  "by": "neon-2"
+ },
+ "position": {
+  "names": [
+   "Riku of Two Reflections",
+   "Prosper"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Mountain;Mountain;Mountain;Mountain;Mountain;Nivix Cyclops|SummonSick;Alpine Grizzly",
+   "p0hand=Act of Treason;Temur Battle Rage",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=10",
+   "p1battlefield=Mountain;Mountain;Homeward Path;Serra Angel",
+   "p1hand=Lightning Strike",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Riku of Two Reflections|IsCommander",
+   "p1command=Prosper, Tome-Bound|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Riku of Two Reflections",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Prosper, Tome-Bound",
+    "n": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,3510 @@
+{
+ "id": "madness-on-demand-9c2db",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kenrith",
+ "commander": [
+  "Kenrith, the Returned King"
+ ],
+ "theme": "Madness on Demand",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kenrith",
+  "priority_player": "Kenrith",
+  "viewer": "Kenrith",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kenrith",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 13,
+      "name": "Kenrith, the Returned King",
+      "mana_cost": "{4}{W}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{R}: All creatures gain trample and haste until end of turn.\\n{1}{G}: Put a +1/+1 counter on target creature.\\n{2}{W}: Target player gains 5 life.\\n{3}{U}: Target player draws a card.\\n{4}{B}: Put target creature card from a graveyard onto the battlefield under its owner's control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 7,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 8,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 9,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 10,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 11,
+      "name": "Insolent Neonate",
+      "types": "Creature - Vampire",
+      "text": "Menace (This creature can't be blocked except by two or more creatures.)\\nDiscard a card, Sacrifice Insolent Neonate: Draw a card.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Menace"
+      ]
+     },
+     {
+      "id": 12,
+      "name": "Trained Armodon",
+      "types": "Creature - Elephant",
+      "power": 3,
+      "toughness": 3
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [
+     "Mountain",
+     "Swamp",
+     "Forest"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "mana_value": 0
+     },
+     {
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "mana_value": 0
+     },
+     {
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "mana_value": 0
+     }
+    ],
+    "graveyard_count": 3,
+    "known_library": [
+     {
+      "name": "Savannah Lions",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Azusa",
+    "life": 4,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 33,
+      "name": "Azusa, Lost but Seeking",
+      "mana_cost": "{2}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You may play two additional lands on each of your turns."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 29,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 30,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 31,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 32,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Wash Away",
+     "Eliminate",
+     "Defend the Hearth"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Alms of the Vein",
+    "mana_cost": "{2}{B}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Target opponent loses 3 life and you gain 3 life.\\nMadness {B} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)"
+   },
+   {
+    "id": 2,
+    "name": "Circular Logic",
+    "mana_cost": "{2}{U}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Counter target spell unless its controller pays {1} for each card in your graveyard.\\nMadness {U} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Savannah Lions": "{W} [Creature - Cat 2/1] ",
+   "Wash Away": "{U} [Instant] Cleave {1}{U}{U} (You may cast this spell for its cleave cost. If you do, remove the words in square brackets.)\\nCounter target spell [that wasn't cast from its owner's hand].",
+   "Eliminate": "{1}{B} [Instant] Destroy target creature or planeswalker with mana value 3 or less.",
+   "Defend the Hearth": "{1}{G} [Instant] Prevent all combat damage that would be dealt to players this turn."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Azusa": 4
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 5,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "7/20"
+ },
+ "measure": {
+  "score": 52.1,
+  "bits": 12.2,
+  "decisions": 12,
+  "losing": 11,
+  "trapped": 6,
+  "plays": 2,
+  "forks": 26,
+  "first": [
+   1,
+   3
+  ],
+  "pages": 280
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Eliminate {1}{B}": 2,
+     "Cast Defend the Hearth {1}{G}": 86,
+     "Pass priority": 124
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eliminate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Insolent Neonate 1/1 (Kenrith's, Battlefield)": 3,
+     "Trained Armodon 3/3 (Kenrith's, Battlefield)": 45
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 4,
+     "Pass priority": 10
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Insolent Neonate: Discard a card, Sacrifice CARDNAME: Draw a card.",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "confirm",
+     "Alms of the Vein",
+     "Cast the card this effect offers, or decline",
+     "MAIN1"
+    ],
+    "say": "Cast Alms of the Vein, paying B",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 3/3: Attack Azusa, 1 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Insolent Neonate: Discard a card, Sacrifice CARDNAME: Draw a card.",
+    "of": 3,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Insolent Neonate",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Alms of the Vein {2}{B} — Sorcery",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 14,
+     "Pass priority": 18
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "confirm",
+     "Alms of the Vein",
+     "Cast the card this effect offers, or decline",
+     "MAIN1"
+    ],
+    "say": "Cast Alms of the Vein, paying B",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 3/3: Attack Azusa, 1 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Alms of the Vein",
+     "Cast the card this effect offers, or decline",
+     "MAIN1"
+    ],
+    "say": "Cast Alms of the Vein, paying B",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Wash Away {U}": 21,
+     "Cast Defend the Hearth {1}{G}": 24,
+     "Pass priority": 27
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa's Wash Away on the stack",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 3/3: Attack Azusa, 1 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 3,
+    "then": 26
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 3/3: Attack Azusa, 1 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 29,
+     "Pass priority": 31
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 33,
+     "Pass priority": 35
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 36,
+     "Pass priority": 38
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 3/3: Attack Azusa, 1 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 39,
+     "Pass priority": 40
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trained Armodon 3/3: Attack Azusa, 1 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 42,
+     "Pass priority": 43
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 44,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 46,
+     "Pass priority": 57
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 3,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Insolent Neonate 1/1 [Menace]: Attack Azusa, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Activate Insolent Neonate: Discard a card, Sacrifice CARDNAME: Draw a card.",
+    "of": 2,
+    "then": 56
+   },
+   {
+    "ask": [
+     "confirm",
+     "Alms of the Vein",
+     "Cast the card this effect offers, or decline",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Alms of the Vein, paying B",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 60,
+     "Pass priority": 62
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 3,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 63,
+     "Pass priority": 66
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 3,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 280
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Insolent Neonate 1/1 [Menace]: Attack Azusa, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Insolent Neonate 1/1 [Menace]: Attack Azusa, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 69,
+     "Pass priority": 71
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 3,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 73,
+     "Pass priority": 75
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 3,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 76,
+     "Pass priority": 78
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 3,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 79,
+     "Pass priority": 81
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 3,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Alms of the Vein {2}{B}",
+    "of": 3,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 84,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Eliminate {1}{B}": 87,
+     "Pass priority": 94
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eliminate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Insolent Neonate 1/1 (Kenrith's, Battlefield)": 88,
+     "Trained Armodon 3/3 (Kenrith's, Battlefield)": 91
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 3,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 2,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 3,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 2,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 3,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Eliminate {1}{B}": 97,
+     "Pass priority": 101
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eliminate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Insolent Neonate 1/1 (Kenrith's, Battlefield)": 98,
+     "Trained Armodon 3/3 (Kenrith's, Battlefield)": 100
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Insolent Neonate: Discard a card, Sacrifice CARDNAME: Draw a card.",
+    "of": 2,
+    "then": 99
+   },
+   {
+    "ask": [
+     "confirm",
+     "Alms of the Vein",
+     "Cast the card this effect offers, or decline",
+     "MAIN1"
+    ],
+    "say": "Cast Alms of the Vein, paying B",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Eliminate {1}{B}": 103,
+     "Pass priority": 106
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eliminate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Insolent Neonate 1/1 (Kenrith's, Battlefield)": 104,
+     "Trained Armodon 3/3 (Kenrith's, Battlefield)": 105
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Insolent Neonate: Discard a card, Sacrifice CARDNAME: Draw a card.",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Eliminate {1}{B}": 107,
+     "Pass priority": 111
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eliminate",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Insolent Neonate 1/1 (Kenrith's, Battlefield)": 108,
+     "Trained Armodon 3/3 (Kenrith's, Battlefield)": 110
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Activate Insolent Neonate: Discard a card, Sacrifice CARDNAME: Draw a card.",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "confirm",
+     "Alms of the Vein",
+     "Cast the card this effect offers, or decline",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Alms of the Vein, paying B",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 284
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Insolent Neonate 1/1 [Menace]: Attack Azusa, 4 life, 0 untapped creature(s) / Trained Armodon 3/3: Attack Azusa, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Eliminate {1}{B}": 114,
+     "Pass priority": 118
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eliminate",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Insolent Neonate 1/1 (Kenrith's, Battlefield)": 115,
+     "Trained Armodon 3/3 (Kenrith's, Battlefield)": 117
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Insolent Neonate: Discard a card, Sacrifice CARDNAME: Draw a card.",
+    "of": 2,
+    "then": 116
+   },
+   {
+    "ask": [
+     "confirm",
+     "Alms of the Vein",
+     "Cast the card this effect offers, or decline",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Alms of the Vein, paying B",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Eliminate {1}{B}": 120,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eliminate",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Insolent Neonate 1/1 (Kenrith's, Battlefield)": 121,
+     "Trained Armodon 3/3 (Kenrith's, Battlefield)": 123
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Insolent Neonate: Discard a card, Sacrifice CARDNAME: Draw a card.",
+    "of": 2,
+    "then": 122
+   },
+   {
+    "ask": [
+     "confirm",
+     "Alms of the Vein",
+     "Cast the card this effect offers, or decline",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Alms of the Vein, paying B",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Eliminate {1}{B}": 125,
+     "Cast Defend the Hearth {1}{G}": 159,
+     "Pass priority": 175
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eliminate",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Insolent Neonate 1/1 (Kenrith's, Battlefield)": 126,
+     "Trained Armodon 3/3 (Kenrith's, Battlefield)": 153
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 127,
+     "Pass priority": 131
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 3,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 2,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 130
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Activate Insolent Neonate: Discard a card, Sacrifice CARDNAME: Draw a card.",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Activate Insolent Neonate: Discard a card, Sacrifice CARDNAME: Draw a card.",
+    "of": 3,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Insolent Neonate",
+     "Discard 1 to pay: Discard a card",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Alms of the Vein {2}{B} — Sorcery",
+    "of": 2,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 135,
+     "Pass priority": 138
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 2,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 2,
+    "then": 137
+   },
+   {
+    "ask": [
+     "confirm",
+     "Alms of the Vein",
+     "Cast the card this effect offers, or decline",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Alms of the Vein, paying B",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "confirm",
+     "Alms of the Vein",
+     "Cast the card this effect offers, or decline",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Alms of the Vein, paying B",
+    "of": 2,
+    "then": 139
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 140
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Wash Away {U}": 141,
+     "Cast Defend the Hearth {1}{G}": 143,
+     "Pass priority": 145
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 2,
+    "then": 142
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Azusa's Wash Away on the stack",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 2,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 3,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 146
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 147,
+     "Pass priority": 149
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 2,
+    "then": 148
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 151,
+     "Pass priority": 38
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 2,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 154,
+     "Pass priority": 158
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 3,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 2,
+    "then": 156
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 281
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 282
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Eliminate {1}{B}": 160,
+     "Pass priority": 168
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eliminate",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Insolent Neonate 1/1 (Kenrith's, Battlefield)": 161,
+     "Trained Armodon 3/3 (Kenrith's, Battlefield)": 165
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 3,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 2,
+    "then": 163
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Activate Insolent Neonate: Discard a card, Sacrifice CARDNAME: Draw a card.",
+    "of": 2,
+    "then": 164
+   },
+   {
+    "ask": [
+     "confirm",
+     "Alms of the Vein",
+     "Cast the card this effect offers, or decline",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Alms of the Vein, paying B",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 3,
+    "then": 166
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 2,
+    "then": 167
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 3,
+    "then": 169
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 170
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Eliminate {1}{B}": 171,
+     "Pass priority": 283
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eliminate",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Insolent Neonate 1/1 (Kenrith's, Battlefield)": 172,
+     "Trained Armodon 3/3 (Kenrith's, Battlefield)": 174
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Activate Insolent Neonate: Discard a card, Sacrifice CARDNAME: Draw a card.",
+    "of": 2,
+    "then": 173
+   },
+   {
+    "ask": [
+     "confirm",
+     "Alms of the Vein",
+     "Cast the card this effect offers, or decline",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Alms of the Vein, paying B",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Insolent Neonate 1/1 [Menace]: Attack Azusa, 4 life, 0 untapped creature(s) / Trained Armodon 3/3: Attack Azusa, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 176
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 177
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Eliminate {1}{B}": 178,
+     "Cast Defend the Hearth {1}{G}": 212,
+     "Pass priority": 228
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eliminate",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Insolent Neonate 1/1 (Kenrith's, Battlefield)": 179,
+     "Trained Armodon 3/3 (Kenrith's, Battlefield)": 206
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 180,
+     "Pass priority": 184
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 3,
+    "then": 181
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 2,
+    "then": 182
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Insolent Neonate: Discard a card, Sacrifice CARDNAME: Draw a card.",
+    "of": 2,
+    "then": 183
+   },
+   {
+    "ask": [
+     "confirm",
+     "Alms of the Vein",
+     "Cast the card this effect offers, or decline",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Alms of the Vein, paying B",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Insolent Neonate: Discard a card, Sacrifice CARDNAME: Draw a card.",
+    "of": 3,
+    "then": 185
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Insolent Neonate",
+     "Discard 1 to pay: Discard a card",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Alms of the Vein {2}{B} — Sorcery",
+    "of": 2,
+    "then": 186
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 187
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 188,
+     "Pass priority": 191
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 2,
+    "then": 189
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 2,
+    "then": 190
+   },
+   {
+    "ask": [
+     "confirm",
+     "Alms of the Vein",
+     "Cast the card this effect offers, or decline",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Alms of the Vein, paying B",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Alms of the Vein",
+     "Cast the card this effect offers, or decline",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Alms of the Vein, paying B",
+    "of": 2,
+    "then": 192
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 193
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Wash Away {U}": 194,
+     "Cast Defend the Hearth {1}{G}": 196,
+     "Pass priority": 198
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 2,
+    "then": 195
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Azusa's Wash Away on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 2,
+    "then": 197
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 199
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 200,
+     "Pass priority": 202
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 2,
+    "then": 201
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 203
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 204,
+     "Pass priority": 41
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 2,
+    "then": 205
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 207,
+     "Pass priority": 211
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 3,
+    "then": 208
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 2,
+    "then": 209
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 210
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Eliminate {1}{B}": 213,
+     "Pass priority": 221
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eliminate",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Insolent Neonate 1/1 (Kenrith's, Battlefield)": 214,
+     "Trained Armodon 3/3 (Kenrith's, Battlefield)": 218
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 3,
+    "then": 215
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 2,
+    "then": 216
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Insolent Neonate: Discard a card, Sacrifice CARDNAME: Draw a card.",
+    "of": 2,
+    "then": 217
+   },
+   {
+    "ask": [
+     "confirm",
+     "Alms of the Vein",
+     "Cast the card this effect offers, or decline",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Alms of the Vein, paying B",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 3,
+    "then": 219
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 2,
+    "then": 220
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 210
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 3,
+    "then": 222
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 223
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Eliminate {1}{B}": 224,
+     "Pass priority": 112
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eliminate",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Insolent Neonate 1/1 (Kenrith's, Battlefield)": 225,
+     "Trained Armodon 3/3 (Kenrith's, Battlefield)": 227
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Insolent Neonate: Discard a card, Sacrifice CARDNAME: Draw a card.",
+    "of": 2,
+    "then": 226
+   },
+   {
+    "ask": [
+     "confirm",
+     "Alms of the Vein",
+     "Cast the card this effect offers, or decline",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Alms of the Vein, paying B",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 229
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Eliminate {1}{B}": 230,
+     "Cast Defend the Hearth {1}{G}": 264,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eliminate",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Insolent Neonate 1/1 (Kenrith's, Battlefield)": 231,
+     "Trained Armodon 3/3 (Kenrith's, Battlefield)": 258
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 232,
+     "Pass priority": 236
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 3,
+    "then": 233
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 2,
+    "then": 234
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Insolent Neonate: Discard a card, Sacrifice CARDNAME: Draw a card.",
+    "of": 2,
+    "then": 235
+   },
+   {
+    "ask": [
+     "confirm",
+     "Alms of the Vein",
+     "Cast the card this effect offers, or decline",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Alms of the Vein, paying B",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Insolent Neonate: Discard a card, Sacrifice CARDNAME: Draw a card.",
+    "of": 3,
+    "then": 237
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Insolent Neonate",
+     "Discard 1 to pay: Discard a card",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Alms of the Vein {2}{B} — Sorcery",
+    "of": 2,
+    "then": 238
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 239
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 240,
+     "Pass priority": 243
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 2,
+    "then": 241
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 2,
+    "then": 242
+   },
+   {
+    "ask": [
+     "confirm",
+     "Alms of the Vein",
+     "Cast the card this effect offers, or decline",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Alms of the Vein, paying B",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Alms of the Vein",
+     "Cast the card this effect offers, or decline",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Alms of the Vein, paying B",
+    "of": 2,
+    "then": 244
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 245
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Wash Away {U}": 246,
+     "Cast Defend the Hearth {1}{G}": 248,
+     "Pass priority": 250
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 2,
+    "then": 247
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Azusa's Wash Away on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 2,
+    "then": 249
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 251
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 252,
+     "Pass priority": 254
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 2,
+    "then": 253
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 255
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 256,
+     "Pass priority": 43
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 2,
+    "then": 257
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Defend the Hearth {1}{G}": 259,
+     "Pass priority": 263
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 3,
+    "then": 260
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 2,
+    "then": 261
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 262
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Eliminate {1}{B}": 265,
+     "Pass priority": 273
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eliminate",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Insolent Neonate 1/1 (Kenrith's, Battlefield)": 266,
+     "Trained Armodon 3/3 (Kenrith's, Battlefield)": 270
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 3,
+    "then": 267
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 2,
+    "then": 268
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 269
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Insolent Neonate: Discard a card, Sacrifice CARDNAME: Draw a card.",
+    "of": 2,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 3,
+    "then": 271
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Circular Logic",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Azusa's Defend the Hearth on the stack",
+    "of": 2,
+    "then": 272
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 262
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Circular Logic {2}{U}",
+    "of": 3,
+    "then": 274
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 275
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Eliminate {1}{B}": 276,
+     "Pass priority": 118
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eliminate",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Insolent Neonate 1/1 (Kenrith's, Battlefield)": 277,
+     "Trained Armodon 3/3 (Kenrith's, Battlefield)": 279
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Insolent Neonate: Discard a card, Sacrifice CARDNAME: Draw a card.",
+    "of": 2,
+    "then": 278
+   },
+   {
+    "ask": [
+     "confirm",
+     "Alms of the Vein",
+     "Cast the card this effect offers, or decline",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Alms of the Vein, paying B",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 65
+   }
+  ],
+  "cards": [
+   "Alms of the Vein",
+   "Circular Logic",
+   "Defend the Hearth",
+   "Eliminate",
+   "Insolent Neonate",
+   "Wash Away"
+  ],
+  "library": "shown",
+  "runs": 269,
+  "opponents_questions": 67,
+  "whole": true
+ },
+ "source": {
+  "designed": "Madness on Demand",
+  "by": "neon-26"
+ },
+ "position": {
+  "names": [
+   "Kenrith",
+   "Azusa"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Swamp;Swamp;Swamp;Island;Insolent Neonate;Trained Armodon",
+   "p0hand=Alms of the Vein;Circular Logic",
+   "p0graveyard=Mountain;Swamp;Forest",
+   "p0library=Savannah Lions",
+   "p0exile=",
+   "p1life=4",
+   "p1battlefield=Island;Island;Swamp;Forest",
+   "p1hand=Wash Away;Eliminate;Defend the Hearth",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kenrith, the Returned King|IsCommander",
+   "p1command=Azusa, Lost but Seeking|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kenrith, the Returned King",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Azusa, Lost but Seeking",
+    "n": 4
+   }
+  ]
+ }
+}

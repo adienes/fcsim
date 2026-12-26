@@ -1,0 +1,5527 @@
+{
+ "id": "the-necromancer-s-decoy-84dcd",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Yidris",
+ "commander": [
+  "Yidris, Maelstrom Wielder"
+ ],
+ "theme": "The Necromancer's Decoy",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Yidris",
+  "priority_player": "Yidris",
+  "viewer": "Yidris",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Yidris",
+    "life": 6,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 15,
+      "name": "Yidris, Maelstrom Wielder",
+      "mana_cost": "{U}{B}{R}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Ogre Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Trample\\nWhenever Yidris, Maelstrom Wielder deals combat damage to a player, as you cast spells from your hand this turn, they gain cascade. (When you cast the spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 10,
+      "name": "Apprentice Necromancer",
+      "types": "Creature - Zombie Wizard",
+      "text": "{B}, {T}, Sacrifice Apprentice Necromancer: Return target creature card from your graveyard to the battlefield. That creature gains haste. At the beginning of the next end step, sacrifice it.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 11,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 12,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 13,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 14,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Island: {T}: Add {U}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [
+     "Blistering Firecat",
+     "Extractor Demon"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Blistering Firecat",
+      "types": "Creature - Elemental Cat",
+      "mana_value": 4
+     },
+     {
+      "name": "Extractor Demon",
+      "types": "Creature - Demon",
+      "mana_value": 6
+     }
+    ],
+    "graveyard_count": 2,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Urza",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 32,
+      "name": "Urza, Lord High Artificer",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Artificer",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 30,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 31,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 2,
+    "lands_untapped": 2,
+    "mana_available": 2,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Rotten Reunion",
+     "Redcap Melee"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Mizzium Meddler",
+    "mana_cost": "{2}{U}",
+    "mana_value": 3,
+    "types": "Creature - Vedalken Wizard",
+    "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\\nWhen Mizzium Meddler enters, you may change a target of target spell or ability to Mizzium Meddler.",
+    "power": 1,
+    "toughness": 4
+   },
+   {
+    "id": 2,
+    "name": "Life // Death",
+    "mana_cost": "{G} // {1}{B}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "(Life) All lands you control become 1/1 creatures until end of turn. They're still lands.\n\n(Death) Return target creature card from your graveyard to the battlefield. You lose life equal to its mana value.",
+    "faces": [
+     {
+      "name": "Life",
+      "mana_cost": "{G}",
+      "types": "Sorcery",
+      "oracle_text": "All lands you control become 1/1 creatures until end of turn. They're still lands."
+     },
+     {
+      "name": "Death",
+      "mana_cost": "{1}{B}",
+      "types": "Sorcery",
+      "oracle_text": "Return target creature card from your graveyard to the battlefield. You lose life equal to its mana value."
+     }
+    ]
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Blistering Firecat": "{1}{R}{R}{R} [Creature - Elemental Cat 7/1] Trample, haste\\nAt the beginning of the end step, sacrifice Blistering Firecat.\\nMorph {R}{R} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+   "Extractor Demon": "{4}{B}{B} [Creature - Demon 5/5] Flying\\nWhenever another creature leaves the battlefield, you may have target player mill two cards.\\nUnearth {2}{B} ({2}{B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+   "Rotten Reunion": "{B} [Instant] Exile up to one target card from a graveyard. Create a 2/2 black Zombie creature token with decayed. (It can't block. When it attacks, sacrifice it at end of combat.)\\nFlashback {1}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+   "Redcap Melee": "{R} [Instant] Redcap Melee deals 4 damage to target creature or planeswalker. If a nonred permanent is dealt damage this way, you sacrifice a land."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Urza": 5
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 8,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "5/20"
+ },
+ "measure": {
+  "score": 47.1,
+  "bits": 10.3,
+  "decisions": 11,
+  "losing": 9,
+  "trapped": 5,
+  "plays": 2,
+  "forks": 30,
+  "first": [
+   2,
+   5
+  ],
+  "pages": 454,
+  "unsure": 3
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Apprentice Necromancer: {B}, {T}, Sacrifice CARDNAME: Return target creature card from your graveyard to the battlefield. That creature gains haste. At the beginning of the next end step, sacrifice it.",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Apprentice Necromancer",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Blistering Firecat 7/1 (yours, Graveyard)",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Rotten Reunion {B}": 4,
+     "Pass priority": 205
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rotten Reunion",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Blistering Firecat 7/1 (Yidris's, Graveyard)": 5,
+     "Extractor Demon 5/5 (Yidris's, Graveyard)": 58,
+     "Apprentice Necromancer 1/1 (Yidris's, Graveyard)": 107,
+     "": 156
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 8,
+     "Pass priority": 16
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "MAIN1"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 10,
+     "Mountain — Basic Land - Mountain": 13
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Extractor Demon from graveyard: Unearth {2}{B} ({2}{B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+    "of": 4,
+    "then": 12
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Extractor Demon 5/5 [Flying, Haste, Unearth {2}{B}]: Attack Urza, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Extractor Demon from graveyard: Unearth {2}{B} ({2}{B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+    "of": 4,
+    "then": 15
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Extractor Demon 5/5 [Flying, Haste, Unearth {2}{B}]: Attack Urza, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Extractor Demon from graveyard: Unearth {2}{B} ({2}{B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+    "of": 4,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 18,
+     "Pass priority": 21
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "MAIN1"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 19,
+     "Mountain — Basic Land - Mountain": 20
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Extractor Demon 5/5 [Flying, Haste, Unearth {2}{B}]: Attack Urza, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Extractor Demon 5/5 [Flying, Haste, Unearth {2}{B}]: Attack Urza, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 22,
+     "Pass priority": 33
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Redcap Melee",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Zombie Token 2/2 (yours, Battlefield)": 23,
+     "Extractor Demon 5/5 (Yidris's, Battlefield)": 30
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "MAIN1"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 24,
+     "Mountain — Basic Land - Mountain": 27
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Extractor Demon",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "confirm",
+     "Extractor Demon",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Extractor Demon 5/5 [Flying, Haste, Unearth {2}{B}]: Attack Urza, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Extractor Demon",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "confirm",
+     "Extractor Demon",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Extractor Demon 5/5 [Flying, Haste, Unearth {2}{B}]: Attack Urza, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "MAIN1"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 31,
+     "Mountain — Basic Land - Mountain": 32
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Extractor Demon 5/5 [Flying, Haste, Unearth {2}{B}]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Extractor Demon 5/5 [Flying, Haste, Unearth {2}{B}]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 34,
+     "Pass priority": 41
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Redcap Melee",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Zombie Token 2/2 (yours, Battlefield)": 35,
+     "Extractor Demon 5/5 (Yidris's, Battlefield)": 40
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 36,
+     "Mountain — Basic Land - Mountain": 38
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Extractor Demon",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Urza, 5 life",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "confirm",
+     "Extractor Demon",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Extractor Demon",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Urza, 5 life",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "confirm",
+     "Extractor Demon",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 31,
+     "Mountain — Basic Land - Mountain": 32
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Extractor Demon 5/5 [Flying, Haste, Unearth {2}{B}]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 43,
+     "Pass priority": 50
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Redcap Melee",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Zombie Token 2/2 (yours, Battlefield)": 44,
+     "Extractor Demon 5/5 (Yidris's, Battlefield)": 49
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 45,
+     "Mountain — Basic Land - Mountain": 47
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Extractor Demon",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Urza, 5 life",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "confirm",
+     "Extractor Demon",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Extractor Demon",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Urza, 5 life",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "confirm",
+     "Extractor Demon",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 51,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Redcap Melee",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zombie Token 2/2 (yours, Battlefield)": 52,
+     "Extractor Demon 5/5 (Yidris's, Battlefield)": 57
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 53,
+     "Mountain — Basic Land - Mountain": 55
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Extractor Demon",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Urza, 5 life",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "confirm",
+     "Extractor Demon",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Extractor Demon",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Urza, 5 life",
+    "of": 2,
+    "then": 56
+   },
+   {
+    "ask": [
+     "confirm",
+     "Extractor Demon",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 61,
+     "Pass priority": 67
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mizzium Meddler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza's Redcap Melee on the stack",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "MAIN1"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 65,
+     "Mountain — Basic Land - Mountain": 66
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 69,
+     "Pass priority": 80
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Redcap Melee",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Zombie Token 2/2 (yours, Battlefield)": 70,
+     "Blistering Firecat 7/1 (Yidris's, Battlefield)": 75
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 71
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "MAIN1"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 73,
+     "Mountain — Basic Land - Mountain": 74
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "MAIN1"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 78,
+     "Mountain — Basic Land - Mountain": 79
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 81,
+     "Pass priority": 88
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Redcap Melee",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Zombie Token 2/2 (yours, Battlefield)": 82,
+     "Blistering Firecat 7/1 (Yidris's, Battlefield)": 85
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 83
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 73,
+     "Mountain — Basic Land - Mountain": 74
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 86
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 78,
+     "Mountain — Basic Land - Mountain": 79
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 91,
+     "Pass priority": 98
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Redcap Melee",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Zombie Token 2/2 (yours, Battlefield)": 92,
+     "Blistering Firecat 7/1 (Yidris's, Battlefield)": 95
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 93
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 96
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 100,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Redcap Melee",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zombie Token 2/2 (yours, Battlefield)": 101,
+     "Blistering Firecat 7/1 (Yidris's, Battlefield)": 104
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 102
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 105
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 110,
+     "Pass priority": 116
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mizzium Meddler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza's Redcap Melee on the stack",
+    "of": 2,
+    "then": 112
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "MAIN1"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 114,
+     "Mountain — Basic Land - Mountain": 115
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 117
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 118,
+     "Pass priority": 129
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Redcap Melee",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Zombie Token 2/2 (yours, Battlefield)": 119,
+     "Blistering Firecat 7/1 (Yidris's, Battlefield)": 124
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 120
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "MAIN1"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 122,
+     "Mountain — Basic Land - Mountain": 123
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 125
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "MAIN1"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 127,
+     "Mountain — Basic Land - Mountain": 128
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 130,
+     "Pass priority": 137
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Redcap Melee",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Zombie Token 2/2 (yours, Battlefield)": 131,
+     "Blistering Firecat 7/1 (Yidris's, Battlefield)": 134
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 132
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 122,
+     "Mountain — Basic Land - Mountain": 123
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 135
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 127,
+     "Mountain — Basic Land - Mountain": 128
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 138
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 139
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 140,
+     "Pass priority": 147
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Redcap Melee",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Zombie Token 2/2 (yours, Battlefield)": 141,
+     "Blistering Firecat 7/1 (Yidris's, Battlefield)": 144
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 142
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 145
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 146
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 148
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 149,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Redcap Melee",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zombie Token 2/2 (yours, Battlefield)": 150,
+     "Blistering Firecat 7/1 (Yidris's, Battlefield)": 153
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 151
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 154
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 159,
+     "Pass priority": 165
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mizzium Meddler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza's Redcap Melee on the stack",
+    "of": 2,
+    "then": 161
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "MAIN1"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 163,
+     "Mountain — Basic Land - Mountain": 164
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 166
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 167,
+     "Pass priority": 178
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Redcap Melee",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Zombie Token 2/2 (yours, Battlefield)": 168,
+     "Blistering Firecat 7/1 (Yidris's, Battlefield)": 173
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 169
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 170
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "MAIN1"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 171,
+     "Mountain — Basic Land - Mountain": 172
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 174
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 175
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "MAIN1"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 176,
+     "Mountain — Basic Land - Mountain": 177
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 179,
+     "Pass priority": 186
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Redcap Melee",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Zombie Token 2/2 (yours, Battlefield)": 180,
+     "Blistering Firecat 7/1 (Yidris's, Battlefield)": 183
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 181
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 182
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 171,
+     "Mountain — Basic Land - Mountain": 172
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 184
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 185
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 176,
+     "Mountain — Basic Land - Mountain": 177
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 187
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 188
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 189,
+     "Pass priority": 196
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Redcap Melee",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Zombie Token 2/2 (yours, Battlefield)": 190,
+     "Blistering Firecat 7/1 (Yidris's, Battlefield)": 193
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 191
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 192
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 194
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 195
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 197
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 198,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Redcap Melee",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zombie Token 2/2 (yours, Battlefield)": 199,
+     "Blistering Firecat 7/1 (Yidris's, Battlefield)": 202
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 200
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 201
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 203
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 204
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 206
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Rotten Reunion {B}": 207,
+     "Cast Redcap Melee {R}": 232,
+     "Pass priority": 292
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rotten Reunion",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Extractor Demon 5/5 (Yidris's, Graveyard)": 208,
+     "Apprentice Necromancer 1/1 (Yidris's, Graveyard)": 216,
+     "": 224
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 209,
+     "Pass priority": 215
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 210
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mizzium Meddler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza's Redcap Melee on the stack",
+    "of": 2,
+    "then": 211
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 212
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "MAIN1"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 213,
+     "Mountain — Basic Land - Mountain": 214
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 217,
+     "Pass priority": 223
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 218
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mizzium Meddler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza's Redcap Melee on the stack",
+    "of": 2,
+    "then": 219
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 220
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "MAIN1"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 221,
+     "Mountain — Basic Land - Mountain": 222
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 225,
+     "Pass priority": 231
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 226
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mizzium Meddler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza's Redcap Melee on the stack",
+    "of": 2,
+    "then": 227
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 228
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "MAIN1"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 229,
+     "Mountain — Basic Land - Mountain": 230
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 165
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Rotten Reunion {B}": 233,
+     "Pass priority": 246
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rotten Reunion",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Extractor Demon 5/5 (Yidris's, Graveyard)": 234,
+     "Apprentice Necromancer 1/1 (Yidris's, Graveyard)": 238,
+     "": 242
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 235
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mizzium Meddler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza's Redcap Melee on the stack",
+    "of": 2,
+    "then": 236
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 237
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "MAIN1"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 213,
+     "Mountain — Basic Land - Mountain": 214
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 239
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mizzium Meddler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza's Redcap Melee on the stack",
+    "of": 2,
+    "then": 240
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 241
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "MAIN1"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 221,
+     "Mountain — Basic Land - Mountain": 222
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 243
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mizzium Meddler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza's Redcap Melee on the stack",
+    "of": 2,
+    "then": 244
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 245
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "MAIN1"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 229,
+     "Mountain — Basic Land - Mountain": 230
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 247
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Rotten Reunion {B}": 248,
+     "Pass priority": 261
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rotten Reunion",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Extractor Demon 5/5 (Yidris's, Graveyard)": 249,
+     "Apprentice Necromancer 1/1 (Yidris's, Graveyard)": 253,
+     "": 257
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 250
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "MAIN1"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 251,
+     "Mountain — Basic Land - Mountain": 252
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 254
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "MAIN1"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 255,
+     "Mountain — Basic Land - Mountain": 256
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 258
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "MAIN1"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 259,
+     "Mountain — Basic Land - Mountain": 260
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Rotten Reunion {B}": 262,
+     "Pass priority": 263
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rotten Reunion",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Extractor Demon 5/5 (Yidris's, Graveyard)": 249,
+     "Apprentice Necromancer 1/1 (Yidris's, Graveyard)": 253,
+     "": 257
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 264
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Rotten Reunion {B}": 265,
+     "Pass priority": 275
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rotten Reunion",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Extractor Demon 5/5 (Yidris's, Graveyard)": 266,
+     "Apprentice Necromancer 1/1 (Yidris's, Graveyard)": 269,
+     "": 272
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "MAIN1"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 267,
+     "Mountain — Basic Land - Mountain": 268
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "MAIN1"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 270,
+     "Mountain — Basic Land - Mountain": 271
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "MAIN1"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 273,
+     "Mountain — Basic Land - Mountain": 274
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "MAIN1"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 276,
+     "Mountain — Basic Land - Mountain": 277
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Rotten Reunion {B}": 278,
+     "Pass priority": 285
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rotten Reunion",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Mountain (yours, Graveyard)": 279,
+     "Redcap Melee (yours, Graveyard)": 280,
+     "Extractor Demon 5/5 (Yidris's, Graveyard)": 281,
+     "Apprentice Necromancer 1/1 (Yidris's, Graveyard)": 282,
+     "Mizzium Meddler 1/4 (Yidris's, Graveyard)": 283,
+     "": 284
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Rotten Reunion {B}": 286,
+     "Pass priority": 287
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rotten Reunion",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Mountain (yours, Graveyard)": 279,
+     "Redcap Melee (yours, Graveyard)": 280,
+     "Extractor Demon 5/5 (Yidris's, Graveyard)": 281,
+     "Apprentice Necromancer 1/1 (Yidris's, Graveyard)": 282,
+     "Mizzium Meddler 1/4 (Yidris's, Graveyard)": 283,
+     "": 284
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 288
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Rotten Reunion {B}": 289,
+     "Pass priority": 290
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rotten Reunion",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Mountain (yours, Graveyard)": -1,
+     "Redcap Melee (yours, Graveyard)": -1,
+     "Extractor Demon 5/5 (Yidris's, Graveyard)": -1,
+     "Apprentice Necromancer 1/1 (Yidris's, Graveyard)": -1,
+     "Mizzium Meddler 1/4 (Yidris's, Graveyard)": -1,
+     "": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Rotten Reunion {B}": 291,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rotten Reunion",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Mountain (yours, Graveyard)": -1,
+     "Redcap Melee (yours, Graveyard)": -1,
+     "Extractor Demon 5/5 (Yidris's, Graveyard)": -1,
+     "Apprentice Necromancer 1/1 (Yidris's, Graveyard)": -1,
+     "Mizzium Meddler 1/4 (Yidris's, Graveyard)": -1,
+     "": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Rotten Reunion {B}": 293,
+     "Cast Redcap Melee {R}": 315,
+     "Pass priority": 347
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rotten Reunion",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Extractor Demon 5/5 (Yidris's, Graveyard)": 294,
+     "Apprentice Necromancer 1/1 (Yidris's, Graveyard)": 301,
+     "": 308
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 295,
+     "Pass priority": 299
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 296
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mizzium Meddler",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Urza's Redcap Melee on the stack",
+    "of": 2,
+    "then": 297
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 298
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 213,
+     "Mountain — Basic Land - Mountain": 214
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 300
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 302,
+     "Pass priority": 306
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 303
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mizzium Meddler",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Urza's Redcap Melee on the stack",
+    "of": 2,
+    "then": 304
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 305
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 221,
+     "Mountain — Basic Land - Mountain": 222
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 307
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 309,
+     "Pass priority": 313
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 310
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mizzium Meddler",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Urza's Redcap Melee on the stack",
+    "of": 2,
+    "then": 311
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 312
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 229,
+     "Mountain — Basic Land - Mountain": 230
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 314
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 178
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Rotten Reunion {B}": 316,
+     "Pass priority": 329
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rotten Reunion",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Extractor Demon 5/5 (Yidris's, Graveyard)": 317,
+     "Apprentice Necromancer 1/1 (Yidris's, Graveyard)": 321,
+     "": 325
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 318
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mizzium Meddler",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Urza's Redcap Melee on the stack",
+    "of": 2,
+    "then": 319
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 320
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 213,
+     "Mountain — Basic Land - Mountain": 214
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 322
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mizzium Meddler",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Urza's Redcap Melee on the stack",
+    "of": 2,
+    "then": 323
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 324
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 221,
+     "Mountain — Basic Land - Mountain": 222
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 326
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mizzium Meddler",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Urza's Redcap Melee on the stack",
+    "of": 2,
+    "then": 327
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 328
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 229,
+     "Mountain — Basic Land - Mountain": 230
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 330
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Rotten Reunion {B}": 331,
+     "Pass priority": 338
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rotten Reunion",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Extractor Demon 5/5 (Yidris's, Graveyard)": 332,
+     "Apprentice Necromancer 1/1 (Yidris's, Graveyard)": 334,
+     "": 336
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 333
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 251,
+     "Mountain — Basic Land - Mountain": 252
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 335
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 255,
+     "Mountain — Basic Land - Mountain": 256
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 337
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 259,
+     "Mountain — Basic Land - Mountain": 260
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Rotten Reunion {B}": 339,
+     "Pass priority": 340
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rotten Reunion",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Extractor Demon 5/5 (Yidris's, Graveyard)": 332,
+     "Apprentice Necromancer 1/1 (Yidris's, Graveyard)": 334,
+     "": 336
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 341
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Rotten Reunion {B}": 342,
+     "Pass priority": 346
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rotten Reunion",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Extractor Demon 5/5 (Yidris's, Graveyard)": 343,
+     "Apprentice Necromancer 1/1 (Yidris's, Graveyard)": 344,
+     "": 345
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 267,
+     "Mountain — Basic Land - Mountain": 268
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 270,
+     "Mountain — Basic Land - Mountain": 271
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 273,
+     "Mountain — Basic Land - Mountain": 274
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": 276,
+     "Mountain — Basic Land - Mountain": 285
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blistering Firecat 7/1 [Haste, Morph {R}{R}, Trample]: Attack Urza, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 348
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 349
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Rotten Reunion {B}": 350,
+     "Cast Redcap Melee {R}": 369,
+     "Pass priority": 401
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rotten Reunion",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Extractor Demon 5/5 (Yidris's, Graveyard)": 351,
+     "Apprentice Necromancer 1/1 (Yidris's, Graveyard)": 357,
+     "": 363
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 352,
+     "Pass priority": 356
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 353
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mizzium Meddler",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Urza's Redcap Melee on the stack",
+    "of": 2,
+    "then": 354
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 355
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 358,
+     "Pass priority": 362
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 359
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mizzium Meddler",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Urza's Redcap Melee on the stack",
+    "of": 2,
+    "then": 360
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 361
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 138
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 364,
+     "Pass priority": 368
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 365
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mizzium Meddler",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Urza's Redcap Melee on the stack",
+    "of": 2,
+    "then": 366
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 367
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 187
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Rotten Reunion {B}": 370,
+     "Pass priority": 383
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rotten Reunion",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Extractor Demon 5/5 (Yidris's, Graveyard)": 371,
+     "Apprentice Necromancer 1/1 (Yidris's, Graveyard)": 375,
+     "": 379
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 372
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mizzium Meddler",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Urza's Redcap Melee on the stack",
+    "of": 2,
+    "then": 373
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 374
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 376
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mizzium Meddler",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Urza's Redcap Melee on the stack",
+    "of": 2,
+    "then": 377
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 378
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 380
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mizzium Meddler",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Urza's Redcap Melee on the stack",
+    "of": 2,
+    "then": 381
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 382
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 384
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Rotten Reunion {B}": 385,
+     "Pass priority": 392
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rotten Reunion",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Extractor Demon 5/5 (Yidris's, Graveyard)": 386,
+     "Apprentice Necromancer 1/1 (Yidris's, Graveyard)": 388,
+     "": 390
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 387
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 389
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 391
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Rotten Reunion {B}": 393,
+     "Pass priority": 394
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rotten Reunion",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Extractor Demon 5/5 (Yidris's, Graveyard)": 386,
+     "Apprentice Necromancer 1/1 (Yidris's, Graveyard)": 388,
+     "": 390
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 395
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Rotten Reunion {B}": 396,
+     "Pass priority": 400
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rotten Reunion",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Extractor Demon 5/5 (Yidris's, Graveyard)": 397,
+     "Apprentice Necromancer 1/1 (Yidris's, Graveyard)": 398,
+     "": 399
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": 288
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 402
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Rotten Reunion {B}": 403,
+     "Cast Redcap Melee {R}": 422,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rotten Reunion",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Extractor Demon 5/5 (Yidris's, Graveyard)": 404,
+     "Apprentice Necromancer 1/1 (Yidris's, Graveyard)": 410,
+     "": 416
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 405,
+     "Pass priority": 409
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 406
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mizzium Meddler",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Urza's Redcap Melee on the stack",
+    "of": 2,
+    "then": 407
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 408
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 411,
+     "Pass priority": 415
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 412
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mizzium Meddler",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Urza's Redcap Melee on the stack",
+    "of": 2,
+    "then": 413
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 414
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Redcap Melee {R}": 417,
+     "Pass priority": 421
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 418
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mizzium Meddler",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Urza's Redcap Melee on the stack",
+    "of": 2,
+    "then": 419
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 420
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 196
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Rotten Reunion {B}": 423,
+     "Pass priority": 436
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rotten Reunion",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Extractor Demon 5/5 (Yidris's, Graveyard)": 424,
+     "Apprentice Necromancer 1/1 (Yidris's, Graveyard)": 428,
+     "": 432
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 425
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mizzium Meddler",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Urza's Redcap Melee on the stack",
+    "of": 2,
+    "then": 426
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 427
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 429
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mizzium Meddler",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Urza's Redcap Melee on the stack",
+    "of": 2,
+    "then": 430
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 431
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 433
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mizzium Meddler",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Urza's Redcap Melee on the stack",
+    "of": 2,
+    "then": 434
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 435
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Mizzium Meddler {2}{U}",
+    "of": 2,
+    "then": 437
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Rotten Reunion {B}": 438,
+     "Pass priority": 445
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rotten Reunion",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Extractor Demon 5/5 (Yidris's, Graveyard)": 439,
+     "Apprentice Necromancer 1/1 (Yidris's, Graveyard)": 441,
+     "": 443
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 440
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 442
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 444
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Rotten Reunion {B}": 446,
+     "Pass priority": 447
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rotten Reunion",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Extractor Demon 5/5 (Yidris's, Graveyard)": 439,
+     "Apprentice Necromancer 1/1 (Yidris's, Graveyard)": 441,
+     "": 443
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mizzium Meddler",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 448
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Rotten Reunion {B}": 449,
+     "Pass priority": 453
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rotten Reunion",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Extractor Demon 5/5 (Yidris's, Graveyard)": 450,
+     "Apprentice Necromancer 1/1 (Yidris's, Graveyard)": 451,
+     "": 452
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Redcap Melee",
+     "Sacrifice 1 land",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Swamp — Basic Land - Swamp": -1,
+     "Mountain — Basic Land - Mountain": 290
+    }
+   }
+  ],
+  "cards": [
+   "Apprentice Necromancer",
+   "Extractor Demon",
+   "Mizzium Meddler",
+   "Redcap Melee",
+   "Rotten Reunion"
+  ],
+  "library": "shown",
+  "runs": 559,
+  "opponents_questions": 188,
+  "whole": true
+ },
+ "source": {
+  "designed": "The Necromancer's Decoy",
+  "by": "neon-47"
+ },
+ "position": {
+  "names": [
+   "Yidris",
+   "Urza"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=6",
+   "p0battlefield=Apprentice Necromancer;Swamp;Swamp;Island;Mountain",
+   "p0hand=Mizzium Meddler;Life // Death",
+   "p0graveyard=Blistering Firecat;Extractor Demon",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=5",
+   "p1battlefield=Swamp;Mountain",
+   "p1hand=Rotten Reunion;Redcap Melee",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Yidris, Maelstrom Wielder|IsCommander",
+   "p1command=Urza, Lord High Artificer|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Yidris, Maelstrom Wielder",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Urza, Lord High Artificer",
+    "n": 4
+   }
+  ]
+ }
+}

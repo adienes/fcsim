@@ -1,0 +1,3817 @@
+{
+ "id": "tier-one-limit-break-b91c5",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kinnan",
+ "commander": [
+  "Kinnan, Bonder Prodigy"
+ ],
+ "theme": "Tier One Limit Break",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kinnan",
+  "priority_player": "Kinnan",
+  "viewer": "Kinnan",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kinnan",
+    "life": 5,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 14,
+      "name": "Kinnan, Bonder Prodigy",
+      "mana_cost": "{G}{U}",
+      "mana_value": 2,
+      "types": "Legendary Creature - Human Druid",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you tap a nonland permanent for mana, add one mana of any type that permanent produced.\\n{5}{G}{U}: Look at the top five cards of your library. You may put a non-Human creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 10,
+      "name": "Tifa Lockhart",
+      "types": "Legendary Creature - Human Monk",
+      "text": "Trample\\nLandfall — Whenever a land you control enters, double Tifa Lockhart's power until end of turn.",
+      "power": 3,
+      "toughness": 4,
+      "keywords": [
+       "Trample"
+      ],
+      "counters": {
+       "+1/+1": 2
+      }
+     },
+     {
+      "id": 11,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 12,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 13,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "mana_sources": [
+     "Forest: {T}: Add {G}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Wrexial",
+    "life": 8,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 34,
+      "name": "Wrexial, the Risen Deep",
+      "mana_cost": "{3}{U}{U}{B}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Kraken",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Islandwalk, swampwalk (This creature can't be blocked as long as defending player controls an Island or a Swamp.)\\nWhenever Wrexial, the Risen Deep deals combat damage to a player, you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard this turn, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 29,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 30,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 31,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 32,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 33,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Tishana's Tidebinder",
+     "Eaten by Piranhas"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Forest",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Forest",
+    "oracle_text": "({T}: Add {G}.)"
+   },
+   {
+    "id": 2,
+    "name": "Tifa's Limit Break",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Tiered (Choose one additional cost.)\\n• Somersault — {0} — Target creature gets +2/+2 until end of turn.\\n• Meteor Strikes — {2} — Double target creature's power and toughness until end of turn.\\n• Final Heaven — {6}{G} — Triple target creature's power and toughness until end of turn."
+   },
+   {
+    "id": 3,
+    "name": "Magic Damper",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature you control gets +1/+1 and gains hexproof until end of turn. Untap it."
+   },
+   {
+    "id": 4,
+    "name": "Strix Serenade",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Counter target artifact, creature, or planeswalker spell. Its controller creates a 2/2 blue Bird creature token with flying."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Tishana's Tidebinder": "{2}{U} [Creature - Merfolk Wizard 3/2] Flash\\nWhen Tishana's Tidebinder enters, counter up to one target activated or triggered ability. If an ability of an artifact, creature, or planeswalker is countered this way, that permanent loses all abilities for as long as Tishana's Tidebinder remains on the battlefield. (Mana abilities can't be targeted.)",
+   "Eaten by Piranhas": "{1}{U} [Enchantment - Aura] Flash\\nEnchant creature\\nEnchanted creature loses all abilities and is a black Skeleton creature with base power and toughness 1/1. (It loses all other card types and creature types.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Wrexial": 8
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 5,
+  "questions": 6,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "4/20"
+ },
+ "measure": {
+  "score": 30.6,
+  "bits": 9.2,
+  "decisions": 15,
+  "losing": 10,
+  "trapped": 1,
+  "plays": 3,
+  "forks": 39,
+  "first": [
+   4,
+   4
+  ],
+  "pages": 309,
+  "unsure": 10
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Forest",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 3,
+     "Cast Eaten by Piranhas {1}{U}": 68,
+     "Pass priority": 98
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": 4,
+     "Pass priority": 10
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Strix Serenade {U}",
+    "of": 4,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tifa Lockhart 12/7 [Hexproof, Trample]: Attack Wrexial, 8 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Bird Token 2/2 [Flying]: Block Kinnan's Tifa Lockhart 12/7 [Hexproof, Trample] (attacking you)": 9,
+     "Bird Token 2/2 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tifa Lockhart",
+     "Combat damage: 12 to divide. How much tramples over to Wrexial, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 11,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Strix Serenade {U}",
+    "of": 4,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 3,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tifa's Limit Break",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Target creature gets +2/+2 until end of turn.",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": 15,
+     "Pass priority": 19
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tifa Lockhart 12/7 [Hexproof, Trample]: Attack Wrexial, 8 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Bird Token 2/2 [Flying]: Block Kinnan's Tifa Lockhart 12/7 [Hexproof, Trample] (attacking you)": 18,
+     "Bird Token 2/2 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tifa Lockhart",
+     "Combat damage: 12 to divide. How much tramples over to Wrexial, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 11,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": 21,
+     "Pass priority": 22
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": 24,
+     "Pass priority": 30
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eaten by Piranhas",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Bird Token 2/2 (yours, Battlefield)": 25,
+     "Tifa Lockhart 5/6 (Kinnan's, Battlefield)": 29
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tifa Lockhart 12/7 [Hexproof, Trample]: Attack Wrexial, 8 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Bird Token 1/1: Block Kinnan's Tifa Lockhart 12/7 [Hexproof, Trample] (attacking you)": 28,
+     "Bird Token 1/1: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tifa Lockhart",
+     "Combat damage: 12 to divide. How much tramples over to Wrexial, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 12,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": 32,
+     "Pass priority": 41
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eaten by Piranhas",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Bird Token 2/2 (yours, Battlefield)": 33,
+     "Tifa Lockhart 10/6 (Kinnan's, Battlefield)": 37
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tifa Lockhart 11/7 [Hexproof, Trample]: Attack Wrexial, 8 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Bird Token 1/1: Block Kinnan's Tifa Lockhart 11/7 [Hexproof, Trample] (attacking you)": 36,
+     "Bird Token 1/1: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tifa Lockhart",
+     "Combat damage: 11 to divide. How much tramples over to Wrexial, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 11,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tifa Lockhart 11/7 [Hexproof, Trample]: Attack Wrexial, 8 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Bird Token 2/2 [Flying]: Block Kinnan's Tifa Lockhart 11/7 [Hexproof, Trample] (attacking you)": 40,
+     "Bird Token 2/2 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tifa Lockhart",
+     "Combat damage: 11 to divide. How much tramples over to Wrexial, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 10,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": 42,
+     "Pass priority": 45
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eaten by Piranhas",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Bird Token 2/2 (yours, Battlefield)": 43,
+     "Tifa Lockhart 10/6 (Kinnan's, Battlefield)": 44
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tifa Lockhart 10/6 [Trample]: Attack Wrexial, 8 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": 48,
+     "Pass priority": 55
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eaten by Piranhas",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Bird Token 2/2 (yours, Battlefield)": 49,
+     "Tifa Lockhart 10/6 (Kinnan's, Battlefield)": 52
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Bird Token 1/1: Block Kinnan's Tifa Lockhart 11/7 [Hexproof, Trample] (attacking you)": 51,
+     "Bird Token 1/1: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tifa Lockhart",
+     "Combat damage: 11 to divide. How much tramples over to Wrexial, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 11,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Bird Token 2/2 [Flying]: Block Kinnan's Tifa Lockhart 11/7 [Hexproof, Trample] (attacking you)": 54,
+     "Bird Token 2/2 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tifa Lockhart",
+     "Combat damage: 11 to divide. How much tramples over to Wrexial, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 10,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Bird Token 2/2 [Flying]: Block Kinnan's Tifa Lockhart 10/6 [Trample] (attacking you)": 56,
+     "Bird Token 2/2 [Flying]: Don't block": 64
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": 58,
+     "Pass priority": 63
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eaten by Piranhas",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Bird Token 2/2 (yours, Battlefield)": 59,
+     "Tifa Lockhart 10/6 (Kinnan's, Battlefield)": 61
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tifa Lockhart",
+     "Combat damage: 11 to divide. How much tramples over to Wrexial, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 11,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tifa Lockhart",
+     "Combat damage: 11 to divide. How much tramples over to Wrexial, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 10,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tifa Lockhart",
+     "Combat damage: 10 to divide. How much tramples over to Wrexial, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": 66,
+     "Pass priority": 67
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eaten by Piranhas",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Bird Token 2/2 (yours, Battlefield)": -1,
+     "Tifa Lockhart 10/6 (Kinnan's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 69,
+     "Pass priority": 72
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Strix Serenade {U}",
+    "of": 4,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 3,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 3,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 75,
+     "Pass priority": 77
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Strix Serenade {U}",
+    "of": 3,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 79,
+     "Pass priority": 81
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Strix Serenade {U}",
+    "of": 3,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 83,
+     "Pass priority": 85
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Strix Serenade {U}",
+    "of": 3,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 2,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tifa's Limit Break",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 88,
+     "Pass priority": 91
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tifa Lockhart 16/10 [Hexproof, Trample]: Attack Wrexial, 8 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 89
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tishana's Tidebinder 3/2 [Flash]: Block Kinnan's Tifa Lockhart 16/10 [Hexproof, Trample] (attacking you)": 90,
+     "Tishana's Tidebinder 3/2 [Flash]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tifa Lockhart",
+     "Combat damage: 16 to divide. How much tramples over to Wrexial, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 15,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 88,
+     "Pass priority": 92
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 88,
+     "Pass priority": 93
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tifa Lockhart 16/10 [Hexproof, Trample]: Attack Wrexial, 8 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 95,
+     "Pass priority": 97
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tishana's Tidebinder 3/2 [Flash]: Block Kinnan's Tifa Lockhart 16/10 [Hexproof, Trample] (attacking you)": 96,
+     "Tishana's Tidebinder 3/2 [Flash]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tifa Lockhart",
+     "Combat damage: 16 to divide. How much tramples over to Wrexial, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 15,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 100,
+     "Cast Eaten by Piranhas {1}{U}": 189,
+     "Pass priority": 214
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": 101,
+     "Pass priority": 107
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 4,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 3,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tifa's Limit Break",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tifa Lockhart 13/9 [Hexproof, Trample]: Attack Wrexial, 8 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 105
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tishana's Tidebinder 3/2 [Flash]: Block Kinnan's Tifa Lockhart 13/9 [Hexproof, Trample] (attacking you)": 106,
+     "Tishana's Tidebinder 3/2 [Flash]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tifa Lockhart",
+     "Combat damage: 13 to divide. How much tramples over to Wrexial, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 12,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": 110,
+     "Pass priority": 125
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eaten by Piranhas",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Tishana's Tidebinder 3/2 (yours, Battlefield)": 111,
+     "Tifa Lockhart 6/4 (Kinnan's, Battlefield)": 118
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 3,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 2,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tifa's Limit Break",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tifa's Limit Break",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tifa Lockhart 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 115
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tifa Lockhart 13/9 [Hexproof, Trample]: Attack Wrexial, 8 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 116
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tishana's Tidebinder 1/1: Block Kinnan's Tifa Lockhart 13/9 [Hexproof, Trample] (attacking you)": 117,
+     "Tishana's Tidebinder 1/1: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tifa Lockhart",
+     "Combat damage: 13 to divide. How much tramples over to Wrexial, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 13,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 3,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 2,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tifa's Limit Break",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tifa's Limit Break",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tifa Lockhart 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 122
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tifa Lockhart 13/9 [Hexproof, Trample]: Attack Wrexial, 8 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tishana's Tidebinder 3/2 [Flash]: Block Kinnan's Tifa Lockhart 13/9 [Hexproof, Trample] (attacking you)": 124,
+     "Tishana's Tidebinder 3/2 [Flash]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tifa Lockhart",
+     "Combat damage: 13 to divide. How much tramples over to Wrexial, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 12,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": 127,
+     "Pass priority": 136
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eaten by Piranhas",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Tishana's Tidebinder 3/2 (yours, Battlefield)": 128,
+     "Tifa Lockhart 6/4 (Kinnan's, Battlefield)": 132
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 3,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 2,
+    "then": 130
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tifa's Limit Break",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tifa's Limit Break",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tifa Lockhart 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 3,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 2,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tifa's Limit Break",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tifa's Limit Break",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tifa Lockhart 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": 137,
+     "Pass priority": 146
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eaten by Piranhas",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Tishana's Tidebinder 3/2 (yours, Battlefield)": 138,
+     "Tifa Lockhart 6/4 (Kinnan's, Battlefield)": 142
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 3,
+    "then": 139
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 2,
+    "then": 140
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tifa's Limit Break",
+     "Choose modes",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 141
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tifa's Limit Break",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Tifa Lockhart 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 3,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 2,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tifa's Limit Break",
+     "Choose modes",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tifa's Limit Break",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Tifa Lockhart 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 122
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tifa Lockhart 6/4 [Trample]: Attack Wrexial, 8 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 148
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": 149,
+     "Pass priority": 162
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eaten by Piranhas",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Tishana's Tidebinder 3/2 (yours, Battlefield)": 150,
+     "Tifa Lockhart 6/4 (Kinnan's, Battlefield)": 156
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 3,
+    "then": 151
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 2,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tifa's Limit Break",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 153
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tifa's Limit Break",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tifa Lockhart 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 154
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tishana's Tidebinder 1/1: Block Kinnan's Tifa Lockhart 13/9 [Hexproof, Trample] (attacking you)": 155,
+     "Tishana's Tidebinder 1/1: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tifa Lockhart",
+     "Combat damage: 13 to divide. How much tramples over to Wrexial, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 13,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 3,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 2,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tifa's Limit Break",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tifa's Limit Break",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tifa Lockhart 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 160
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tishana's Tidebinder 3/2 [Flash]: Block Kinnan's Tifa Lockhart 13/9 [Hexproof, Trample] (attacking you)": 161,
+     "Tishana's Tidebinder 3/2 [Flash]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tifa Lockhart",
+     "Combat damage: 13 to divide. How much tramples over to Wrexial, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 12,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tishana's Tidebinder 3/2 [Flash]: Block Kinnan's Tifa Lockhart 6/4 [Trample] (attacking you)": 163,
+     "Tishana's Tidebinder 3/2 [Flash]: Don't block": 181
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 3,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tifa's Limit Break",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 165
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tifa's Limit Break",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Tifa Lockhart 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 166
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 167
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": 168,
+     "Pass priority": 173
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eaten by Piranhas",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tishana's Tidebinder 3/2 (yours, Battlefield)": 169,
+     "Tifa Lockhart 6/4 (Kinnan's, Battlefield)": 171
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 2,
+    "then": 170
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tifa Lockhart",
+     "Combat damage: 14 to divide. How much tramples over to Wrexial, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 14,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 2,
+    "then": 172
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tifa Lockhart",
+     "Combat damage: 14 to divide. How much tramples over to Wrexial, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 13,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 174
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": 175,
+     "Pass priority": 180
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eaten by Piranhas",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tishana's Tidebinder 3/2 (yours, Battlefield)": 176,
+     "Tifa Lockhart 12/8 (Kinnan's, Battlefield)": 178
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 2,
+    "then": 177
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tifa Lockhart",
+     "Combat damage: 13 to divide. How much tramples over to Wrexial, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 13,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 2,
+    "then": 179
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tifa Lockhart",
+     "Combat damage: 13 to divide. How much tramples over to Wrexial, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 12,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tifa Lockhart",
+     "Combat damage: 12 to divide. How much tramples over to Wrexial, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 11,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 3,
+    "then": 182
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tifa's Limit Break",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 183
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tifa's Limit Break",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Tifa Lockhart 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 184
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 2,
+    "then": 185
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": 186,
+     "Pass priority": 187
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eaten by Piranhas",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tishana's Tidebinder 3/2 (yours, Battlefield)": -1,
+     "Tifa Lockhart 6/4 (Kinnan's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": -1,
+     "Pass priority": 188
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 190,
+     "Pass priority": 193
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 4,
+    "then": 191
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 3,
+    "then": 192
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tifa's Limit Break",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 3,
+    "then": 194
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tifa's Limit Break",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 195
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 196
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 197,
+     "Pass priority": 201
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 3,
+    "then": 198
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tifa Lockhart 14/10 [Hexproof, Trample]: Attack Wrexial, 8 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 199
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tishana's Tidebinder 3/2 [Flash]: Block Kinnan's Tifa Lockhart 14/10 [Hexproof, Trample] (attacking you)": 200,
+     "Tishana's Tidebinder 3/2 [Flash]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tifa Lockhart",
+     "Combat damage: 14 to divide. How much tramples over to Wrexial, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 13,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 2,
+    "then": 202
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 203,
+     "Pass priority": 206
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tifa Lockhart 13/9 [Hexproof, Trample]: Attack Wrexial, 8 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 204
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tishana's Tidebinder 3/2 [Flash]: Block Kinnan's Tifa Lockhart 13/9 [Hexproof, Trample] (attacking you)": 205,
+     "Tishana's Tidebinder 3/2 [Flash]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tifa Lockhart",
+     "Combat damage: 13 to divide. How much tramples over to Wrexial, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 12,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 203,
+     "Pass priority": 207
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 203,
+     "Pass priority": 208
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 203,
+     "Pass priority": 209
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tifa Lockhart 13/9 [Hexproof, Trample]: Attack Wrexial, 8 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 210
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 211,
+     "Pass priority": 213
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tishana's Tidebinder 3/2 [Flash]: Block Kinnan's Tifa Lockhart 13/9 [Hexproof, Trample] (attacking you)": 212,
+     "Tishana's Tidebinder 3/2 [Flash]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tifa Lockhart",
+     "Combat damage: 13 to divide. How much tramples over to Wrexial, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 12,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 215,
+     "Cast Eaten by Piranhas {1}{U}": 232,
+     "Pass priority": 244
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": 216,
+     "Pass priority": 219
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 4,
+    "then": 217
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 3,
+    "then": 218
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tifa's Limit Break",
+     "Choose modes",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 220
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 221
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": 222,
+     "Pass priority": 231
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eaten by Piranhas",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Tishana's Tidebinder 3/2 (yours, Battlefield)": 223,
+     "Tifa Lockhart 6/4 (Kinnan's, Battlefield)": 227
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 3,
+    "then": 224
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 2,
+    "then": 225
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tifa's Limit Break",
+     "Choose modes",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 226
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tifa's Limit Break",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Tifa Lockhart 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 3,
+    "then": 228
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 2,
+    "then": 229
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tifa's Limit Break",
+     "Choose modes",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 230
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tifa's Limit Break",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Tifa Lockhart 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 233,
+     "Pass priority": 236
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 4,
+    "then": 234
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 3,
+    "then": 235
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tifa's Limit Break",
+     "Choose modes",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 3,
+    "then": 237
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tifa's Limit Break",
+     "Choose modes",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 238
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 239
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 240,
+     "Pass priority": 241
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 3,
+    "then": 198
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 2,
+    "then": 242
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 203,
+     "Pass priority": 243
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 203,
+     "Pass priority": 208
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tifa Lockhart 6/4 [Trample]: Attack Wrexial, 8 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 245
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 246
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 247,
+     "Cast Eaten by Piranhas {1}{U}": 265,
+     "Pass priority": 279
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": 248,
+     "Pass priority": 253
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 4,
+    "then": 249
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tifa's Limit Break",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 250
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 3,
+    "then": 251
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tishana's Tidebinder 3/2 [Flash]: Block Kinnan's Tifa Lockhart 14/10 [Hexproof, Trample] (attacking you)": 252,
+     "Tishana's Tidebinder 3/2 [Flash]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tifa Lockhart",
+     "Combat damage: 14 to divide. How much tramples over to Wrexial, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 13,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 254
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 255
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": 256,
+     "Pass priority": 147
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eaten by Piranhas",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Tishana's Tidebinder 3/2 (yours, Battlefield)": 257,
+     "Tifa Lockhart 6/4 (Kinnan's, Battlefield)": 261
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 3,
+    "then": 258
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 2,
+    "then": 259
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tifa's Limit Break",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 260
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tifa's Limit Break",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tifa Lockhart 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 154
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 3,
+    "then": 262
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 2,
+    "then": 263
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tifa's Limit Break",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 264
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tifa's Limit Break",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tifa Lockhart 6/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 266,
+     "Pass priority": 269
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 4,
+    "then": 267
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tifa's Limit Break",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 268
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 3,
+    "then": 251
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 3,
+    "then": 270
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 2,
+    "then": 271
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tifa's Limit Break",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 272
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 273,
+     "Pass priority": 275
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tishana's Tidebinder 3/2 [Flash]: Block Kinnan's Tifa Lockhart 13/9 [Hexproof, Trample] (attacking you)": 274,
+     "Tishana's Tidebinder 3/2 [Flash]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tifa Lockhart",
+     "Combat damage: 13 to divide. How much tramples over to Wrexial, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 12,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 273,
+     "Pass priority": 276
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 273,
+     "Pass priority": 277
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 273,
+     "Pass priority": 278
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Magic Damper {U}",
+    "of": 3,
+    "then": 280
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Tifa's Limit Break {G}",
+    "of": 2,
+    "then": 281
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tifa's Limit Break",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Target creature gets +2/+2 until end of turn.",
+    "of": 2,
+    "then": 282
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 283,
+     "Cast Eaten by Piranhas {1}{U}": 292,
+     "Pass priority": 300
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": 284,
+     "Pass priority": 285
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Strix Serenade {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Strix Serenade {U}",
+    "of": 2,
+    "then": 286
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": -1,
+     "Pass priority": 287
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": 288,
+     "Pass priority": 289
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eaten by Piranhas",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Bird Token 2/2 (yours, Battlefield)": -1,
+     "Tifa Lockhart 6/4 (Kinnan's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": 290,
+     "Pass priority": 291
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eaten by Piranhas",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Bird Token 2/2 (yours, Battlefield)": -1,
+     "Tifa Lockhart 8/6 (Kinnan's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 293,
+     "Pass priority": 294
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Strix Serenade {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 295,
+     "Pass priority": 296
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Strix Serenade {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 297,
+     "Pass priority": 298
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Strix Serenade {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 299,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Strix Serenade {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 301,
+     "Cast Eaten by Piranhas {1}{U}": 305,
+     "Pass priority": 307
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": 302,
+     "Pass priority": 303
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Strix Serenade {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Strix Serenade {U}",
+    "of": 2,
+    "then": 304
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Eaten by Piranhas {1}{U}": -1,
+     "Pass priority": 289
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 306,
+     "Pass priority": 296
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Strix Serenade {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Tishana's Tidebinder {2}{U}": 308,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Strix Serenade {U}",
+    "of": 2,
+    "then": 291
+   }
+  ],
+  "cards": [
+   "Eaten by Piranhas",
+   "Forest",
+   "Magic Damper",
+   "Strix Serenade",
+   "Tifa's Limit Break",
+   "Tishana's Tidebinder"
+  ],
+  "library": "shown",
+  "runs": 347,
+  "opponents_questions": 108,
+  "whole": true
+ },
+ "source": {
+  "designed": "Tier One Limit Break",
+  "by": "neon-32"
+ },
+ "position": {
+  "names": [
+   "Kinnan",
+   "Wrexial"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Tifa Lockhart|Counters:P1P1=2;Forest;Island;Island",
+   "p0hand=Forest;Tifa's Limit Break;Magic Damper;Strix Serenade",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=8",
+   "p1battlefield=Island;Island;Island;Island;Island",
+   "p1hand=Tishana's Tidebinder;Eaten by Piranhas",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kinnan, Bonder Prodigy|IsCommander",
+   "p1command=Wrexial, the Risen Deep|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kinnan, Bonder Prodigy",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Wrexial, the Risen Deep",
+    "n": 4
+   }
+  ]
+ }
+}

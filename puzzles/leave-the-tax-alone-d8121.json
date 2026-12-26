@@ -1,0 +1,2258 @@
+{
+ "id": "leave-the-tax-alone-d8121",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kess",
+ "commander": [
+  "Kess, Dissident Mage"
+ ],
+ "theme": "Leave the Tax Alone",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kess",
+  "priority_player": "Kess",
+  "viewer": "Kess",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kess",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 11,
+      "name": "Kess, Dissident Mage",
+      "mana_cost": "{1}{U}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nDuring each of your turns, you may cast an instant or sorcery spell from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 4,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 5,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 6,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 7,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 8,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 9,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 10,
+      "name": "Mindwrack Demon",
+      "types": "Creature - Demon",
+      "text": "Flying, trample\\nWhen Mindwrack Demon enters, mill four cards.\\nDelirium — At the beginning of your upkeep, you lose 4 life unless there are four or more card types among cards in your graveyard.",
+      "power": 4,
+      "toughness": 5,
+      "keywords": [
+       "Flying",
+       "Trample"
+      ]
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Tarfire",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Heliod",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 32,
+      "name": "Heliod, Sun-Crowned",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to white is less than five, Heliod isn't a creature.\\nWhenever you gain life, put a +1/+1 counter on target creature or enchantment you control.\\n{1}{W}: Another target creature gains lifelink until end of turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 26,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 27,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 28,
+      "name": "Maze of Ith",
+      "types": "Land",
+      "text": "{T}: Untap target attacking creature. Prevent all combat damage that would be dealt to and dealt by that creature this turn."
+     },
+     {
+      "id": 29,
+      "name": "Trinisphere",
+      "types": "Artifact",
+      "text": "As long as Trinisphere is untapped, each spell that would cost less than three mana to cast costs three mana to cast. (Additional mana in the cost may be paid with any color of mana or colorless mana. For example, a spell that would cost {1}{B} to cast costs {2}{B} to cast instead.)"
+     },
+     {
+      "id": 30,
+      "name": "Aven Mindcensor",
+      "types": "Creature - Bird Wizard",
+      "text": "Flash\\nFlying\\nIf an opponent would search a library, that player searches the top four cards of that library instead.",
+      "power": 2,
+      "toughness": 1,
+      "keywords": [
+       "Flash",
+       "Flying"
+      ]
+     },
+     {
+      "id": 31,
+      "name": "Skrelv, Defector Mite",
+      "types": "Legendary Artifact Creature - Phyrexian Mite",
+      "text": "Toxic 1\\nSkrelv, Defector Mite can't block.\\n{W/P}, {T}: Choose a color. Another target creature you control gains toxic 1 and hexproof from that color until end of turn. It can't be blocked by creatures of that color this turn. ({W/P} can be paid with either {W} or 2 life.)",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Toxic 1"
+      ]
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 2,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Mana Leak",
+     "Ethereal Haze"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Fire // Ice",
+    "mana_cost": "{1}{R} // {1}{U}",
+    "mana_value": 4,
+    "types": "Instant",
+    "oracle_text": "(Fire) Fire deals 2 damage divided as you choose among one or two targets.\n\n(Ice) Tap target permanent.\\nDraw a card.",
+    "faces": [
+     {
+      "name": "Fire",
+      "mana_cost": "{1}{R}",
+      "types": "Instant",
+      "oracle_text": "Fire deals 2 damage divided as you choose among one or two targets."
+     },
+     {
+      "name": "Ice",
+      "mana_cost": "{1}{U}",
+      "types": "Instant",
+      "oracle_text": "Tap target permanent.\\nDraw a card."
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "Smelt",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Destroy target artifact."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Tarfire": "{R} [Kindred Instant - Goblin] Tarfire deals 2 damage to any target.",
+   "Mana Leak": "{1}{U} [Instant] Counter target spell unless its controller pays {3}.",
+   "Ethereal Haze": "{W} [Instant - Arcane] Prevent all damage that would be dealt by creatures this turn."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Heliod": 5
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 6,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "4/20"
+ },
+ "measure": {
+  "score": 22.8,
+  "bits": 7.5,
+  "decisions": 8,
+  "losing": 6,
+  "trapped": 0,
+  "plays": 2,
+  "forks": 33,
+  "first": [
+   4,
+   4
+  ],
+  "pages": 167,
+  "unsure": 11
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Ice (Fire // Ice) {1}{U}",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ice",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Maze of Ith (Heliod's, Battlefield)",
+    "of": 9,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Skrelv, Defector Mite: {W/P}, {T}: Choose a color. Another target creature you control gains toxic 1 and hexproof from that color until end of turn.": 4,
+     "Pass priority": 69
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Skrelv, Defector Mite",
+     "What to pay for {W/P}",
+     "MAIN1"
+    ],
+    "if": {
+     "Pay {W}": 5,
+     "Pay 2 life": 37
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Skrelv, Defector Mite",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 7,
+     "blue": 13,
+     "black": 19,
+     "red": 25,
+     "green": 31
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tarfire {R}",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tarfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod, 5 life",
+    "of": 5,
+    "then": 10
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mindwrack Demon 4/5 [Flying, Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from white, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 12,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from white, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tarfire {R}",
+    "of": 3,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tarfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod, 5 life",
+    "of": 5,
+    "then": 16
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mindwrack Demon 4/5 [Flying, Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from blue, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 18,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from blue, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tarfire {R}",
+    "of": 3,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tarfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod, 5 life",
+    "of": 5,
+    "then": 22
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mindwrack Demon 4/5 [Flying, Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from black, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 24,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from black, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tarfire {R}",
+    "of": 3,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tarfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod, 5 life",
+    "of": 4,
+    "then": 28
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mindwrack Demon 4/5 [Flying, Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from red, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 30,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from red, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tarfire {R}",
+    "of": 3,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tarfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod, 5 life",
+    "of": 5,
+    "then": 34
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mindwrack Demon 4/5 [Flying, Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from green, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 36,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from green, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Skrelv, Defector Mite",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 39,
+     "blue": 45,
+     "black": 51,
+     "red": 57,
+     "green": 63
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tarfire {R}",
+    "of": 3,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tarfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kess (you), 5 life",
+    "of": 5,
+    "then": 42
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mindwrack Demon 4/5 [Flying, Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from white, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 44,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from white, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tarfire {R}",
+    "of": 3,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tarfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kess (you), 5 life",
+    "of": 5,
+    "then": 48
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mindwrack Demon 4/5 [Flying, Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from blue, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 50,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from blue, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tarfire {R}",
+    "of": 3,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tarfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kess (you), 5 life",
+    "of": 5,
+    "then": 54
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mindwrack Demon 4/5 [Flying, Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from black, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 56,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from black, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tarfire {R}",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tarfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kess (you), 5 life",
+    "of": 4,
+    "then": 60
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mindwrack Demon 4/5 [Flying, Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from red, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 62,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from red, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tarfire {R}",
+    "of": 3,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tarfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kess (you), 5 life",
+    "of": 5,
+    "then": 66
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mindwrack Demon 4/5 [Flying, Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from green, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 68,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from green, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Skrelv, Defector Mite: {W/P}, {T}: Choose a color. Another target creature you control gains toxic 1 and hexproof from that color until end of turn.": 71,
+     "Pass priority": 108
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Skrelv, Defector Mite",
+     "What to pay for {W/P}",
+     "MAIN1"
+    ],
+    "if": {
+     "Pay {W}": 72,
+     "Pay 2 life": 90
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tarfire {R}",
+    "of": 3,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tarfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod, 5 life",
+    "of": 5,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Skrelv, Defector Mite",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 75,
+     "blue": 78,
+     "black": 81,
+     "red": 84,
+     "green": 87
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mindwrack Demon 4/5 [Flying, Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from white, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 77,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from white, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mindwrack Demon 4/5 [Flying, Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from blue, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 80,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from blue, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mindwrack Demon 4/5 [Flying, Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 82
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from black, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 83,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from black, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mindwrack Demon 4/5 [Flying, Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from red, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 86,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from red, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mindwrack Demon 4/5 [Flying, Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 88
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from green, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 89,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from green, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tarfire {R}",
+    "of": 3,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tarfire",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kess (you), 5 life",
+    "of": 5,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Skrelv, Defector Mite",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 93,
+     "blue": 96,
+     "black": 99,
+     "red": 102,
+     "green": 105
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mindwrack Demon 4/5 [Flying, Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 94
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from white, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 95,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from white, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mindwrack Demon 4/5 [Flying, Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 97
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from blue, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 98,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from blue, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mindwrack Demon 4/5 [Flying, Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from black, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 101,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from black, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mindwrack Demon 4/5 [Flying, Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from red, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 104,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from red, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mindwrack Demon 4/5 [Flying, Trample]: Attack Heliod, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 106
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from green, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 107,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from green, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Skrelv, Defector Mite: {W/P}, {T}: Choose a color. Another target creature you control gains toxic 1 and hexproof from that color until end of turn.": 109,
+     "Pass priority": 116
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Skrelv, Defector Mite",
+     "What to pay for {W/P}",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Pay {W}": 110,
+     "Pay 2 life": 113
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Tarfire {R}",
+    "of": 3,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tarfire",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Heliod, 5 life",
+    "of": 5,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Skrelv, Defector Mite",
+     "Choose a color",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "white": 75,
+     "blue": 78,
+     "black": 81,
+     "red": 84,
+     "green": 87
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Tarfire {R}",
+    "of": 3,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tarfire",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Kess (you), 5 life",
+    "of": 5,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Skrelv, Defector Mite",
+     "Choose a color",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "white": 93,
+     "blue": 96,
+     "black": 99,
+     "red": 102,
+     "green": 105
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mindwrack Demon 4/5 [Flying, Trample]: Attack Heliod, 5 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 117
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Tarfire {R}",
+    "of": 3,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tarfire",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Heliod, 5 life",
+    "of": 5,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Skrelv, Defector Mite: {W/P}, {T}: Choose a color. Another target creature you control gains toxic 1 and hexproof from that color until end of turn.": 120,
+     "Pass priority": 143
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Skrelv, Defector Mite",
+     "What to pay for {W/P}",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Pay {W}": 121,
+     "Pay 2 life": 132
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Skrelv, Defector Mite",
+     "Choose a color",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "white": 122,
+     "blue": 124,
+     "black": 126,
+     "red": 128,
+     "green": 130
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from white, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 123,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from white, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from blue, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 125,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from blue, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from black, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 127,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from black, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from red, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 129,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from red, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from green, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 131,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from green, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Skrelv, Defector Mite",
+     "Choose a color",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "white": 133,
+     "blue": 135,
+     "black": 137,
+     "red": 139,
+     "green": 141
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from white, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 134,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from white, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from blue, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 136,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from blue, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from black, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 138,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from black, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from red, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 140,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from red, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from green, Toxic 1]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 142,
+     "Aven Mindcensor 2/1 [Flash, Flying, Hexproof from green, Toxic 1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Skrelv, Defector Mite: {W/P}, {T}: Choose a color. Another target creature you control gains toxic 1 and hexproof from that color until end of turn.": 144,
+     "Pass priority": 147
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Skrelv, Defector Mite",
+     "What to pay for {W/P}",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Pay {W}": 145,
+     "Pay 2 life": 146
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Skrelv, Defector Mite",
+     "Choose a color",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "white": 122,
+     "blue": 124,
+     "black": 126,
+     "red": 128,
+     "green": 130
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Skrelv, Defector Mite",
+     "Choose a color",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "white": 133,
+     "blue": 135,
+     "black": 137,
+     "red": 139,
+     "green": 141
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Aven Mindcensor 2/1 [Flash, Flying]: Block Kess's Mindwrack Demon 4/5 [Flying, Trample] (attacking you)": 148,
+     "Aven Mindcensor 2/1 [Flash, Flying]: Don't block": 163
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Skrelv, Defector Mite: {W/P}, {T}: Choose a color. Another target creature you control gains toxic 1 and hexproof from that color until end of turn.": 149,
+     "Pass priority": 162
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Skrelv, Defector Mite",
+     "What to pay for {W/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {W}": 150,
+     "Pay 2 life": 156
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Skrelv, Defector Mite",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "white": 151,
+     "blue": 152,
+     "black": 153,
+     "red": 154,
+     "green": 155
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Skrelv, Defector Mite",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "white": 157,
+     "blue": 158,
+     "black": 159,
+     "red": 160,
+     "green": 161
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mindwrack Demon",
+     "Combat damage: 4 to divide. How much tramples over to Heliod, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Skrelv, Defector Mite: {W/P}, {T}: Choose a color. Another target creature you control gains toxic 1 and hexproof from that color until end of turn.": 164,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Skrelv, Defector Mite",
+     "What to pay for {W/P}",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {W}": 165,
+     "Pay 2 life": 166
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Skrelv, Defector Mite",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "white": -1,
+     "blue": -1,
+     "black": -1,
+     "red": -1,
+     "green": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Skrelv, Defector Mite",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "white": -1,
+     "blue": -1,
+     "black": -1,
+     "red": -1,
+     "green": -1
+    }
+   }
+  ],
+  "cards": [
+   "Ice",
+   "Skrelv, Defector Mite",
+   "Tarfire"
+  ],
+  "library": "shown",
+  "runs": 282,
+  "opponents_questions": 59,
+  "whole": true
+ },
+ "source": {
+  "designed": "Leave the Tax Alone",
+  "by": "neon-14"
+ },
+ "position": {
+  "names": [
+   "Kess",
+   "Heliod"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Island;Island;Island;Mountain;Mountain;Mountain;Mindwrack Demon",
+   "p0hand=Fire // Ice;Smelt",
+   "p0graveyard=",
+   "p0library=Tarfire",
+   "p0exile=",
+   "p1life=5",
+   "p1battlefield=Island;Plains;Maze of Ith;Trinisphere;Aven Mindcensor;Skrelv, Defector Mite",
+   "p1hand=Mana Leak;Ethereal Haze",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kess, Dissident Mage|IsCommander",
+   "p1command=Heliod, Sun-Crowned|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kess, Dissident Mage",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Heliod, Sun-Crowned",
+    "n": 4
+   }
+  ]
+ }
+}

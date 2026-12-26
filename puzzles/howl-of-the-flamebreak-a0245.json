@@ -1,0 +1,4281 @@
+{
+ "id": "howl-of-the-flamebreak-a0245",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Korvold",
+ "commander": [
+  "Korvold, Fae-Cursed King"
+ ],
+ "theme": "Howl of the Flamebreak",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Korvold",
+  "priority_player": "Korvold",
+  "viewer": "Korvold",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Korvold",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 13,
+      "name": "Korvold, Fae-Cursed King",
+      "mana_cost": "{2}{B}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Dragon Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Korvold, Fae-Cursed King enters or attacks, sacrifice another permanent.\\nWhenever you sacrifice a permanent, put a +1/+1 counter on Korvold and draw a card."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 5,
+      "name": "Ill-Tempered Loner",
+      "types": "Creature - Human Werewolf",
+      "text": "Whenever Ill-Tempered Loner is dealt damage, it deals that much damage to any target.\\n{1}{R}: Ill-Tempered Loner gets +2/+0 until end of turn.\\nDaybound (If a player casts no spells during their own turn, it becomes night next turn.)",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Daybound"
+      ]
+     },
+     {
+      "id": 6,
+      "name": "Walking Corpse",
+      "types": "Creature - Zombie",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 7,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 8,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 9,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 11,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 12,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Mountain",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Sisay",
+    "life": 9,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 32,
+      "name": "Sisay, Weatherlight Captain",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Sisay, Weatherlight Captain gets +1/+1 for each color among other legendary permanents you control.\\n{W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 28,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 29,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 30,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 31,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Defile",
+     "Dawn Charm"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Unnatural Moonrise",
+    "mana_cost": "{R}{G}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "It becomes night. Until end of turn, target creature gets +1/+0 and gains trample and \"Whenever this creature deals combat damage to a player, draw a card.\"\\nFlashback {2}{R}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+   },
+   {
+    "id": 2,
+    "name": "Flamebreak",
+    "mana_cost": "{R}{R}{R}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Flamebreak deals 3 damage to each creature without flying and each player. Creatures dealt damage this way can't be regenerated this turn."
+   },
+   {
+    "id": 3,
+    "name": "Moonrager's Slash",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "This spell costs {2} less to cast if it's night.\\nMoonrager's Slash deals 3 damage to any target."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Defile": "{B} [Instant] Target creature gets -1/-1 until end of turn for each Swamp you control.",
+   "Dawn Charm": "{1}{W} [Instant] Choose one —\\n• Prevent all combat damage that would be dealt this turn.\\n• Regenerate target creature.\\n• Counter target spell that targets you."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Sisay": 9
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 2,
+  "questions": 9,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "1/20"
+ },
+ "measure": {
+  "score": 37.9,
+  "bits": 5.7,
+  "decisions": 15,
+  "losing": 6,
+  "trapped": 4,
+  "plays": 3,
+  "forks": 37,
+  "first": [
+   4,
+   5
+  ],
+  "pages": 353
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Unnatural Moonrise {R}{G}",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Unnatural Moonrise",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Ill-Tempered Loner 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defile {B}": 4,
+     "Cast Dawn Charm {1}{W}": 116,
+     "Pass priority": 252
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Defile",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Ill-Tempered Loner 3/3 (Korvold's, Battlefield)": 5,
+     "Walking Corpse 2/2 (Korvold's, Battlefield)": 55
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 6,
+     "Pass priority": 31
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 7,
+     "Regenerate target creature.": 16,
+     "Counter target spell that targets you.": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Flamebreak {R}{R}{R}",
+    "of": 4,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 6 life",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 6 life",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Ill-Tempered Loner 3/3 (Korvold's, Battlefield)": 17,
+     "Walking Corpse 2/2 (Korvold's, Battlefield)": 26
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Flamebreak {R}{R}{R}",
+    "of": 4,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 6 life",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 6 life",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Flamebreak {R}{R}{R}",
+    "of": 4,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 34,
+     "Pass priority": 39
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 35,
+     "Regenerate target creature.": 36,
+     "Counter target spell that targets you.": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Ill-Tempered Loner 1/1 (Korvold's, Battlefield)": 37,
+     "Walking Corpse 2/2 (Korvold's, Battlefield)": 38
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Flamebreak {R}{R}{R}",
+    "of": 4,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 42,
+     "Pass priority": 47
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 43,
+     "Regenerate target creature.": 44,
+     "Counter target spell that targets you.": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Howlpack Avenger 3/2 (Korvold's, Battlefield)": 45,
+     "Walking Corpse 2/2 (Korvold's, Battlefield)": 46
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 6 life",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 6 life",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 51,
+     "Pass priority": 52
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 54,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 56,
+     "Pass priority": 87
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 57,
+     "Regenerate target creature.": 68,
+     "Counter target spell that targets you.": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Flamebreak {R}{R}{R}",
+    "of": 4,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Howlpack Avenger 5/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 6 life",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Moonrager's Slash {2}{R}",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Moonrager's Slash",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 3 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Ill-Tempered Loner 3/3 (Korvold's, Battlefield)": 69,
+     "Walking Corpse 2/2 (Korvold's, Battlefield)": 80
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Flamebreak {R}{R}{R}",
+    "of": 4,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Howlpack Avenger 5/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 6 life",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Moonrager's Slash {2}{R}",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Moonrager's Slash",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 3 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Flamebreak {R}{R}{R}",
+    "of": 4,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Howlpack Avenger 5/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 90,
+     "Pass priority": 93
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 91,
+     "Regenerate target creature.": 92,
+     "Counter target spell that targets you.": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Flamebreak {R}{R}{R}",
+    "of": 4,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 96,
+     "Pass priority": 99
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 97,
+     "Regenerate target creature.": 98,
+     "Counter target spell that targets you.": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 6 life",
+    "of": 3,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 102,
+     "Pass priority": 111
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 103,
+     "Regenerate target creature.": 107
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Moonrager's Slash {2}{R}",
+    "of": 2,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Moonrager's Slash",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 3 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Moonrager's Slash {2}{R}",
+    "of": 2,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Moonrager's Slash",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 3 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Moonrager's Slash {2}{R}",
+    "of": 2,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Moonrager's Slash",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 3 life",
+    "of": 3,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 114,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": -1,
+     "Regenerate target creature.": -1,
+     "Counter target spell that targets you.": 115
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Howlpack Avenger 5/4 [Nightbound, Trample]: Attack Sisay, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 117,
+     "Regenerate target creature.": 163,
+     "Counter target spell that targets you.": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defile {B}": 118,
+     "Pass priority": 139
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Defile",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Ill-Tempered Loner 3/3 (Korvold's, Battlefield)": 119,
+     "Walking Corpse 2/2 (Korvold's, Battlefield)": 128
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Flamebreak {R}{R}{R}",
+    "of": 4,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 124
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 6 life",
+    "of": 2,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 6 life",
+    "of": 2,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 127
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 130
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Flamebreak {R}{R}{R}",
+    "of": 4,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Howlpack Avenger 5/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 6 life",
+    "of": 2,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Moonrager's Slash {2}{R}",
+    "of": 2,
+    "then": 138
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Moonrager's Slash",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 3 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 140
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 141
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defile {B}": 142,
+     "Pass priority": 145
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Defile",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Ill-Tempered Loner 3/3 (Korvold's, Battlefield)": 143,
+     "Walking Corpse 2/2 (Korvold's, Battlefield)": 144
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 130
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Flamebreak {R}{R}{R}",
+    "of": 4,
+    "then": 146
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defile {B}": 148,
+     "Pass priority": 151
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Defile",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Howlpack Avenger 5/4 (Korvold's, Battlefield)": 149,
+     "Walking Corpse 2/2 (Korvold's, Battlefield)": 150
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Howlpack Avenger 5/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 6 life",
+    "of": 3,
+    "then": 153
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 154
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defile {B}": 155,
+     "Pass priority": 158
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 156
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defile {B}": 160,
+     "Pass priority": 161
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 3 life",
+    "of": 2,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Ill-Tempered Loner 3/3 (Korvold's, Battlefield)": 164,
+     "Walking Corpse 2/2 (Korvold's, Battlefield)": 210
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defile {B}": 165,
+     "Pass priority": 186
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Defile",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Ill-Tempered Loner 3/3 (Korvold's, Battlefield)": 166,
+     "Walking Corpse 2/2 (Korvold's, Battlefield)": 175
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 167
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 168
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 169
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Flamebreak {R}{R}{R}",
+    "of": 4,
+    "then": 170
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 6 life",
+    "of": 2,
+    "then": 172
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 6 life",
+    "of": 2,
+    "then": 173
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 174
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 176
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 177
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 178
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Flamebreak {R}{R}{R}",
+    "of": 4,
+    "then": 179
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 180
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Howlpack Avenger 5/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 181
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 182
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 6 life",
+    "of": 2,
+    "then": 183
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 184
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Moonrager's Slash {2}{R}",
+    "of": 2,
+    "then": 185
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Moonrager's Slash",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 3 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 187
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 188
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defile {B}": 189,
+     "Pass priority": 194
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Defile",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Ill-Tempered Loner 3/3 (Korvold's, Battlefield)": 190,
+     "Walking Corpse 2/2 (Korvold's, Battlefield)": 191
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 168
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ill-Tempered Loner: {1}{R}: CARDNAME gets +2/+0 until end of turn.",
+    "of": 3,
+    "then": 192
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ill-Tempered Loner: {1}{R}: CARDNAME gets +2/+0 until end of turn.",
+    "of": 2,
+    "then": 193
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Howlpack Avenger 9/4 [Nightbound, Trample]: Attack Sisay, 9 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Flamebreak {R}{R}{R}",
+    "of": 4,
+    "then": 195
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 196
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defile {B}": 197,
+     "Pass priority": 200
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Defile",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Howlpack Avenger 5/4 (Korvold's, Battlefield)": 198,
+     "Walking Corpse 2/2 (Korvold's, Battlefield)": 199
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 170
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 179
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 6 life",
+    "of": 3,
+    "then": 201
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 6 life",
+    "of": 3,
+    "then": 202
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 203
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defile {B}": 204,
+     "Pass priority": 207
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 205
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 206
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 208
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defile {B}": 209,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 206
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defile {B}": 211,
+     "Pass priority": 224
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Defile",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Ill-Tempered Loner 3/3 (Korvold's, Battlefield)": 212,
+     "Walking Corpse 2/2 (Korvold's, Battlefield)": 217
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 213
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 214
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 215
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Flamebreak {R}{R}{R}",
+    "of": 4,
+    "then": 216
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 218
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 219
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 220
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Flamebreak {R}{R}{R}",
+    "of": 4,
+    "then": 221
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 222
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Howlpack Avenger 5/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 223
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 182
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 225
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 226
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defile {B}": 227,
+     "Pass priority": 234
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Defile",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Ill-Tempered Loner 3/3 (Korvold's, Battlefield)": 228,
+     "Walking Corpse 2/2 (Korvold's, Battlefield)": 231
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ill-Tempered Loner: {1}{R}: CARDNAME gets +2/+0 until end of turn.",
+    "of": 3,
+    "then": 229
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ill-Tempered Loner: {1}{R}: CARDNAME gets +2/+0 until end of turn.",
+    "of": 2,
+    "then": 230
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Howlpack Avenger 7/2 [Nightbound, Trample]: Attack Sisay, 9 life, 0 untapped creature(s) / Walking Corpse 2/2: Attack Sisay, 9 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ill-Tempered Loner: {1}{R}: CARDNAME gets +2/+0 until end of turn.",
+    "of": 3,
+    "then": 232
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ill-Tempered Loner: {1}{R}: CARDNAME gets +2/+0 until end of turn.",
+    "of": 2,
+    "then": 233
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Howlpack Avenger 9/4 [Nightbound, Trample]: Attack Sisay, 9 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Flamebreak {R}{R}{R}",
+    "of": 4,
+    "then": 235
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 236
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defile {B}": 237,
+     "Pass priority": 240
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Defile",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Howlpack Avenger 5/4 (Korvold's, Battlefield)": 238,
+     "Walking Corpse 2/2 (Korvold's, Battlefield)": 239
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 216
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 221
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Howlpack Avenger 5/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 241
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 6 life",
+    "of": 3,
+    "then": 242
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 243
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defile {B}": 244,
+     "Pass priority": 247
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 245
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 246
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 184
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 248
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defile {B}": 249,
+     "Pass priority": 250
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 246
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 3 life",
+    "of": 2,
+    "then": 251
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Flamebreak {R}{R}{R}",
+    "of": 4,
+    "then": 253
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 254
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defile {B}": 255,
+     "Cast Dawn Charm {1}{W}": 276,
+     "Pass priority": 299
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Defile",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Howlpack Avenger 5/4 (Korvold's, Battlefield)": 256,
+     "Walking Corpse 2/2 (Korvold's, Battlefield)": 266
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 257,
+     "Pass priority": 265
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 258,
+     "Regenerate target creature.": 260,
+     "Counter target spell that targets you.": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 259
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Howlpack Avenger 5/4 (Korvold's, Battlefield)": 261,
+     "Walking Corpse 2/2 (Korvold's, Battlefield)": 263
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 262
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 264
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 267,
+     "Pass priority": 275
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 268,
+     "Regenerate target creature.": 270,
+     "Counter target spell that targets you.": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 269
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Howlpack Avenger 5/4 (Korvold's, Battlefield)": 271,
+     "Walking Corpse 2/2 (Korvold's, Battlefield)": 273
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 272
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 274
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 277,
+     "Regenerate target creature.": 284,
+     "Counter target spell that targets you.": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defile {B}": 278,
+     "Pass priority": 283
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Defile",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Howlpack Avenger 5/4 (Korvold's, Battlefield)": 279,
+     "Walking Corpse 2/2 (Korvold's, Battlefield)": 281
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 280
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 282
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 146
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dawn Charm",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Howlpack Avenger 5/4 (Korvold's, Battlefield)": 285,
+     "Walking Corpse 2/2 (Korvold's, Battlefield)": 292
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defile {B}": 286,
+     "Pass priority": 291
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Defile",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Howlpack Avenger 5/4 (Korvold's, Battlefield)": 287,
+     "Walking Corpse 2/2 (Korvold's, Battlefield)": 289
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 288
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 170
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 290
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 179
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 195
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defile {B}": 293,
+     "Pass priority": 298
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Defile",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Howlpack Avenger 5/4 (Korvold's, Battlefield)": 294,
+     "Walking Corpse 2/2 (Korvold's, Battlefield)": 296
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 295
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 216
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 297
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 221
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 235
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 6 life",
+    "of": 3,
+    "then": 300
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Howlpack Avenger 5/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 301
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 302
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defile {B}": 303,
+     "Cast Dawn Charm {1}{W}": 324,
+     "Pass priority": 346
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 304,
+     "Pass priority": 311
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 305,
+     "Regenerate target creature.": 308,
+     "Counter target spell that targets you.": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 306
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 307
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 309
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 310
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Moonrager's Slash {2}{R}",
+    "of": 2,
+    "then": 312
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Moonrager's Slash",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Howlpack Avenger 5/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 313
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 314,
+     "Pass priority": 317
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 315,
+     "Regenerate target creature.": 316,
+     "Counter target spell that targets you.": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 6 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 6 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 6 life",
+    "of": 2,
+    "then": 318
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 319,
+     "Pass priority": 320
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": -1,
+     "Counter target spell that targets you.": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 321,
+     "Pass priority": 322
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": -1,
+     "Counter target spell that targets you.": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": -1,
+     "Pass priority": 323
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Dawn Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Prevent all combat damage that would be dealt this turn.": 325,
+     "Regenerate target creature.": 335
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defile {B}": 326,
+     "Pass priority": 329
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 327
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 328
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 330
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 331
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defile {B}": 332,
+     "Pass priority": 333
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 328
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 6 life",
+    "of": 2,
+    "then": 334
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defile {B}": 336,
+     "Pass priority": 339
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 337
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 338
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 183
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 340
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 341
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defile {B}": 342,
+     "Pass priority": 344
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 343
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 183
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 6 life",
+    "of": 2,
+    "then": 345
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 251
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 6 life",
+    "of": 2,
+    "then": 347
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 348
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 349,
+     "Pass priority": 350
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 345
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 351
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Dawn Charm {1}{W}": 352,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 251
+   }
+  ],
+  "cards": [
+   "Dawn Charm",
+   "Defile",
+   "Flamebreak",
+   "Ill-Tempered Loner",
+   "Moonrager's Slash",
+   "Unnatural Moonrise"
+  ],
+  "library": "shown",
+  "runs": 287,
+  "opponents_questions": 84,
+  "whole": true
+ },
+ "source": {
+  "designed": "Howl of the Flamebreak",
+  "by": "neon-51"
+ },
+ "position": {
+  "names": [
+   "Korvold",
+   "Sisay"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Ill-Tempered Loner;Walking Corpse;Mountain;Mountain;Mountain;Mountain;Mountain;Forest",
+   "p0hand=Unnatural Moonrise;Flamebreak;Moonrager's Slash",
+   "p0graveyard=",
+   "p0library=Mountain",
+   "p0exile=",
+   "p1life=9",
+   "p1battlefield=Swamp;Swamp;Plains;Plains",
+   "p1hand=Defile;Dawn Charm",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Korvold, Fae-Cursed King|IsCommander",
+   "p1command=Sisay, Weatherlight Captain|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Korvold, Fae-Cursed King",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Sisay, Weatherlight Captain",
+    "n": 4
+   }
+  ]
+ }
+}

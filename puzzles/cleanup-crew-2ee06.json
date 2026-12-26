@@ -1,0 +1,2940 @@
+{
+ "id": "cleanup-crew-2ee06",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Rakdos",
+ "commander": [
+  "Rakdos, Lord of Riots"
+ ],
+ "theme": "Cleanup Crew",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Rakdos",
+  "priority_player": "Rakdos",
+  "viewer": "Rakdos",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Rakdos",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 15,
+      "name": "Rakdos, Lord of Riots",
+      "mana_cost": "{B}{B}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Demon",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You can't cast this spell unless an opponent lost life this turn.\\nFlying, trample\\nCreature spells you cast cost {1} less to cast for each 1 life your opponents have lost this turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 10,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 11,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 12,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 13,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 14,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [
+     "Flayer of the Hatebound"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Flayer of the Hatebound",
+      "types": "Creature - Devil",
+      "mana_value": 6
+     }
+    ],
+    "graveyard_count": 1,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Urza",
+    "life": 5,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 32,
+      "name": "Urza, Lord High Artificer",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Artificer",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 30,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 31,
+      "name": "Ghost Vacuum",
+      "types": "Artifact",
+      "text": "{T}: Exile target card from a graveyard.\\n{6}, {T}, Sacrifice Ghost Vacuum: Put each creature card exiled with Ghost Vacuum onto the battlefield under your control with a flying counter on it. Each of them is a 1/1 Spirit in addition to its other types. Activate only as a sorcery."
+     }
+    ],
+    "lands_total": 1,
+    "lands_untapped": 1,
+    "mana_available": 1,
+    "graveyard": [
+     "Vindictive Lich"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Vindictive Lich",
+      "types": "Creature - Zombie Wizard",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 1,
+    "known_hand": [
+     "Silence"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Footsteps of the Goryo",
+    "mana_cost": "{2}{B}",
+    "mana_value": 3,
+    "types": "Sorcery - Arcane",
+    "oracle_text": "Return target creature card from your graveyard to the battlefield. Sacrifice that creature at the beginning of the next end step."
+   },
+   {
+    "id": 2,
+    "name": "Necromancy",
+    "mana_cost": "{2}{B}",
+    "mana_value": 3,
+    "types": "Enchantment",
+    "oracle_text": "You may cast Necromancy as though it had flash. If you cast it any time a sorcery couldn't have been cast, the controller of the permanent it becomes sacrifices it at the beginning of the next cleanup step.\\nWhen Necromancy enters, if it's on the battlefield, it becomes an Aura with \"enchant creature put onto the battlefield with Necromancy.\" Put target creature card from a graveyard onto the battlefield under your control and attach Necromancy to it. When Necromancy leaves the battlefield, that creature's controller sacrifices it."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Flayer of the Hatebound": "{5}{R} [Creature - Devil 4/2] Undying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)\\nWhenever Flayer of the Hatebound or another creature enters from your graveyard, that creature deals damage equal to its power to any target.",
+   "Silence": "{W} [Instant] Your opponents can't cast spells this turn.",
+   "Vindictive Lich": "{3}{B} [Creature - Zombie Wizard 4/1] When Vindictive Lich dies, choose one or more. Each mode must target a different player.\\n• Target opponent sacrifices a creature.\\n• Target opponent discards two cards.\\n• Target opponent loses 5 life."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Urza": 5
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 2,
+  "questions": 3,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "4/20"
+ },
+ "measure": {
+  "score": 16.4,
+  "bits": 4.2,
+  "decisions": 10,
+  "losing": 2,
+  "trapped": 1,
+  "plays": 2,
+  "forks": 19,
+  "first": [
+   1,
+   3
+  ],
+  "pages": 231
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Footsteps of the Goryo {2}{B}",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 3,
+     "Activate Ghost Vacuum: {T}: Exile target card from a graveyard.": 41,
+     "Pass priority": 101
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Ghost Vacuum: {T}: Exile target card from a graveyard.": 4,
+     "Pass priority": 12
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ghost Vacuum",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Vindictive Lich 4/1 (yours, Graveyard)": 5,
+     "Flayer of the Hatebound 4/2 (Rakdos's, Graveyard)": 9
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Necromancy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vindictive Lich 4/1 (Urza's, Graveyard)",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Flayer of the Hatebound 4/2 (yours, Battlefield)",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Necromancy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vindictive Lich 4/1 (Urza's, Graveyard)",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Vindictive Lich",
+     "Choose modes",
+     "CLEANUP"
+    ],
+    "say": "Target opponent loses 5 life.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Ghost Vacuum: {T}: Exile target card from a graveyard.": 14,
+     "Pass priority": 19
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ghost Vacuum",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Vindictive Lich 4/1 (yours, Graveyard)": 15,
+     "Flayer of the Hatebound 4/2 (Rakdos's, Graveyard)": 18
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Flayer of the Hatebound 4/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Flayer of the Hatebound (trigger) / Necromancy (trigger)",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Vindictive Lich",
+     "Choose modes",
+     "CLEANUP"
+    ],
+    "say": "Target opponent loses 5 life.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Necromancy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vindictive Lich 4/1 (Urza's, Graveyard)",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Ghost Vacuum: {T}: Exile target card from a graveyard.": 21,
+     "Pass priority": 24
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ghost Vacuum",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Vindictive Lich 4/1 (yours, Graveyard)": 22,
+     "Flayer of the Hatebound 4/2 (Rakdos's, Graveyard)": 18
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Urza, 1 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Ghost Vacuum: {T}: Exile target card from a graveyard.": 25,
+     "Pass priority": 26
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Vindictive Lich",
+     "Choose modes",
+     "CLEANUP"
+    ],
+    "say": "Target opponent loses 5 life.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Ghost Vacuum: {T}: Exile target card from a graveyard.": 27,
+     "Pass priority": 30
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ghost Vacuum",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Silence (yours, Graveyard)": 28,
+     "Flayer of the Hatebound 4/2 (Rakdos's, Graveyard)": 18
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 4,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Urza, 1 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Flayer of the Hatebound 4/2 (yours, Battlefield)",
+    "of": 4,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Ghost Vacuum: {T}: Exile target card from a graveyard.": 32,
+     "Pass priority": 35
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ghost Vacuum",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Silence (yours, Graveyard)": 33,
+     "Footsteps of the Goryo (Rakdos's, Graveyard)": 34
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Ghost Vacuum: {T}: Exile target card from a graveyard.": 36,
+     "Pass priority": 38
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ghost Vacuum",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Silence (yours, Graveyard)": 33,
+     "Footsteps of the Goryo (Rakdos's, Graveyard)": 34,
+     "Flayer of the Hatebound 4/2 (Rakdos's, Graveyard)": 37
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Vindictive Lich",
+     "Choose modes",
+     "CLEANUP"
+    ],
+    "say": "Target opponent loses 5 life.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 4,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Ghost Vacuum: {T}: Exile target card from a graveyard.": 40,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ghost Vacuum",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Silence (yours, Graveyard)": -1,
+     "Footsteps of the Goryo (Rakdos's, Graveyard)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ghost Vacuum",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Vindictive Lich 4/1 (yours, Graveyard)": 42,
+     "Flayer of the Hatebound 4/2 (Rakdos's, Graveyard)": 72
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 43,
+     "Pass priority": 45
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Necromancy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vindictive Lich 4/1 (Urza's, Graveyard)",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 48,
+     "Pass priority": 52
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Flayer of the Hatebound 4/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Flayer of the Hatebound (trigger) / Necromancy (trigger)",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Flayer of the Hatebound 4/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 55,
+     "Pass priority": 57
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 59,
+     "Pass priority": 62
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Flayer of the Hatebound 4/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Flayer of the Hatebound (trigger) / Necromancy (trigger)",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 59,
+     "Pass priority": 63
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Flayer of the Hatebound 4/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 65,
+     "Pass priority": 67
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Flayer of the Hatebound (trigger) / Necromancy (trigger)",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Flayer of the Hatebound (trigger) / Necromancy (trigger)",
+    "of": 2,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 69,
+     "Pass priority": 70
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 3,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 73,
+     "Pass priority": 75
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Necromancy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vindictive Lich 4/1 (Urza's, Graveyard)",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 77,
+     "Pass priority": 79
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Necromancy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vindictive Lich 4/1 (Urza's, Graveyard)",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Vindictive Lich",
+     "Choose modes",
+     "CLEANUP"
+    ],
+    "say": "Target opponent loses 5 life.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Necromancy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Flayer of the Hatebound 4/2 (yours, Graveyard)",
+    "of": 2,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 81,
+     "Pass priority": 84
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Flayer of the Hatebound 4/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Flayer of the Hatebound (trigger) / Necromancy (trigger)",
+    "of": 2,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rakdos (you), 5 life",
+    "of": 3,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 86,
+     "Pass priority": 87
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "CLEANUP"
+    ],
+    "say": "Urza, 5 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 86,
+     "Pass priority": 88
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 86,
+     "Pass priority": 89
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 86,
+     "Pass priority": 90
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Silence {W}": 86,
+     "Pass priority": 91
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Silence {W}": 86,
+     "Pass priority": 92
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Silence {W}": 86,
+     "Pass priority": 93
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Silence {W}": 86,
+     "Pass priority": 94
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Silence {W}": 86,
+     "Pass priority": 95
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "CLEANUP"
+    ],
+    "if": {
+     "Cast Silence {W}": 96,
+     "Pass priority": 97
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "CLEANUP"
+    ],
+    "say": "Urza, 5 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "CLEANUP"
+    ],
+    "if": {
+     "Cast Silence {W}": 96,
+     "Pass priority": 98
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "CLEANUP"
+    ],
+    "if": {
+     "Cast Silence {W}": 96,
+     "Pass priority": 99
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "CLEANUP"
+    ],
+    "say": "Urza, 5 life",
+    "of": 3,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "CLEANUP"
+    ],
+    "if": {
+     "Cast Silence {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Flayer of the Hatebound 4/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 104,
+     "Activate Ghost Vacuum: {T}: Exile target card from a graveyard.": 119,
+     "Pass priority": 139
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Ghost Vacuum: {T}: Exile target card from a graveyard.": 105,
+     "Pass priority": 110
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ghost Vacuum",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Vindictive Lich 4/1 (yours, Graveyard)": 106,
+     "Footsteps of the Goryo (Rakdos's, Graveyard)": 108
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Ghost Vacuum: {T}: Exile target card from a graveyard.": 112,
+     "Pass priority": 114
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ghost Vacuum",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Vindictive Lich 4/1 (yours, Graveyard)": 113,
+     "Footsteps of the Goryo (Rakdos's, Graveyard)": 34
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Ghost Vacuum: {T}: Exile target card from a graveyard.": 115,
+     "Pass priority": 117
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ghost Vacuum",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Vindictive Lich 4/1 (yours, Graveyard)": 116,
+     "Footsteps of the Goryo (Rakdos's, Graveyard)": 34
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Ghost Vacuum: {T}: Exile target card from a graveyard.": 118,
+     "Pass priority": 31
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ghost Vacuum",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Vindictive Lich 4/1 (yours, Graveyard)": 120,
+     "Footsteps of the Goryo (Rakdos's, Graveyard)": 123
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 121,
+     "Pass priority": 122
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 124,
+     "Pass priority": 125
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 127
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 128,
+     "Pass priority": 129
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": 130
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 131,
+     "Pass priority": 133
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Necromancy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vindictive Lich 4/1 (Urza's, Graveyard)",
+    "of": 2,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Necromancy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vindictive Lich 4/1 (Urza's, Graveyard)",
+    "of": 2,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 135,
+     "Pass priority": 136
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 135,
+     "Pass priority": 137
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 4,
+    "then": 138
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 140
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 141,
+     "Activate Ghost Vacuum: {T}: Exile target card from a graveyard.": 164,
+     "Pass priority": 208
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Ghost Vacuum: {T}: Exile target card from a graveyard.": 142,
+     "Pass priority": 152
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ghost Vacuum",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Vindictive Lich 4/1 (yours, Graveyard)": 143,
+     "Footsteps of the Goryo (Rakdos's, Graveyard)": 146,
+     "Flayer of the Hatebound 4/2 (Rakdos's, Graveyard)": 149
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Necromancy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vindictive Lich 4/1 (Urza's, Graveyard)",
+    "of": 2,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Necromancy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vindictive Lich 4/1 (Urza's, Graveyard)",
+    "of": 2,
+    "then": 148
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Necromancy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vindictive Lich 4/1 (Urza's, Graveyard)",
+    "of": 2,
+    "then": 151
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Vindictive Lich",
+     "Choose modes",
+     "CLEANUP"
+    ],
+    "say": "Target opponent loses 5 life.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": 153
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Ghost Vacuum: {T}: Exile target card from a graveyard.": 154,
+     "Pass priority": 159
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ghost Vacuum",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Vindictive Lich 4/1 (yours, Graveyard)": 155,
+     "Footsteps of the Goryo (Rakdos's, Graveyard)": 157,
+     "Flayer of the Hatebound 4/2 (Rakdos's, Graveyard)": 37
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 3,
+    "then": 156
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "CLEANUP"
+    ],
+    "say": "Urza, 1 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Necromancy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vindictive Lich 4/1 (Urza's, Graveyard)",
+    "of": 2,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Necromancy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vindictive Lich 4/1 (Urza's, Graveyard)",
+    "of": 2,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Ghost Vacuum: {T}: Exile target card from a graveyard.": 161,
+     "Pass priority": 162
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ghost Vacuum",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Vindictive Lich 4/1 (yours, Graveyard)": 116,
+     "Footsteps of the Goryo (Rakdos's, Graveyard)": 34,
+     "Flayer of the Hatebound 4/2 (Rakdos's, Graveyard)": 37
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Ghost Vacuum: {T}: Exile target card from a graveyard.": 163,
+     "Pass priority": 35
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ghost Vacuum",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Footsteps of the Goryo (Rakdos's, Graveyard)": 34,
+     "Flayer of the Hatebound 4/2 (Rakdos's, Graveyard)": 37
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ghost Vacuum",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Vindictive Lich 4/1 (yours, Graveyard)": 165,
+     "Footsteps of the Goryo (Rakdos's, Graveyard)": 179,
+     "Flayer of the Hatebound 4/2 (Rakdos's, Graveyard)": 188
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 166,
+     "Pass priority": 168
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": 167
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Necromancy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vindictive Lich 4/1 (Urza's, Graveyard)",
+    "of": 2,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": 169
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 170,
+     "Pass priority": 172
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Necromancy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vindictive Lich 4/1 (Urza's, Graveyard)",
+    "of": 2,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Necromancy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vindictive Lich 4/1 (Urza's, Graveyard)",
+    "of": 2,
+    "then": 173
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 174,
+     "Pass priority": 175
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 174,
+     "Pass priority": 176
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 174,
+     "Pass priority": 177
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 4,
+    "then": 178
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 180,
+     "Pass priority": 182
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": 181
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Necromancy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vindictive Lich 4/1 (Urza's, Graveyard)",
+    "of": 2,
+    "then": 148
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": 183
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 184,
+     "Pass priority": 185
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Necromancy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vindictive Lich 4/1 (Urza's, Graveyard)",
+    "of": 2,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Necromancy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vindictive Lich 4/1 (Urza's, Graveyard)",
+    "of": 2,
+    "then": 186
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 135,
+     "Pass priority": 187
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 135,
+     "Pass priority": 136
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 189,
+     "Pass priority": 191
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": 190
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Necromancy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vindictive Lich 4/1 (Urza's, Graveyard)",
+    "of": 2,
+    "then": 151
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": 192
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 193,
+     "Pass priority": 195
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Necromancy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vindictive Lich 4/1 (Urza's, Graveyard)",
+    "of": 2,
+    "then": 194
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Vindictive Lich",
+     "Choose modes",
+     "CLEANUP"
+    ],
+    "say": "Target opponent loses 5 life.",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Necromancy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Flayer of the Hatebound 4/2 (yours, Graveyard)",
+    "of": 2,
+    "then": 196
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 197,
+     "Pass priority": 199
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 3,
+    "then": 198
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "CLEANUP"
+    ],
+    "say": "Urza, 1 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Flayer of the Hatebound 4/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 200
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 201,
+     "Pass priority": 203
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Flayer of the Hatebound (trigger) / Necromancy (trigger)",
+    "of": 2,
+    "then": 202
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Flayer of the Hatebound (trigger) / Necromancy (trigger)",
+    "of": 2,
+    "then": 204
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 205,
+     "Pass priority": 206
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 3,
+    "then": 207
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flayer of the Hatebound",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 5 life",
+    "of": 3,
+    "then": 209
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 210
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 211,
+     "Activate Ghost Vacuum: {T}: Exile target card from a graveyard.": 218,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Ghost Vacuum: {T}: Exile target card from a graveyard.": 212,
+     "Pass priority": 215
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ghost Vacuum",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Vindictive Lich 4/1 (yours, Graveyard)": 213,
+     "Footsteps of the Goryo (Rakdos's, Graveyard)": 214
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 216
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Ghost Vacuum: {T}: Exile target card from a graveyard.": 217,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ghost Vacuum",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Vindictive Lich 4/1 (yours, Graveyard)": -1,
+     "Silence (yours, Graveyard)": -1,
+     "Footsteps of the Goryo (Rakdos's, Graveyard)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ghost Vacuum",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Vindictive Lich 4/1 (yours, Graveyard)": 219,
+     "Footsteps of the Goryo (Rakdos's, Graveyard)": 225
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 220,
+     "Pass priority": 221
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": 222
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": -1,
+     "Pass priority": 223
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": -1,
+     "Pass priority": 224
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": -1,
+     "Pass priority": 178
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": 226,
+     "Pass priority": 227
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Necromancy {2}{B}",
+    "of": 2,
+    "then": 228
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": -1,
+     "Pass priority": 229
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": -1,
+     "Pass priority": 230
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Silence {W}": -1,
+     "Pass priority": 138
+    }
+   }
+  ],
+  "cards": [
+   "Footsteps of the Goryo",
+   "Ghost Vacuum",
+   "Necromancy",
+   "Silence"
+  ],
+  "library": "shown",
+  "runs": 290,
+  "opponents_questions": 97,
+  "whole": true
+ },
+ "source": {
+  "designed": "Cleanup Crew",
+  "by": "neon-13"
+ },
+ "position": {
+  "names": [
+   "Rakdos",
+   "Urza"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Swamp;Swamp;Swamp;Swamp;Swamp;Swamp",
+   "p0hand=Footsteps of the Goryo;Necromancy",
+   "p0graveyard=Flayer of the Hatebound",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=5",
+   "p1battlefield=Plains;Ghost Vacuum",
+   "p1hand=Silence",
+   "p1graveyard=Vindictive Lich",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Rakdos, Lord of Riots|IsCommander",
+   "p1command=Urza, Lord High Artificer|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Rakdos, Lord of Riots",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Urza, Lord High Artificer",
+    "n": 4
+   }
+  ]
+ }
+}

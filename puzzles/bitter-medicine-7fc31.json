@@ -1,0 +1,2230 @@
+{
+ "id": "bitter-medicine-7fc31",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Saskia the Unyielding",
+ "commander": [
+  "Saskia the Unyielding"
+ ],
+ "theme": "Bitter Medicine",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Saskia the Unyielding",
+  "priority_player": "Saskia the Unyielding",
+  "viewer": "Saskia the Unyielding",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Saskia the Unyielding",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 16,
+      "name": "Saskia the Unyielding",
+      "mana_cost": "{B}{R}{G}{W}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Vigilance, haste\\nAs Saskia the Unyielding enters, choose a player.\\nWhenever a creature you control deals combat damage to a player, it deals that much damage to the chosen player."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Tainted Remedy",
+      "types": "Enchantment",
+      "text": "If an opponent would gain life, that player loses that much life instead."
+     },
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 11,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 12,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 13,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 14,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 15,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Tymna the Weaver",
+    "life": 7,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 37,
+      "name": "Tymna the Weaver",
+      "mana_cost": "{1}{W}{B}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Lifelink\\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\\nPartner (You can have two commanders if both have partner.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 31,
+      "name": "Warmth",
+      "types": "Enchantment",
+      "text": "Whenever an opponent casts a red spell, you gain 2 life."
+     },
+     {
+      "id": 32,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 33,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 34,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 35,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 36,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Absorb",
+     "Destroy Evil"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Fiery Justice",
+    "mana_cost": "{R}{G}{W}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Fiery Justice deals 5 damage divided as you choose among any number of targets. Target opponent gains 5 life."
+   },
+   {
+    "id": 2,
+    "name": "Blessed Alliance",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Escalate {2} (Pay this cost for each mode chosen beyond the first.)\\nChoose one or more —\\n• Target player gains 4 life.\\n• Untap up to two target creatures.\\n• Target opponent sacrifices an attacking creature."
+   },
+   {
+    "id": 3,
+    "name": "Nature's Claim",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Destroy target artifact or enchantment. Its controller gains 4 life."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Absorb": "{W}{U}{U} [Instant] Counter target spell. You gain 3 life.",
+   "Destroy Evil": "{1}{W} [Instant] Choose one —\\n• Destroy target creature with toughness 4 or greater.\\n• Destroy target enchantment."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Tymna the Weaver": 7
+  },
+  "won_by": [
+   "life loss"
+  ],
+  "plays": 3,
+  "questions": 4,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "7/20"
+ },
+ "measure": {
+  "score": 31.6,
+  "bits": 6.3,
+  "decisions": 11,
+  "losing": 7,
+  "trapped": 2,
+  "plays": 3,
+  "forks": 5,
+  "first": [
+   4,
+   4
+  ],
+  "pages": 170,
+  "unsure": 11
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fiery Justice {R}{G}{W}",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fiery Justice",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Saskia the Unyielding (you), 5 life / Tymna the Weaver, 7 life",
+    "of": 4,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Fiery Justice",
+     "Divide 5: how much goes to Saskia the Unyielding (you), 5 life (5 left for it and the 1 target(s) after it)",
+     "MAIN1"
+    ],
+    "say": "2",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Saskia the Unyielding's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Absorb {W}{U}{U}": 5,
+     "Cast Destroy Evil {1}{W}": 28,
+     "Pass priority": 85
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Saskia the Unyielding's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Destroy Evil {1}{W}": 6,
+     "Pass priority": 17
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Destroy Evil",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Warmth (yours, Battlefield)": 7,
+     "Tainted Remedy (Saskia the Unyielding's, Battlefield)": 12
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nature's Claim {G}",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nature's Claim",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Warmth (Tymna the Weaver's, Battlefield)",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blessed Alliance {1}{W}",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Blessed Alliance",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Target player gains 4 life.",
+    "of": 3,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blessed Alliance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 7 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nature's Claim {G}",
+    "of": 3,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nature's Claim",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Warmth (Tymna the Weaver's, Battlefield)",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blessed Alliance {1}{W}",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Blessed Alliance",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Target player gains 4 life.",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blessed Alliance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 7 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blessed Alliance {1}{W}",
+    "of": 3,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Blessed Alliance",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Target player gains 4 life.",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blessed Alliance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 4 life",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Saskia the Unyielding's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Destroy Evil {1}{W}": 23,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Destroy Evil",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Warmth (yours, Battlefield)": 24,
+     "Tainted Remedy (Saskia the Unyielding's, Battlefield)": 26
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nature's Claim {G}",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nature's Claim",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Warmth (Tymna the Weaver's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nature's Claim {G}",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nature's Claim",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Warmth (Tymna the Weaver's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Destroy Evil",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Warmth (yours, Battlefield)": 29,
+     "Tainted Remedy (Saskia the Unyielding's, Battlefield)": 57
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Saskia the Unyielding's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Absorb {W}{U}{U}": 30,
+     "Pass priority": 41
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Absorb",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Tymna the Weaver's Destroy Evil on the stack": 31,
+     "Saskia the Unyielding's Fiery Justice on the stack": 36
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blessed Alliance {1}{W}",
+    "of": 3,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Blessed Alliance",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Target player gains 4 life.",
+    "of": 3,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blessed Alliance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 7 life",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blessed Alliance {1}{W}",
+    "of": 3,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Blessed Alliance",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Target player gains 4 life.",
+    "of": 3,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blessed Alliance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 7 life",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blessed Alliance {1}{W}",
+    "of": 3,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Blessed Alliance",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Target player gains 4 life.",
+    "of": 3,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blessed Alliance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 7 life",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Saskia the Unyielding's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Absorb {W}{U}{U}": 46,
+     "Pass priority": 53
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Absorb",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Saskia the Unyielding's Blessed Alliance on the stack": 47,
+     "Tymna the Weaver's Destroy Evil on the stack": 49,
+     "Saskia the Unyielding's Fiery Justice on the stack": 51
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nature's Claim {G}",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nature's Claim",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Warmth (Tymna the Weaver's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nature's Claim {G}",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nature's Claim",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Warmth (Tymna the Weaver's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nature's Claim {G}",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nature's Claim",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Warmth (Tymna the Weaver's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nature's Claim {G}",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nature's Claim",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Warmth (Tymna the Weaver's, Battlefield)",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Saskia the Unyielding's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Absorb {W}{U}{U}": 56,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Absorb",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Saskia the Unyielding's Nature's Claim on the stack": -1,
+     "Tymna the Weaver's Destroy Evil on the stack": -1,
+     "Saskia the Unyielding's Fiery Justice on the stack": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Saskia the Unyielding's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Absorb {W}{U}{U}": 58,
+     "Pass priority": 69
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Absorb",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Tymna the Weaver's Destroy Evil on the stack": 59,
+     "Saskia the Unyielding's Fiery Justice on the stack": 64
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blessed Alliance {1}{W}",
+    "of": 3,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Blessed Alliance",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Target player gains 4 life.",
+    "of": 3,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blessed Alliance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 7 life",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blessed Alliance {1}{W}",
+    "of": 3,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Blessed Alliance",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Target player gains 4 life.",
+    "of": 3,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blessed Alliance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 7 life",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blessed Alliance {1}{W}",
+    "of": 3,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Blessed Alliance",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Target player gains 4 life.",
+    "of": 3,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blessed Alliance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 7 life",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Saskia the Unyielding's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Absorb {W}{U}{U}": 74,
+     "Pass priority": 81
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Absorb",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Saskia the Unyielding's Blessed Alliance on the stack": 75,
+     "Tymna the Weaver's Destroy Evil on the stack": 77,
+     "Saskia the Unyielding's Fiery Justice on the stack": 79
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nature's Claim {G}",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nature's Claim",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Warmth (Tymna the Weaver's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nature's Claim {G}",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nature's Claim",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Warmth (Tymna the Weaver's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nature's Claim {G}",
+    "of": 2,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nature's Claim",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Warmth (Tymna the Weaver's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nature's Claim {G}",
+    "of": 2,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nature's Claim",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Warmth (Tymna the Weaver's, Battlefield)",
+    "of": 2,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Saskia the Unyielding's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Absorb {W}{U}{U}": 84,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Absorb",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Saskia the Unyielding's Nature's Claim on the stack": -1,
+     "Tymna the Weaver's Destroy Evil on the stack": -1,
+     "Saskia the Unyielding's Fiery Justice on the stack": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Saskia the Unyielding's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Absorb {W}{U}{U}": 87,
+     "Cast Destroy Evil {1}{W}": 113,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Saskia the Unyielding's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Destroy Evil {1}{W}": 88,
+     "Pass priority": 101
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Destroy Evil",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Warmth (yours, Battlefield)": 89,
+     "Tainted Remedy (Saskia the Unyielding's, Battlefield)": 95
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nature's Claim {G}",
+    "of": 3,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nature's Claim",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Warmth (Tymna the Weaver's, Battlefield)",
+    "of": 2,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blessed Alliance {1}{W}",
+    "of": 2,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Blessed Alliance",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Target player gains 4 life.",
+    "of": 3,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blessed Alliance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 1 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nature's Claim {G}",
+    "of": 3,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nature's Claim",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Warmth (Tymna the Weaver's, Battlefield)",
+    "of": 2,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blessed Alliance {1}{W}",
+    "of": 2,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Blessed Alliance",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Target player gains 4 life.",
+    "of": 3,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blessed Alliance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 1 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nature's Claim {G}",
+    "of": 3,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nature's Claim",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Warmth (Tymna the Weaver's, Battlefield)",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Saskia the Unyielding's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Destroy Evil {1}{W}": 106,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Destroy Evil",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Warmth (yours, Battlefield)": 107,
+     "Tainted Remedy (Saskia the Unyielding's, Battlefield)": 110
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blessed Alliance {1}{W}",
+    "of": 2,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Blessed Alliance",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Target player gains 4 life.",
+    "of": 3,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blessed Alliance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 2 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blessed Alliance {1}{W}",
+    "of": 2,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Blessed Alliance",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Target player gains 4 life.",
+    "of": 3,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blessed Alliance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 2 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Destroy Evil",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Warmth (yours, Battlefield)": 114,
+     "Tainted Remedy (Saskia the Unyielding's, Battlefield)": 142
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Saskia the Unyielding's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Absorb {W}{U}{U}": 115,
+     "Pass priority": 126
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Absorb",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Tymna the Weaver's Destroy Evil on the stack": 116,
+     "Saskia the Unyielding's Fiery Justice on the stack": 121
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blessed Alliance {1}{W}",
+    "of": 3,
+    "then": 117
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Blessed Alliance",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Target player gains 4 life.",
+    "of": 3,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blessed Alliance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 5 life",
+    "of": 2,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blessed Alliance {1}{W}",
+    "of": 3,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Blessed Alliance",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Target player gains 4 life.",
+    "of": 3,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blessed Alliance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 5 life",
+    "of": 2,
+    "then": 124
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blessed Alliance {1}{W}",
+    "of": 3,
+    "then": 127
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Blessed Alliance",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Target player gains 4 life.",
+    "of": 3,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blessed Alliance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 5 life",
+    "of": 2,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 130
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Saskia the Unyielding's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Absorb {W}{U}{U}": 131,
+     "Pass priority": 138
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Absorb",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Saskia the Unyielding's Blessed Alliance on the stack": 132,
+     "Tymna the Weaver's Destroy Evil on the stack": 134,
+     "Saskia the Unyielding's Fiery Justice on the stack": 136
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nature's Claim {G}",
+    "of": 2,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nature's Claim",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Warmth (Tymna the Weaver's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nature's Claim {G}",
+    "of": 2,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nature's Claim",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Warmth (Tymna the Weaver's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nature's Claim {G}",
+    "of": 2,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nature's Claim",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Warmth (Tymna the Weaver's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nature's Claim {G}",
+    "of": 2,
+    "then": 139
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nature's Claim",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Warmth (Tymna the Weaver's, Battlefield)",
+    "of": 2,
+    "then": 140
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Saskia the Unyielding's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Absorb {W}{U}{U}": 141,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Absorb",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Saskia the Unyielding's Nature's Claim on the stack": -1,
+     "Tymna the Weaver's Destroy Evil on the stack": -1,
+     "Saskia the Unyielding's Fiery Justice on the stack": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Saskia the Unyielding's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Absorb {W}{U}{U}": 143,
+     "Pass priority": 154
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Absorb",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Tymna the Weaver's Destroy Evil on the stack": 144,
+     "Saskia the Unyielding's Fiery Justice on the stack": 149
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blessed Alliance {1}{W}",
+    "of": 3,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Blessed Alliance",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Target player gains 4 life.",
+    "of": 3,
+    "then": 146
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blessed Alliance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 5 life",
+    "of": 2,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 148
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blessed Alliance {1}{W}",
+    "of": 3,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Blessed Alliance",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Target player gains 4 life.",
+    "of": 3,
+    "then": 151
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blessed Alliance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 5 life",
+    "of": 2,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 153
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blessed Alliance {1}{W}",
+    "of": 3,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Blessed Alliance",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Target player gains 4 life.",
+    "of": 3,
+    "then": 156
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blessed Alliance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 5 life",
+    "of": 2,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Saskia the Unyielding's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Absorb {W}{U}{U}": 159,
+     "Pass priority": 166
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Absorb",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Saskia the Unyielding's Blessed Alliance on the stack": 160,
+     "Tymna the Weaver's Destroy Evil on the stack": 162,
+     "Saskia the Unyielding's Fiery Justice on the stack": 164
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nature's Claim {G}",
+    "of": 2,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nature's Claim",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Warmth (Tymna the Weaver's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nature's Claim {G}",
+    "of": 2,
+    "then": 163
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nature's Claim",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Warmth (Tymna the Weaver's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nature's Claim {G}",
+    "of": 2,
+    "then": 165
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nature's Claim",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Warmth (Tymna the Weaver's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nature's Claim {G}",
+    "of": 2,
+    "then": 167
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nature's Claim",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Warmth (Tymna the Weaver's, Battlefield)",
+    "of": 2,
+    "then": 168
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Saskia the Unyielding's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Absorb {W}{U}{U}": 169,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Absorb",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Saskia the Unyielding's Nature's Claim on the stack": -1,
+     "Tymna the Weaver's Destroy Evil on the stack": -1,
+     "Saskia the Unyielding's Fiery Justice on the stack": -1
+    }
+   }
+  ],
+  "cards": [
+   "Absorb",
+   "Blessed Alliance",
+   "Destroy Evil",
+   "Fiery Justice",
+   "Nature's Claim"
+  ],
+  "library": "shown",
+  "runs": 141,
+  "opponents_questions": 36,
+  "whole": true
+ },
+ "source": {
+  "designed": "Bitter Medicine",
+  "by": "neon-36"
+ },
+ "position": {
+  "names": [
+   "Saskia the Unyielding",
+   "Tymna the Weaver"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Tainted Remedy;Mountain;Forest;Forest;Plains;Plains;Plains",
+   "p0hand=Fiery Justice;Blessed Alliance;Nature's Claim",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=7",
+   "p1battlefield=Warmth;Island;Island;Plains;Plains;Plains",
+   "p1hand=Absorb;Destroy Evil",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Saskia the Unyielding|IsCommander",
+   "p1command=Tymna the Weaver|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Saskia the Unyielding",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Tymna the Weaver",
+    "n": 4
+   }
+  ]
+ }
+}

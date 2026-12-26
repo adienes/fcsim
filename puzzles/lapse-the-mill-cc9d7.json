@@ -1,0 +1,1911 @@
+{
+ "id": "lapse-the-mill-cc9d7",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Rafiq of the Many",
+ "commander": [
+  "Rafiq of the Many"
+ ],
+ "theme": "Lapse the Mill",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Rafiq of the Many",
+  "priority_player": "Rafiq of the Many",
+  "viewer": "Rafiq of the Many",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Rafiq of the Many",
+    "life": 10,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 11,
+      "name": "Rafiq of the Many",
+      "mana_cost": "{1}{G}{W}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Knight",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\\nWhenever a creature you control attacks alone, it gains double strike until end of turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 5,
+      "name": "Laboratory Maniac",
+      "types": "Creature - Human Wizard",
+      "text": "If you would draw a card while your library has no cards in it, you win the game instead.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 6,
+      "name": "Mother of Runes",
+      "types": "Creature - Human Cleric",
+      "text": "{T}: Target creature you control gains protection from the color of your choice until end of turn.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 7,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 8,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 9,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 10,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Island",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Sisay",
+    "life": 20,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 31,
+      "name": "Sisay, Weatherlight Captain",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Sisay, Weatherlight Captain gets +1/+1 for each color among other legendary permanents you control.\\n{W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 27,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 28,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 29,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 30,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Submerge",
+     "Eliminate",
+     "Lapse of Certainty"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Chart a Course",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Draw two cards. Then discard a card unless you attacked this turn."
+   },
+   {
+    "id": 2,
+    "name": "Mental Note",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Mill two cards.\\nDraw a card."
+   },
+   {
+    "id": 3,
+    "name": "Avoid Fate",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Counter target instant or Aura spell that targets a permanent you control."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Submerge": "{4}{U} [Instant] If an opponent controls a Forest and you control an Island, you may cast this spell without paying its mana cost.\\nPut target creature on top of its owner's library.",
+   "Eliminate": "{1}{B} [Instant] Destroy target creature or planeswalker with mana value 3 or less.",
+   "Lapse of Certainty": "{2}{W} [Instant] Counter target spell. If that spell is countered this way, put it on top of its owner's library instead of into that player's graveyard."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Sisay": 20
+  },
+  "won_by": [
+   "Laboratory Maniac wins the game"
+  ],
+  "plays": 3,
+  "questions": 4,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "16/20"
+ },
+ "measure": {
+  "score": 36.1,
+  "bits": 7.2,
+  "decisions": 10,
+  "losing": 7,
+  "trapped": 3,
+  "plays": 4,
+  "forks": 17,
+  "first": [
+   4,
+   4
+  ],
+  "pages": 143
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mother of Runes: {T}: Target creature you control gains protection from the color of your choice until end of turn.",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mother of Runes",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mother of Runes 1/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 4,
+     "Cast Eliminate {1}{B}": 56,
+     "Pass priority": 93
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Submerge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Laboratory Maniac 2/2 (Rafiq of the Many's, Battlefield)": 5,
+     "Mother of Runes 1/1 (Rafiq of the Many's, Battlefield)": 37
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Eliminate {1}{B}": 6,
+     "Cast Lapse of Certainty {2}{W}": 13,
+     "Pass priority": 15
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eliminate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Laboratory Maniac 2/2 (Rafiq of the Many's, Battlefield)": 7,
+     "Mother of Runes 1/1 (Rafiq of the Many's, Battlefield)": 10
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Avoid Fate {G}",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Avoid Fate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay's Eliminate on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 3,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Avoid Fate {G}",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Avoid Fate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay's Eliminate on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Avoid Fate {G}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Avoid Fate {G}",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Eliminate {1}{B}": 18,
+     "Cast Lapse of Certainty {2}{W}": 21,
+     "Pass priority": 24
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eliminate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Laboratory Maniac 2/2 (Rafiq of the Many's, Battlefield)": 19,
+     "Mother of Runes 1/1 (Rafiq of the Many's, Battlefield)": 20
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lapse of Certainty",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rafiq of the Many's Avoid Fate on the stack": 22,
+     "Sisay's Submerge on the stack": 23
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Eliminate {1}{B}": 26,
+     "Pass priority": 29
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eliminate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Laboratory Maniac 2/2 (Rafiq of the Many's, Battlefield)": 27,
+     "Mother of Runes 1/1 (Rafiq of the Many's, Battlefield)": 28
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Mother of Runes",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "blue",
+    "of": 5,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Chart a Course {1}{U}",
+    "of": 3,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Eliminate {1}{B}": 33,
+     "Cast Lapse of Certainty {2}{W}": 36,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eliminate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Laboratory Maniac 2/2 (Rafiq of the Many's, Battlefield)": 34,
+     "Mother of Runes 1/1 (Rafiq of the Many's, Battlefield)": 35
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Eliminate {1}{B}": 38,
+     "Cast Lapse of Certainty {2}{W}": 45,
+     "Pass priority": 47
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eliminate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Laboratory Maniac 2/2 (Rafiq of the Many's, Battlefield)": 39,
+     "Mother of Runes 1/1 (Rafiq of the Many's, Battlefield)": 42
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 3,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Avoid Fate {G}",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Avoid Fate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay's Eliminate on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Avoid Fate {G}",
+    "of": 3,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Avoid Fate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay's Eliminate on the stack",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Avoid Fate {G}",
+    "of": 3,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Avoid Fate {G}",
+    "of": 3,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Eliminate {1}{B}": 50,
+     "Cast Lapse of Certainty {2}{W}": 53,
+     "Pass priority": 24
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eliminate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Laboratory Maniac 2/2 (Rafiq of the Many's, Battlefield)": 51,
+     "Mother of Runes 1/1 (Rafiq of the Many's, Battlefield)": 52
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lapse of Certainty",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rafiq of the Many's Avoid Fate on the stack": 54,
+     "Sisay's Submerge on the stack": 55
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eliminate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Laboratory Maniac 2/2 (Rafiq of the Many's, Battlefield)": 57,
+     "Mother of Runes 1/1 (Rafiq of the Many's, Battlefield)": 81
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 58,
+     "Pass priority": 65
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Submerge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Laboratory Maniac 2/2 (Rafiq of the Many's, Battlefield)": 59,
+     "Mother of Runes 1/1 (Rafiq of the Many's, Battlefield)": 62
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 3,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Avoid Fate {G}",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Avoid Fate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay's Eliminate on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 3,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Avoid Fate {G}",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Avoid Fate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay's Eliminate on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Avoid Fate {G}",
+    "of": 3,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 68,
+     "Pass priority": 71
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Submerge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Laboratory Maniac 2/2 (Rafiq of the Many's, Battlefield)": 69,
+     "Mother of Runes 1/1 (Rafiq of the Many's, Battlefield)": 70
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 73,
+     "Pass priority": 76
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Submerge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Laboratory Maniac 2/2 (Rafiq of the Many's, Battlefield)": 74,
+     "Mother of Runes 1/1 (Rafiq of the Many's, Battlefield)": 75
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Mother of Runes",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "blue",
+    "of": 5,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Chart a Course {1}{U}",
+    "of": 3,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 80,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 82,
+     "Pass priority": 89
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Submerge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Laboratory Maniac 2/2 (Rafiq of the Many's, Battlefield)": 83,
+     "Mother of Runes 1/1 (Rafiq of the Many's, Battlefield)": 86
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 3,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Avoid Fate {G}",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Avoid Fate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay's Eliminate on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Avoid Fate {G}",
+    "of": 3,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Avoid Fate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay's Eliminate on the stack",
+    "of": 2,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 92,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Avoid Fate {G}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Mother of Runes",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "blue",
+    "of": 5,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Chart a Course {1}{U}",
+    "of": 3,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 97,
+     "Cast Eliminate {1}{B}": 120,
+     "Cast Lapse of Certainty {2}{W}": 137,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Eliminate {1}{B}": 98,
+     "Cast Lapse of Certainty {2}{W}": 105,
+     "Pass priority": 110
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eliminate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Laboratory Maniac 2/2 (Rafiq of the Many's, Battlefield)": 99,
+     "Mother of Runes 1/1 (Rafiq of the Many's, Battlefield)": 102
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Avoid Fate {G}",
+    "of": 3,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Avoid Fate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay's Eliminate on the stack",
+    "of": 2,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Avoid Fate {G}",
+    "of": 3,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Avoid Fate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay's Eliminate on the stack",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lapse of Certainty",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Sisay's Submerge on the stack": 106,
+     "Rafiq of the Many's Chart a Course on the stack": 108
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Avoid Fate {G}",
+    "of": 3,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Avoid Fate {G}",
+    "of": 3,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Avoid Fate {G}",
+    "of": 3,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Eliminate {1}{B}": 113,
+     "Cast Lapse of Certainty {2}{W}": 116,
+     "Pass priority": 31
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eliminate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Laboratory Maniac 2/2 (Rafiq of the Many's, Battlefield)": 114,
+     "Mother of Runes 1/1 (Rafiq of the Many's, Battlefield)": 115
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lapse of Certainty",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rafiq of the Many's Avoid Fate on the stack": 117,
+     "Sisay's Submerge on the stack": 118,
+     "Rafiq of the Many's Chart a Course on the stack": 119
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eliminate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Laboratory Maniac 2/2 (Rafiq of the Many's, Battlefield)": 121,
+     "Mother of Runes 1/1 (Rafiq of the Many's, Battlefield)": 129
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 122,
+     "Pass priority": 125
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Avoid Fate {G}",
+    "of": 3,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Avoid Fate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay's Eliminate on the stack",
+    "of": 2,
+    "then": 124
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Avoid Fate {G}",
+    "of": 3,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 127
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 128,
+     "Pass priority": 78
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 130,
+     "Pass priority": 133
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Avoid Fate {G}",
+    "of": 3,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Avoid Fate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay's Eliminate on the stack",
+    "of": 2,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Avoid Fate {G}",
+    "of": 3,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 136,
+     "Pass priority": 78
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 138,
+     "Pass priority": 140
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Avoid Fate {G}",
+    "of": 3,
+    "then": 139
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mental Note {U}",
+    "of": 2,
+    "then": 141
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Submerge with AltCost {0}": 142,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Avoid Fate {G}",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Avoid Fate",
+   "Chart a Course",
+   "Eliminate",
+   "Lapse of Certainty",
+   "Mental Note",
+   "Mother of Runes",
+   "Submerge"
+  ],
+  "library": "shown",
+  "runs": 189,
+  "opponents_questions": 41,
+  "whole": true
+ },
+ "source": {
+  "designed": "Lapse the Mill",
+  "by": "neon-18"
+ },
+ "position": {
+  "names": [
+   "Rafiq of the Many",
+   "Sisay"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=10",
+   "p0battlefield=Laboratory Maniac;Mother of Runes;Island;Island;Island;Forest",
+   "p0hand=Chart a Course;Mental Note;Avoid Fate",
+   "p0graveyard=",
+   "p0library=Island",
+   "p0exile=",
+   "p1life=20",
+   "p1battlefield=Island;Plains;Swamp;Plains|Tapped",
+   "p1hand=Submerge;Eliminate;Lapse of Certainty",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Rafiq of the Many|IsCommander",
+   "p1command=Sisay, Weatherlight Captain|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Rafiq of the Many",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Sisay, Weatherlight Captain",
+    "n": 4
+   }
+  ]
+ }
+}

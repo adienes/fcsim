@@ -1,0 +1,2668 @@
+{
+ "id": "attack-alone-first-04c6e",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Narset",
+ "commander": [
+  "Narset, Enlightened Master"
+ ],
+ "theme": "Attack Alone First",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Narset",
+  "priority_player": "Narset",
+  "viewer": "Narset",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Narset",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 16,
+      "name": "Narset, Enlightened Master",
+      "mana_cost": "{3}{U}{R}{W}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "First strike, hexproof\\nWhenever Narset, Enlightened Master attacks, exile the top four cards of your library. Until end of turn, you may cast noncreature spells from among those cards without paying their mana costs."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Raiyuu, Storm's Edge",
+      "types": "Legendary Creature - Human Samurai",
+      "text": "First strike\\nWhenever a Samurai or Warrior you control attacks alone, untap it. If it's the first combat phase of the turn, there is an additional combat phase after this phase.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "First Strike"
+      ]
+     },
+     {
+      "id": 9,
+      "name": "Feral Maaka",
+      "types": "Creature - Cat",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 10,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 11,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 12,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 13,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 14,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 15,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Talrand",
+    "life": 9,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 36,
+      "name": "Talrand, Sky Summoner",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Merfolk Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, create a 2/2 blue Drake creature token with flying."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 31,
+      "name": "Labyrinth of Skophos",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{4}, {T}: Remove target attacking or blocking creature from combat."
+     },
+     {
+      "id": 32,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 33,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 34,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 35,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Kill Shot",
+     "Power Sink"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Kaya's Onslaught",
+    "mana_cost": "{2}{W}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Target creature gets +1/+1 and gains double strike until end of turn.\\nForetell {W} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)"
+   },
+   {
+    "id": 2,
+    "name": "Permission Denied",
+    "mana_cost": "{W}{U}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Counter target noncreature spell. Your opponents can't cast noncreature spells this turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Kill Shot": "{2}{W} [Instant] Destroy target attacking creature.",
+   "Power Sink": "{X}{U} [Instant] Counter target spell unless its controller pays {X}. If that player doesn't, they tap all lands with mana abilities they control and lose all unspent mana."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Talrand": 9
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 6,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "2/20"
+ },
+ "measure": {
+  "score": 32.8,
+  "bits": 6.6,
+  "decisions": 7,
+  "losing": 5,
+  "trapped": 3,
+  "plays": 2,
+  "forks": 50,
+  "first": [
+   2,
+   3
+  ],
+  "pages": 205
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Kaya's Onslaught {2}{W}",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kaya's Onslaught",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Raiyuu, Storm's Edge 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 4,
+     "Pass priority": 46
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "MAIN1"
+    ],
+    "if": {
+     "0": 5,
+     "1": 21,
+     "2": 37,
+     "3": 40,
+     "4": 43
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Feral Maaka 2/2: Attack Talrand, 9 life, 0 untapped creature(s) / Raiyuu, Storm's Edge 4/4 [Double Strike, First Strike]: Attack Talrand, 9 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Kill Shot {2}{W}": 10,
+     "Pass priority": 13
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kill Shot",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Raiyuu, Storm's Edge 4/4 (Narset's, Battlefield)": 11,
+     "Feral Maaka 2/2 (Narset's, Battlefield)": 12
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Kill Shot {2}{W}": 14,
+     "Pass priority": 17
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kill Shot",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Raiyuu, Storm's Edge 4/4 (Narset's, Battlefield)": 15,
+     "Feral Maaka 2/2 (Narset's, Battlefield)": 16
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Cast Kill Shot {2}{W}": 18,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kill Shot",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Raiyuu, Storm's Edge 4/4 (Narset's, Battlefield)": 19,
+     "Feral Maaka 2/2 (Narset's, Battlefield)": 20
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Feral Maaka 2/2: Attack Talrand, 9 life, 0 untapped creature(s) / Raiyuu, Storm's Edge 4/4 [Double Strike, First Strike]: Attack Talrand, 9 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Kill Shot {2}{W}": 26,
+     "Pass priority": 29
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kill Shot",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Raiyuu, Storm's Edge 4/4 (Narset's, Battlefield)": 27,
+     "Feral Maaka 2/2 (Narset's, Battlefield)": 28
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Kill Shot {2}{W}": 30,
+     "Pass priority": 33
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kill Shot",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Raiyuu, Storm's Edge 4/4 (Narset's, Battlefield)": 31,
+     "Feral Maaka 2/2 (Narset's, Battlefield)": 32
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Cast Kill Shot {2}{W}": 34,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kill Shot",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Raiyuu, Storm's Edge 4/4 (Narset's, Battlefield)": 35,
+     "Feral Maaka 2/2 (Narset's, Battlefield)": 36
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Permission Denied",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Power Sink on the stack",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Feral Maaka 2/2: Attack Talrand, 9 life, 0 untapped creature(s) / Raiyuu, Storm's Edge 4/4 [Double Strike, First Strike]: Attack Talrand, 9 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Permission Denied",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Power Sink on the stack",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Feral Maaka 2/2: Attack Talrand, 9 life, 0 untapped creature(s) / Raiyuu, Storm's Edge 4/4 [Double Strike, First Strike]: Attack Talrand, 9 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Permission Denied",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand's Power Sink on the stack",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Feral Maaka 2/2: Attack Talrand, 9 life, 0 untapped creature(s) / Raiyuu, Storm's Edge 4/4 [Double Strike, First Strike]: Attack Talrand, 9 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Feral Maaka 2/2: Don't attack / Raiyuu, Storm's Edge 4/4 [Double Strike, First Strike]: Attack Talrand, 9 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Kill Shot {2}{W}": 48,
+     "Activate Labyrinth of Skophos: {4}, {T}: Remove target attacking or blocking creature from combat.": 70,
+     "Pass priority": 71
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 49,
+     "Pass priority": 56
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "0": 50,
+     "1": 53
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Permission Denied",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talrand's Kill Shot on the stack",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Feral Maaka 2/2: Attack Talrand, 1 life, 0 untapped creature(s) / Raiyuu, Storm's Edge 4/4 [Double Strike, First Strike]: Attack Talrand, 1 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Permission Denied",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talrand's Kill Shot on the stack",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Feral Maaka 2/2: Attack Talrand, 1 life, 0 untapped creature(s) / Raiyuu, Storm's Edge 4/4 [Double Strike, First Strike]: Attack Talrand, 1 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 58,
+     "Pass priority": 69
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "0": 59,
+     "1": 65
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Power Sink",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Narset's Permission Denied on the stack": 60,
+     "Talrand's Kill Shot on the stack": 62
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Feral Maaka 2/2: Attack Talrand, 1 life, 0 untapped creature(s) / Raiyuu, Storm's Edge 4/4 [Double Strike, First Strike]: Attack Talrand, 1 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Pay {X}": 63,
+     "Don't pay": 64
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Feral Maaka 2/2: Attack Talrand, 1 life, 0 untapped creature(s) / Raiyuu, Storm's Edge 4/4 [Double Strike, First Strike]: Attack Talrand, 1 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Feral Maaka 2/2: Attack Talrand, 1 life, 0 untapped creature(s) / Raiyuu, Storm's Edge 4/4 [Double Strike, First Strike]: Attack Talrand, 1 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Power Sink",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Narset's Permission Denied on the stack": 66,
+     "Talrand's Kill Shot on the stack": 68
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Feral Maaka 2/2: Attack Talrand, 1 life, 0 untapped creature(s) / Raiyuu, Storm's Edge 4/4 [Double Strike, First Strike]: Attack Talrand, 1 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Feral Maaka 2/2: Attack Talrand, 1 life, 0 untapped creature(s) / Raiyuu, Storm's Edge 4/4 [Double Strike, First Strike]: Attack Talrand, 1 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Feral Maaka 2/2: Attack Talrand, 1 life, 0 untapped creature(s) / Raiyuu, Storm's Edge 4/4 [Double Strike, First Strike]: Attack Talrand, 1 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Feral Maaka 2/2: Attack Talrand, 9 life, 0 untapped creature(s) / Raiyuu, Storm's Edge 4/4 [Double Strike, First Strike]: Attack Talrand, 9 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Kill Shot {2}{W}": 72,
+     "Activate Labyrinth of Skophos: {4}, {T}: Remove target attacking or blocking creature from combat.": 70,
+     "Pass priority": 86
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 73,
+     "Pass priority": 78
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "0": 74,
+     "1": 76
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Permission Denied",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talrand's Kill Shot on the stack",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Permission Denied",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talrand's Kill Shot on the stack",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 80,
+     "Pass priority": 69
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "0": 81,
+     "1": 84
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Power Sink",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Narset's Permission Denied on the stack": 82,
+     "Talrand's Kill Shot on the stack": 83
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Pay {X}": 63,
+     "Don't pay": 64
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Power Sink",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Narset's Permission Denied on the stack": 85,
+     "Talrand's Kill Shot on the stack": 68
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Kill Shot {2}{W}": 87,
+     "Activate Labyrinth of Skophos: {4}, {T}: Remove target attacking or blocking creature from combat.": 70,
+     "Pass priority": 101
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 88,
+     "Pass priority": 93
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "0": 89,
+     "1": 91
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Permission Denied",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand's Kill Shot on the stack",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Permission Denied",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand's Kill Shot on the stack",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 95,
+     "Pass priority": 69
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "0": 96,
+     "1": 99
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Power Sink",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Narset's Permission Denied on the stack": 97,
+     "Talrand's Kill Shot on the stack": 98
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {X}": 63,
+     "Don't pay": 64
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Power Sink",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Narset's Permission Denied on the stack": 100,
+     "Talrand's Kill Shot on the stack": 68
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Cast Kill Shot {2}{W}": 102,
+     "Activate Labyrinth of Skophos: {4}, {T}: Remove target attacking or blocking creature from combat.": 116,
+     "Pass priority": 117
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 103,
+     "Pass priority": 108
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "0": 104,
+     "1": 106
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Permission Denied",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Talrand's Kill Shot on the stack",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Permission Denied",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Talrand's Kill Shot on the stack",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 110,
+     "Pass priority": 69
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "0": 111,
+     "1": 114
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Power Sink",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Narset's Permission Denied on the stack": 112,
+     "Talrand's Kill Shot on the stack": 113
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Pay {X}": 63,
+     "Don't pay": 64
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Power Sink",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Narset's Permission Denied on the stack": 115,
+     "Talrand's Kill Shot on the stack": 68
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Feral Maaka 2/2: Attack Talrand, 5 life, 0 untapped creature(s) / Raiyuu, Storm's Edge 4/4 [Double Strike, First Strike]: Attack Talrand, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Kill Shot {2}{W}": 118,
+     "Activate Labyrinth of Skophos: {4}, {T}: Remove target attacking or blocking creature from combat.": 126,
+     "Pass priority": 127
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 119,
+     "Pass priority": 124
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "0": 120,
+     "1": 122
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Permission Denied",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Talrand's Kill Shot on the stack",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Permission Denied",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Talrand's Kill Shot on the stack",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 125
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Feral Maaka 2/2: Attack Talrand, 1 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Feral Maaka 2/2: Attack Talrand, 1 life, 0 untapped creature(s) / Raiyuu, Storm's Edge 4/4 [Double Strike, First Strike]: Attack Talrand, 1 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Kill Shot {2}{W}": 128,
+     "Activate Labyrinth of Skophos: {4}, {T}: Remove target attacking or blocking creature from combat.": 126,
+     "Pass priority": 142
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 129,
+     "Pass priority": 134
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_END"
+    ],
+    "if": {
+     "0": 130,
+     "1": 132
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Permission Denied",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Talrand's Kill Shot on the stack",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Permission Denied",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Talrand's Kill Shot on the stack",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 136,
+     "Pass priority": 69
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_END"
+    ],
+    "if": {
+     "0": 137,
+     "1": 140
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Power Sink",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Narset's Permission Denied on the stack": 138,
+     "Talrand's Kill Shot on the stack": 139
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_END"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Pay {X}": 63,
+     "Don't pay": 64
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Power Sink",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Narset's Permission Denied on the stack": 141,
+     "Talrand's Kill Shot on the stack": 68
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_END"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Feral Maaka 2/2: Attack Talrand, 1 life, 0 untapped creature(s) / Raiyuu, Storm's Edge 4/4 [Double Strike, First Strike]: Attack Talrand, 1 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Kill Shot {2}{W}": 144,
+     "Activate Labyrinth of Skophos: {4}, {T}: Remove target attacking or blocking creature from combat.": 173,
+     "Pass priority": 174
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kill Shot",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Raiyuu, Storm's Edge 4/4 (Narset's, Battlefield)": 145,
+     "Feral Maaka 2/2 (Narset's, Battlefield)": 159
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 146,
+     "Pass priority": 151
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "0": 147,
+     "1": 149
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 148
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Permission Denied",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talrand's Kill Shot on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Permission Denied",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talrand's Kill Shot on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 153,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "0": 154,
+     "1": 157
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Power Sink",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Narset's Permission Denied on the stack": 155,
+     "Talrand's Kill Shot on the stack": 156
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Pay {X}": -1,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Power Sink",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Narset's Permission Denied on the stack": 158,
+     "Talrand's Kill Shot on the stack": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 160,
+     "Pass priority": 165
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "0": 161,
+     "1": 163
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Permission Denied",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talrand's Kill Shot on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Permission Denied",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talrand's Kill Shot on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 166
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 167,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "0": 168,
+     "1": 171
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Power Sink",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Narset's Permission Denied on the stack": 169,
+     "Talrand's Kill Shot on the stack": 170
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Pay {X}": -1,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Power Sink",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Narset's Permission Denied on the stack": 172,
+     "Talrand's Kill Shot on the stack": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Labyrinth of Skophos",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Raiyuu, Storm's Edge 4/4 (Narset's, Battlefield)": -1,
+     "Feral Maaka 2/2 (Narset's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Kill Shot {2}{W}": 175,
+     "Activate Labyrinth of Skophos: {4}, {T}: Remove target attacking or blocking creature from combat.": 204,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kill Shot",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Raiyuu, Storm's Edge 4/4 (Narset's, Battlefield)": 176,
+     "Feral Maaka 2/2 (Narset's, Battlefield)": 190
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 177,
+     "Pass priority": 182
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "0": 178,
+     "1": 180
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 179
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Permission Denied",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand's Kill Shot on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 181
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Permission Denied",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand's Kill Shot on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 183
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 184,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "0": 185,
+     "1": 188
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Power Sink",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Narset's Permission Denied on the stack": 186,
+     "Talrand's Kill Shot on the stack": 187
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {X}": -1,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Power Sink",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Narset's Permission Denied on the stack": 189,
+     "Talrand's Kill Shot on the stack": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 191,
+     "Pass priority": 196
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "0": 192,
+     "1": 194
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 193
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Permission Denied",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand's Kill Shot on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 195
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Permission Denied",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand's Kill Shot on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Permission Denied {W}{U}",
+    "of": 2,
+    "then": 197
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Narset's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Power Sink {X}{U}": 198,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Power Sink",
+     "Choose X",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "0": 199,
+     "1": 202
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Power Sink",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Narset's Permission Denied on the stack": 200,
+     "Talrand's Kill Shot on the stack": 201
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {X}": -1,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Power Sink",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Narset's Permission Denied on the stack": 203,
+     "Talrand's Kill Shot on the stack": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Power Sink",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Labyrinth of Skophos",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Raiyuu, Storm's Edge 4/4 (Narset's, Battlefield)": -1,
+     "Feral Maaka 2/2 (Narset's, Battlefield)": -1
+    }
+   }
+  ],
+  "cards": [
+   "Kaya's Onslaught",
+   "Kill Shot",
+   "Labyrinth of Skophos",
+   "Permission Denied",
+   "Power Sink"
+  ],
+  "library": "shown",
+  "runs": 263,
+  "opponents_questions": 91,
+  "whole": true
+ },
+ "source": {
+  "designed": "Attack Alone First",
+  "by": "neon-42"
+ },
+ "position": {
+  "names": [
+   "Narset",
+   "Talrand"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Raiyuu, Storm's Edge;Feral Maaka;Plains;Plains;Plains;Plains;Island;Island",
+   "p0hand=Kaya's Onslaught;Permission Denied",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=9",
+   "p1battlefield=Labyrinth of Skophos;Plains;Plains;Plains;Island",
+   "p1hand=Kill Shot;Power Sink",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Narset, Enlightened Master|IsCommander",
+   "p1command=Talrand, Sky Summoner|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Narset, Enlightened Master",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Talrand, Sky Summoner",
+    "n": 4
+   }
+  ]
+ }
+}

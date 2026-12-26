@@ -1,0 +1,1291 @@
+{
+ "id": "stage-fright-1e81f",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kynaios and Tiro of Meletis",
+ "commander": [
+  "Kynaios and Tiro of Meletis"
+ ],
+ "theme": "Stage Fright",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kynaios and Tiro of Meletis",
+  "priority_player": "Kynaios and Tiro of Meletis",
+  "viewer": "Kynaios and Tiro of Meletis",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kynaios and Tiro of Meletis",
+    "life": 10,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 3,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 11,
+      "name": "Kynaios and Tiro of Meletis",
+      "mana_cost": "{R}{G}{W}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "At the beginning of your end step, draw a card. Each player may put a land card from their hand onto the battlefield, then each opponent who didn't draws a card."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 6,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 7,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 8,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 9,
+      "name": "Rumbling Baloth",
+      "types": "Creature - Beast",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 10,
+      "name": "Judge's Familiar",
+      "types": "Creature - Bird",
+      "text": "Flying\\nSacrifice Judge's Familiar: Counter target instant or sorcery spell unless its controller pays {1}.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Delayed Blast Fireball",
+      "from_top": 1
+     },
+     {
+      "name": "Island",
+      "from_bottom": 1
+     },
+     {
+      "name": "Mountain",
+      "from_top": 2
+     }
+    ]
+   },
+   {
+    "name": "Urza",
+    "life": 6,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 30,
+      "name": "Urza, Lord High Artificer",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Artificer",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 26,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 27,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 28,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 29,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Hero's Downfall",
+     "Invasive Surgery"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Light Up the Stage",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Spectacle {R} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)\\nExile the top two cards of your library. Until the end of your next turn, you may play those cards."
+   },
+   {
+    "id": 2,
+    "name": "Slick Sequence",
+    "mana_cost": "{U}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Slick Sequence deals 2 damage to any target. If you've cast another spell this turn, draw a card."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Delayed Blast Fireball": "{1}{R}{R} [Instant] Delayed Blast Fireball deals 2 damage to each opponent and each creature they control. If this spell was cast from exile, it deals 5 damage to each opponent and each creature they control instead.\\nForetell {4}{R}{R} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)",
+   "Hero's Downfall": "{1}{B}{B} [Instant] Destroy target creature or planeswalker.",
+   "Invasive Surgery": "{U} [Instant] Counter target sorcery spell.\\nDelirium — If there are four or more card types among cards in your graveyard, search the graveyard, hand, and library of that spell's controller for any number of cards with the same name as that spell, exile those cards, then that player shuffles."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Urza": 6
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 5,
+  "questions": 13,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "2/20"
+ },
+ "measure": {
+  "score": 45.1,
+  "bits": 14.3,
+  "decisions": 11,
+  "losing": 11,
+  "trapped": 4,
+  "plays": 3,
+  "forks": 10,
+  "first": [
+   1,
+   4
+  ],
+  "pages": 89
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Hero's Downfall {1}{B}{B}": 2,
+     "Pass priority": 28
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hero's Downfall",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": 3,
+     "Judge's Familiar 1/1 (Kynaios and Tiro of Meletis's, Battlefield)": 20
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 5
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Judge's Familiar 1/1 [Flying]: Attack Urza, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Light Up the Stage {R}",
+    "of": 4,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Invasive Surgery {U}": 11,
+     "Pass priority": 17
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.",
+    "of": 3,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Judge's Familiar",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza's Invasive Surgery on the stack",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Play Mountain from exile",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Delayed Blast Fireball {1}{R}{R} from exile",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Play Mountain from exile",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Delayed Blast Fireball {1}{R}{R} from exile",
+    "of": 3,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.",
+    "of": 3,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Slick Sequence {U}{R}",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Slick Sequence",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 6 life",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "confirm",
+     "Judge's Familiar",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Pay {1}": 24,
+     "Don't pay": 26
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 4/4: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 4/4: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Hero's Downfall {1}{B}{B}": 29,
+     "Pass priority": 38
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hero's Downfall",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": 30,
+     "Judge's Familiar 1/1 (Kynaios and Tiro of Meletis's, Battlefield)": 32
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 89
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Judge's Familiar 1/1 [Flying]: Attack Urza, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.",
+    "of": 3,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Slick Sequence {U}{R}",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Slick Sequence",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Urza, 6 life",
+    "of": 3,
+    "then": 35
+   },
+   {
+    "ask": [
+     "confirm",
+     "Judge's Familiar",
+     "Pay to prevent an effect",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Pay {1}": 36,
+     "Don't pay": 37
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 4/4: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 4/4: Attack Urza, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Judge's Familiar 1/1 [Flying]: Attack Urza, 6 life, 0 untapped creature(s) / Rumbling Baloth 4/4: Attack Urza, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Hero's Downfall {1}{B}{B}": 41,
+     "Pass priority": 47
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hero's Downfall",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": 42,
+     "Judge's Familiar 1/1 (Kynaios and Tiro of Meletis's, Battlefield)": 43
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.",
+    "of": 3,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Slick Sequence {U}{R}",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Slick Sequence",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Urza, 6 life",
+    "of": 3,
+    "then": 46
+   },
+   {
+    "ask": [
+     "confirm",
+     "Judge's Familiar",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Pay {1}": -1,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Hero's Downfall {1}{B}{B}": 49,
+     "Pass priority": 55
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hero's Downfall",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": 50,
+     "Judge's Familiar 1/1 (Kynaios and Tiro of Meletis's, Battlefield)": 51
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.",
+    "of": 3,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Slick Sequence {U}{R}",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Slick Sequence",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Urza, 6 life",
+    "of": 3,
+    "then": 54
+   },
+   {
+    "ask": [
+     "confirm",
+     "Judge's Familiar",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {1}": -1,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Hero's Downfall {1}{B}{B}": 56,
+     "Pass priority": 65
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hero's Downfall",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": 57,
+     "Judge's Familiar 1/1 (Kynaios and Tiro of Meletis's, Battlefield)": 62
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Slick Sequence {U}{R}",
+    "of": 3,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Slick Sequence",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Urza, 1 life",
+    "of": 4,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Judge's Familiar",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Urza's Hero's Downfall on the stack",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "confirm",
+     "Judge's Familiar",
+     "Pay to prevent an effect",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Pay {1}": -1,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.",
+    "of": 3,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Slick Sequence {U}{R}",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Slick Sequence",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Urza, 1 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Hero's Downfall {1}{B}{B}": 66,
+     "Pass priority": 73
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hero's Downfall",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": 67,
+     "Judge's Familiar 1/1 (Kynaios and Tiro of Meletis's, Battlefield)": 70
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.",
+    "of": 3,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Slick Sequence {U}{R}",
+    "of": 2,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Slick Sequence",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Urza, 1 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.",
+    "of": 3,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Slick Sequence {U}{R}",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Slick Sequence",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Urza, 1 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Hero's Downfall {1}{B}{B}": 75,
+     "Pass priority": 82
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hero's Downfall",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Rumbling Baloth 4/4 (Kynaios and Tiro of Meletis's, Battlefield)": 76,
+     "Judge's Familiar 1/1 (Kynaios and Tiro of Meletis's, Battlefield)": 79
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.",
+    "of": 3,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Slick Sequence {U}{R}",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Slick Sequence",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 1 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.",
+    "of": 3,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Slick Sequence {U}{R}",
+    "of": 2,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Slick Sequence",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Urza, 1 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Slick Sequence {U}{R}",
+    "of": 2,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Slick Sequence",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Urza, 1 life",
+    "of": 4,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Activate Judge's Familiar: Sacrifice CARDNAME: Counter target instant or sorcery spell unless its controller pays {1}.",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Hero's Downfall {1}{B}{B}": 86,
+     "Pass priority": 87
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Judge's Familiar",
+     "Pay to prevent an effect",
+     "END_OF_TURN"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Judge's Familiar",
+     "Pay to prevent an effect",
+     "END_OF_TURN"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kynaios and Tiro of Meletis's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Hero's Downfall {1}{B}{B}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 31
+   }
+  ],
+  "cards": [
+   "Delayed Blast Fireball",
+   "Hero's Downfall",
+   "Invasive Surgery",
+   "Judge's Familiar",
+   "Light Up the Stage",
+   "Mountain",
+   "Slick Sequence"
+  ],
+  "library": "shown",
+  "runs": 78,
+  "opponents_questions": 22,
+  "whole": true
+ },
+ "source": {
+  "designed": "Stage Fright",
+  "by": "neon-56"
+ },
+ "position": {
+  "names": [
+   "Kynaios and Tiro of Meletis",
+   "Urza"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=10",
+   "p0battlefield=Mountain;Mountain;Island;Rumbling Baloth;Judge's Familiar",
+   "p0hand=Light Up the Stage;Slick Sequence",
+   "p0graveyard=",
+   "p0library=Delayed Blast Fireball;Mountain;Island",
+   "p0exile=",
+   "p1life=6",
+   "p1battlefield=Swamp;Swamp;Swamp;Island",
+   "p1hand=Hero's Downfall;Invasive Surgery",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kynaios and Tiro of Meletis|IsCommander",
+   "p1command=Urza, Lord High Artificer|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kynaios and Tiro of Meletis",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Urza, Lord High Artificer",
+    "n": 4
+   }
+  ]
+ }
+}

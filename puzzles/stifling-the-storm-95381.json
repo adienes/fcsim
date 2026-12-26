@@ -1,0 +1,2184 @@
+{
+ "id": "stifling-the-storm-95381",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Mizzix of the Izmagnus",
+ "commander": [
+  "Mizzix of the Izmagnus"
+ ],
+ "theme": "Stifling the Storm",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Mizzix of the Izmagnus",
+  "priority_player": "Mizzix of the Izmagnus",
+  "viewer": "Mizzix of the Izmagnus",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Mizzix of the Izmagnus",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 13,
+      "name": "Mizzix of the Izmagnus",
+      "mana_cost": "{2}{U}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter.\\nInstant and sorcery spells you cast cost {1} less to cast for each experience counter you have."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 11,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 12,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Tymna the Weaver",
+    "life": 2,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 34,
+      "name": "Tymna the Weaver",
+      "mana_cost": "{1}{W}{B}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Lifelink\\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\\nPartner (You can have two commanders if both have partner.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 29,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 30,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 31,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 32,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 33,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Last Word",
+     "Flusterstorm",
+     "Deprive"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Play with Fire",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Play with Fire deals 2 damage to any target. If a player is dealt damage this way, scry 1."
+   },
+   {
+    "id": 2,
+    "name": "Ricochet Trap",
+    "mana_cost": "{3}{R}",
+    "mana_value": 4,
+    "types": "Instant - Trap",
+    "oracle_text": "If an opponent cast a blue spell this turn, you may pay {R} rather than pay this spell's mana cost.\\nChange the target of target spell with a single target."
+   },
+   {
+    "id": 3,
+    "name": "Stifle",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Counter target activated or triggered ability. (Mana abilities can't be targeted.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Last Word": "{2}{U}{U} [Instant] This spell can't be countered.\\nCounter target spell.",
+   "Flusterstorm": "{U} [Instant] Counter target instant or sorcery spell unless its controller pays {1}.\\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)",
+   "Deprive": "{U}{U} [Instant] As an additional cost to cast this spell, return a land you control to its owner's hand.\\nCounter target spell."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Tymna the Weaver": 2
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 3,
+  "questions": 6,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "12/20"
+ },
+ "measure": {
+  "score": 24.0,
+  "bits": 7.0,
+  "decisions": 11,
+  "losing": 7,
+  "trapped": 0,
+  "plays": 3,
+  "forks": 10,
+  "first": [
+   2,
+   2
+  ],
+  "pages": 168
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Play with Fire {R}",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Play with Fire",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Tymna the Weaver, 2 life",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Last Word {2}{U}{U}": 6,
+     "Cast Flusterstorm {U}": 44,
+     "Cast Deprive {U}{U}, Return a land you control to its owner's hand": 125,
+     "Pass priority": 167
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Flusterstorm {U}": 7,
+     "Pass priority": 19
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flusterstorm",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Tymna the Weaver's Last Word on the stack": 8,
+     "Mizzix of the Izmagnus's Play with Fire on the stack": 13
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Ricochet Trap with AltCost {R}",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ricochet Trap",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Tymna the Weaver's Last Word on the stack",
+    "of": 4,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Last Word",
+     "Choose new targets",
+     "END_OF_TURN"
+    ],
+    "say": "Mizzix of the Izmagnus's Ricochet Trap on the stack",
+    "of": 4,
+    "then": 12
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "END_OF_TURN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Ricochet Trap with AltCost {R}",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ricochet Trap",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Tymna the Weaver's Last Word on the stack",
+    "of": 4,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Last Word",
+     "Choose new targets",
+     "END_OF_TURN"
+    ],
+    "say": "Mizzix of the Izmagnus's Ricochet Trap on the stack",
+    "of": 4,
+    "then": 17
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flusterstorm",
+     "Pay to prevent an effect",
+     "END_OF_TURN"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "END_OF_TURN"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Ricochet Trap with AltCost {R}",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ricochet Trap",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Tymna the Weaver's Last Word on the stack",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Flusterstorm {U}": 22,
+     "Pass priority": 32
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flusterstorm",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Mizzix of the Izmagnus's Ricochet Trap on the stack": 23,
+     "Tymna the Weaver's Last Word on the stack": 27,
+     "Mizzix of the Izmagnus's Play with Fire on the stack": 30
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flusterstorm",
+     "Pay to prevent an effect",
+     "END_OF_TURN"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Last Word",
+     "Choose new targets",
+     "END_OF_TURN"
+    ],
+    "say": "Mizzix of the Izmagnus's Ricochet Trap on the stack",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "END_OF_TURN"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Last Word",
+     "Choose new targets",
+     "END_OF_TURN"
+    ],
+    "say": "Mizzix of the Izmagnus's Ricochet Trap on the stack",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "END_OF_TURN"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flusterstorm",
+     "Pay to prevent an effect",
+     "END_OF_TURN"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Last Word",
+     "Choose new targets",
+     "END_OF_TURN"
+    ],
+    "say": "Mizzix of the Izmagnus's Ricochet Trap on the stack",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Flusterstorm {U}": 34,
+     "Pass priority": 40
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flusterstorm",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Tymna the Weaver's Last Word on the stack": 35,
+     "Mizzix of the Izmagnus's Play with Fire on the stack": 37
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "END_OF_TURN"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flusterstorm",
+     "Pay to prevent an effect",
+     "END_OF_TURN"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "END_OF_TURN"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Flusterstorm {U}": 41,
+     "Pass priority": 43
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flusterstorm",
+     "Pay to prevent an effect",
+     "END_OF_TURN"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "END_OF_TURN"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Last Word {2}{U}{U}": 45,
+     "Cast Deprive {U}{U}, Return a land you control to its owner's hand": 55,
+     "Pass priority": 68
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Last Word",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Tymna the Weaver's Flusterstorm on the stack": 46,
+     "Mizzix of the Izmagnus's Play with Fire on the stack": 51
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 3,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Ricochet Trap with AltCost {R}",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ricochet Trap",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Tymna the Weaver's Last Word on the stack",
+    "of": 4,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Last Word",
+     "Choose new targets",
+     "END_OF_TURN"
+    ],
+    "say": "Mizzix of the Izmagnus's Ricochet Trap on the stack",
+    "of": 4,
+    "then": 50
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flusterstorm",
+     "Pay to prevent an effect",
+     "END_OF_TURN"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 3,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Ricochet Trap with AltCost {R}",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ricochet Trap",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Tymna the Weaver's Last Word on the stack",
+    "of": 4,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Last Word",
+     "Choose new targets",
+     "END_OF_TURN"
+    ],
+    "say": "Mizzix of the Izmagnus's Ricochet Trap on the stack",
+    "of": 4,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deprive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Tymna the Weaver's Flusterstorm on the stack": 56,
+     "Mizzix of the Izmagnus's Play with Fire on the stack": 63
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Island — Basic Land - Island [tapped]": 57,
+     "Island — Basic Land - Island (4 copies)": 57
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 3,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Ricochet Trap with AltCost {R}",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ricochet Trap",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Tymna the Weaver's Deprive on the stack",
+    "of": 4,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deprive",
+     "Choose new targets",
+     "END_OF_TURN"
+    ],
+    "say": "Mizzix of the Izmagnus's Ricochet Trap on the stack",
+    "of": 4,
+    "then": 61
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flusterstorm",
+     "Pay to prevent an effect",
+     "END_OF_TURN"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "END_OF_TURN"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Island — Basic Land - Island [tapped]": 64,
+     "Island — Basic Land - Island (4 copies)": 64
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 3,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Ricochet Trap with AltCost {R}",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ricochet Trap",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Tymna the Weaver's Deprive on the stack",
+    "of": 4,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deprive",
+     "Choose new targets",
+     "END_OF_TURN"
+    ],
+    "say": "Mizzix of the Izmagnus's Ricochet Trap on the stack",
+    "of": 4,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 3,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Last Word {2}{U}{U}": 71,
+     "Cast Deprive {U}{U}, Return a land you control to its owner's hand": 81,
+     "Pass priority": 94
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Last Word",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Mizzix of the Izmagnus's Stifle on the stack": 72,
+     "Tymna the Weaver's Flusterstorm on the stack": 75,
+     "Mizzix of the Izmagnus's Play with Fire on the stack": 78
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Ricochet Trap with AltCost {R}",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ricochet Trap",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Tymna the Weaver's Last Word on the stack",
+    "of": 4,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Last Word",
+     "Choose new targets",
+     "END_OF_TURN"
+    ],
+    "say": "Mizzix of the Izmagnus's Ricochet Trap on the stack",
+    "of": 4,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Ricochet Trap with AltCost {R}",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ricochet Trap",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Tymna the Weaver's Last Word on the stack",
+    "of": 4,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Last Word",
+     "Choose new targets",
+     "END_OF_TURN"
+    ],
+    "say": "Mizzix of the Izmagnus's Ricochet Trap on the stack",
+    "of": 4,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Ricochet Trap with AltCost {R}",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ricochet Trap",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Tymna the Weaver's Last Word on the stack",
+    "of": 4,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Last Word",
+     "Choose new targets",
+     "END_OF_TURN"
+    ],
+    "say": "Mizzix of the Izmagnus's Ricochet Trap on the stack",
+    "of": 4,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deprive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Mizzix of the Izmagnus's Stifle on the stack": 82,
+     "Tymna the Weaver's Flusterstorm on the stack": 86,
+     "Mizzix of the Izmagnus's Play with Fire on the stack": 90
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Island — Basic Land - Island [tapped]": 83,
+     "Island — Basic Land - Island (4 copies)": 83
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Ricochet Trap with AltCost {R}",
+    "of": 2,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ricochet Trap",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Tymna the Weaver's Deprive on the stack",
+    "of": 4,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deprive",
+     "Choose new targets",
+     "END_OF_TURN"
+    ],
+    "say": "Mizzix of the Izmagnus's Ricochet Trap on the stack",
+    "of": 4,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Island — Basic Land - Island [tapped]": 87,
+     "Island — Basic Land - Island (4 copies)": 87
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Ricochet Trap with AltCost {R}",
+    "of": 2,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ricochet Trap",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Tymna the Weaver's Deprive on the stack",
+    "of": 4,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deprive",
+     "Choose new targets",
+     "END_OF_TURN"
+    ],
+    "say": "Mizzix of the Izmagnus's Ricochet Trap on the stack",
+    "of": 4,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Island — Basic Land - Island [tapped]": 91,
+     "Island — Basic Land - Island (4 copies)": 91
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Ricochet Trap with AltCost {R}",
+    "of": 2,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ricochet Trap",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Tymna the Weaver's Deprive on the stack",
+    "of": 4,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deprive",
+     "Choose new targets",
+     "END_OF_TURN"
+    ],
+    "say": "Mizzix of the Izmagnus's Ricochet Trap on the stack",
+    "of": 4,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Last Word {2}{U}{U}": 96,
+     "Cast Deprive {U}{U}, Return a land you control to its owner's hand": 103,
+     "Pass priority": 112
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Last Word",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Tymna the Weaver's Flusterstorm on the stack": 97,
+     "Mizzix of the Izmagnus's Play with Fire on the stack": 100
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Ricochet Trap with AltCost {R}",
+    "of": 2,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ricochet Trap",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Tymna the Weaver's Last Word on the stack",
+    "of": 3,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Last Word",
+     "Choose new targets",
+     "END_OF_TURN"
+    ],
+    "say": "Mizzix of the Izmagnus's Ricochet Trap on the stack",
+    "of": 3,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Ricochet Trap with AltCost {R}",
+    "of": 2,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ricochet Trap",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Tymna the Weaver's Last Word on the stack",
+    "of": 3,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Last Word",
+     "Choose new targets",
+     "END_OF_TURN"
+    ],
+    "say": "Mizzix of the Izmagnus's Ricochet Trap on the stack",
+    "of": 3,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deprive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Tymna the Weaver's Flusterstorm on the stack": 104,
+     "Mizzix of the Izmagnus's Play with Fire on the stack": 108
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Island — Basic Land - Island [tapped]": 105,
+     "Island — Basic Land - Island (4 copies)": 105
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Ricochet Trap with AltCost {R}",
+    "of": 2,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ricochet Trap",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Tymna the Weaver's Deprive on the stack",
+    "of": 3,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deprive",
+     "Choose new targets",
+     "END_OF_TURN"
+    ],
+    "say": "Mizzix of the Izmagnus's Ricochet Trap on the stack",
+    "of": 3,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Island — Basic Land - Island [tapped]": 109,
+     "Island — Basic Land - Island (4 copies)": 109
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Ricochet Trap with AltCost {R}",
+    "of": 2,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ricochet Trap",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Tymna the Weaver's Deprive on the stack",
+    "of": 3,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deprive",
+     "Choose new targets",
+     "END_OF_TURN"
+    ],
+    "say": "Mizzix of the Izmagnus's Ricochet Trap on the stack",
+    "of": 3,
+    "then": 61
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flusterstorm",
+     "Pay to prevent an effect",
+     "END_OF_TURN"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Last Word {2}{U}{U}": 115,
+     "Cast Deprive {U}{U}, Return a land you control to its owner's hand": 119,
+     "Pass priority": 124
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Ricochet Trap with AltCost {R}",
+    "of": 2,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ricochet Trap",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Tymna the Weaver's Last Word on the stack",
+    "of": 2,
+    "then": 117
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Last Word",
+     "Choose new targets",
+     "END_OF_TURN"
+    ],
+    "say": "Mizzix of the Izmagnus's Ricochet Trap on the stack",
+    "of": 2,
+    "then": 118
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "END_OF_TURN"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deprive",
+     "Return 1 to pay: Return a land you control to its owner's hand",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Island — Basic Land - Island [tapped]": 120,
+     "Island — Basic Land - Island (4 copies)": 120
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Ricochet Trap with AltCost {R}",
+    "of": 2,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ricochet Trap",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Tymna the Weaver's Deprive on the stack",
+    "of": 2,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deprive",
+     "Choose new targets",
+     "END_OF_TURN"
+    ],
+    "say": "Mizzix of the Izmagnus's Ricochet Trap on the stack",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "END_OF_TURN"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "END_OF_TURN"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Flusterstorm {U}": 126,
+     "Pass priority": 139
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flusterstorm",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Tymna the Weaver's Deprive on the stack": 127,
+     "Mizzix of the Izmagnus's Play with Fire on the stack": 134
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 3,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Ricochet Trap with AltCost {R}",
+    "of": 2,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ricochet Trap",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Tymna the Weaver's Deprive on the stack",
+    "of": 4,
+    "then": 130
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deprive",
+     "Choose new targets",
+     "END_OF_TURN"
+    ],
+    "say": "Mizzix of the Izmagnus's Ricochet Trap on the stack",
+    "of": 4,
+    "then": 131
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flusterstorm",
+     "Pay to prevent an effect",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Pay {1}": 132,
+     "Don't pay": 133
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "END_OF_TURN"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "END_OF_TURN"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 3,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Ricochet Trap with AltCost {R}",
+    "of": 2,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ricochet Trap",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Tymna the Weaver's Deprive on the stack",
+    "of": 4,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deprive",
+     "Choose new targets",
+     "END_OF_TURN"
+    ],
+    "say": "Mizzix of the Izmagnus's Ricochet Trap on the stack",
+    "of": 4,
+    "then": 138
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flusterstorm",
+     "Pay to prevent an effect",
+     "END_OF_TURN"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Ricochet Trap with AltCost {R}",
+    "of": 2,
+    "then": 140
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ricochet Trap",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Tymna the Weaver's Deprive on the stack",
+    "of": 2,
+    "then": 141
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Flusterstorm {U}": 142,
+     "Pass priority": 154
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flusterstorm",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Mizzix of the Izmagnus's Ricochet Trap on the stack": 143,
+     "Tymna the Weaver's Deprive on the stack": 147,
+     "Mizzix of the Izmagnus's Play with Fire on the stack": 152
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 144
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flusterstorm",
+     "Pay to prevent an effect",
+     "END_OF_TURN"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deprive",
+     "Choose new targets",
+     "END_OF_TURN"
+    ],
+    "say": "Mizzix of the Izmagnus's Ricochet Trap on the stack",
+    "of": 2,
+    "then": 146
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "END_OF_TURN"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 148
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flusterstorm",
+     "Pay to prevent an effect",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Pay {1}": 149,
+     "Don't pay": 151
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deprive",
+     "Choose new targets",
+     "END_OF_TURN"
+    ],
+    "say": "Mizzix of the Izmagnus's Ricochet Trap on the stack",
+    "of": 2,
+    "then": 150
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "END_OF_TURN"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "END_OF_TURN"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 153
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flusterstorm",
+     "Pay to prevent an effect",
+     "END_OF_TURN"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deprive",
+     "Choose new targets",
+     "END_OF_TURN"
+    ],
+    "say": "Mizzix of the Izmagnus's Ricochet Trap on the stack",
+    "of": 2,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Flusterstorm {U}": 156,
+     "Pass priority": 163
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flusterstorm",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Tymna the Weaver's Deprive on the stack": 157,
+     "Mizzix of the Izmagnus's Play with Fire on the stack": 160
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 158
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flusterstorm",
+     "Pay to prevent an effect",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Pay {1}": 159,
+     "Don't pay": 151
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "END_OF_TURN"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 161
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flusterstorm",
+     "Pay to prevent an effect",
+     "END_OF_TURN"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 162
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "END_OF_TURN"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Flusterstorm {U}": 164,
+     "Pass priority": 166
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 165
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flusterstorm",
+     "Pay to prevent an effect",
+     "END_OF_TURN"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 162
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "END_OF_TURN"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "END_OF_TURN"
+    ],
+    "say": "Put Plains on the bottom of your library",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Deprive",
+   "Flusterstorm",
+   "Last Word",
+   "Play",
+   "Ricochet Trap",
+   "Stifle"
+  ],
+  "library": "shown",
+  "runs": 141,
+  "opponents_questions": 36,
+  "whole": true
+ },
+ "source": {
+  "designed": "Stifling the Storm",
+  "by": "neon-11"
+ },
+ "position": {
+  "names": [
+   "Mizzix of the Izmagnus",
+   "Tymna the Weaver"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Mountain;Mountain;Island;Island",
+   "p0hand=Play with Fire;Ricochet Trap;Stifle",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=2",
+   "p1battlefield=Island;Island;Island;Island;Island",
+   "p1hand=Last Word;Flusterstorm;Deprive",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Mizzix of the Izmagnus|IsCommander",
+   "p1command=Tymna the Weaver|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Mizzix of the Izmagnus",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Tymna the Weaver",
+    "n": 4
+   }
+  ]
+ }
+}

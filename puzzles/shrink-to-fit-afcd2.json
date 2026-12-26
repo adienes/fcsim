@@ -1,0 +1,739 @@
+{
+ "id": "shrink-to-fit-afcd2",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Rafiq of the Many",
+ "commander": [
+  "Rafiq of the Many"
+ ],
+ "theme": "Shrink to Fit",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Rafiq of the Many",
+  "priority_player": "Rafiq of the Many",
+  "viewer": "Rafiq of the Many",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Rafiq of the Many",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 18,
+      "name": "Rafiq of the Many",
+      "mana_cost": "{1}{G}{W}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Knight",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\\nWhenever a creature you control attacks alone, it gains double strike until end of turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 14,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 15,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 16,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 17,
+      "name": "Hooting Mandrills",
+      "types": "Creature - Ape",
+      "text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\\nTrample",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Delve",
+       "Trample"
+      ]
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "mana_sources": [
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Plains: {T}: Add {W}."
+    ],
+    "graveyard": [
+     "Llanowar Elves",
+     "Elvish Mystic",
+     "Forest",
+     "Mind Stone",
+     "Pacifism",
+     "Divination"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Llanowar Elves",
+      "types": "Creature - Elf Druid",
+      "mana_value": 1
+     },
+     {
+      "name": "Elvish Mystic",
+      "types": "Creature - Elf Druid",
+      "mana_value": 1
+     },
+     {
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "mana_value": 0
+     },
+     {
+      "name": "Mind Stone",
+      "types": "Artifact",
+      "mana_value": 2
+     },
+     {
+      "name": "Pacifism",
+      "types": "Enchantment - Aura",
+      "mana_value": 2
+     },
+     {
+      "name": "Divination",
+      "types": "Sorcery",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 6,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Lathril",
+    "life": 8,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 39,
+      "name": "Lathril, Blade of the Elves",
+      "mana_cost": "{2}{B}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Elf Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Menace\\nWhenever Lathril, Blade of the Elves deals combat damage to a player, create that many 1/1 green Elf Warrior creature tokens.\\n{T}, Tap ten untapped Elves you control: Each opponent loses 10 life and you gain 10 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 33,
+      "name": "Watery Grave",
+      "types": "Land - Island Swamp",
+      "text": "({T}: Add {U} or {B}.)\\nAs Watery Grave enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 34,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 35,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 36,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 37,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 38,
+      "name": "Tarmogoyf",
+      "types": "Creature - Lhurgoyf",
+      "text": "Tarmogoyf's power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus 1.",
+      "power": 5,
+      "toughness": 6
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Drown in the Loch",
+     "Crypt Incursion"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Become Immense",
+    "mana_cost": "{5}{G}",
+    "mana_value": 6,
+    "types": "Instant",
+    "oracle_text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\\nTarget creature gets +6/+6 until end of turn."
+   },
+   {
+    "id": 2,
+    "name": "Thraben Charm",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Choose one —\\n• Thraben Charm deals damage equal to twice the number of creatures you control to target creature.\\n• Destroy target enchantment.\\n• Exile any number of target players' graveyards."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "Llanowar Elves": "{G} [Creature - Elf Druid 1/1] {T}: Add {G}.",
+   "Elvish Mystic": "{G} [Creature - Elf Druid 1/1] {T}: Add {G}.",
+   "Mind Stone": "{2} [Artifact] {T}: Add {C}.\\n{1}, {T}, Sacrifice Mind Stone: Draw a card.",
+   "Pacifism": "{1}{W} [Enchantment - Aura] Enchant creature\\nEnchanted creature can't attack or block.",
+   "Divination": "{2}{U} [Sorcery] Draw two cards.",
+   "Drown in the Loch": "{U}{B} [Instant] Choose one —\\n• Counter target spell with mana value less than or equal to the number of cards in its controller's graveyard.\\n• Destroy target creature with mana value less than or equal to the number of cards in its controller's graveyard.",
+   "Crypt Incursion": "{2}{B} [Instant] Exile all creature cards from target player's graveyard. You gain 3 life for each card exiled this way."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Lathril": 8
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 3,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "1/20"
+ },
+ "measure": {
+  "score": 28.2,
+  "bits": 8.5,
+  "decisions": 8,
+  "losing": 4,
+  "trapped": 2,
+  "plays": 2,
+  "forks": 6,
+  "first": [
+   3,
+   3
+  ],
+  "pages": 35,
+  "unsure": 6
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Become Immense {5}{G}",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Become Immense",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Hooting Mandrills 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Become Immense",
+     "Delve: exile up to 5 card(s) from your graveyard, each paying {1}",
+     "MAIN1"
+    ],
+    "say": "Elvish Mystic {G} — Creature - Elf Druid / Forest — Basic Land - Forest / Llanowar Elves {G} — Creature - Elf Druid / Mind Stone {2} — Artifact / Pacifism {1}{W} — Enchantment - Aura",
+    "of": 60,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Thraben Charm {1}{W}",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Thraben Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Exile any number of target players' graveyards.",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thraben Charm",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rafiq of the Many (you), 5 life",
+    "of": 4,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Crypt Incursion {2}{B}": 7,
+     "Pass priority": 14
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Crypt Incursion",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Lathril (you), 8 life": 8,
+     "Rafiq of the Many, 5 life": 11
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Hooting Mandrills 10/10 [Delve, Trample]: Attack Lathril, 8 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tarmogoyf 1/2: Block Rafiq of the Many's Hooting Mandrills 10/10 [Delve, Trample] (attacking you)": 10,
+     "Tarmogoyf 1/2: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Hooting Mandrills",
+     "Combat damage: 10 to divide. How much tramples over to Lathril, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Hooting Mandrills 10/10 [Delve, Trample]: Attack Lathril, 8 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tarmogoyf 1/2: Block Rafiq of the Many's Hooting Mandrills 10/10 [Delve, Trample] (attacking you)": 13,
+     "Tarmogoyf 1/2: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Hooting Mandrills",
+     "Combat damage: 10 to divide. How much tramples over to Lathril, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Crypt Incursion {2}{B}": 15,
+     "Pass priority": 16
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Crypt Incursion",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Lathril (you), 8 life": 8,
+     "Rafiq of the Many, 5 life": 11
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Crypt Incursion {2}{B}": 17,
+     "Pass priority": 18
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Crypt Incursion",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Lathril (you), 8 life": 8,
+     "Rafiq of the Many, 5 life": 11
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Crypt Incursion {2}{B}": 19,
+     "Pass priority": 20
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Crypt Incursion",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Lathril (you), 8 life": 8,
+     "Rafiq of the Many, 5 life": 11
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Hooting Mandrills 10/10 [Delve, Trample]: Attack Lathril, 8 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Crypt Incursion {2}{B}": 22,
+     "Pass priority": 27
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Crypt Incursion",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Lathril (you), 8 life": 23,
+     "Rafiq of the Many, 5 life": 25
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tarmogoyf 1/2: Block Rafiq of the Many's Hooting Mandrills 10/10 [Delve, Trample] (attacking you)": 24,
+     "Tarmogoyf 1/2: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Hooting Mandrills",
+     "Combat damage: 10 to divide. How much tramples over to Lathril, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tarmogoyf 1/2: Block Rafiq of the Many's Hooting Mandrills 10/10 [Delve, Trample] (attacking you)": 26,
+     "Tarmogoyf 1/2: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Hooting Mandrills",
+     "Combat damage: 10 to divide. How much tramples over to Lathril, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tarmogoyf 1/2: Block Rafiq of the Many's Hooting Mandrills 10/10 [Delve, Trample] (attacking you)": 28,
+     "Tarmogoyf 1/2: Don't block": 33
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Crypt Incursion {2}{B}": 29,
+     "Pass priority": 32
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Crypt Incursion",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Lathril (you), 8 life": 30,
+     "Rafiq of the Many, 5 life": 31
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Hooting Mandrills",
+     "Combat damage: 10 to divide. How much tramples over to Lathril, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Hooting Mandrills",
+     "Combat damage: 10 to divide. How much tramples over to Lathril, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Hooting Mandrills",
+     "Combat damage: 10 to divide. How much tramples over to Lathril, 8 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Crypt Incursion {2}{B}": 34,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Crypt Incursion",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Lathril (you), 8 life": -1,
+     "Rafiq of the Many, 5 life": -1
+    }
+   }
+  ],
+  "cards": [
+   "Become Immense",
+   "Crypt Incursion",
+   "Thraben Charm"
+  ],
+  "library": "shown",
+  "runs": 78,
+  "opponents_questions": 19,
+  "whole": true
+ },
+ "source": {
+  "designed": "Shrink to Fit",
+  "by": "neon-13"
+ },
+ "position": {
+  "names": [
+   "Rafiq of the Many",
+   "Lathril"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Forest;Forest;Plains;Hooting Mandrills",
+   "p0hand=Become Immense;Thraben Charm",
+   "p0graveyard=Llanowar Elves;Elvish Mystic;Forest;Mind Stone;Pacifism;Divination",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=8",
+   "p1battlefield=Watery Grave;Island;Swamp;Swamp;Swamp;Tarmogoyf",
+   "p1hand=Drown in the Loch;Crypt Incursion",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Rafiq of the Many|IsCommander",
+   "p1command=Lathril, Blade of the Elves|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Rafiq of the Many",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Lathril, Blade of the Elves",
+    "n": 4
+   }
+  ]
+ }
+}

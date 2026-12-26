@@ -13,6 +13,7 @@ from fcsim.forge.puzzles.library import played_cards
 
 COLUMNS = {"chimera": "Perplexing Chimera", "pauper": "Pauper Puzzles", "scg": "Star City Games"}
 BASICS = {"Plains", "Island", "Swamp", "Mountain", "Forest", "Wastes"}
+LEAST = 10  # the measure under which none of our own is taken unless ours.json names it: random play might win it
 PUZZLES = FORGE / "forge-gui/res/puzzle"
 
 
@@ -50,7 +51,7 @@ def published() -> list[dict]:
     return list(out.values())
 
 
-def spread(pool: dict[str, dict], first: list[str], known: set[str], *, most: int = 2, least: float = 10) -> list[str]:
+def spread(pool: dict[str, dict], first: list[str], known: set[str], *, most: int = 2, least: float = LEAST) -> list[str]:
     """`first`, then of the other boards the one that plays the most cards nothing plays yet, again and again, while no card is
     played in more than `most` of them: left to themselves designers take the same few (25 boards with Holy Day). None whose
     measure is under `least`, which random play might win."""

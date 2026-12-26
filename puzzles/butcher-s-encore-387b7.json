@@ -1,0 +1,2098 @@
+{
+ "id": "butcher-s-encore-387b7",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Korvold",
+ "commander": [
+  "Korvold, Fae-Cursed King"
+ ],
+ "theme": "Butcher's Encore",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Korvold",
+  "priority_player": "Korvold",
+  "viewer": "Korvold",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Korvold",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 11,
+      "name": "Korvold, Fae-Cursed King",
+      "mana_cost": "{2}{B}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Dragon Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Korvold, Fae-Cursed King enters or attacks, sacrifice another permanent.\\nWhenever you sacrifice a permanent, put a +1/+1 counter on Korvold and draw a card."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Dreadhorde Butcher",
+      "types": "Creature - Zombie Warrior",
+      "text": "Haste\\nWhenever Dreadhorde Butcher deals combat damage to a player or planeswalker, put a +1/+1 counter on Dreadhorde Butcher.\\nWhen Dreadhorde Butcher dies, it deals damage equal to its power to any target.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Haste"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 9,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 10,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 2,
+    "lands_untapped": 2,
+    "mana_available": 2,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Wrexial",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 31,
+      "name": "Wrexial, the Risen Deep",
+      "mana_cost": "{3}{U}{U}{B}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Kraken",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Islandwalk, swampwalk (This creature can't be blocked as long as defending player controls an Island or a Swamp.)\\nWhenever Wrexial, the Risen Deep deals combat damage to a player, you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard this turn, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 26,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 27,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 28,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 29,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 30,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Countersquall",
+     "Essence Extraction"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Atarka's Command",
+    "mana_cost": "{R}{G}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Choose two —\\n• Your opponents can't gain life this turn.\\n• Atarka's Command deals 3 damage to each opponent.\\n• You may put a land card from your hand onto the battlefield.\\n• Creatures you control get +1/+1 and gain reach until end of turn."
+   },
+   {
+    "id": 2,
+    "name": "Flare of Duplication",
+    "mana_cost": "{1}{R}{R}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "You may sacrifice a nontoken red creature rather than pay this spell's mana cost.\\nCopy target instant or sorcery spell. You may choose new targets for the copy."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Countersquall": "{U}{B} [Instant] Counter target noncreature spell. Its controller loses 2 life.",
+   "Essence Extraction": "{1}{B}{B} [Instant] Essence Extraction deals 3 damage to target creature and you gain 3 life."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Wrexial": 5
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 2,
+  "questions": 3,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "6/20"
+ },
+ "measure": {
+  "score": 46.7,
+  "bits": 9.4,
+  "decisions": 12,
+  "losing": 10,
+  "trapped": 5,
+  "plays": 2,
+  "forks": 9,
+  "first": [
+   1,
+   2
+  ],
+  "pages": 162
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Essence Extraction {1}{B}{B}": 2,
+     "Pass priority": 25
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Countersquall {U}{B}": 3,
+     "Pass priority": 8
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Flare of Duplication with AltCost {0}, Sacrifice a nontoken red creature",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flare of Duplication",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dreadhorde Butcher",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wrexial, 5 life",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Atarka's Command {R}{G}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Atarka's Command",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "CARDNAME deals 3 damage to each opponent. / Your opponents can't gain life this turn.",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Atarka's Command {R}{G}",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Atarka's Command",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "CARDNAME deals 3 damage to each opponent. / Your opponents can't gain life this turn.",
+    "of": 6,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Countersquall {U}{B}": 12,
+     "Pass priority": 21
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Countersquall",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Korvold's Atarka's Command on the stack": 13,
+     "Wrexial's Essence Extraction on the stack": 17
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Flare of Duplication with AltCost {0}, Sacrifice a nontoken red creature",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flare of Duplication",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 3,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dreadhorde Butcher",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wrexial, 5 life",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Countersquall",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Flare of Duplication with AltCost {0}, Sacrifice a nontoken red creature",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flare of Duplication",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 3,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dreadhorde Butcher",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wrexial, 5 life",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Countersquall",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Flare of Duplication with AltCost {0}, Sacrifice a nontoken red creature",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dreadhorde Butcher",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wrexial, 2 life",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Countersquall {U}{B}": 24,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Countersquall",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Korvold's Flare of Duplication on the stack": -1,
+     "Wrexial's Essence Extraction on the stack": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Essence Extraction {1}{B}{B}": 26,
+     "Pass priority": 52
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Countersquall {U}{B}": 27,
+     "Pass priority": 33
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Atarka's Command {R}{G}",
+    "of": 3,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Atarka's Command",
+     "Choose modes",
+     "COMBAT_BEGIN"
+    ],
+    "say": "CARDNAME deals 3 damage to each opponent. / Your opponents can't gain life this turn.",
+    "of": 6,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Flare of Duplication with AltCost {0}, Sacrifice a nontoken red creature",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flare of Duplication",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 3,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dreadhorde Butcher",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Wrexial, 5 life",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Countersquall",
+     "Choose the targets (you may keep the current ones)",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Atarka's Command {R}{G}",
+    "of": 3,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Atarka's Command",
+     "Choose modes",
+     "COMBAT_BEGIN"
+    ],
+    "say": "CARDNAME deals 3 damage to each opponent. / You may put a land card from your hand onto the battlefield.",
+    "of": 6,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Countersquall {U}{B}": 37,
+     "Pass priority": 47
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Countersquall",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Korvold's Atarka's Command on the stack": 38,
+     "Wrexial's Essence Extraction on the stack": 43
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Flare of Duplication with AltCost {0}, Sacrifice a nontoken red creature",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flare of Duplication",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 3,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dreadhorde Butcher",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Wrexial, 5 life",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Countersquall",
+     "Choose the targets (you may keep the current ones)",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 4,
+    "then": 42
+   },
+   {
+    "ask": [
+     "confirm",
+     "Atarka's Command",
+     "Yes or no",
+     "COMBAT_BEGIN"
+    ],
+    "say": "No",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Flare of Duplication with AltCost {0}, Sacrifice a nontoken red creature",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flare of Duplication",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 3,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dreadhorde Butcher",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Wrexial, 5 life",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Countersquall",
+     "Choose the targets (you may keep the current ones)",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 4,
+    "then": 42
+   },
+   {
+    "ask": [
+     "confirm",
+     "Atarka's Command",
+     "Yes or no",
+     "COMBAT_BEGIN"
+    ],
+    "say": "No",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Flare of Duplication with AltCost {0}, Sacrifice a nontoken red creature",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dreadhorde Butcher",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Wrexial, 2 life",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Countersquall {U}{B}": 51,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Countersquall",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Korvold's Flare of Duplication on the stack": -1,
+     "Wrexial's Essence Extraction on the stack": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Dreadhorde Butcher 2/2 [Haste]: Attack Wrexial, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Essence Extraction {1}{B}{B}": 55,
+     "Pass priority": 78
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Countersquall {U}{B}": 56,
+     "Pass priority": 61
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Flare of Duplication with AltCost {0}, Sacrifice a nontoken red creature",
+    "of": 3,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flare of Duplication",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dreadhorde Butcher",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Wrexial, 5 life",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Atarka's Command {R}{G}",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Atarka's Command",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "CARDNAME deals 3 damage to each opponent. / Your opponents can't gain life this turn.",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Atarka's Command {R}{G}",
+    "of": 3,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Atarka's Command",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "CARDNAME deals 3 damage to each opponent. / Your opponents can't gain life this turn.",
+    "of": 6,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Countersquall {U}{B}": 65,
+     "Pass priority": 74
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Countersquall",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Korvold's Atarka's Command on the stack": 66,
+     "Wrexial's Essence Extraction on the stack": 70
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Flare of Duplication with AltCost {0}, Sacrifice a nontoken red creature",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flare of Duplication",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 3,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dreadhorde Butcher",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Wrexial, 5 life",
+    "of": 2,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Countersquall",
+     "Choose the targets (you may keep the current ones)",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Flare of Duplication with AltCost {0}, Sacrifice a nontoken red creature",
+    "of": 2,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flare of Duplication",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 3,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dreadhorde Butcher",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Wrexial, 5 life",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Countersquall",
+     "Choose the targets (you may keep the current ones)",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Flare of Duplication with AltCost {0}, Sacrifice a nontoken red creature",
+    "of": 2,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dreadhorde Butcher",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Wrexial, 2 life",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Countersquall {U}{B}": 77,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Countersquall",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Korvold's Flare of Duplication on the stack": -1,
+     "Wrexial's Essence Extraction on the stack": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Essence Extraction {1}{B}{B}": 80,
+     "Pass priority": 103
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Countersquall {U}{B}": 81,
+     "Pass priority": 86
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Flare of Duplication with AltCost {0}, Sacrifice a nontoken red creature",
+    "of": 3,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flare of Duplication",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 2,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dreadhorde Butcher",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Wrexial, 5 life",
+    "of": 2,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Atarka's Command {R}{G}",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Atarka's Command",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "CARDNAME deals 3 damage to each opponent. / Your opponents can't gain life this turn.",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Atarka's Command {R}{G}",
+    "of": 3,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Atarka's Command",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "CARDNAME deals 3 damage to each opponent. / Your opponents can't gain life this turn.",
+    "of": 6,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Countersquall {U}{B}": 90,
+     "Pass priority": 99
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Countersquall",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Korvold's Atarka's Command on the stack": 91,
+     "Wrexial's Essence Extraction on the stack": 95
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Flare of Duplication with AltCost {0}, Sacrifice a nontoken red creature",
+    "of": 2,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flare of Duplication",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 3,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dreadhorde Butcher",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Wrexial, 5 life",
+    "of": 2,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Countersquall",
+     "Choose the targets (you may keep the current ones)",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Flare of Duplication with AltCost {0}, Sacrifice a nontoken red creature",
+    "of": 2,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flare of Duplication",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 3,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dreadhorde Butcher",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Wrexial, 5 life",
+    "of": 2,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Countersquall",
+     "Choose the targets (you may keep the current ones)",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Flare of Duplication with AltCost {0}, Sacrifice a nontoken red creature",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dreadhorde Butcher",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Wrexial, 2 life",
+    "of": 2,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Countersquall {U}{B}": 102,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Countersquall",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Korvold's Flare of Duplication on the stack": -1,
+     "Wrexial's Essence Extraction on the stack": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Essence Extraction {1}{B}{B}": 105,
+     "Pass priority": 126
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Countersquall {U}{B}": 106,
+     "Pass priority": 113
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Flare of Duplication with AltCost {0}, Sacrifice a nontoken red creature",
+    "of": 3,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flare of Duplication",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 2,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dreadhorde Butcher",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Wrexial, 3 life",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Countersquall",
+     "Choose the targets (you may keep the current ones)",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 3,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Atarka's Command {R}{G}",
+    "of": 3,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Atarka's Command",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "CARDNAME deals 3 damage to each opponent. / Your opponents can't gain life this turn.",
+    "of": 6,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Countersquall {U}{B}": 117,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Countersquall",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Korvold's Atarka's Command on the stack": 118,
+     "Wrexial's Essence Extraction on the stack": 122
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Flare of Duplication with AltCost {0}, Sacrifice a nontoken red creature",
+    "of": 2,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flare of Duplication",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 3,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dreadhorde Butcher",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Wrexial, 3 life",
+    "of": 2,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Countersquall",
+     "Choose the targets (you may keep the current ones)",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Flare of Duplication with AltCost {0}, Sacrifice a nontoken red creature",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flare of Duplication",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 3,
+    "then": 124
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dreadhorde Butcher",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Wrexial, 3 life",
+    "of": 2,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Countersquall",
+     "Choose the targets (you may keep the current ones)",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Essence Extraction {1}{B}{B}": 127,
+     "Pass priority": 141
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Countersquall {U}{B}": 128,
+     "Pass priority": 132
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Flare of Duplication with AltCost {0}, Sacrifice a nontoken red creature",
+    "of": 3,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flare of Duplication",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 2,
+    "then": 130
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dreadhorde Butcher",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Wrexial, 3 life",
+    "of": 2,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Flare of Duplication with AltCost {0}, Sacrifice a nontoken red creature",
+    "of": 3,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dreadhorde Butcher",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Wrexial, 3 life",
+    "of": 2,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Countersquall {U}{B}": 136,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Countersquall",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Korvold's Flare of Duplication on the stack": 137,
+     "Wrexial's Essence Extraction on the stack": 139
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 138
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 140
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Essence Extraction {1}{B}{B}": 142,
+     "Pass priority": 156
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Countersquall {U}{B}": 143,
+     "Pass priority": 147
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Flare of Duplication with AltCost {0}, Sacrifice a nontoken red creature",
+    "of": 3,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flare of Duplication",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Wrexial's Countersquall on the stack",
+    "of": 2,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dreadhorde Butcher",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Wrexial, 3 life",
+    "of": 2,
+    "then": 146
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Flare of Duplication with AltCost {0}, Sacrifice a nontoken red creature",
+    "of": 3,
+    "then": 148
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dreadhorde Butcher",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Wrexial, 3 life",
+    "of": 2,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Countersquall {U}{B}": 151,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Countersquall",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Korvold's Flare of Duplication on the stack": 152,
+     "Wrexial's Essence Extraction on the stack": 154
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 153
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Atarka's Command {R}{G}",
+    "of": 2,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Atarka's Command",
+     "Choose modes",
+     "MAIN2"
+    ],
+    "say": "CARDNAME deals 3 damage to each opponent. / Your opponents can't gain life this turn.",
+    "of": 6,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Flare of Duplication with AltCost {0}, Sacrifice a nontoken red creature",
+    "of": 2,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dreadhorde Butcher",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Wrexial, 3 life",
+    "of": 2,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Countersquall {U}{B}": 161,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Countersquall",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Korvold's Flare of Duplication on the stack": -1,
+     "Korvold's Atarka's Command on the stack": -1
+    }
+   }
+  ],
+  "cards": [
+   "Atarka's Command",
+   "Countersquall",
+   "Essence Extraction",
+   "Flare of Duplication"
+  ],
+  "library": "shown",
+  "runs": 117,
+  "opponents_questions": 38,
+  "whole": true
+ },
+ "source": {
+  "designed": "Butcher's Encore",
+  "by": "neon-38"
+ },
+ "position": {
+  "names": [
+   "Korvold",
+   "Wrexial"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Dreadhorde Butcher|Counters:P1P1=1;Mountain;Forest",
+   "p0hand=Atarka's Command;Flare of Duplication",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=5",
+   "p1battlefield=Island;Swamp;Swamp;Swamp;Swamp",
+   "p1hand=Countersquall;Essence Extraction",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Korvold, Fae-Cursed King|IsCommander",
+   "p1command=Wrexial, the Risen Deep|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Korvold, Fae-Cursed King",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Wrexial, the Risen Deep",
+    "n": 4
+   }
+  ]
+ }
+}

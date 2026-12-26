@@ -1,0 +1,1213 @@
+{
+ "id": "dig-up-the-smaller-corpse-df14b",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Korvold",
+ "commander": [
+  "Korvold, Fae-Cursed King"
+ ],
+ "theme": "Dig Up the Smaller Corpse",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Korvold",
+  "priority_player": "Korvold",
+  "viewer": "Korvold",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Korvold",
+    "life": 5,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 15,
+      "name": "Korvold, Fae-Cursed King",
+      "mana_cost": "{2}{B}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Dragon Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Korvold, Fae-Cursed King enters or attacks, sacrifice another permanent.\\nWhenever you sacrifice a permanent, put a +1/+1 counter on Korvold and draw a card."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 10,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 11,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 14,
+      "name": "Nessian Courser",
+      "types": "Creature - Centaur Warrior",
+      "power": 3,
+      "toughness": 3
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [
+     "Dregscape Zombie",
+     "Scourge Devil"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Dregscape Zombie",
+      "types": "Creature - Zombie",
+      "mana_value": 2
+     },
+     {
+      "name": "Scourge Devil",
+      "types": "Creature - Devil",
+      "mana_value": 5
+     }
+    ],
+    "graveyard_count": 2,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Wrexial",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 34,
+      "name": "Wrexial, the Risen Deep",
+      "mana_cost": "{3}{U}{U}{B}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Kraken",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Islandwalk, swampwalk (This creature can't be blocked as long as defending player controls an Island or a Swamp.)\\nWhenever Wrexial, the Risen Deep deals combat damage to a player, you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard this turn, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 31,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 32,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 33,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Defabricate",
+     "Heartless Act",
+     "Blue Elemental Blast"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Howl from Beyond",
+    "mana_cost": "{X}{B}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature gets +X/+0 until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Dregscape Zombie": "{1}{B} [Creature - Zombie 2/1] Unearth {B} ({B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+   "Scourge Devil": "{4}{R} [Creature - Devil 3/3] When Scourge Devil enters, creatures you control get +1/+0 until end of turn.\\nUnearth {2}{R} ({2}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+   "Defabricate": "{1}{U} [Instant] Choose one —\\n• Counter target artifact or enchantment spell. If a spell is countered this way, exile it instead of putting it into its owner's graveyard.\\n• Counter target activated or triggered ability.",
+   "Heartless Act": "{1}{B} [Instant] Choose one —\\n• Destroy target creature with no counters on it.\\n• Remove up to three counters from target creature.",
+   "Blue Elemental Blast": "{U} [Instant] Choose one —\\n• Counter target red spell.\\n• Destroy target red permanent."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Wrexial": 5
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 4,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "8/20"
+ },
+ "measure": {
+  "score": 47.3,
+  "bits": 10.6,
+  "decisions": 9,
+  "losing": 8,
+  "trapped": 6,
+  "plays": 2,
+  "forks": 3,
+  "first": [
+   1,
+   4
+  ],
+  "pages": 82,
+  "unsure": 1
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Dregscape Zombie from graveyard: Unearth {B} ({B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Defabricate {1}{U}": 3,
+     "Cast Heartless Act {1}{B}": 6,
+     "Pass priority": 14
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Howl from Beyond {X}{B}",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Howl from Beyond",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 5
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nessian Courser 6/3: Attack Wrexial, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Heartless Act",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Destroy target creature with no counters on it.": 7,
+     "Remove up to three counters from target creature.": 11
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Howl from Beyond {X}{B}",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Howl from Beyond",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 10
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Dregscape Zombie 5/1 [Haste, Unearth {B}]: Attack Wrexial, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Howl from Beyond {X}{B}",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Howl from Beyond",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 13
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Dregscape Zombie 2/1 [Haste, Unearth {B}]: Attack Wrexial, 5 life, 0 untapped creature(s) / Nessian Courser 6/3: Attack Wrexial, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Heartless Act {1}{B}": 16,
+     "Pass priority": 31
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Heartless Act",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Destroy target creature with no counters on it.": 17,
+     "Remove up to three counters from target creature.": 23
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heartless Act",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Nessian Courser 3/3 (Korvold's, Battlefield)": 18,
+     "Dregscape Zombie 2/1 (Korvold's, Battlefield)": 19
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Howl from Beyond {X}{B}",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Howl from Beyond",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howl from Beyond",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nessian Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nessian Courser 6/3: Attack Wrexial, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heartless Act",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Nessian Courser 3/3 (Korvold's, Battlefield)": 24,
+     "Dregscape Zombie 2/1 (Korvold's, Battlefield)": 28
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Howl from Beyond {X}{B}",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Howl from Beyond",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howl from Beyond",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nessian Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Dregscape Zombie 2/1 [Haste, Unearth {B}]: Attack Wrexial, 5 life, 0 untapped creature(s) / Nessian Courser 6/3: Attack Wrexial, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Howl from Beyond {X}{B}",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Howl from Beyond",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howl from Beyond",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nessian Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Heartless Act {1}{B}": 32,
+     "Pass priority": 47
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Heartless Act",
+     "Choose modes",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Destroy target creature with no counters on it.": 33,
+     "Remove up to three counters from target creature.": 40
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heartless Act",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Nessian Courser 3/3 (Korvold's, Battlefield)": 34,
+     "Dregscape Zombie 2/1 (Korvold's, Battlefield)": 37
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Howl from Beyond {X}{B}",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Howl from Beyond",
+     "Choose X",
+     "COMBAT_BEGIN"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Howl from Beyond {X}{B}",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Howl from Beyond",
+     "Choose X",
+     "COMBAT_BEGIN"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howl from Beyond",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Nessian Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heartless Act",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Nessian Courser 3/3 (Korvold's, Battlefield)": 41,
+     "Dregscape Zombie 2/1 (Korvold's, Battlefield)": 44
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Howl from Beyond {X}{B}",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Howl from Beyond",
+     "Choose X",
+     "COMBAT_BEGIN"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howl from Beyond",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Nessian Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Howl from Beyond {X}{B}",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Howl from Beyond",
+     "Choose X",
+     "COMBAT_BEGIN"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howl from Beyond",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Nessian Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Dregscape Zombie 2/1 [Haste, Unearth {B}]: Attack Wrexial, 5 life, 0 untapped creature(s) / Nessian Courser 3/3: Attack Wrexial, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Heartless Act {1}{B}": 50,
+     "Pass priority": 65
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Heartless Act",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Destroy target creature with no counters on it.": 51,
+     "Remove up to three counters from target creature.": 58
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heartless Act",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Nessian Courser 3/3 (Korvold's, Battlefield)": 52,
+     "Dregscape Zombie 2/1 (Korvold's, Battlefield)": 55
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Howl from Beyond {X}{B}",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Howl from Beyond",
+     "Choose X",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Howl from Beyond {X}{B}",
+    "of": 2,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Howl from Beyond",
+     "Choose X",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howl from Beyond",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nessian Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heartless Act",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Nessian Courser 3/3 (Korvold's, Battlefield)": 59,
+     "Dregscape Zombie 2/1 (Korvold's, Battlefield)": 62
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Howl from Beyond {X}{B}",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Howl from Beyond",
+     "Choose X",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howl from Beyond",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nessian Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Howl from Beyond {X}{B}",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Howl from Beyond",
+     "Choose X",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howl from Beyond",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nessian Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Heartless Act {1}{B}": 67,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Heartless Act",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Destroy target creature with no counters on it.": 68,
+     "Remove up to three counters from target creature.": 75
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heartless Act",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Nessian Courser 3/3 (Korvold's, Battlefield)": 69,
+     "Dregscape Zombie 2/1 (Korvold's, Battlefield)": 72
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Howl from Beyond {X}{B}",
+    "of": 2,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Howl from Beyond",
+     "Choose X",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Howl from Beyond {X}{B}",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Howl from Beyond",
+     "Choose X",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howl from Beyond",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Nessian Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heartless Act",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Nessian Courser 3/3 (Korvold's, Battlefield)": 76,
+     "Dregscape Zombie 2/1 (Korvold's, Battlefield)": 79
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Howl from Beyond {X}{B}",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Howl from Beyond",
+     "Choose X",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howl from Beyond",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Nessian Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Howl from Beyond {X}{B}",
+    "of": 2,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Howl from Beyond",
+     "Choose X",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howl from Beyond",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Nessian Courser 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Defabricate",
+   "Dregscape Zombie",
+   "Heartless Act",
+   "Howl"
+  ],
+  "library": "shown",
+  "runs": 60,
+  "opponents_questions": 18,
+  "whole": true
+ },
+ "source": {
+  "designed": "Dig Up the Smaller Corpse",
+  "by": "neon-26"
+ },
+ "position": {
+  "names": [
+   "Korvold",
+   "Wrexial"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Swamp;Swamp;Mountain;Mountain;Mountain;Nessian Courser",
+   "p0hand=Howl from Beyond",
+   "p0graveyard=Dregscape Zombie;Scourge Devil",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=5",
+   "p1battlefield=Island;Island;Swamp",
+   "p1hand=Defabricate;Heartless Act;Blue Elemental Blast",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Korvold, Fae-Cursed King|IsCommander",
+   "p1command=Wrexial, the Risen Deep|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Korvold, Fae-Cursed King",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Wrexial, the Risen Deep",
+    "n": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,2269 @@
+{
+ "id": "kill-the-cloud-not-the-minotaur-aee32",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Muldrotha",
+ "commander": [
+  "Muldrotha, the Gravetide"
+ ],
+ "theme": "Kill the Cloud, Not the Minotaur",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Muldrotha",
+  "priority_player": "Muldrotha",
+  "viewer": "Muldrotha",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Muldrotha",
+    "life": 2,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 13,
+      "name": "Muldrotha, the Gravetide",
+      "mana_cost": "{3}{B}{G}{U}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Elemental Avatar",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "During each of your turns, you may play a land and cast a permanent spell of each permanent type from your graveyard. (If a card has multiple permanent types, choose one as you play it.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 9,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 10,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 11,
+      "name": "Colossal Dreadmaw",
+      "types": "Creature - Dinosaur",
+      "text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 12,
+      "name": "Flying Men",
+      "types": "Creature - Human",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Wrexial",
+    "life": 7,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 30,
+      "name": "Wrexial, the Risen Deep",
+      "mana_cost": "{3}{U}{U}{B}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Kraken",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Islandwalk, swampwalk (This creature can't be blocked as long as defending player controls an Island or a Swamp.)\\nWhenever Wrexial, the Risen Deep deals combat damage to a player, you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard this turn, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 27,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 28,
+      "name": "Boros Reckoner",
+      "types": "Creature - Minotaur Wizard",
+      "text": "Whenever Boros Reckoner is dealt damage, it deals that much damage to any target.\\n{R/W}: Boros Reckoner gains first strike until end of turn.",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 29,
+      "name": "Cloud Elemental",
+      "types": "Creature - Elemental",
+      "text": "Flying\\nCloud Elemental can block only creatures with flying.",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 1,
+    "lands_untapped": 1,
+    "mana_available": 1,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Blacksmith's Skill"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Doom Blade",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Destroy target nonblack creature."
+   },
+   {
+    "id": 2,
+    "name": "Touch of Moonglove",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature you control gets +1/+0 and gains deathtouch until end of turn. Whenever a creature dealt damage by that creature dies this turn, its controller loses 2 life. (Any amount of damage a creature with deathtouch deals to a creature is enough to destroy it.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Blacksmith's Skill": "{W} [Instant] Target permanent gains hexproof and indestructible until end of turn. If it's an artifact creature, it gets +2/+2 until end of turn."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Wrexial": 7
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 6,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "8/20"
+ },
+ "measure": {
+  "score": 18.6,
+  "bits": 5.2,
+  "decisions": 9,
+  "losing": 4,
+  "trapped": 0,
+  "plays": 2,
+  "forks": 20,
+  "first": [
+   3,
+   3
+  ],
+  "pages": 174
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Muldrotha's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Blacksmith's Skill {W}": 2,
+     "Activate Boros Reckoner: {R/W}: CARDNAME gains first strike until end of turn.": 47,
+     "Pass priority": 54
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blacksmith's Skill",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Plains (yours, Battlefield)": 3,
+     "Boros Reckoner 3/3 (yours, Battlefield)": 12,
+     "Cloud Elemental 2/3 (yours, Battlefield)": 19,
+     "Swamp (Muldrotha's, Battlefield) (3 copies)": 26,
+     "Colossal Dreadmaw 6/6 (Muldrotha's, Battlefield)": 33,
+     "Flying Men 1/1 (Muldrotha's, Battlefield)": 40
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 [Trample]: Attack Wrexial, 7 life, 2 untapped creature(s) / Flying Men 1/1 [Flying]: Attack Wrexial, 7 life, 2 untapped creature(s)",
+    "of": 4,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Doom Blade {1}{B}",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Doom Blade",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cloud Elemental 2/3 (Wrexial's, Battlefield)",
+    "of": 4,
+    "then": 10
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Boros Reckoner 3/3: Block Muldrotha's Colossal Dreadmaw 7/6 [Deathtouch, Trample] (attacking you)": 11,
+     "Boros Reckoner 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 7 to divide. How much tramples over to Wrexial, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "6",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 3,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Doom Blade {1}{B}",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Doom Blade",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Cloud Elemental 2/3 (Wrexial's, Battlefield)",
+    "of": 4,
+    "then": 16
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 7/6 [Deathtouch, Trample]: Attack Wrexial, 7 life, 1 untapped creature(s) / Flying Men 1/1 [Flying]: Attack Wrexial, 7 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 17
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Boros Reckoner 3/3 [Hexproof, Indestructible]: Block Muldrotha's Colossal Dreadmaw 7/6 [Deathtouch, Trample] (attacking you)": 18,
+     "Boros Reckoner 3/3 [Hexproof, Indestructible]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 7 to divide. How much tramples over to Wrexial, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "6",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Doom Blade {1}{B}",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Doom Blade",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Cloud Elemental 2/3 (Wrexial's, Battlefield)",
+    "of": 4,
+    "then": 23
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 7/6 [Deathtouch, Trample]: Attack Wrexial, 7 life, 1 untapped creature(s) / Flying Men 1/1 [Flying]: Attack Wrexial, 7 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 24
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Boros Reckoner 3/3: Block Muldrotha's Colossal Dreadmaw 7/6 [Deathtouch, Trample] (attacking you)": 25,
+     "Boros Reckoner 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 7 to divide. How much tramples over to Wrexial, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "6",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 3,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Doom Blade {1}{B}",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Doom Blade",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Cloud Elemental 2/3 (Wrexial's, Battlefield)",
+    "of": 4,
+    "then": 30
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 7/6 [Deathtouch, Trample]: Attack Wrexial, 7 life, 1 untapped creature(s) / Flying Men 1/1 [Flying]: Attack Wrexial, 7 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 31
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Boros Reckoner 3/3: Block Muldrotha's Colossal Dreadmaw 7/6 [Deathtouch, Trample] (attacking you)": 32,
+     "Boros Reckoner 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 7 to divide. How much tramples over to Wrexial, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "6",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 3,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Doom Blade {1}{B}",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Doom Blade",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Cloud Elemental 2/3 (Wrexial's, Battlefield)",
+    "of": 4,
+    "then": 37
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 7/6 [Deathtouch, Hexproof, Indestructible, Trample]: Attack Wrexial, 7 life, 1 untapped creature(s) / Flying Men 1/1 [Flying]: Attack Wrexial, 7 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 38
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Boros Reckoner 3/3: Block Muldrotha's Colossal Dreadmaw 7/6 [Deathtouch, Hexproof, Indestructible, Trample] (attacking you)": 39,
+     "Boros Reckoner 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 7 to divide. How much tramples over to Wrexial, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "6",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 3,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Doom Blade {1}{B}",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Doom Blade",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Cloud Elemental 2/3 (Wrexial's, Battlefield)",
+    "of": 4,
+    "then": 44
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 7/6 [Deathtouch, Trample]: Attack Wrexial, 7 life, 1 untapped creature(s) / Flying Men 1/1 [Flying, Hexproof, Indestructible]: Attack Wrexial, 7 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 45
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Boros Reckoner 3/3: Block Muldrotha's Colossal Dreadmaw 7/6 [Deathtouch, Trample] (attacking you)": 46,
+     "Boros Reckoner 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 7 to divide. How much tramples over to Wrexial, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "6",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 3,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Doom Blade {1}{B}",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Doom Blade",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Cloud Elemental 2/3 (Wrexial's, Battlefield)",
+    "of": 4,
+    "then": 51
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 7/6 [Deathtouch, Trample]: Attack Wrexial, 7 life, 1 untapped creature(s) / Flying Men 1/1 [Flying]: Attack Wrexial, 7 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 52
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Boros Reckoner 3/3 [First Strike]: Block Muldrotha's Colossal Dreadmaw 7/6 [Deathtouch, Trample] (attacking you)": 53,
+     "Boros Reckoner 3/3 [First Strike]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 7 to divide. How much tramples over to Wrexial, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "6",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Muldrotha's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Blacksmith's Skill {W}": 55,
+     "Activate Boros Reckoner: {R/W}: CARDNAME gains first strike until end of turn.": 83,
+     "Pass priority": 87
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blacksmith's Skill",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Plains (yours, Battlefield)": 56,
+     "Boros Reckoner 3/3 (yours, Battlefield)": 63,
+     "Cloud Elemental 2/3 (yours, Battlefield)": 67,
+     "Swamp (Muldrotha's, Battlefield) (3 copies)": 71,
+     "Colossal Dreadmaw 6/6 (Muldrotha's, Battlefield)": 75,
+     "Flying Men 1/1 (Muldrotha's, Battlefield)": 79
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 3,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Doom Blade {1}{B}",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Doom Blade",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cloud Elemental 2/3 (Wrexial's, Battlefield)",
+    "of": 4,
+    "then": 60
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 7/6 [Deathtouch, Trample]: Attack Wrexial, 7 life, 1 untapped creature(s) / Flying Men 1/1 [Flying]: Attack Wrexial, 7 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 61
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Boros Reckoner 3/3: Block Muldrotha's Colossal Dreadmaw 7/6 [Deathtouch, Trample] (attacking you)": 62,
+     "Boros Reckoner 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 7 to divide. How much tramples over to Wrexial, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "6",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 3,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Doom Blade {1}{B}",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Doom Blade",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cloud Elemental 2/3 (Wrexial's, Battlefield)",
+    "of": 4,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 3,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Doom Blade {1}{B}",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Doom Blade",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cloud Elemental 2/3 (Wrexial's, Battlefield)",
+    "of": 4,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 3,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Doom Blade {1}{B}",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Doom Blade",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cloud Elemental 2/3 (Wrexial's, Battlefield)",
+    "of": 4,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 3,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Doom Blade {1}{B}",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Doom Blade",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cloud Elemental 2/3 (Wrexial's, Battlefield)",
+    "of": 4,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 3,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Doom Blade {1}{B}",
+    "of": 2,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Doom Blade",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cloud Elemental 2/3 (Wrexial's, Battlefield)",
+    "of": 4,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 3,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Doom Blade {1}{B}",
+    "of": 2,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Doom Blade",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cloud Elemental 2/3 (Wrexial's, Battlefield)",
+    "of": 4,
+    "then": 51
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 [Trample]: Attack Wrexial, 7 life, 2 untapped creature(s) / Flying Men 1/1 [Flying]: Attack Wrexial, 7 life, 2 untapped creature(s)",
+    "of": 4,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Doom Blade {1}{B}",
+    "of": 3,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Doom Blade",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cloud Elemental 2/3 (Wrexial's, Battlefield)",
+    "of": 4,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Muldrotha's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Blacksmith's Skill {W}": 92,
+     "Activate Boros Reckoner: {R/W}: CARDNAME gains first strike until end of turn.": 121,
+     "Pass priority": 125
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blacksmith's Skill",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Plains (yours, Battlefield)": 93,
+     "Boros Reckoner 3/3 (yours, Battlefield)": 97,
+     "Cloud Elemental 2/3 (yours, Battlefield)": 101,
+     "Swamp (Muldrotha's, Battlefield) [tapped] (2 copies)": 107,
+     "Swamp (Muldrotha's, Battlefield)": 111,
+     "Colossal Dreadmaw 6/6 (Muldrotha's, Battlefield)": 113,
+     "Flying Men 1/1 (Muldrotha's, Battlefield)": 117
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 2,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 95
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Boros Reckoner 3/3: Block Muldrotha's Colossal Dreadmaw 7/6 [Deathtouch, Trample] (attacking you)": 96,
+     "Boros Reckoner 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 7 to divide. How much tramples over to Wrexial, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "6",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 2,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 99
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Boros Reckoner 3/3 [Hexproof, Indestructible]: Block Muldrotha's Colossal Dreadmaw 7/6 [Deathtouch, Trample] (attacking you)": 100,
+     "Boros Reckoner 3/3 [Hexproof, Indestructible]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 7 to divide. How much tramples over to Wrexial, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "6",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 2,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Boros Reckoner 3/3: Block Muldrotha's Colossal Dreadmaw 7/6 [Deathtouch, Trample] (attacking you) / Cloud Elemental 2/3 [Flying, Hexproof, Indestructible]: Block Muldrotha's Flying Men 1/1 [Flying] (attacking you)": 104,
+     "Boros Reckoner 3/3: Block Muldrotha's Colossal Dreadmaw 7/6 [Deathtouch, Trample] (attacking you) / Cloud Elemental 2/3 [Flying, Hexproof, Indestructible]: Don't block": 106,
+     "Boros Reckoner 3/3: Don't block / Cloud Elemental 2/3 [Flying, Hexproof, Indestructible]: Block Muldrotha's Flying Men 1/1 [Flying] (attacking you)": -1,
+     "Boros Reckoner 3/3: Don't block / Cloud Elemental 2/3 [Flying, Hexproof, Indestructible]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 7 to divide. How much tramples over to Wrexial, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "6",
+    "of": 7,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Boros Reckoner",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Wrexial (you), 1 life": -1,
+     "Muldrotha, 2 life": -1,
+     "Cloud Elemental 2/3 (yours, Battlefield)": -1,
+     "Colossal Dreadmaw 7/6 (Muldrotha's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 7 to divide. How much tramples over to Wrexial, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "6",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 2,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Boros Reckoner 3/3: Block Muldrotha's Colossal Dreadmaw 7/6 [Deathtouch, Trample] (attacking you)": 110,
+     "Boros Reckoner 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 7 to divide. How much tramples over to Wrexial, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "6",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 2,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 115
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Boros Reckoner 3/3: Block Muldrotha's Colossal Dreadmaw 7/6 [Deathtouch, Hexproof, Indestructible, Trample] (attacking you)": 116,
+     "Boros Reckoner 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 7 to divide. How much tramples over to Wrexial, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "6",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 2,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 119
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Boros Reckoner 3/3: Block Muldrotha's Colossal Dreadmaw 7/6 [Deathtouch, Trample] (attacking you)": 120,
+     "Boros Reckoner 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 7 to divide. How much tramples over to Wrexial, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "6",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 2,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Boros Reckoner 3/3 [First Strike]: Block Muldrotha's Colossal Dreadmaw 7/6 [Deathtouch, Trample] (attacking you)": 124,
+     "Boros Reckoner 3/3 [First Strike]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 7 to divide. How much tramples over to Wrexial, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "6",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Muldrotha's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Blacksmith's Skill {W}": 127,
+     "Activate Boros Reckoner: {R/W}: CARDNAME gains first strike until end of turn.": 140,
+     "Pass priority": 142
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blacksmith's Skill",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Plains (yours, Battlefield)": 128,
+     "Boros Reckoner 3/3 (yours, Battlefield)": 130,
+     "Swamp (Muldrotha's, Battlefield) [tapped] (2 copies)": 132,
+     "Swamp (Muldrotha's, Battlefield)": 134,
+     "Colossal Dreadmaw 6/6 (Muldrotha's, Battlefield)": 136,
+     "Flying Men 1/1 (Muldrotha's, Battlefield)": 138
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 2,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 2,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 2,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 2,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 2,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 2,
+    "then": 139
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 2,
+    "then": 141
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Boros Reckoner 3/3: Block Muldrotha's Colossal Dreadmaw 6/6 [Trample] (attacking you)": 143,
+     "Boros Reckoner 3/3: Don't block": 157
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 2,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Muldrotha's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Blacksmith's Skill {W}": 146,
+     "Activate Boros Reckoner: {R/W}: CARDNAME gains first strike until end of turn.": 152,
+     "Pass priority": 153
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blacksmith's Skill",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Plains (yours, Battlefield)": 147,
+     "Boros Reckoner 3/3 (yours, Battlefield)": 148,
+     "Swamp (Muldrotha's, Battlefield) (3 copies)": 149,
+     "Colossal Dreadmaw 6/6 (Muldrotha's, Battlefield)": 150,
+     "Flying Men 1/1 (Muldrotha's, Battlefield)": 151
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 7 to divide. How much tramples over to Wrexial, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "6",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 7 to divide. How much tramples over to Wrexial, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "6",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 7 to divide. How much tramples over to Wrexial, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "6",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 7 to divide. How much tramples over to Wrexial, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "6",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 7 to divide. How much tramples over to Wrexial, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "6",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 7 to divide. How much tramples over to Wrexial, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "6",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Muldrotha's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Blacksmith's Skill {W}": 154,
+     "Activate Boros Reckoner: {R/W}: CARDNAME gains first strike until end of turn.": 152,
+     "Pass priority": 156
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blacksmith's Skill",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Plains (yours, Battlefield)": 147,
+     "Boros Reckoner 3/3 (yours, Battlefield)": 148,
+     "Swamp (Muldrotha's, Battlefield) (3 copies)": 149,
+     "Colossal Dreadmaw 7/6 (Muldrotha's, Battlefield)": 155,
+     "Flying Men 1/1 (Muldrotha's, Battlefield)": 151
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 7 to divide. How much tramples over to Wrexial, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "6",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 7 to divide. How much tramples over to Wrexial, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "6",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Muldrotha's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Blacksmith's Skill {W}": 159,
+     "Activate Boros Reckoner: {R/W}: CARDNAME gains first strike until end of turn.": 172,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blacksmith's Skill",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Plains (yours, Battlefield)": 160,
+     "Boros Reckoner 3/3 (yours, Battlefield)": 162,
+     "Swamp (Muldrotha's, Battlefield) [tapped] (2 copies)": 164,
+     "Swamp (Muldrotha's, Battlefield)": 166,
+     "Colossal Dreadmaw 6/6 (Muldrotha's, Battlefield)": 168,
+     "Flying Men 1/1 (Muldrotha's, Battlefield)": 170
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 2,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 2,
+    "then": 163
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 2,
+    "then": 165
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 2,
+    "then": 167
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 2,
+    "then": 169
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 2,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Touch of Moonglove {B}",
+    "of": 2,
+    "then": 173
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Touch of Moonglove",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Blacksmith's Skill",
+   "Boros Reckoner",
+   "Doom Blade",
+   "Touch of Moonglove"
+  ],
+  "library": "shown",
+  "runs": 244,
+  "opponents_questions": 31,
+  "whole": true
+ },
+ "source": {
+  "designed": "Kill the Cloud, Not the Minotaur",
+  "by": "neon-2"
+ },
+ "position": {
+  "names": [
+   "Muldrotha",
+   "Wrexial"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=2",
+   "p0battlefield=Swamp;Swamp;Swamp;Colossal Dreadmaw;Flying Men",
+   "p0hand=Doom Blade;Touch of Moonglove",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=7",
+   "p1battlefield=Plains;Boros Reckoner;Cloud Elemental",
+   "p1hand=Blacksmith's Skill",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Muldrotha, the Gravetide|IsCommander",
+   "p1command=Wrexial, the Risen Deep|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Muldrotha, the Gravetide",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Wrexial, the Risen Deep",
+    "n": 4
+   }
+  ]
+ }
+}

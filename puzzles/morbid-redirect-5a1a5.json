@@ -1,0 +1,2605 @@
+{
+ "id": "morbid-redirect-5a1a5",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Marath",
+ "commander": [
+  "Marath, Will of the Wild"
+ ],
+ "theme": "Morbid Redirect",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Marath",
+  "priority_player": "Marath",
+  "viewer": "Marath",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Marath",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 16,
+      "name": "Marath, Will of the Wild",
+      "mana_cost": "{R}{G}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Elemental Beast",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Marath, Will of the Wild enters with a number of +1/+1 counters on it equal to the amount of mana spent to cast it.\\n{X}, Remove X +1/+1 counters from Marath: Choose one —\\n• Put X +1/+1 counters on target creature. X can't be 0.\\n• Marath deals X damage to any target. X can't be 0.\\n• Create an X/X green Elemental creature token. X can't be 0."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Woolly Thoctar",
+      "types": "Creature - Beast",
+      "power": 5,
+      "toughness": 4
+     },
+     {
+      "id": 10,
+      "name": "Rumbling Baloth",
+      "types": "Creature - Beast",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 11,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 14,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 15,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Mountain: {T}: Add {R}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Talrand",
+    "life": 4,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 36,
+      "name": "Talrand, Sky Summoner",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Merfolk Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, create a 2/2 blue Drake creature token with flying."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 32,
+      "name": "Leatherback Baloth",
+      "types": "Creature - Beast",
+      "power": 4,
+      "toughness": 5
+     },
+     {
+      "id": 33,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 34,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 35,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Gideon's Reproach",
+     "Syncopate",
+     "Life Goes On"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Shining Shoal",
+    "mana_cost": "{X}{W}{W}",
+    "mana_value": 2,
+    "types": "Instant - Arcane",
+    "oracle_text": "You may exile a white card with mana value X from your hand rather than pay this spell's mana cost.\\nThe next X damage that a source of your choice would deal to you and/or creatures you control this turn is dealt to any target instead."
+   },
+   {
+    "id": 2,
+    "name": "Warleader's Helix",
+    "mana_cost": "{2}{R}{W}",
+    "mana_value": 4,
+    "types": "Instant",
+    "oracle_text": "Warleader's Helix deals 4 damage to any target and you gain 4 life."
+   },
+   {
+    "id": 3,
+    "name": "Sheltering Word",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Target creature you control gains hexproof until end of turn. You gain life equal to that creature's toughness. (A creature with hexproof can't be the target of spells or abilities your opponents control.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Gideon's Reproach": "{1}{W} [Instant] Gideon's Reproach deals 4 damage to target attacking or blocking creature.",
+   "Syncopate": "{X}{U} [Instant] Counter target spell unless its controller pays {X}. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.",
+   "Life Goes On": "{G} [Instant] You gain 4 life. If a creature died this turn, you gain 8 life instead."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Talrand": 4
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 1,
+  "questions": 2,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "14/20"
+ },
+ "measure": {
+  "score": 29.4,
+  "bits": 4.6,
+  "decisions": 9,
+  "losing": 5,
+  "trapped": 3,
+  "plays": 1,
+  "forks": 37,
+  "first": [
+   3,
+   4
+  ],
+  "pages": 201,
+  "unsure": 15
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Life Goes On {G}": 2,
+     "Pass priority": 17
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Syncopate {X}{U}": 3,
+     "Pass priority": 8
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "MAIN1"
+    ],
+    "if": {
+     "0": 4,
+     "1": 6
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Syncopate {X}{U}": 11,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "MAIN1"
+    ],
+    "if": {
+     "0": 12,
+     "1": 15
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Syncopate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Marath's Warleader's Helix on the stack": 13,
+     "Talrand's Life Goes On on the stack": 14
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Pay {X}": -1,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Syncopate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Marath's Warleader's Helix on the stack": 16,
+     "Talrand's Life Goes On on the stack": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Life Goes On {G}": 18,
+     "Pass priority": 33
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Syncopate {X}{U}": 19,
+     "Pass priority": 24
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "0": 20,
+     "1": 22
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Syncopate {X}{U}": 27,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "0": 28,
+     "1": 31
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Syncopate",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Marath's Warleader's Helix on the stack": 29,
+     "Talrand's Life Goes On on the stack": 30
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Pay {X}": -1,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Syncopate",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Marath's Warleader's Helix on the stack": 32,
+     "Talrand's Life Goes On on the stack": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rumbling Baloth 4/4: Attack Talrand, 4 life, 1 untapped creature(s) / Woolly Thoctar 5/4: Attack Talrand, 4 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Gideon's Reproach {1}{W}": 36,
+     "Cast Life Goes On {G}": 53,
+     "Pass priority": 74
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Gideon's Reproach",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Woolly Thoctar 5/4 (Marath's, Battlefield)": 37,
+     "Rumbling Baloth 4/4 (Marath's, Battlefield)": 45
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Syncopate {X}{U}": 38,
+     "Pass priority": 40
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 4,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Syncopate {X}{U}": 44,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Syncopate {X}{U}": 46,
+     "Pass priority": 48
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 4,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Syncopate {X}{U}": 52,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Gideon's Reproach {1}{W}": 54,
+     "Cast Syncopate {X}{U}": 59,
+     "Pass priority": 64
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Gideon's Reproach",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Woolly Thoctar 5/4 (Marath's, Battlefield)": 55,
+     "Rumbling Baloth 4/4 (Marath's, Battlefield)": 57
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "0": 60,
+     "1": 62
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Gideon's Reproach {1}{W}": 67,
+     "Cast Syncopate {X}{U}": 68,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Gideon's Reproach",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Woolly Thoctar 5/4 (Marath's, Battlefield)": -1,
+     "Rumbling Baloth 4/4 (Marath's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "0": 69,
+     "1": 72
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Syncopate",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Marath's Warleader's Helix on the stack": 70,
+     "Talrand's Life Goes On on the stack": 71
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Pay {X}": -1,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Syncopate",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Marath's Warleader's Helix on the stack": 73,
+     "Talrand's Life Goes On on the stack": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Leatherback Baloth 4/5: Block Marath's Woolly Thoctar 5/4 (attacking you)": 75,
+     "Leatherback Baloth 4/5: Block Marath's Rumbling Baloth 4/4 (attacking you)": 121,
+     "Leatherback Baloth 4/5: Don't block": 167
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Gideon's Reproach {1}{W}": 77,
+     "Cast Life Goes On {G}": 98,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Gideon's Reproach",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Leatherback Baloth 4/5 (yours, Battlefield)": 78,
+     "Woolly Thoctar 5/4 (Marath's, Battlefield)": 83,
+     "Rumbling Baloth 4/4 (Marath's, Battlefield)": 88
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Syncopate {X}{U}": 79,
+     "Pass priority": 81
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Syncopate {X}{U}": 84,
+     "Pass priority": 86
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Syncopate {X}{U}": 89,
+     "Pass priority": 91
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 3,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 2,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Syncopate {X}{U}": 97,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "END_OF_TURN"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Gideon's Reproach {1}{W}": 99,
+     "Cast Syncopate {X}{U}": 106,
+     "Pass priority": 111
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Gideon's Reproach",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Leatherback Baloth 4/5 (yours, Battlefield)": 100,
+     "Woolly Thoctar 5/4 (Marath's, Battlefield)": 102,
+     "Rumbling Baloth 4/4 (Marath's, Battlefield)": 104
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "0": 107,
+     "1": 109
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Gideon's Reproach {1}{W}": 114,
+     "Cast Syncopate {X}{U}": 115,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Gideon's Reproach",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Leatherback Baloth 4/5 (yours, Battlefield)": -1,
+     "Woolly Thoctar 5/4 (Marath's, Battlefield)": -1,
+     "Rumbling Baloth 4/4 (Marath's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "0": 116,
+     "1": 119
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Syncopate",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Marath's Warleader's Helix on the stack": 117,
+     "Talrand's Life Goes On on the stack": 118
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {X}": -1,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Syncopate",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Marath's Warleader's Helix on the stack": 120,
+     "Talrand's Life Goes On on the stack": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Gideon's Reproach {1}{W}": 123,
+     "Cast Life Goes On {G}": 144,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Gideon's Reproach",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Leatherback Baloth 4/5 (yours, Battlefield)": 124,
+     "Woolly Thoctar 5/4 (Marath's, Battlefield)": 129,
+     "Rumbling Baloth 4/4 (Marath's, Battlefield)": 139
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Syncopate {X}{U}": 125,
+     "Pass priority": 127
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Syncopate {X}{U}": 130,
+     "Pass priority": 132
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 3,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 3,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Syncopate {X}{U}": 138,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "END_OF_TURN"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Syncopate {X}{U}": 140,
+     "Pass priority": 142
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 141
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Gideon's Reproach {1}{W}": 145,
+     "Cast Syncopate {X}{U}": 152,
+     "Pass priority": 157
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Gideon's Reproach",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Leatherback Baloth 4/5 (yours, Battlefield)": 146,
+     "Woolly Thoctar 5/4 (Marath's, Battlefield)": 148,
+     "Rumbling Baloth 4/4 (Marath's, Battlefield)": 150
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 151
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "0": 153,
+     "1": 155
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 154
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 156
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Gideon's Reproach {1}{W}": 160,
+     "Cast Syncopate {X}{U}": 161,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Gideon's Reproach",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Leatherback Baloth 4/5 (yours, Battlefield)": -1,
+     "Woolly Thoctar 5/4 (Marath's, Battlefield)": -1,
+     "Rumbling Baloth 4/4 (Marath's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "0": 162,
+     "1": 165
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Syncopate",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Marath's Warleader's Helix on the stack": 163,
+     "Talrand's Life Goes On on the stack": 164
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pay {X}": -1,
+     "Don't pay": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Syncopate",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Marath's Warleader's Helix on the stack": 166,
+     "Talrand's Life Goes On on the stack": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Syncopate",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {X}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 168
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Gideon's Reproach {1}{W}": 169,
+     "Cast Life Goes On {G}": 180,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Gideon's Reproach",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Woolly Thoctar 5/4 (Marath's, Battlefield)": 170,
+     "Rumbling Baloth 4/4 (Marath's, Battlefield)": 175
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Syncopate {X}{U}": 171,
+     "Pass priority": 173
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 172
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 174
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Syncopate {X}{U}": 176,
+     "Pass priority": 178
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 177
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 179
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Gideon's Reproach {1}{W}": 181,
+     "Cast Syncopate {X}{U}": 186,
+     "Pass priority": 191
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Gideon's Reproach",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Woolly Thoctar 5/4 (Marath's, Battlefield)": 182,
+     "Rumbling Baloth 4/4 (Marath's, Battlefield)": 184
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 183
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 185
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Syncopate",
+     "Choose X",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "0": 187,
+     "1": 189
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 188
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 190
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 192
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 193
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Gideon's Reproach {1}{W}": 194,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Gideon's Reproach",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Woolly Thoctar 5/4 (Marath's, Battlefield)": 195,
+     "Rumbling Baloth 4/4 (Marath's, Battlefield)": 198
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 196
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 197
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand, 8 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 199
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Warleader's Helix {2}{R}{W}",
+    "of": 4,
+    "then": 200
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Warleader's Helix",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand, 8 life",
+    "of": 4,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Gideon's Reproach",
+   "Life Goes On",
+   "Syncopate",
+   "Warleader's Helix"
+  ],
+  "library": "shown",
+  "runs": 250,
+  "opponents_questions": 71,
+  "whole": true
+ },
+ "source": {
+  "designed": "Morbid Redirect",
+  "by": "neon-29"
+ },
+ "position": {
+  "names": [
+   "Marath",
+   "Talrand"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Woolly Thoctar;Rumbling Baloth;Plains;Mountain;Forest;Forest;Forest",
+   "p0hand=Shining Shoal;Warleader's Helix;Sheltering Word",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=4",
+   "p1battlefield=Leatherback Baloth;Plains;Island;Forest",
+   "p1hand=Gideon's Reproach;Syncopate;Life Goes On",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Marath, Will of the Wild|IsCommander",
+   "p1command=Talrand, Sky Summoner|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Marath, Will of the Wild",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Talrand, Sky Summoner",
+    "n": 4
+   }
+  ]
+ }
+}

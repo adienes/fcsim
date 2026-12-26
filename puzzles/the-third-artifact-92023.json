@@ -1,0 +1,375 @@
+{
+ "id": "the-third-artifact-92023",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Narset",
+ "commander": [
+  "Narset, Enlightened Master"
+ ],
+ "theme": "The Third Artifact",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Narset",
+  "priority_player": "Narset",
+  "viewer": "Narset",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Narset",
+    "life": 5,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 7,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 16,
+      "name": "Narset, Enlightened Master",
+      "mana_cost": "{3}{U}{R}{W}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "First strike, hexproof\\nWhenever Narset, Enlightened Master attacks, exile the top four cards of your library. Until end of turn, you may cast noncreature spells from among those cards without paying their mana costs."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Etched Champion",
+      "types": "Artifact Creature - Soldier",
+      "text": "Metalcraft — Etched Champion has protection from each color as long as you control three or more artifacts.",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 10,
+      "name": "Tempered Steel",
+      "types": "Enchantment",
+      "text": "Artifact creatures you control get +2/+2."
+     },
+     {
+      "id": 11,
+      "name": "Memnite",
+      "types": "Artifact Creature - Construct",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 12,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 13,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 14,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 15,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Mountain: {T}: Add {R}.",
+     "Plains: {T}: Add {W}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Mox Opal",
+      "from_top": 1
+     },
+     {
+      "name": "Darksteel Citadel",
+      "from_bottom": 1
+     },
+     {
+      "name": "Ornithopter",
+      "from_top": 2
+     },
+     {
+      "name": "Gingerbrute",
+      "from_bottom": 2
+     },
+     {
+      "name": "Pyrite Spellbomb",
+      "from_top": 3
+     },
+     {
+      "name": "Bonesplitter",
+      "from_bottom": 3
+     },
+     {
+      "name": "Aether Spellbomb",
+      "from_top": 4
+     }
+    ]
+   },
+   {
+    "name": "Azusa",
+    "life": 4,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 38,
+      "name": "Azusa, Lost but Seeking",
+      "mana_cost": "{2}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You may play two additional lands on each of your turns."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 32,
+      "name": "Wall of Blossoms",
+      "types": "Creature - Plant Wall",
+      "text": "Defender\\nWhen Wall of Blossoms enters, draw a card.",
+      "power": 0,
+      "toughness": 4,
+      "keywords": [
+       "Defender"
+      ]
+     },
+     {
+      "id": 33,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 34,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 35,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 36,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 37,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Annul",
+     "Kill Shot",
+     "Puncturing Light"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Trinket Mage",
+    "mana_cost": "{2}{U}",
+    "mana_value": 3,
+    "types": "Creature - Human Wizard",
+    "oracle_text": "When Trinket Mage enters, you may search your library for an artifact card with mana value 1 or less, reveal that card, put it into your hand, then shuffle.",
+    "power": 2,
+    "toughness": 2
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Mox Opal": "{0} [Legendary Artifact] Metalcraft — {T}: Add one mana of any color. Activate only if you control three or more artifacts.",
+   "Ornithopter": "{0} [Artifact Creature - Thopter 0/2] Flying",
+   "Pyrite Spellbomb": "{1} [Artifact] {R}, Sacrifice Pyrite Spellbomb: It deals 2 damage to any target.\\n{1}, Sacrifice Pyrite Spellbomb: Draw a card.",
+   "Aether Spellbomb": "{1} [Artifact] {U}, Sacrifice Aether Spellbomb: Return target creature to its owner's hand.\\n{1}, Sacrifice Aether Spellbomb: Draw a card.",
+   "Bonesplitter": "{1} [Artifact - Equipment] Equipped creature gets +2/+0.\\nEquip {1}",
+   "Gingerbrute": "{1} [Artifact Creature - Food Golem 1/1] Haste\\n{1}: Gingerbrute can't be blocked this turn except by creatures with haste.\\n{2}, {T}, Sacrifice Gingerbrute: You gain 3 life.",
+   "Darksteel Citadel": "[Artifact Land] Indestructible\\n{T}: Add {C}.",
+   "Annul": "{U} [Instant] Counter target artifact or enchantment spell.",
+   "Kill Shot": "{2}{W} [Instant] Destroy target attacking creature.",
+   "Puncturing Light": "{1}{W} [Instant] Destroy target attacking or blocking creature with power 3 or less."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Azusa": 4
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 3,
+  "extra_turns": 0,
+  "shuffles": 1,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "9/20"
+ },
+ "measure": {
+  "score": 25.5,
+  "bits": 7.0,
+  "decisions": 5,
+  "losing": 4,
+  "trapped": 4,
+  "plays": 2,
+  "forks": 0,
+  "first": [
+   2,
+   2
+  ],
+  "pages": 5,
+  "unsure": 1
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Trinket Mage {2}{U}",
+    "of": 2,
+    "then": 1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Trinket Mage",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Trinket Mage",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Darksteel Citadel — Artifact Land",
+    "of": 8,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Darksteel Citadel",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Etched Champion 4/4 [Protection from from each color]: Attack Azusa, 4 life, 1 untapped creature(s) / Memnite 3/3: Don't attack",
+    "of": 4,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Darksteel Citadel",
+   "Trinket Mage"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "designed": "The Third Artifact",
+  "by": "neon-12"
+ },
+ "position": {
+  "names": [
+   "Narset",
+   "Azusa"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Etched Champion;Tempered Steel;Memnite;Island;Island;Mountain;Plains",
+   "p0hand=Trinket Mage",
+   "p0graveyard=",
+   "p0library=Mox Opal;Ornithopter;Pyrite Spellbomb;Aether Spellbomb;Bonesplitter;Gingerbrute;Darksteel Citadel",
+   "p0exile=",
+   "p1life=4",
+   "p1battlefield=Wall of Blossoms;Island;Plains;Plains;Plains;Plains",
+   "p1hand=Annul;Kill Shot;Puncturing Light",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Narset, Enlightened Master|IsCommander",
+   "p1command=Azusa, Lost but Seeking|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Narset, Enlightened Master",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Azusa, Lost but Seeking",
+    "n": 4
+   }
+  ]
+ }
+}

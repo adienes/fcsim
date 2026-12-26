@@ -1,0 +1,3541 @@
+{
+ "id": "let-it-resolve-8e85a",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kinnan",
+ "commander": [
+  "Kinnan, Bonder Prodigy"
+ ],
+ "theme": "Let It Resolve",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kinnan",
+  "priority_player": "Kinnan",
+  "viewer": "Kinnan",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kinnan",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 16,
+      "name": "Kinnan, Bonder Prodigy",
+      "mana_cost": "{G}{U}",
+      "mana_value": 2,
+      "types": "Legendary Creature - Human Druid",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you tap a nonland permanent for mana, add one mana of any type that permanent produced.\\n{5}{G}{U}: Look at the top five cards of your library. You may put a non-Human creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 10,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 11,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 12,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 13,
+      "name": "Hinterland Harbor",
+      "types": "Land",
+      "text": "Hinterland Harbor enters tapped unless you control a Forest or an Island.\\n{T}: Add {G} or {U}."
+     },
+     {
+      "id": 14,
+      "name": "Hinterland Harbor",
+      "types": "Land",
+      "text": "Hinterland Harbor enters tapped unless you control a Forest or an Island.\\n{T}: Add {G} or {U}."
+     },
+     {
+      "id": 15,
+      "name": "Colossal Dreadmaw",
+      "types": "Creature - Dinosaur",
+      "text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Trample"
+      ]
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Hinterland Harbor: {T}: Add {G} or {U}.",
+     "Hinterland Harbor: {T}: Add {G} or {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Krenko",
+    "life": 4,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 37,
+      "name": "Krenko, Mob Boss",
+      "mana_cost": "{2}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Warrior",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{T}: Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 32,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 33,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 34,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 35,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 36,
+      "name": "Silvercoat Lion",
+      "types": "Creature - Cat",
+      "power": 2,
+      "toughness": 2
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Tale's End",
+     "Shoot the Sheriff",
+     "Darkness"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Questing Beast",
+    "mana_cost": "{2}{G}{G}",
+    "mana_value": 4,
+    "types": "Legendary Creature - Beast",
+    "oracle_text": "Vigilance, deathtouch, haste\\nQuesting Beast can't be blocked by creatures with power 2 or less.\\nCombat damage that would be dealt by creatures you control can't be prevented.\\nWhenever Questing Beast deals combat damage to an opponent, it deals that much damage to target planeswalker that player controls.",
+    "power": 4,
+    "toughness": 4
+   },
+   {
+    "id": 2,
+    "name": "Double Major",
+    "mana_cost": "{G}{U}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Copy target creature spell you control, except it isn't legendary if the spell is legendary. (A copy of a creature spell becomes a token.)"
+   },
+   {
+    "id": 3,
+    "name": "Royal Treatment",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature you control gains hexproof until end of turn. Create a Royal Role token attached to that creature. (If you control another Role on it, put that one into the graveyard. Enchanted creature gets +1/+1 and has ward {1}.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 5,
+  "known_texts": {
+   "Tale's End": "{1}{U} [Instant] Counter target activated ability, triggered ability, or legendary spell.",
+   "Shoot the Sheriff": "{1}{B} [Instant] Destroy target non-outlaw creature. (Assassins, Mercenaries, Pirates, Rogues, and Warlocks are outlaws. Everyone else is fair game.)",
+   "Darkness": "{B} [Instant] Prevent all combat damage that would be dealt this turn."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Krenko": 4
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 4,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "13/20"
+ },
+ "measure": {
+  "score": 51.3,
+  "bits": 10.6,
+  "decisions": 10,
+  "losing": 10,
+  "trapped": 7,
+  "plays": 2,
+  "forks": 33,
+  "first": [
+   1,
+   3
+  ],
+  "pages": 279,
+  "unsure": 1
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Questing Beast {2}{G}{G}",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Tale's End {1}{U}": 3,
+     "Cast Shoot the Sheriff {1}{B}": 46,
+     "Cast Darkness {B}": 85,
+     "Pass priority": 137
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Shoot the Sheriff {1}{B}": 4,
+     "Cast Darkness {B}": 9,
+     "Pass priority": 14
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shoot the Sheriff",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2 (yours, Battlefield)": 5,
+     "Colossal Dreadmaw 6/6 (Kinnan's, Battlefield)": 7
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 7/7 [Hexproof, Trample, Ward {1}]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Double Major {G}{U}",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Questing Beast 4/4 [Deathtouch, Haste, Vigilance]: Attack Krenko, 4 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Double Major {G}{U}",
+    "of": 3,
+    "then": 11
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 [Trample]: Attack Krenko, 4 life, 1 untapped creature(s) / Questing Beast 4/4 [Deathtouch, Haste, Vigilance]: Attack Krenko, 4 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 12
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2: Block Kinnan's Colossal Dreadmaw 6/6 [Trample] (attacking you)": 13,
+     "Silvercoat Lion 2/2: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Double Major {G}{U}",
+    "of": 3,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Shoot the Sheriff {1}{B}": 16,
+     "Cast Darkness {B}": 19,
+     "Pass priority": 20
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shoot the Sheriff",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2 (yours, Battlefield)": 17,
+     "Colossal Dreadmaw 6/6 (Kinnan's, Battlefield)": 18
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 [Trample]: Attack Krenko, 4 life, 0 untapped creature(s) / Questing Beast 4/4 [Deathtouch, Haste, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Questing Beast 4/4 [Deathtouch, Haste, Vigilance]: Attack Krenko, 4 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 [Trample]: Don't attack / Questing Beast 4/4 [Deathtouch, Haste, Vigilance]: Attack Krenko, 4 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Shoot the Sheriff {1}{B}": 21,
+     "Cast Darkness {B}": 19,
+     "Pass priority": 22
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shoot the Sheriff",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2 (yours, Battlefield)": 17,
+     "Colossal Dreadmaw 6/6 (Kinnan's, Battlefield)": 18
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Shoot the Sheriff {1}{B}": 23,
+     "Cast Darkness {B}": 19,
+     "Pass priority": 27
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shoot the Sheriff",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2 (yours, Battlefield)": 17,
+     "Colossal Dreadmaw 6/6 (Kinnan's, Battlefield)": 18,
+     "Questing Beast 4/4 (Kinnan's, Battlefield)": 24
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 [Trample]: Attack Krenko, 4 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2: Block Kinnan's Colossal Dreadmaw 6/6 [Trample] (attacking you)": 26,
+     "Silvercoat Lion 2/2: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Shoot the Sheriff {1}{B}": 28,
+     "Cast Darkness {B}": 19,
+     "Pass priority": 29
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shoot the Sheriff",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2 (yours, Battlefield)": 17,
+     "Colossal Dreadmaw 6/6 (Kinnan's, Battlefield)": 18,
+     "Questing Beast 4/4 (Kinnan's, Battlefield)": 24
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Shoot the Sheriff {1}{B}": 30,
+     "Cast Darkness {B}": 19,
+     "Pass priority": 31
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shoot the Sheriff",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2 (yours, Battlefield)": 17,
+     "Colossal Dreadmaw 6/6 (Kinnan's, Battlefield)": 18,
+     "Questing Beast 4/4 (Kinnan's, Battlefield)": 24
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 [Trample]: Attack Krenko, 4 life, 1 untapped creature(s) / Questing Beast 4/4 [Deathtouch, Haste, Vigilance]: Attack Krenko, 4 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Shoot the Sheriff {1}{B}": 33,
+     "Cast Darkness {B}": 36,
+     "Pass priority": 38
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shoot the Sheriff",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2 (yours, Battlefield)": -1,
+     "Colossal Dreadmaw 6/6 (Kinnan's, Battlefield)": -1,
+     "Questing Beast 4/4 (Kinnan's, Battlefield)": 34
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2: Block Kinnan's Colossal Dreadmaw 6/6 [Trample] (attacking you)": 35,
+     "Silvercoat Lion 2/2: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2: Block Kinnan's Colossal Dreadmaw 6/6 [Trample] (attacking you)": 37,
+     "Silvercoat Lion 2/2: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2: Block Kinnan's Colossal Dreadmaw 6/6 [Trample] (attacking you)": 39,
+     "Silvercoat Lion 2/2: Don't block": 44
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Shoot the Sheriff {1}{B}": 40,
+     "Cast Darkness {B}": 42,
+     "Pass priority": 43
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shoot the Sheriff",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2 (yours, Battlefield)": -1,
+     "Colossal Dreadmaw 6/6 (Kinnan's, Battlefield)": -1,
+     "Questing Beast 4/4 (Kinnan's, Battlefield)": 41
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossal Dreadmaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Shoot the Sheriff {1}{B}": 45,
+     "Cast Darkness {B}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shoot the Sheriff",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2 (yours, Battlefield)": -1,
+     "Colossal Dreadmaw 6/6 (Kinnan's, Battlefield)": -1,
+     "Questing Beast 4/4 (Kinnan's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shoot the Sheriff",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2 (yours, Battlefield)": 47,
+     "Colossal Dreadmaw 6/6 (Kinnan's, Battlefield)": 65
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Tale's End {1}{U}": 48,
+     "Cast Darkness {B}": 50,
+     "Pass priority": 52
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Double Major {G}{U}",
+    "of": 3,
+    "then": 49
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 [Trample]: Attack Krenko, 4 life, 0 untapped creature(s) / Questing Beast 4/4 [Deathtouch, Haste, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Double Major {G}{U}",
+    "of": 3,
+    "then": 51
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 [Trample]: Attack Krenko, 4 life, 0 untapped creature(s) / Questing Beast 4/4 [Deathtouch, Haste, Vigilance] [Creature - Beast, token]: Attack Krenko, 4 life, 0 untapped creature(s) / Questing Beast 4/4 [Deathtouch, Haste, Vigilance] [Legendary Creature - Beast]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Double Major {G}{U}",
+    "of": 3,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Tale's End {1}{U}": 54,
+     "Cast Darkness {B}": 55,
+     "Pass priority": 56
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 [Trample]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 [Trample]: Attack Krenko, 4 life, 0 untapped creature(s) / Questing Beast 4/4 [Deathtouch, Haste, Vigilance] [Creature - Beast, token]: Attack Krenko, 4 life, 0 untapped creature(s) / Questing Beast 4/4 [Deathtouch, Haste, Vigilance] [Legendary Creature - Beast]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Tale's End {1}{U}": 57,
+     "Cast Darkness {B}": 55,
+     "Pass priority": 58
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 [Trample]: Attack Krenko, 4 life, 0 untapped creature(s) / Questing Beast 4/4 [Deathtouch, Haste, Vigilance]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Tale's End {1}{U}": 57,
+     "Cast Darkness {B}": 55,
+     "Pass priority": 59
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Tale's End {1}{U}": 57,
+     "Cast Darkness {B}": 55,
+     "Pass priority": 60
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 55,
+     "Pass priority": 61
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Darkness {B}": 55,
+     "Pass priority": 62
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 [Trample]: Attack Krenko, 4 life, 0 untapped creature(s) / Questing Beast 4/4 [Deathtouch, Haste, Vigilance] [Creature - Beast, token]: Attack Krenko, 4 life, 0 untapped creature(s) / Questing Beast 4/4 [Deathtouch, Haste, Vigilance] [Legendary Creature - Beast]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 8,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": -1,
+     "Pass priority": 64
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Tale's End {1}{U}": 66,
+     "Cast Darkness {B}": 67,
+     "Pass priority": 69
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Double Major {G}{U}",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Double Major {G}{U}",
+    "of": 3,
+    "then": 68
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Questing Beast 4/4 [Deathtouch, Haste, Vigilance] [Creature - Beast, token]: Attack Krenko, 4 life, 1 untapped creature(s) / Questing Beast 4/4 [Deathtouch, Haste, Vigilance] [Legendary Creature - Beast]: Attack Krenko, 4 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Tale's End {1}{U}": 72,
+     "Cast Darkness {B}": 73,
+     "Pass priority": 74
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Double Major {G}{U}",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Double Major {G}{U}",
+    "of": 2,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 76,
+     "Pass priority": 78
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Questing Beast 5/5 [Deathtouch, Haste, Hexproof, Vigilance, Ward {1}]: Attack Krenko, 4 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Darkness {B}": 79,
+     "Pass priority": 80
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Questing Beast 4/4 [Deathtouch, Haste, Vigilance]: Attack Krenko, 4 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": -1,
+     "Pass priority": 83
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": -1,
+     "Pass priority": 84
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Tale's End {1}{U}": 86,
+     "Cast Shoot the Sheriff {1}{B}": 88,
+     "Pass priority": 91
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Double Major {G}{U}",
+    "of": 3,
+    "then": 87
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 [Trample]: Don't attack / Questing Beast 4/4 [Deathtouch, Haste, Vigilance]: Attack Krenko, 4 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shoot the Sheriff",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2 (yours, Battlefield)": 89,
+     "Colossal Dreadmaw 6/6 (Kinnan's, Battlefield)": 90
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Double Major {G}{U}",
+    "of": 3,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Double Major {G}{U}",
+    "of": 3,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Tale's End {1}{U}": 94,
+     "Cast Shoot the Sheriff {1}{B}": 95,
+     "Pass priority": 98
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Double Major {G}{U}",
+    "of": 3,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shoot the Sheriff",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2 (yours, Battlefield)": 96,
+     "Colossal Dreadmaw 6/6 (Kinnan's, Battlefield)": 97
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Double Major {G}{U}",
+    "of": 3,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Double Major {G}{U}",
+    "of": 3,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Shoot the Sheriff {1}{B}": 100,
+     "Pass priority": 110
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shoot the Sheriff",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2 (yours, Battlefield)": 101,
+     "Colossal Dreadmaw 6/6 (Kinnan's, Battlefield)": 104,
+     "Questing Beast 4/4 (Kinnan's, Battlefield)": 107
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 [Trample]: Attack Krenko, 4 life, 0 untapped creature(s) / Questing Beast 5/5 [Deathtouch, Haste, Hexproof, Vigilance, Ward {1}]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 106
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Questing Beast 5/5 [Deathtouch, Haste, Hexproof, Vigilance, Ward {1}]: Attack Krenko, 4 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 [Trample]: Don't attack / Questing Beast 5/5 [Deathtouch, Haste, Hexproof, Vigilance, Ward {1}]: Attack Krenko, 4 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Shoot the Sheriff {1}{B}": 111,
+     "Pass priority": 118
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shoot the Sheriff",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2 (yours, Battlefield)": 112,
+     "Colossal Dreadmaw 6/6 (Kinnan's, Battlefield)": 114,
+     "Questing Beast 4/4 (Kinnan's, Battlefield)": 116
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 117
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 [Trample]: Don't attack / Questing Beast 4/4 [Deathtouch, Haste, Vigilance]: Attack Krenko, 4 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Shoot the Sheriff {1}{B}": 121,
+     "Pass priority": 128
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shoot the Sheriff",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2 (yours, Battlefield)": 122,
+     "Colossal Dreadmaw 6/6 (Kinnan's, Battlefield)": 124,
+     "Questing Beast 4/4 (Kinnan's, Battlefield)": 126
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 127
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Shoot the Sheriff {1}{B}": 130,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shoot the Sheriff",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2 (yours, Battlefield)": 131,
+     "Colossal Dreadmaw 6/6 (Kinnan's, Battlefield)": 133,
+     "Questing Beast 4/4 (Kinnan's, Battlefield)": 135
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 138
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Shoot the Sheriff {1}{B}": 139,
+     "Cast Darkness {B}": 170,
+     "Pass priority": 179
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shoot the Sheriff",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2 (yours, Battlefield)": 140,
+     "Colossal Dreadmaw 6/6 (Kinnan's, Battlefield)": 153,
+     "Questing Beast 4/4 (Kinnan's, Battlefield)": 157
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 141,
+     "Pass priority": 143
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 142
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 146,
+     "Pass priority": 147
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 [Trample]: Attack Krenko, 4 life, 0 untapped creature(s) / Questing Beast 5/5 [Deathtouch, Haste, Hexproof, Vigilance, Ward {1}]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 146,
+     "Pass priority": 148
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 146,
+     "Pass priority": 149
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Darkness {B}": 146,
+     "Pass priority": 150
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 [Trample]: Attack Krenko, 4 life, 0 untapped creature(s) / Questing Beast 5/5 [Deathtouch, Haste, Hexproof, Vigilance, Ward {1}]: Attack Krenko, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 151
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": -1,
+     "Pass priority": 152
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 154,
+     "Pass priority": 156
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 158,
+     "Pass priority": 160
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 163,
+     "Pass priority": 164
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 [Trample]: Don't attack / Questing Beast 5/5 [Deathtouch, Haste, Hexproof, Vigilance, Ward {1}]: Attack Krenko, 4 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 163,
+     "Pass priority": 165
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Darkness {B}": 163,
+     "Pass priority": 166
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Darkness {B}": 163,
+     "Pass priority": 167
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 [Trample]: Don't attack / Questing Beast 5/5 [Deathtouch, Haste, Hexproof, Vigilance, Ward {1}]: Attack Krenko, 4 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 168
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": -1,
+     "Pass priority": 169
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Shoot the Sheriff {1}{B}": 171,
+     "Pass priority": 178
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shoot the Sheriff",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2 (yours, Battlefield)": 172,
+     "Colossal Dreadmaw 6/6 (Kinnan's, Battlefield)": 174,
+     "Questing Beast 4/4 (Kinnan's, Battlefield)": 176
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 173
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 175
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 177
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Shoot the Sheriff {1}{B}": 180,
+     "Cast Darkness {B}": 200,
+     "Pass priority": 210
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shoot the Sheriff",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2 (yours, Battlefield)": 181,
+     "Colossal Dreadmaw 6/6 (Kinnan's, Battlefield)": 188,
+     "Questing Beast 4/4 (Kinnan's, Battlefield)": 193
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Darkness {B}": 182,
+     "Pass priority": 184
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 183
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 185
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 186
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Darkness {B}": 146,
+     "Pass priority": 187
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Darkness {B}": 146,
+     "Pass priority": 149
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Darkness {B}": 189,
+     "Pass priority": 191
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 190
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 192
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Darkness {B}": 194,
+     "Pass priority": 196
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 195
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 197
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 198
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Darkness {B}": 163,
+     "Pass priority": 199
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Darkness {B}": 163,
+     "Pass priority": 166
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Shoot the Sheriff {1}{B}": 201,
+     "Pass priority": 208
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shoot the Sheriff",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2 (yours, Battlefield)": 202,
+     "Colossal Dreadmaw 6/6 (Kinnan's, Battlefield)": 204,
+     "Questing Beast 4/4 (Kinnan's, Battlefield)": 206
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 203
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 205
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 207
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 209
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 110
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Colossal Dreadmaw 6/6 [Trample]: Don't attack / Questing Beast 4/4 [Deathtouch, Haste, Vigilance]: Attack Krenko, 4 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 211
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 212
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Shoot the Sheriff {1}{B}": 213,
+     "Cast Darkness {B}": 237,
+     "Pass priority": 246
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shoot the Sheriff",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2 (yours, Battlefield)": 214,
+     "Colossal Dreadmaw 6/6 (Kinnan's, Battlefield)": 223,
+     "Questing Beast 4/4 (Kinnan's, Battlefield)": 230
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": 215,
+     "Pass priority": 217
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 216
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 218
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 219
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": -1,
+     "Pass priority": 220
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": -1,
+     "Pass priority": 221
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": -1,
+     "Pass priority": 222
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": 224,
+     "Pass priority": 226
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 225
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 227
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 228
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": -1,
+     "Pass priority": 229
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": -1,
+     "Pass priority": 83
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": 231,
+     "Pass priority": 233
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 232
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 234
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 235
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": -1,
+     "Pass priority": 236
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": -1,
+     "Pass priority": 168
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Shoot the Sheriff {1}{B}": 238,
+     "Pass priority": 245
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shoot the Sheriff",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2 (yours, Battlefield)": 239,
+     "Colossal Dreadmaw 6/6 (Kinnan's, Battlefield)": 241,
+     "Questing Beast 4/4 (Kinnan's, Battlefield)": 243
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 240
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 242
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 244
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 247
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Shoot the Sheriff {1}{B}": 248,
+     "Cast Darkness {B}": 270,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shoot the Sheriff",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2 (yours, Battlefield)": 249,
+     "Colossal Dreadmaw 6/6 (Kinnan's, Battlefield)": 256,
+     "Questing Beast 4/4 (Kinnan's, Battlefield)": 263
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": 250,
+     "Pass priority": 252
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 251
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 253
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 254
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": -1,
+     "Pass priority": 255
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": -1,
+     "Pass priority": 222
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": 257,
+     "Pass priority": 259
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 258
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 260
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 261
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": -1,
+     "Pass priority": 262
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": -1,
+     "Pass priority": 84
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": 264,
+     "Pass priority": 266
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 265
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 267
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 268
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": -1,
+     "Pass priority": 269
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Darkness {B}": -1,
+     "Pass priority": 169
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kinnan's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Shoot the Sheriff {1}{B}": 271,
+     "Pass priority": 278
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shoot the Sheriff",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2 (yours, Battlefield)": 272,
+     "Colossal Dreadmaw 6/6 (Kinnan's, Battlefield)": 274,
+     "Questing Beast 4/4 (Kinnan's, Battlefield)": 276
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 273
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 275
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Royal Treatment {G}",
+    "of": 2,
+    "then": 277
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Royal Treatment",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Questing Beast 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 128
+   }
+  ],
+  "cards": [
+   "Darkness",
+   "Double Major",
+   "Questing Beast",
+   "Royal Treatment",
+   "Shoot the Sheriff",
+   "Tale's End"
+  ],
+  "library": "shown",
+  "runs": 368,
+  "opponents_questions": 111,
+  "whole": true
+ },
+ "source": {
+  "designed": "Let It Resolve",
+  "by": "neon-23"
+ },
+ "position": {
+  "names": [
+   "Kinnan",
+   "Krenko"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Forest;Forest;Forest;Forest;Hinterland Harbor;Hinterland Harbor;Colossal Dreadmaw",
+   "p0hand=Questing Beast;Double Major;Royal Treatment",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=4",
+   "p1battlefield=Island;Island;Swamp;Swamp;Silvercoat Lion",
+   "p1hand=Tale's End;Shoot the Sheriff;Darkness",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kinnan, Bonder Prodigy|IsCommander",
+   "p1command=Krenko, Mob Boss|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kinnan, Bonder Prodigy",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Krenko, Mob Boss",
+    "n": 4
+   }
+  ]
+ }
+}

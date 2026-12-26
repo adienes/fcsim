@@ -1,0 +1,1578 @@
+{
+ "id": "draw-first-dredge-second-2217e",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Rakdos",
+ "commander": [
+  "Rakdos, Lord of Riots"
+ ],
+ "theme": "Draw First, Dredge Second",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Rakdos",
+  "priority_player": "Rakdos",
+  "viewer": "Rakdos",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Rakdos",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 4,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 14,
+      "name": "Rakdos, Lord of Riots",
+      "mana_cost": "{B}{B}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Demon",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You can't cast this spell unless an opponent lost life this turn.\\nFlying, trample\\nCreature spells you cast cost {1} less to cast for each 1 life your opponents have lost this turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 9,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 10,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 11,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 12,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 13,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [
+     "Darkblast"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Darkblast",
+      "types": "Instant",
+      "mana_value": 1
+     }
+    ],
+    "graveyard_count": 1,
+    "known_library": [
+     {
+      "name": "Unearth",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Lightning Skelemental",
+      "from_top": 2
+     },
+     {
+      "name": "Bloodghast",
+      "from_bottom": 2
+     }
+    ]
+   },
+   {
+    "name": "Sisay",
+    "life": 6,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 33,
+      "name": "Sisay, Weatherlight Captain",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Sisay, Weatherlight Captain gets +1/+1 for each color among other legendary permanents you control.\\n{W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 29,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 30,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 31,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 32,
+      "name": "Thalia, Guardian of Thraben",
+      "types": "Legendary Creature - Human Soldier",
+      "text": "First strike\\nNoncreature spells cost {1} more to cast.",
+      "power": 2,
+      "toughness": 1,
+      "keywords": [
+       "First Strike"
+      ]
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Celestial Flare",
+     "Mana Tithe"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Sign in Blood",
+    "mana_cost": "{B}{B}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Target player draws two cards and loses 2 life."
+   },
+   {
+    "id": 2,
+    "name": "Swamp",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Swamp",
+    "oracle_text": "({T}: Add {B}.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Unearth": "{B} [Sorcery] Return target creature card with mana value 3 or less from your graveyard to the battlefield.\\nCycling {2} ({2}, Discard this card: Draw a card.)",
+   "Lightning Skelemental": "{B}{R}{R} [Creature - Elemental Skeleton 6/1] Trample, haste\\nWhenever Lightning Skelemental deals combat damage to a player, that player discards two cards.\\nAt the beginning of the end step, sacrifice Lightning Skelemental.",
+   "Bloodghast": "{B}{B} [Creature - Vampire Spirit 2/1] Bloodghast can't block.\\nBloodghast has haste as long as an opponent has 10 or less life.\\nLandfall — Whenever a land you control enters, you may return Bloodghast from your graveyard to the battlefield.",
+   "Darkblast": "{B} [Instant] Target creature gets -1/-1 until end of turn.\\nDredge 3 (If you would draw a card, you may mill three cards instead. If you do, return this card from your graveyard to your hand.)",
+   "Celestial Flare": "{W}{W} [Instant] Target player sacrifices an attacking or blocking creature.",
+   "Mana Tithe": "{W} [Instant] Counter target spell unless its controller pays {1}."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Sisay": 6
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 5,
+  "questions": 6,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 46.0,
+  "bits": 17.1,
+  "decisions": 14,
+  "losing": 14,
+  "trapped": 4,
+  "plays": 4,
+  "forks": 13,
+  "first": [
+   1,
+   3
+  ],
+  "pages": 112
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sign in Blood {B}{B}",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sign in Blood",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rakdos (you), 5 life",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Celestial Flare {W}{W}": 3,
+     "Cast Mana Tithe {W}": 16,
+     "Pass priority": 25
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Celestial Flare",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Sisay (you), 6 life": 4,
+     "Rakdos, 5 life": 14
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Darkblast",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "No",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "confirm",
+     "Darkblast",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Unearth {B}",
+    "of": 5,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Unearth",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Lightning Skelemental 6/1 (yours, Graveyard)",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swamp",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bloodghast",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "No: skip it",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Darkblast {B}",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Darkblast",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Thalia, Guardian of Thraben 2/1 (Sisay's, Battlefield)",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Lightning Skelemental 6/1 [Haste, Trample]: Attack Sisay, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Darkblast",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "No",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "confirm",
+     "Darkblast",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mana Tithe",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "confirm",
+     "Darkblast",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "No",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "confirm",
+     "Darkblast",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Darkblast {B}",
+    "of": 5,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swamp",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bloodghast",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "No: skip it",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Unearth {B}",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Unearth",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Lightning Skelemental 6/1 (yours, Graveyard)",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Lightning Skelemental 6/1 [Haste, Trample]: Attack Sisay, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Darkblast",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "No",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "confirm",
+     "Darkblast",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swamp",
+    "of": 5,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Celestial Flare {W}{W}": 30,
+     "Pass priority": 40
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Celestial Flare",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Sisay (you), 6 life": 31,
+     "Rakdos, 3 life": 39
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 33
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bloodghast",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Unearth {B}",
+    "of": 4,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Darkblast {B}",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Darkblast",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Thalia, Guardian of Thraben 2/1 (Sisay's, Battlefield)",
+    "of": 3,
+    "then": 38
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 2/1 [Haste]: Attack Sisay, 6 life, 0 untapped creature(s) / Lightning Skelemental 6/1 [Haste, Trample]: Attack Sisay, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 32
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bloodghast",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Darkblast {B}",
+    "of": 4,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Darkblast",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Thalia, Guardian of Thraben 2/1 (Sisay's, Battlefield)",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Celestial Flare {W}{W}": 45,
+     "Cast Mana Tithe {W}": 51,
+     "Pass priority": 55
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Celestial Flare",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Sisay (you), 6 life": 46,
+     "Rakdos, 3 life": 50
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Unearth {B}",
+    "of": 3,
+    "then": 49
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 2/1 [Haste]: Attack Sisay, 6 life, 0 untapped creature(s) / Lightning Skelemental 6/1 [Haste, Trample]: Attack Sisay, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mana Tithe",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Unearth {B}",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 2/1 [Haste]: Attack Sisay, 6 life, 0 untapped creature(s) / Lightning Skelemental 6/1 [Haste, Trample]: Attack Sisay, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Unearth {B}",
+    "of": 3,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Celestial Flare {W}{W}": 57,
+     "Cast Mana Tithe {W}": 70,
+     "Pass priority": 92
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Celestial Flare",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Sisay (you), 6 life": 58,
+     "Rakdos, 3 life": 67
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Mana Tithe {W}": 59,
+     "Pass priority": 63
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mana Tithe",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Sisay's Celestial Flare on the stack": 60,
+     "Rakdos's Unearth on the stack": 61
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 2/1 [Haste]: Attack Sisay, 6 life, 0 untapped creature(s) / Lightning Skelemental 6/1 [Haste, Trample]: Attack Sisay, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mana Tithe",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 2/1 [Haste]: Attack Sisay, 6 life, 0 untapped creature(s) / Lightning Skelemental 6/1 [Haste, Trample]: Attack Sisay, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Mana Tithe {W}": 64,
+     "Pass priority": 66
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mana Tithe",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 2/1 [Haste]: Attack Sisay, 6 life, 0 untapped creature(s) / Lightning Skelemental 6/1 [Haste, Trample]: Attack Sisay, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 2/1 [Haste]: Attack Sisay, 6 life, 0 untapped creature(s) / Lightning Skelemental 6/1 [Haste, Trample]: Attack Sisay, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Mana Tithe {W}": 68,
+     "Pass priority": 63
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mana Tithe",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Sisay's Celestial Flare on the stack": 60,
+     "Rakdos's Unearth on the stack": 69
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mana Tithe",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Celestial Flare {W}{W}": 71,
+     "Pass priority": 76
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Celestial Flare",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Sisay (you), 6 life": 72,
+     "Rakdos, 3 life": 74
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mana Tithe",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 2/1 [Haste]: Attack Sisay, 6 life, 0 untapped creature(s) / Lightning Skelemental 6/1 [Haste, Trample]: Attack Sisay, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mana Tithe",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 75
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 2/1 [Haste]: Attack Sisay, 6 life, 0 untapped creature(s) / Lightning Skelemental 6/1 [Haste, Trample]: Attack Sisay, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mana Tithe",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Celestial Flare {W}{W}": 78,
+     "Pass priority": 81
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Celestial Flare",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Sisay (you), 6 life": 79,
+     "Rakdos, 3 life": 80
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 2/1 [Haste]: Attack Sisay, 6 life, 0 untapped creature(s) / Lightning Skelemental 6/1 [Haste, Trample]: Attack Sisay, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 2/1 [Haste]: Attack Sisay, 6 life, 0 untapped creature(s) / Lightning Skelemental 6/1 [Haste, Trample]: Attack Sisay, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Celestial Flare {W}{W}": 82,
+     "Pass priority": 83
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Celestial Flare",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Sisay (you), 6 life": 79,
+     "Rakdos, 3 life": 80
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Celestial Flare {W}{W}": 84,
+     "Pass priority": 85
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Celestial Flare",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Sisay (you), 6 life": 79,
+     "Rakdos, 3 life": 80
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 2/1 [Haste]: Attack Sisay, 6 life, 0 untapped creature(s) / Lightning Skelemental 6/1 [Haste, Trample]: Attack Sisay, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Celestial Flare {W}{W}": 87,
+     "Pass priority": 89
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Celestial Flare",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Sisay (you), 6 life": -1,
+     "Rakdos, 3 life": 88
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Celestial Flare",
+     "Sacrifice 1 attacking or blocking Creature",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast {B}{B} — Creature - Vampire Spirit",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Celestial Flare {W}{W}": 90,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Celestial Flare",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Sisay (you), 6 life": -1,
+     "Rakdos, 3 life": 91
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Celestial Flare",
+     "Sacrifice 1 attacking or blocking Creature",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Bloodghast {B}{B} — Creature - Vampire Spirit",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Celestial Flare {W}{W}": 93,
+     "Pass priority": 97
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Celestial Flare",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Sisay (you), 6 life": 94,
+     "Rakdos, 3 life": 96
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Mana Tithe {W}": 95,
+     "Pass priority": 66
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 2/1 [Haste]: Attack Sisay, 6 life, 0 untapped creature(s) / Lightning Skelemental 6/1 [Haste, Trample]: Attack Sisay, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Mana Tithe {W}": 95,
+     "Pass priority": 66
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Celestial Flare {W}{W}": 98,
+     "Pass priority": 101
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Celestial Flare",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Sisay (you), 6 life": 99,
+     "Rakdos, 3 life": 100
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Mana Tithe {W}": 95,
+     "Pass priority": 66
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Mana Tithe {W}": 95,
+     "Pass priority": 66
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast 2/1 [Haste]: Attack Sisay, 6 life, 0 untapped creature(s) / Lightning Skelemental 6/1 [Haste, Trample]: Attack Sisay, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Celestial Flare {W}{W}": 103,
+     "Pass priority": 107
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Celestial Flare",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Sisay (you), 6 life": 104,
+     "Rakdos, 3 life": 105
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Mana Tithe {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Mana Tithe {W}": -1,
+     "Pass priority": 106
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Celestial Flare",
+     "Sacrifice 1 attacking or blocking Creature",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodghast {B}{B} — Creature - Vampire Spirit",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Celestial Flare {W}{W}": 108,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Celestial Flare",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Sisay (you), 6 life": 109,
+     "Rakdos, 3 life": 110
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Mana Tithe {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Mana Tithe {W}": -1,
+     "Pass priority": 111
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Celestial Flare",
+     "Sacrifice 1 attacking or blocking Creature",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Bloodghast {B}{B} — Creature - Vampire Spirit",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Celestial Flare",
+   "Darkblast",
+   "Mana Tithe",
+   "Sign in Blood",
+   "Swamp",
+   "Unearth"
+  ],
+  "library": "shown",
+  "runs": 138,
+  "opponents_questions": 41,
+  "whole": true
+ },
+ "source": {
+  "designed": "Draw First, Dredge Second",
+  "by": "neon-13"
+ },
+ "position": {
+  "names": [
+   "Rakdos",
+   "Sisay"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Swamp;Swamp;Swamp;Swamp;Swamp;Swamp",
+   "p0hand=Sign in Blood;Swamp",
+   "p0graveyard=Darkblast",
+   "p0library=Unearth;Lightning Skelemental;Bloodghast;Forest",
+   "p0exile=",
+   "p1life=6",
+   "p1battlefield=Plains;Plains;Plains;Thalia, Guardian of Thraben",
+   "p1hand=Celestial Flare;Mana Tithe",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Rakdos, Lord of Riots|IsCommander",
+   "p1command=Sisay, Weatherlight Captain|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Rakdos, Lord of Riots",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Sisay, Weatherlight Captain",
+    "n": 4
+   }
+  ]
+ }
+}

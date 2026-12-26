@@ -48,18 +48,30 @@ def test_no_card_is_dealt_twice_and_none_that_a_puzzle_plays(design, monkeypatch
 
 
 def test_a_design_that_fails_goes_back_with_the_provers_word(design, monkeypatch):
-    healthy = SHOCK | {"them": [SHOCK["them"][0] | {"life": 3}]}
+    good, healthy = SHOCK | {"name": "Fine", "them": [SHOCK["them"][0] | {"life": 1}]}, SHOCK | {"them": [SHOCK["them"][0] | {"life": 3}]}
     mended = SHOCK | {"them": [SHOCK["them"][0] | {"life": 2}]}
-    fake = FakeRunner([{"designs": [healthy]}, {"designs": [mended]}])
+    fake = FakeRunner([{"designs": [good, healthy]}, {"designs": [mended]}])
     monkeypatch.setattr(design, "make_runner", lambda *_, **__: fake)
+    monkeypatch.setattr(design, "LEAST", 0)  # these two are as easy as can be
     requests = design.Requests()
     requests.pool = {"a": {"idea": "x", "design": SHOCK, "book": []}}
-    before = len(requests.left)
-    design.run(requests, {"claude": fake.budget}, ("claude", "some-model", "low"), Namespace(fixes=2, seconds=20, workers=1))
+    design.run(requests, {"claude": fake.budget}, requests.next(1, ("claude", "some-model", "low")), Namespace(fixes=2, seconds=20, workers=1))
     assert len(fake.asked) == 2, "what is proved is not sent back"
     assert "does nothing" in fake.asked[1]["prompt"] and "does nothing" not in fake.asked[0]["prompt"].split("THE FORM")[0]
     row = json.loads((design.DATA / "designs/asked.jsonl").read_text())
-    assert row["won"] == ["Shock"] and row["cost_usd"] == 0.02 and len(requests.left) == before - len(row["cards"])
+    assert row["won"] == ["Fine", "Shock"] and row["cost_usd"] == 0.02 and row["cards"]
+    assert '"Fine"' not in fake.asked[1]["prompt"], "only what failed goes back"
+
+
+def test_the_cards_of_a_request_nobody_answered_are_dealt_again(design, monkeypatch):
+    from fcsim.agents import RunnerError
+    fake = FakeRunner([RunnerError("no answer")])
+    monkeypatch.setattr(design, "make_runner", lambda *_, **__: fake)
+    requests = design.Requests()
+    requests.pool = {"a": {"idea": "x", "design": SHOCK, "book": []}}
+    left = list(requests.left)
+    design.run(requests, {"claude": fake.budget}, requests.next(1, ("claude", "some-model", "low")), Namespace(fixes=1, seconds=20, workers=1))
+    assert len(requests.left) < len(left) and design.Requests().left == left
 
 
 def test_the_spread_takes_what_is_new_and_no_card_too_often(design):

@@ -1,0 +1,2431 @@
+{
+ "id": "bottom-of-the-consultation-c339d",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Lazav",
+ "commander": [
+  "Lazav, Dimir Mastermind"
+ ],
+ "theme": "Bottom of the Consultation",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Lazav",
+  "priority_player": "Lazav",
+  "viewer": "Lazav",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Lazav",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 8,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 15,
+      "name": "Lazav, Dimir Mastermind",
+      "mana_cost": "{U}{U}{B}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Shapeshifter",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Hexproof\\nWhenever a creature card is put into an opponent's graveyard from anywhere, you may have Lazav, Dimir Mastermind become a copy of that card, except its name is Lazav, Dimir Mastermind, it's legendary in addition to its other types, and it has hexproof and this ability."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 11,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 12,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 13,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 14,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Tormod's Crypt",
+      "from_top": 1
+     },
+     {
+      "name": "Stifle",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Pact of Negation",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     },
+     {
+      "name": "Trickbind",
+      "from_bottom": 3
+     },
+     {
+      "name": "Negate",
+      "from_top": 4
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 4
+     }
+    ]
+   },
+   {
+    "name": "Olivia Voldaren",
+    "life": 20,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 32,
+      "name": "Olivia Voldaren",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Vampire",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\n{1}{R}: Olivia Voldaren deals 1 damage to another target creature. That creature becomes a Vampire in addition to its other types. Put a +1/+1 counter on Olivia Voldaren.\\n{3}{B}{B}: Gain control of target Vampire for as long as you control Olivia Voldaren."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 31,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 1,
+    "lands_untapped": 1,
+    "mana_available": 1,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Endurance",
+     "Grizzly Bears",
+     "Snuff Out"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Thassa's Oracle",
+    "mana_cost": "{U}{U}",
+    "mana_value": 2,
+    "types": "Creature - Merfolk Wizard",
+    "oracle_text": "When Thassa's Oracle enters, look at the top X cards of your library, where X is your devotion to blue. Put up to one of them on top of your library and the rest on the bottom of your library in a random order. If X is greater than or equal to the number of cards in your library, you win the game. (Each {U} in the mana costs of permanents you control counts toward your devotion to blue.)",
+    "power": 1,
+    "toughness": 3
+   },
+   {
+    "id": 2,
+    "name": "Demonic Consultation",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Choose a card name. Exile the top six cards of your library, then reveal cards from the top of your library until you reveal a card with the chosen name. Put that card into your hand and exile all other cards revealed this way."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Tormod's Crypt": "{0} [Artifact] {T}, Sacrifice Tormod's Crypt: Exile all cards from target player's graveyard.",
+   "Negate": "{1}{U} [Instant] Counter target noncreature spell.",
+   "Opt": "{U} [Instant] Scry 1.\\nDraw a card.",
+   "Trickbind": "{1}{U} [Instant] Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)\\nCounter target activated or triggered ability. If a permanent's ability is countered this way, activated abilities of that permanent can't be activated this turn. (Mana abilities can't be targeted.)",
+   "Pact of Negation": "{0} [Instant] Counter target spell.\\nAt the beginning of your next upkeep, pay {3}{U}{U}. If you don't, you lose the game.",
+   "Stifle": "{U} [Instant] Counter target activated or triggered ability. (Mana abilities can't be targeted.)",
+   "Endurance": "{1}{G}{G} [Creature - Elemental Incarnation 3/4] Flash\\nReach\\nWhen Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order.\\nEvoke—Exile a green card from your hand.",
+   "Grizzly Bears": "{1}{G} [Creature - Bear 2/2] ",
+   "Snuff Out": "{3}{B} [Instant] If you control a Swamp, you may pay 4 life rather than pay this spell's mana cost.\\nDestroy target nonblack creature. It can't be regenerated."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Olivia Voldaren": 20
+  },
+  "won_by": [
+   "Thassa's Oracle wins the game"
+  ],
+  "plays": 3,
+  "questions": 4,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "9/20"
+ },
+ "measure": {
+  "score": 29.9,
+  "bits": 10.8,
+  "decisions": 10,
+  "losing": 7,
+  "trapped": 1,
+  "plays": 3,
+  "forks": 5,
+  "first": [
+   3,
+   3
+  ],
+  "pages": 187
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Thassa's Oracle {U}{U}",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Endurance {0}, Exile a green card from your hand": 3,
+     "Pass priority": 30
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Demonic Consultation {B}",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Stifle",
+    "of": 18,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "if": {
+     "Endurance (trigger): When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[]]) / Endurance (trigger): Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)": 6,
+     "Endurance (trigger): Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.) / Endurance (trigger): When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[]])": 18
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Endurance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 20 life": 7,
+     "Lazav, 5 life": 12,
+     "": 15
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack: When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[Olivia Voldaren]])",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": -1,
+     "Pass priority": 10
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": -1,
+     "Pass priority": 11
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack: When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[Lazav]])",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": -1,
+     "Pass priority": 10
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack: When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[]])",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": -1,
+     "Pass priority": 10
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Endurance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 20 life": 19,
+     "Lazav, 5 life": 22,
+     "": 25
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack: When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[Olivia Voldaren]])",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": -1,
+     "Pass priority": 10
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack: When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[Lazav]])",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": -1,
+     "Pass priority": 10
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": 27,
+     "Pass priority": 29
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack: When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[]])",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Demonic Consultation {B}",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Endurance {0}, Exile a green card from your hand": 32,
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": 78,
+     "Pass priority": 115
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": 33,
+     "Pass priority": 42
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "if": {
+     "Endurance (trigger): When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[]]) / Endurance (trigger): Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)": 34,
+     "Endurance (trigger): Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.) / Endurance (trigger): When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[]])": 38
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Endurance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 16 life": 35,
+     "Lazav, 5 life": 36,
+     "": 37
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Demonic Consultation",
+    "of": 18,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Demonic Consultation",
+    "of": 18,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Demonic Consultation",
+    "of": 18,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Endurance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 16 life": 39,
+     "Lazav, 5 life": 40,
+     "": 41
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Demonic Consultation",
+    "of": 18,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Demonic Consultation",
+    "of": 18,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Demonic Consultation",
+    "of": 18,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "if": {
+     "Endurance (trigger): When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[]]) / Endurance (trigger): Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)": 43,
+     "Endurance (trigger): Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.) / Endurance (trigger): When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[]])": 61
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Endurance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 20 life": 44,
+     "Lazav, 5 life": 56,
+     "": 59
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": 45,
+     "Pass priority": 48
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snuff Out",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Endurance 3/4 (yours, Battlefield)": 46,
+     "Thassa's Oracle 1/3 (Lazav's, Battlefield)": 47
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Demonic Consultation",
+    "of": 18,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Demonic Consultation",
+    "of": 18,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": 49,
+     "Pass priority": 52
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snuff Out",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Endurance 3/4 (yours, Battlefield)": 50,
+     "Thassa's Oracle 1/3 (Lazav's, Battlefield)": 51
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Demonic Consultation",
+    "of": 18,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Demonic Consultation",
+    "of": 18,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": 53,
+     "Pass priority": 54
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Demonic Consultation",
+    "of": 18,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Demonic Consultation",
+    "of": 18,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": 57,
+     "Pass priority": 48
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snuff Out",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Endurance 3/4 (yours, Battlefield)": 50,
+     "Thassa's Oracle 1/3 (Lazav's, Battlefield)": 58
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Demonic Consultation",
+    "of": 18,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": 60,
+     "Pass priority": 48
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snuff Out",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Endurance 3/4 (yours, Battlefield)": 50,
+     "Thassa's Oracle 1/3 (Lazav's, Battlefield)": 51
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Endurance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 20 life": 62,
+     "Lazav, 5 life": 71,
+     "": 75
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": 63,
+     "Pass priority": 65
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snuff Out",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Endurance 3/4 (yours, Battlefield)": 46,
+     "Thassa's Oracle 1/3 (Lazav's, Battlefield)": 64
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Demonic Consultation",
+    "of": 18,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": 66,
+     "Pass priority": 67
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Demonic Consultation",
+    "of": 18,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": 68,
+     "Pass priority": 69
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Demonic Consultation",
+    "of": 18,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Demonic Consultation",
+    "of": 18,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": 72,
+     "Pass priority": 73
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snuff Out",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Endurance 3/4 (yours, Battlefield)": 50,
+     "Thassa's Oracle 1/3 (Lazav's, Battlefield)": 58
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": 74,
+     "Pass priority": 52
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Demonic Consultation",
+    "of": 18,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": 76,
+     "Pass priority": 77
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snuff Out",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Endurance 3/4 (yours, Battlefield)": 50,
+     "Thassa's Oracle 1/3 (Lazav's, Battlefield)": 51
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": 53,
+     "Pass priority": 52
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Endurance {0}, Exile a green card from your hand": 79,
+     "Pass priority": 88
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "if": {
+     "Endurance (trigger): When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[]]) / Endurance (trigger): Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)": 80,
+     "Endurance (trigger): Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.) / Endurance (trigger): When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[]])": 84
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Endurance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 16 life": 81,
+     "Lazav, 5 life": 82,
+     "": 83
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Demonic Consultation",
+    "of": 18,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Demonic Consultation",
+    "of": 18,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Demonic Consultation",
+    "of": 18,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Endurance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 16 life": 85,
+     "Lazav, 5 life": 86,
+     "": 87
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Demonic Consultation",
+    "of": 18,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Demonic Consultation",
+    "of": 18,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Demonic Consultation",
+    "of": 18,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Endurance {0}, Exile a green card from your hand": 89,
+     "Pass priority": 96
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "if": {
+     "Endurance (trigger): When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[]]) / Endurance (trigger): Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)": 90,
+     "Endurance (trigger): Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.) / Endurance (trigger): When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[]])": 93
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Endurance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 16 life": 91,
+     "Lazav, 5 life": 92,
+     "": 83
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Demonic Consultation",
+    "of": 18,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Demonic Consultation",
+    "of": 18,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Endurance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 16 life": 94,
+     "Lazav, 5 life": 95,
+     "": 87
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Demonic Consultation",
+    "of": 18,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Demonic Consultation",
+    "of": 18,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Stifle",
+    "of": 18,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Endurance {0}, Exile a green card from your hand": 99,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "if": {
+     "Endurance (trigger): When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[]]) / Endurance (trigger): Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)": 101,
+     "Endurance (trigger): Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.) / Endurance (trigger): When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[]])": 108
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Endurance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 16 life": 102,
+     "Lazav, 5 life": 104,
+     "": 106
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack: When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[Olivia Voldaren]])",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack: When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[Lazav]])",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack: When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[]])",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Endurance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 16 life": 109,
+     "Lazav, 5 life": 111,
+     "": 113
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack: When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[Olivia Voldaren]])",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack: When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[Lazav]])",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack: When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[]])",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Demonic Consultation",
+     "Choose a card name",
+     "MAIN1"
+    ],
+    "say": "Stifle",
+    "of": 18,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 117
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Endurance {0}, Exile a green card from your hand": 118,
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": 169,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": 119,
+     "Pass priority": 121
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "if": {
+     "Endurance (trigger): When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[]]) / Endurance (trigger): Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)": 123,
+     "Endurance (trigger): Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.) / Endurance (trigger): When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[]])": 138
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Endurance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 20 life": 124,
+     "Lazav, 5 life": 130,
+     "": 134
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack: When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[Olivia Voldaren]])",
+    "of": 3,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": 127,
+     "Pass priority": 128
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snuff Out",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Endurance 3/4 (yours, Battlefield)": -1,
+     "Thassa's Oracle 1/3 (Lazav's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": 129,
+     "Pass priority": 11
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snuff Out",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Endurance 3/4 (yours, Battlefield)": -1,
+     "Thassa's Oracle 1/3 (Lazav's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack: When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[Lazav]])",
+    "of": 3,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": 133,
+     "Pass priority": 128
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snuff Out",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Endurance 3/4 (yours, Battlefield)": -1,
+     "Thassa's Oracle 1/3 (Lazav's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack: When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[]])",
+    "of": 3,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": 137,
+     "Pass priority": 128
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snuff Out",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Endurance 3/4 (yours, Battlefield)": -1,
+     "Thassa's Oracle 1/3 (Lazav's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Endurance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 20 life": 139,
+     "Lazav, 5 life": 149,
+     "": 159
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 140
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": 141,
+     "Pass priority": 146
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snuff Out",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Endurance 3/4 (yours, Battlefield)": 142,
+     "Thassa's Oracle 1/3 (Lazav's, Battlefield)": 144
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack: When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[Olivia Voldaren]])",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack: When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[Olivia Voldaren]])",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack",
+    "of": 2,
+    "then": 148
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": -1,
+     "Pass priority": 11
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": 151,
+     "Pass priority": 156
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snuff Out",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Endurance 3/4 (yours, Battlefield)": 152,
+     "Thassa's Oracle 1/3 (Lazav's, Battlefield)": 154
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 153
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack: When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[Lazav]])",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack: When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[Lazav]])",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack",
+    "of": 2,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": -1,
+     "Pass priority": 11
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": 161,
+     "Pass priority": 166
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snuff Out",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Endurance 3/4 (yours, Battlefield)": 162,
+     "Thassa's Oracle 1/3 (Lazav's, Battlefield)": 164
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 163
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack: When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[]])",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 165
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack: When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[]])",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 167
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack",
+    "of": 2,
+    "then": 168
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snuff Out with AltCost {0}, Pay 4 life": -1,
+     "Pass priority": 11
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Endurance {0}, Exile a green card from your hand": 170,
+     "Pass priority": 186
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "if": {
+     "Endurance (trigger): When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[]]) / Endurance (trigger): Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)": 172,
+     "Endurance (trigger): Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.) / Endurance (trigger): When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[]])": 179
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Endurance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 16 life": 173,
+     "Lazav, 5 life": 175,
+     "": 177
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 174
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack: When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[Olivia Voldaren]])",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 176
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack: When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[Lazav]])",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 178
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack: When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[]])",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Endurance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 16 life": 180,
+     "Lazav, 5 life": 182,
+     "": 184
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 181
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack: When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[Olivia Voldaren]])",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 183
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack: When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[Lazav]])",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stifle {U}",
+    "of": 2,
+    "then": 185
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stifle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren's Endurance on the stack: When Endurance enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order. (Targeting: [[]])",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 97
+   }
+  ],
+  "cards": [
+   "Demonic Consultation",
+   "Endurance",
+   "Snuff Out",
+   "Stifle",
+   "Thassa's Oracle"
+  ],
+  "library": "shown",
+  "runs": 300,
+  "opponents_questions": 79,
+  "whole": true
+ },
+ "source": {
+  "designed": "Bottom of the Consultation",
+  "by": "neon-3"
+ },
+ "position": {
+  "names": [
+   "Lazav",
+   "Olivia Voldaren"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Island;Island;Island;Swamp",
+   "p0hand=Thassa's Oracle;Demonic Consultation",
+   "p0graveyard=",
+   "p0library=Tormod's Crypt;Island;Swamp;Negate;Opt;Trickbind;Pact of Negation;Stifle",
+   "p0exile=",
+   "p1life=20",
+   "p1battlefield=Swamp",
+   "p1hand=Endurance;Grizzly Bears;Snuff Out",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Lazav, Dimir Mastermind|IsCommander",
+   "p1command=Olivia Voldaren|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Lazav, Dimir Mastermind",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Olivia Voldaren",
+    "n": 4
+   }
+  ]
+ }
+}

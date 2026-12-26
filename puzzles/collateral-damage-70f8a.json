@@ -1,0 +1,4493 @@
+{
+ "id": "collateral-damage-70f8a",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Xenagos",
+ "commander": [
+  "Xenagos, God of Revels"
+ ],
+ "theme": "Collateral Damage",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Xenagos",
+  "priority_player": "Xenagos",
+  "viewer": "Xenagos",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Xenagos",
+    "life": 3,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 14,
+      "name": "Xenagos, God of Revels",
+      "mana_cost": "{3}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to red and green is less than seven, Xenagos isn't a creature.\\nAt the beginning of combat on your turn, another target creature you control gains haste and gets +X/+X until end of turn, where X is that creature's power."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Feral Maaka",
+      "types": "Creature - Cat",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 9,
+      "name": "Goliath Beetle",
+      "types": "Creature - Insect",
+      "text": "Trample",
+      "power": 3,
+      "toughness": 1,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 11,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Azusa",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 34,
+      "name": "Azusa, Lost but Seeking",
+      "mana_cost": "{2}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You may play two additional lands on each of your turns."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 29,
+      "name": "Repercussion",
+      "types": "Enchantment",
+      "text": "Whenever a creature is dealt damage, Repercussion deals that much damage to that creature's controller."
+     },
+     {
+      "id": 30,
+      "name": "Pillarfield Ox",
+      "types": "Creature - Ox",
+      "power": 2,
+      "toughness": 4
+     },
+     {
+      "id": 31,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 32,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 33,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Snapback",
+     "Ethereal Haze"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Roast",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Roast deals 5 damage to target creature without flying."
+   },
+   {
+    "id": 2,
+    "name": "Witchstalker Frenzy",
+    "mana_cost": "{3}{R}",
+    "mana_value": 4,
+    "types": "Instant",
+    "oracle_text": "This spell costs {1} less to cast for each creature that attacked this turn.\\nWitchstalker Frenzy deals 5 damage to target creature."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Snapback": "{1}{U} [Instant] You may exile a blue card from your hand rather than pay this spell's mana cost.\\nReturn target creature to its owner's hand.",
+   "Ethereal Haze": "{W} [Instant - Arcane] Prevent all damage that would be dealt by creatures this turn."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Azusa": 5
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 1,
+  "questions": 2,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "8/20"
+ },
+ "measure": {
+  "score": 53.4,
+  "bits": 14.8,
+  "decisions": 12,
+  "losing": 12,
+  "trapped": 8,
+  "plays": 1,
+  "forks": 10,
+  "first": [
+   1,
+   3
+  ],
+  "pages": 364
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 2,
+     "Cast Ethereal Haze {W}": 24,
+     "Pass priority": 160
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 3,
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": 10,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": 17
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": 4,
+     "Pass priority": 6
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 9
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": 11,
+     "Pass priority": 13
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 16
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": 18,
+     "Pass priority": 20
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 23
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 25,
+     "Pass priority": 32
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 26,
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": 28,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": 30
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 35,
+     "Pass priority": 42
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 36,
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": 38,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": 40
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 43,
+     "Pass priority": 50
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 44,
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": 46,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": 48
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Feral Maaka 2/2: Attack Azusa, 5 life, 1 untapped creature(s) / Goliath Beetle 3/1 [Trample]: Attack Azusa, 5 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 53,
+     "Pass priority": 70
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 54,
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": 56,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": 63
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4: Block Xenagos's Goliath Beetle 3/1 [Trample] (attacking you)": 59,
+     "Pillarfield Ox 2/4: Don't block": 62
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 4,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4: Block Xenagos's Feral Maaka 2/2 (attacking you)": 66,
+     "Pillarfield Ox 2/4: Don't block": 69
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 3,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4: Block Xenagos's Feral Maaka 2/2 (attacking you)": 71,
+     "Pillarfield Ox 2/4: Block Xenagos's Goliath Beetle 3/1 [Trample] (attacking you)": 114,
+     "Pillarfield Ox 2/4: Don't block": 139
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 73,
+     "Pass priority": 80
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 74,
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": 76,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": 78
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 81,
+     "Pass priority": 88
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 82,
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": 84,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": 86
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 89,
+     "Pass priority": 96
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 90,
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": 92,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": 94
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Roast {1}{R}",
+    "of": 3,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Roast",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 100,
+     "Pass priority": 107
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 101,
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": 103,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": 105
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 109,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": 110,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": 112
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 116,
+     "Pass priority": 123
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 117,
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": 119,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": 121
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 124,
+     "Pass priority": 131
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 125,
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": 127,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": 129
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 130
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 132,
+     "Pass priority": 96
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 133,
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": 135,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": 137
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 138
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 140
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 141,
+     "Pass priority": 147
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 142,
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": 144,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": 145
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 146
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 148,
+     "Pass priority": 154
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 149,
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": 151,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": 152
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 153
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 155,
+     "Pass priority": 96
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 156,
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": 158,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": 159
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 161,
+     "Cast Ethereal Haze {W}": 183,
+     "Pass priority": 192
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 162,
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": 169,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": 176
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": 163,
+     "Pass priority": 165
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 166
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": 167
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 168
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": 170,
+     "Pass priority": 172
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 173
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": 174
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 175
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": 177,
+     "Pass priority": 179
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 178
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 180
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": 181
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 182
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 184,
+     "Pass priority": 191
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 185,
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": 187,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": 189
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 186
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 188
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 190
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 364
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Feral Maaka 2/2: Attack Azusa, 5 life, 1 untapped creature(s) / Goliath Beetle 3/1 [Trample]: Attack Azusa, 5 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 193
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 194
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 195,
+     "Cast Ethereal Haze {W}": 217,
+     "Pass priority": 226
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 196,
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": 203,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": 210
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": 197,
+     "Pass priority": 199
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 198
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 200
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": 201
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 202
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": 204,
+     "Pass priority": 206
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 205
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 207
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": 208
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 209
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": 211,
+     "Pass priority": 213
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 212
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 214
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": 215
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 216
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 218,
+     "Pass priority": 225
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 219,
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": 221,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": 223
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 220
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 222
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 224
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4: Block Xenagos's Feral Maaka 2/2 (attacking you)": 227,
+     "Pillarfield Ox 2/4: Block Xenagos's Goliath Beetle 3/1 [Trample] (attacking you)": 279,
+     "Pillarfield Ox 2/4: Don't block": 331
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 228
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 229,
+     "Cast Ethereal Haze {W}": 251,
+     "Pass priority": 260
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 230,
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": 237,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": 244
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": 231,
+     "Pass priority": 233
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 232
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 234
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": 235
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 236
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": 238,
+     "Pass priority": 240
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 239
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 241
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": 242
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 243
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": 245,
+     "Pass priority": 247
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 246
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 248
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": 249
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 250
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 252,
+     "Pass priority": 259
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 253,
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": 255,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": 257
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 254
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 256
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 258
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 261
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 2,
+    "then": 262
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 263,
+     "Cast Ethereal Haze {W}": 271,
+     "Pass priority": 276
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 264,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": 268
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 265
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 266
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 267
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 269
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 270
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 272,
+     "Pass priority": 273
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": -1,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 274,
+     "Pass priority": 275
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": -1,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 277,
+     "Cast Ethereal Haze {W}": 278,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 270
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": -1,
+     "Pass priority": 275
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 280
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 281,
+     "Cast Ethereal Haze {W}": 303,
+     "Pass priority": 312
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 282,
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": 289,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": 296
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": 283,
+     "Pass priority": 285
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 284
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 286
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": 287
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 288
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": 290,
+     "Pass priority": 292
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 291
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 293
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": 294
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 295
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": 297,
+     "Pass priority": 299
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 298
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 300
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": 301
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 302
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 304,
+     "Pass priority": 311
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 305,
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": 307,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": 309
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 306
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 308
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 310
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 313
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 2,
+    "then": 314
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 315,
+     "Cast Ethereal Haze {W}": 323,
+     "Pass priority": 328
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 316,
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": 320
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 317
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 318
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 319
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 321
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 322
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 324,
+     "Pass priority": 325
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": -1,
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 326,
+     "Pass priority": 327
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": -1,
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 329,
+     "Cast Ethereal Haze {W}": 330,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 322
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": -1,
+     "Pass priority": 327
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 332
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 333,
+     "Cast Ethereal Haze {W}": 355,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 334,
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": 341,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": 348
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": 335,
+     "Pass priority": 337
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 336
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 338
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": 339
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 340
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": 342,
+     "Pass priority": 344
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 343
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 345
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": 346
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 347
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": 349,
+     "Pass priority": 351
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 350
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 352
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": 353
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": 354
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Ethereal Haze {W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Snapback {1}{U}": 356,
+     "Pass priority": 363
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapback",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Pillarfield Ox 2/4 (yours, Battlefield)": 357,
+     "Feral Maaka 2/2 (Xenagos's, Battlefield)": 359,
+     "Goliath Beetle 3/1 (Xenagos's, Battlefield)": 361
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 358
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 360
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Witchstalker Frenzy {3}{R}",
+    "of": 2,
+    "then": 362
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Witchstalker Frenzy",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pillarfield Ox 2/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 139
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 42
+   }
+  ],
+  "cards": [
+   "Ethereal Haze",
+   "Roast",
+   "Snapback",
+   "Witchstalker Frenzy"
+  ],
+  "library": "shown",
+  "runs": 499,
+  "opponents_questions": 144,
+  "whole": true
+ },
+ "source": {
+  "designed": "Collateral Damage",
+  "by": "neon-57"
+ },
+ "position": {
+  "names": [
+   "Xenagos",
+   "Azusa"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=3",
+   "p0battlefield=Feral Maaka;Goliath Beetle;Mountain;Mountain;Mountain;Mountain",
+   "p0hand=Roast;Witchstalker Frenzy",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=5",
+   "p1battlefield=Repercussion;Pillarfield Ox;Island;Island;Plains",
+   "p1hand=Snapback;Ethereal Haze",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Xenagos, God of Revels|IsCommander",
+   "p1command=Azusa, Lost but Seeking|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Xenagos, God of Revels",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Azusa, Lost but Seeking",
+    "n": 4
+   }
+  ]
+ }
+}

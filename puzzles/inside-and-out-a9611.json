@@ -1,0 +1,2837 @@
+{
+ "id": "inside-and-out-a9611",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kynaios and Tiro of Meletis",
+ "commander": [
+  "Kynaios and Tiro of Meletis"
+ ],
+ "theme": "Inside and Out",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kynaios and Tiro of Meletis",
+  "priority_player": "Kynaios and Tiro of Meletis",
+  "viewer": "Kynaios and Tiro of Meletis",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kynaios and Tiro of Meletis",
+    "life": 4,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 13,
+      "name": "Kynaios and Tiro of Meletis",
+      "mana_cost": "{R}{G}{W}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "At the beginning of your end step, draw a card. Each player may put a land card from their hand onto the battlefield, then each opponent who didn't draws a card."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 7,
+      "name": "Slither Blade",
+      "types": "Creature - Snake Rogue",
+      "text": "Slither Blade can't be blocked.",
+      "power": 1,
+      "toughness": 2
+     },
+     {
+      "id": 8,
+      "name": "Horned Turtle",
+      "types": "Creature - Turtle",
+      "power": 1,
+      "toughness": 4
+     },
+     {
+      "id": 9,
+      "name": "Yoked Ox",
+      "types": "Creature - Ox",
+      "power": 0,
+      "toughness": 4
+     },
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 11,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 12,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Forest: {T}: Add {G}.",
+     "Plains: {T}: Add {W}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Forest",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Prosper",
+    "life": 11,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 29,
+      "name": "Prosper, Tome-Bound",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Tiefling Warlock",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Deathtouch\\nMystic Arcanum — At the beginning of your end step, exile the top card of your library. Until the end of your next turn, you may play that card.\\nPact Boon — Whenever you play a card from exile, create a Treasure token."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 26,
+      "name": "Wall of Air",
+      "types": "Creature - Wall",
+      "text": "Defender, flying (This creature can't attack, and it can block creatures with flying.)",
+      "power": 1,
+      "toughness": 5,
+      "keywords": [
+       "Flying",
+       "Defender"
+      ]
+     },
+     {
+      "id": 27,
+      "name": "Giant Spider",
+      "types": "Creature - Spider",
+      "text": "Reach (This creature can block creatures with flying.)",
+      "power": 2,
+      "toughness": 4,
+      "keywords": [
+       "Reach"
+      ]
+     },
+     {
+      "id": 28,
+      "name": "Hill Giant",
+      "types": "Creature - Giant",
+      "power": 3,
+      "toughness": 3
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "About Face",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Switch target creature's power and toughness until end of turn."
+   },
+   {
+    "id": 2,
+    "name": "Iron Will",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature gets +0/+4 until end of turn.\\nCycling {2} ({2}, Discard this card: Draw a card.)"
+   },
+   {
+    "id": 3,
+    "name": "Shape the Sands",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature gets +0/+5 and gains reach until end of turn. (It can block creatures with flying.)"
+   },
+   {
+    "id": 4,
+    "name": "Berserk",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Cast this spell only before the combat damage step.\\nTarget creature gains trample and gets +X/+0 until end of turn, where X is its power. At the beginning of the next end step, destroy that creature if it attacked this turn."
+   },
+   {
+    "id": 5,
+    "name": "Brute Strength",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Target creature gets +3/+1 and gains trample until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Prosper": 11
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 9,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 12.8,
+  "bits": 7.5,
+  "decisions": 12,
+  "losing": 6,
+  "trapped": 0,
+  "plays": 3,
+  "forks": 0,
+  "first": [
+   7,
+   7
+  ],
+  "pages": 229
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 7,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 2
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Horned Turtle 1/4: Attack Prosper, 11 life, 3 untapped creature(s) / Slither Blade 1/2: Attack Prosper, 11 life, 3 untapped creature(s) / Yoked Ox 0/4: Attack Prosper, 11 life, 3 untapped creature(s)",
+    "of": 8,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 4
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Giant Spider 2/4 [Reach]: Block Kynaios and Tiro of Meletis's Horned Turtle 1/4 (attacking you) / Hill Giant 3/3: Block Kynaios and Tiro of Meletis's Horned Turtle 1/4 (attacking you) / Wall of Air 1/5 [Defender, Flying]: Block Kynaios and Tiro of Meletis's Horned Turtle 1/4 (attacking you)": 5,
+     "Giant Spider 2/4 [Reach]: Block Kynaios and Tiro of Meletis's Horned Turtle 1/4 (attacking you) / Hill Giant 3/3: Block Kynaios and Tiro of Meletis's Yoked Ox 0/4 (attacking you) / Wall of Air 1/5 [Defender, Flying]: Block Kynaios and Tiro of Meletis's Horned Turtle 1/4 (attacking you)": 15,
+     "Giant Spider 2/4 [Reach]: Block Kynaios and Tiro of Meletis's Horned Turtle 1/4 (attacking you) / Hill Giant 3/3: Don't block / Wall of Air 1/5 [Defender, Flying]: Block Kynaios and Tiro of Meletis's Horned Turtle 1/4 (attacking you)": 24,
+     "Giant Spider 2/4 [Reach]: Block Kynaios and Tiro of Meletis's Yoked Ox 0/4 (attacking you) / Hill Giant 3/3: Block Kynaios and Tiro of Meletis's Horned Turtle 1/4 (attacking you) / Wall of Air 1/5 [Defender, Flying]: Block Kynaios and Tiro of Meletis's Horned Turtle 1/4 (attacking you)": 33,
+     "Giant Spider 2/4 [Reach]: Block Kynaios and Tiro of Meletis's Yoked Ox 0/4 (attacking you) / Hill Giant 3/3: Block Kynaios and Tiro of Meletis's Yoked Ox 0/4 (attacking you) / Wall of Air 1/5 [Defender, Flying]: Block Kynaios and Tiro of Meletis's Horned Turtle 1/4 (attacking you)": 42,
+     "Giant Spider 2/4 [Reach]: Block Kynaios and Tiro of Meletis's Yoked Ox 0/4 (attacking you) / Hill Giant 3/3: Don't block / Wall of Air 1/5 [Defender, Flying]: Block Kynaios and Tiro of Meletis's Horned Turtle 1/4 (attacking you)": 50,
+     "Giant Spider 2/4 [Reach]: Don't block / Hill Giant 3/3: Block Kynaios and Tiro of Meletis's Horned Turtle 1/4 (attacking you) / Wall of Air 1/5 [Defender, Flying]: Block Kynaios and Tiro of Meletis's Horned Turtle 1/4 (attacking you)": 58,
+     "Giant Spider 2/4 [Reach]: Don't block / Hill Giant 3/3: Block Kynaios and Tiro of Meletis's Yoked Ox 0/4 (attacking you) / Wall of Air 1/5 [Defender, Flying]: Block Kynaios and Tiro of Meletis's Horned Turtle 1/4 (attacking you)": 67,
+     "Giant Spider 2/4 [Reach]: Don't block / Hill Giant 3/3: Don't block / Wall of Air 1/5 [Defender, Flying]: Block Kynaios and Tiro of Meletis's Horned Turtle 1/4 (attacking you)": 75,
+     "Giant Spider 2/4 [Reach]: Block Kynaios and Tiro of Meletis's Horned Turtle 1/4 (attacking you) / Hill Giant 3/3: Block Kynaios and Tiro of Meletis's Horned Turtle 1/4 (attacking you) / Wall of Air 1/5 [Defender, Flying]: Block Kynaios and Tiro of Meletis's Yoked Ox 0/4 (attacking you)": 83,
+     "Giant Spider 2/4 [Reach]: Block Kynaios and Tiro of Meletis's Horned Turtle 1/4 (attacking you) / Hill Giant 3/3: Block Kynaios and Tiro of Meletis's Yoked Ox 0/4 (attacking you) / Wall of Air 1/5 [Defender, Flying]: Block Kynaios and Tiro of Meletis's Yoked Ox 0/4 (attacking you)": 92,
+     "Giant Spider 2/4 [Reach]: Block Kynaios and Tiro of Meletis's Horned Turtle 1/4 (attacking you) / Hill Giant 3/3: Don't block / Wall of Air 1/5 [Defender, Flying]: Block Kynaios and Tiro of Meletis's Yoked Ox 0/4 (attacking you)": 100,
+     "Giant Spider 2/4 [Reach]: Block Kynaios and Tiro of Meletis's Yoked Ox 0/4 (attacking you) / Hill Giant 3/3: Block Kynaios and Tiro of Meletis's Horned Turtle 1/4 (attacking you) / Wall of Air 1/5 [Defender, Flying]: Block Kynaios and Tiro of Meletis's Yoked Ox 0/4 (attacking you)": 108,
+     "Giant Spider 2/4 [Reach]: Block Kynaios and Tiro of Meletis's Yoked Ox 0/4 (attacking you) / Hill Giant 3/3: Block Kynaios and Tiro of Meletis's Yoked Ox 0/4 (attacking you) / Wall of Air 1/5 [Defender, Flying]: Block Kynaios and Tiro of Meletis's Yoked Ox 0/4 (attacking you)": 116,
+     "Giant Spider 2/4 [Reach]: Block Kynaios and Tiro of Meletis's Yoked Ox 0/4 (attacking you) / Hill Giant 3/3: Don't block / Wall of Air 1/5 [Defender, Flying]: Block Kynaios and Tiro of Meletis's Yoked Ox 0/4 (attacking you)": 124,
+     "Giant Spider 2/4 [Reach]: Don't block / Hill Giant 3/3: Block Kynaios and Tiro of Meletis's Horned Turtle 1/4 (attacking you) / Wall of Air 1/5 [Defender, Flying]: Block Kynaios and Tiro of Meletis's Yoked Ox 0/4 (attacking you)": 132,
+     "Giant Spider 2/4 [Reach]: Don't block / Hill Giant 3/3: Block Kynaios and Tiro of Meletis's Yoked Ox 0/4 (attacking you) / Wall of Air 1/5 [Defender, Flying]: Block Kynaios and Tiro of Meletis's Yoked Ox 0/4 (attacking you)": 140,
+     "Giant Spider 2/4 [Reach]: Don't block / Hill Giant 3/3: Don't block / Wall of Air 1/5 [Defender, Flying]: Block Kynaios and Tiro of Meletis's Yoked Ox 0/4 (attacking you)": 148,
+     "Giant Spider 2/4 [Reach]: Block Kynaios and Tiro of Meletis's Horned Turtle 1/4 (attacking you) / Hill Giant 3/3: Block Kynaios and Tiro of Meletis's Horned Turtle 1/4 (attacking you) / Wall of Air 1/5 [Defender, Flying]: Don't block": 156,
+     "Giant Spider 2/4 [Reach]: Block Kynaios and Tiro of Meletis's Horned Turtle 1/4 (attacking you) / Hill Giant 3/3: Block Kynaios and Tiro of Meletis's Yoked Ox 0/4 (attacking you) / Wall of Air 1/5 [Defender, Flying]: Don't block": 165,
+     "Giant Spider 2/4 [Reach]: Block Kynaios and Tiro of Meletis's Horned Turtle 1/4 (attacking you) / Hill Giant 3/3: Don't block / Wall of Air 1/5 [Defender, Flying]: Don't block": 173,
+     "Giant Spider 2/4 [Reach]: Block Kynaios and Tiro of Meletis's Yoked Ox 0/4 (attacking you) / Hill Giant 3/3: Block Kynaios and Tiro of Meletis's Horned Turtle 1/4 (attacking you) / Wall of Air 1/5 [Defender, Flying]: Don't block": 181,
+     "Giant Spider 2/4 [Reach]: Block Kynaios and Tiro of Meletis's Yoked Ox 0/4 (attacking you) / Hill Giant 3/3: Block Kynaios and Tiro of Meletis's Yoked Ox 0/4 (attacking you) / Wall of Air 1/5 [Defender, Flying]: Don't block": 189,
+     "Giant Spider 2/4 [Reach]: Block Kynaios and Tiro of Meletis's Yoked Ox 0/4 (attacking you) / Hill Giant 3/3: Don't block / Wall of Air 1/5 [Defender, Flying]: Don't block": 197,
+     "Giant Spider 2/4 [Reach]: Don't block / Hill Giant 3/3: Block Kynaios and Tiro of Meletis's Horned Turtle 1/4 (attacking you) / Wall of Air 1/5 [Defender, Flying]: Don't block": 205,
+     "Giant Spider 2/4 [Reach]: Don't block / Hill Giant 3/3: Block Kynaios and Tiro of Meletis's Yoked Ox 0/4 (attacking you) / Wall of Air 1/5 [Defender, Flying]: Don't block": 213,
+     "Giant Spider 2/4 [Reach]: Don't block / Hill Giant 3/3: Don't block / Wall of Air 1/5 [Defender, Flying]: Don't block": 221
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Iron Will {W}",
+    "of": 7,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Iron Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shape the Sands {G}",
+    "of": 5,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shape the Sands",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast About Face {R}",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "About Face",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/11 (yours, Battlefield)",
+    "of": 6,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Horned Turtle",
+     "Combat damage: 1 to divide among the blockers. How much to Wall of Air 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Horned Turtle",
+     "Combat damage: 1 to divide among the blockers. How much to Giant Spider 2/4 (Prosper's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Iron Will {W}",
+    "of": 7,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Iron Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shape the Sands {G}",
+    "of": 5,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shape the Sands",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast About Face {R}",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "About Face",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/11 (yours, Battlefield)",
+    "of": 6,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Horned Turtle",
+     "Combat damage: 1 to divide among the blockers. How much to Wall of Air 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Iron Will {W}",
+    "of": 7,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Iron Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shape the Sands {G}",
+    "of": 5,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shape the Sands",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast About Face {R}",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "About Face",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/11 (yours, Battlefield)",
+    "of": 6,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Horned Turtle",
+     "Combat damage: 1 to divide among the blockers. How much to Wall of Air 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Iron Will {W}",
+    "of": 7,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Iron Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shape the Sands {G}",
+    "of": 5,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shape the Sands",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast About Face {R}",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "About Face",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/11 (yours, Battlefield)",
+    "of": 6,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Horned Turtle",
+     "Combat damage: 1 to divide among the blockers. How much to Wall of Air 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Iron Will {W}",
+    "of": 7,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Iron Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shape the Sands {G}",
+    "of": 5,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shape the Sands",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast About Face {R}",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "About Face",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/11 (yours, Battlefield)",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Iron Will {W}",
+    "of": 7,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Iron Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shape the Sands {G}",
+    "of": 5,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shape the Sands",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast About Face {R}",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "About Face",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/11 (yours, Battlefield)",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Iron Will {W}",
+    "of": 7,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Iron Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shape the Sands {G}",
+    "of": 5,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shape the Sands",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast About Face {R}",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "About Face",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/11 (yours, Battlefield)",
+    "of": 6,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Horned Turtle",
+     "Combat damage: 1 to divide among the blockers. How much to Wall of Air 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Iron Will {W}",
+    "of": 7,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Iron Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shape the Sands {G}",
+    "of": 5,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shape the Sands",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast About Face {R}",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "About Face",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/11 (yours, Battlefield)",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Iron Will {W}",
+    "of": 7,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Iron Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shape the Sands {G}",
+    "of": 5,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shape the Sands",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast About Face {R}",
+    "of": 2,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "About Face",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/11 (yours, Battlefield)",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Iron Will {W}",
+    "of": 7,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Iron Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shape the Sands {G}",
+    "of": 5,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shape the Sands",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast About Face {R}",
+    "of": 2,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "About Face",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/11 (yours, Battlefield)",
+    "of": 6,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Horned Turtle",
+     "Combat damage: 1 to divide among the blockers. How much to Giant Spider 2/4 (Prosper's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Iron Will {W}",
+    "of": 7,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Iron Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shape the Sands {G}",
+    "of": 5,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shape the Sands",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast About Face {R}",
+    "of": 2,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "About Face",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/11 (yours, Battlefield)",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Iron Will {W}",
+    "of": 7,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Iron Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shape the Sands {G}",
+    "of": 5,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shape the Sands",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast About Face {R}",
+    "of": 2,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "About Face",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/11 (yours, Battlefield)",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Iron Will {W}",
+    "of": 7,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Iron Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shape the Sands {G}",
+    "of": 5,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shape the Sands",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast About Face {R}",
+    "of": 2,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "About Face",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/11 (yours, Battlefield)",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Iron Will {W}",
+    "of": 7,
+    "then": 117
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Iron Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shape the Sands {G}",
+    "of": 5,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shape the Sands",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast About Face {R}",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "About Face",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/11 (yours, Battlefield)",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Iron Will {W}",
+    "of": 7,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Iron Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 127
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shape the Sands {G}",
+    "of": 5,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shape the Sands",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 130
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast About Face {R}",
+    "of": 2,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "About Face",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/11 (yours, Battlefield)",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Iron Will {W}",
+    "of": 7,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Iron Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shape the Sands {G}",
+    "of": 5,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shape the Sands",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 138
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast About Face {R}",
+    "of": 2,
+    "then": 139
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "About Face",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/11 (yours, Battlefield)",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Iron Will {W}",
+    "of": 7,
+    "then": 141
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Iron Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 142
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shape the Sands {G}",
+    "of": 5,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shape the Sands",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 146
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast About Face {R}",
+    "of": 2,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "About Face",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/11 (yours, Battlefield)",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Iron Will {W}",
+    "of": 7,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Iron Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 151
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shape the Sands {G}",
+    "of": 5,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shape the Sands",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 153
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 154
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast About Face {R}",
+    "of": 2,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "About Face",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/11 (yours, Battlefield)",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Iron Will {W}",
+    "of": 7,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Iron Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shape the Sands {G}",
+    "of": 5,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shape the Sands",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast About Face {R}",
+    "of": 2,
+    "then": 163
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "About Face",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/11 (yours, Battlefield)",
+    "of": 6,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Horned Turtle",
+     "Combat damage: 1 to divide among the blockers. How much to Giant Spider 2/4 (Prosper's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Iron Will {W}",
+    "of": 7,
+    "then": 166
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Iron Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 167
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 168
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shape the Sands {G}",
+    "of": 5,
+    "then": 169
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shape the Sands",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 170
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast About Face {R}",
+    "of": 2,
+    "then": 172
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "About Face",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/11 (yours, Battlefield)",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Iron Will {W}",
+    "of": 7,
+    "then": 174
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Iron Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 175
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 176
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shape the Sands {G}",
+    "of": 5,
+    "then": 177
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shape the Sands",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 178
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 179
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast About Face {R}",
+    "of": 2,
+    "then": 180
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "About Face",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/11 (yours, Battlefield)",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Iron Will {W}",
+    "of": 7,
+    "then": 182
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Iron Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 183
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 184
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shape the Sands {G}",
+    "of": 5,
+    "then": 185
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shape the Sands",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 186
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 187
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast About Face {R}",
+    "of": 2,
+    "then": 188
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "About Face",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/11 (yours, Battlefield)",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Iron Will {W}",
+    "of": 7,
+    "then": 190
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Iron Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 191
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 192
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shape the Sands {G}",
+    "of": 5,
+    "then": 193
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shape the Sands",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 194
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 195
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast About Face {R}",
+    "of": 2,
+    "then": 196
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "About Face",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/11 (yours, Battlefield)",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Iron Will {W}",
+    "of": 7,
+    "then": 198
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Iron Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 199
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 200
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shape the Sands {G}",
+    "of": 5,
+    "then": 201
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shape the Sands",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 202
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 203
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast About Face {R}",
+    "of": 2,
+    "then": 204
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "About Face",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/11 (yours, Battlefield)",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Iron Will {W}",
+    "of": 7,
+    "then": 206
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Iron Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 207
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 208
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shape the Sands {G}",
+    "of": 5,
+    "then": 209
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shape the Sands",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 210
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 211
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast About Face {R}",
+    "of": 2,
+    "then": 212
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "About Face",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/11 (yours, Battlefield)",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Iron Will {W}",
+    "of": 7,
+    "then": 214
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Iron Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 215
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 216
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shape the Sands {G}",
+    "of": 5,
+    "then": 217
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shape the Sands",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 218
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 219
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast About Face {R}",
+    "of": 2,
+    "then": 220
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "About Face",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/11 (yours, Battlefield)",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Iron Will {W}",
+    "of": 7,
+    "then": 222
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Iron Will",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 223
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 224
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shape the Sands {G}",
+    "of": 5,
+    "then": 225
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shape the Sands",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 226
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 227
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast About Face {R}",
+    "of": 2,
+    "then": 228
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "About Face",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Slither Blade 1/11 (yours, Battlefield)",
+    "of": 6,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "About Face",
+   "Iron Will",
+   "Shape the Sands"
+  ],
+  "library": "shown",
+  "runs": 81,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "designed": "Inside and Out",
+  "by": "claude"
+ },
+ "position": {
+  "names": [
+   "Kynaios and Tiro of Meletis",
+   "Prosper"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=4",
+   "p0battlefield=Slither Blade;Horned Turtle;Yoked Ox;Mountain;Forest;Plains",
+   "p0hand=About Face;Iron Will;Shape the Sands;Berserk;Brute Strength",
+   "p0graveyard=",
+   "p0library=Forest",
+   "p0exile=",
+   "p1life=11",
+   "p1battlefield=Wall of Air;Giant Spider;Hill Giant",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kynaios and Tiro of Meletis|IsCommander",
+   "p1command=Prosper, Tome-Bound|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kynaios and Tiro of Meletis",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Prosper, Tome-Bound",
+    "n": 4
+   }
+  ]
+ }
+}

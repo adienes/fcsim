@@ -1,0 +1,2492 @@
+{
+ "id": "bitter-bargain-fc12f",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Lazav",
+ "commander": [
+  "Lazav, Dimir Mastermind"
+ ],
+ "theme": "Bitter Bargain",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Lazav",
+  "priority_player": "Lazav",
+  "viewer": "Lazav",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Lazav",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 11,
+      "name": "Lazav, Dimir Mastermind",
+      "mana_cost": "{U}{U}{B}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Shapeshifter",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Hexproof\\nWhenever a creature card is put into an opponent's graveyard from anywhere, you may have Lazav, Dimir Mastermind become a copy of that card, except its name is Lazav, Dimir Mastermind, it's legendary in addition to its other types, and it has hexproof and this ability."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 4,
+      "name": "Air Elemental",
+      "types": "Creature - Elemental",
+      "text": "Flying",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 5,
+      "name": "Ichor Wellspring",
+      "types": "Artifact",
+      "text": "When Ichor Wellspring enters or is put into a graveyard from the battlefield, draw a card."
+     },
+     {
+      "id": 6,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 7,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 8,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 9,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 10,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Hero's Downfall",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Heliod",
+    "life": 4,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 32,
+      "name": "Heliod, Sun-Crowned",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to white is less than five, Heliod isn't a creature.\\nWhenever you gain life, put a +1/+1 counter on target creature or enchantment you control.\\n{1}{W}: Another target creature gains lifelink until end of turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 27,
+      "name": "Wind Drake",
+      "types": "Creature - Drake",
+      "text": "Flying",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 28,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 29,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 30,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 31,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Shell Shield",
+     "Sinister Sabotage",
+     "Rune Snag"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Candy Grapple",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)\\nTarget creature gets -3/-3 until end of turn. If this spell was bargained, that creature gets -5/-5 until end of turn instead."
+   },
+   {
+    "id": 2,
+    "name": "Stab",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature gets -2/-2 until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Hero's Downfall": "{1}{B}{B} [Instant] Destroy target creature or planeswalker.",
+   "Shell Shield": "{U} [Instant] Kicker {1} (You may pay an additional {1} as you cast this spell.)\\nTarget creature you control gets +0/+3 until end of turn. If this spell was kicked, that creature also gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)",
+   "Sinister Sabotage": "{1}{U}{U} [Instant] Counter target spell.\\nSurveil 1. (Look at the top card of your library. You may put that card into your graveyard.)",
+   "Rune Snag": "{1}{U} [Instant] Counter target spell unless its controller pays {2} plus an additional {2} for each card named Rune Snag in each graveyard."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Heliod": 4
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 4,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "5/20"
+ },
+ "measure": {
+  "score": 40.1,
+  "bits": 12.2,
+  "decisions": 11,
+  "losing": 11,
+  "trapped": 3,
+  "plays": 1,
+  "forks": 20,
+  "first": [
+   2,
+   4
+  ],
+  "pages": 194
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Candy Grapple with Bargain {1}{B}, Sacrifice an artifact, enchantment or token",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Candy Grapple",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Shell Shield {U}": 4,
+     "Cast Shell Shield with Kicker {1}{U}": 53,
+     "Cast Sinister Sabotage {1}{U}{U}": 80,
+     "Cast Rune Snag {1}{U}": 106,
+     "Pass priority": 134
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Sinister Sabotage {1}{U}{U}": 5,
+     "Cast Rune Snag {1}{U}": 14,
+     "Pass priority": 22
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sinister Sabotage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Heliod's Shell Shield on the stack": 6,
+     "Lazav's Candy Grapple on the stack": 11
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stab {B}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stab",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Surveil 1: Plains",
+     "MAIN1"
+    ],
+    "if": {
+     "Keep Plains on top of your library": 9,
+     "Put Plains into your graveyard": 10
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stab {B}",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stab",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Surveil 1: Plains",
+     "MAIN1"
+    ],
+    "if": {
+     "Keep Plains on top of your library": 9,
+     "Put Plains into your graveyard": 10
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rune Snag",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Heliod's Shell Shield on the stack": 15,
+     "Lazav's Candy Grapple on the stack": 18
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stab {B}",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stab",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stab {B}",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stab",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rune Snag",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Sinister Sabotage {1}{U}{U}": 25,
+     "Cast Rune Snag {1}{U}": 35,
+     "Pass priority": 39
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Surveil 1: Plains",
+     "MAIN1"
+    ],
+    "if": {
+     "Keep Plains on top of your library": 27,
+     "Put Plains into your graveyard": 31
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Hero's Downfall {1}{B}{B}",
+    "of": 3,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hero's Downfall",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/5 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Hero's Downfall {1}{B}{B}",
+    "of": 3,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hero's Downfall",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/5 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stab {B}",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stab",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/5 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rune Snag",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Sinister Sabotage {1}{U}{U}": 41,
+     "Cast Rune Snag {1}{U}": 46,
+     "Pass priority": 49
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Hero's Downfall {1}{B}{B}",
+    "of": 3,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hero's Downfall",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/5 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Surveil 1: Plains",
+     "MAIN1"
+    ],
+    "if": {
+     "Keep Plains on top of your library": 44,
+     "Put Plains into your graveyard": 45
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Hero's Downfall {1}{B}{B}",
+    "of": 3,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hero's Downfall",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/5 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 50
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Rune Snag {1}{U}": 54,
+     "Pass priority": 62
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rune Snag",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Heliod's Shell Shield on the stack": 55,
+     "Lazav's Candy Grapple on the stack": 58
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stab {B}",
+    "of": 2,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stab",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stab {B}",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stab",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rune Snag",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stab {B}",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stab",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Rune Snag {1}{U}": 65,
+     "Pass priority": 71
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rune Snag",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Lazav's Stab on the stack": 66,
+     "Heliod's Shell Shield on the stack": 68,
+     "Lazav's Candy Grapple on the stack": 69
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rune Snag",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rune Snag",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Rune Snag {1}{U}": 72,
+     "Pass priority": 74
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rune Snag",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Heliod's Shell Shield on the stack": 68,
+     "Lazav's Candy Grapple on the stack": 73
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rune Snag",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Rune Snag {1}{U}": 75,
+     "Pass priority": 77
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rune Snag",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Rune Snag {1}{U}": 78,
+     "Pass priority": 79
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rune Snag",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Shell Shield {U}": 81,
+     "Pass priority": 84
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stab {B}",
+    "of": 2,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stab",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 83
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Surveil 1: Plains",
+     "MAIN1"
+    ],
+    "if": {
+     "Keep Plains on top of your library": 9,
+     "Put Plains into your graveyard": 10
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Surveil 1: Plains",
+     "MAIN1"
+    ],
+    "if": {
+     "Keep Plains on top of your library": 86,
+     "Put Plains into your graveyard": 96
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Shell Shield {U}": 88,
+     "Pass priority": 91
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stab {B}",
+    "of": 2,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stab",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 90
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Hero's Downfall {1}{B}{B}",
+    "of": 3,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hero's Downfall",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Shell Shield {U}": 94,
+     "Pass priority": 95
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Shell Shield {U}": 98,
+     "Pass priority": 101
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stab {B}",
+    "of": 2,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stab",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Hero's Downfall {1}{B}{B}",
+    "of": 3,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hero's Downfall",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Shell Shield {U}": 104,
+     "Pass priority": 105
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Shell Shield {U}": 107,
+     "Cast Shell Shield with Kicker {1}{U}": 110,
+     "Pass priority": 114
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stab {B}",
+    "of": 2,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stab",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rune Snag",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stab {B}",
+    "of": 2,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stab",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 112
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rune Snag",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 113
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 115
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rune Snag",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 117
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Shell Shield {U}": 118,
+     "Cast Shell Shield with Kicker {1}{U}": 121,
+     "Pass priority": 124
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stab {B}",
+    "of": 2,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stab",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 120
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stab {B}",
+    "of": 2,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stab",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Shell Shield {U}": 126,
+     "Cast Shell Shield with Kicker {1}{U}": 128,
+     "Pass priority": 130
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stab {B}",
+    "of": 2,
+    "then": 127
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stab",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stab {B}",
+    "of": 2,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stab",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 131
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Shell Shield {U}": 136,
+     "Cast Shell Shield with Kicker {1}{U}": 153,
+     "Cast Sinister Sabotage {1}{U}{U}": 170,
+     "Cast Rune Snag {1}{U}": 183,
+     "Pass priority": 190
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Sinister Sabotage {1}{U}{U}": 137,
+     "Cast Rune Snag {1}{U}": 146,
+     "Pass priority": 152
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sinister Sabotage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Heliod's Shell Shield on the stack": 138,
+     "Lazav's Candy Grapple on the stack": 143
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Hero's Downfall {1}{B}{B}",
+    "of": 3,
+    "then": 139
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hero's Downfall",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 140
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Surveil 1: Plains",
+     "MAIN1"
+    ],
+    "if": {
+     "Keep Plains on top of your library": 141,
+     "Put Plains into your graveyard": 142
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Hero's Downfall {1}{B}{B}",
+    "of": 3,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hero's Downfall",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 145
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Surveil 1: Plains",
+     "MAIN1"
+    ],
+    "if": {
+     "Keep Plains on top of your library": 141,
+     "Put Plains into your graveyard": 142
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rune Snag",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Heliod's Shell Shield on the stack": 147,
+     "Lazav's Candy Grapple on the stack": 150
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Hero's Downfall {1}{B}{B}",
+    "of": 3,
+    "then": 148
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hero's Downfall",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 149
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Hero's Downfall {1}{B}{B}",
+    "of": 3,
+    "then": 151
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hero's Downfall",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Rune Snag {1}{U}": 154,
+     "Pass priority": 160
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rune Snag",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Heliod's Shell Shield on the stack": 155,
+     "Lazav's Candy Grapple on the stack": 158
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Hero's Downfall {1}{B}{B}",
+    "of": 3,
+    "then": 156
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hero's Downfall",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 157
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Hero's Downfall {1}{B}{B}",
+    "of": 3,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hero's Downfall",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stab {B}",
+    "of": 3,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Stab",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Rune Snag {1}{U}": 163,
+     "Pass priority": 167
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rune Snag",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Lazav's Stab on the stack": 164,
+     "Heliod's Shell Shield on the stack": 68,
+     "Lazav's Candy Grapple on the stack": 165
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rune Snag",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rune Snag",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 166
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Rune Snag {1}{U}": 168,
+     "Pass priority": 77
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rune Snag",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Heliod's Shell Shield on the stack": 68,
+     "Lazav's Candy Grapple on the stack": 169
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rune Snag",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 166
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Shell Shield {U}": 171,
+     "Pass priority": 174
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Hero's Downfall {1}{B}{B}",
+    "of": 3,
+    "then": 172
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hero's Downfall",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 173
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Surveil 1: Plains",
+     "MAIN1"
+    ],
+    "if": {
+     "Keep Plains on top of your library": 141,
+     "Put Plains into your graveyard": 142
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Hero's Downfall {1}{B}{B}",
+    "of": 3,
+    "then": 175
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hero's Downfall",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 176
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Shell Shield {U}": 177,
+     "Pass priority": 180
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Surveil 1: Plains",
+     "MAIN1"
+    ],
+    "if": {
+     "Keep Plains on top of your library": 178,
+     "Put Plains into your graveyard": 179
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Surveil 1: Plains",
+     "MAIN1"
+    ],
+    "if": {
+     "Keep Plains on top of your library": 181,
+     "Put Plains into your graveyard": 182
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Shell Shield {U}": 184,
+     "Cast Shell Shield with Kicker {1}{U}": 186,
+     "Pass priority": 188
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Hero's Downfall {1}{B}{B}",
+    "of": 3,
+    "then": 185
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hero's Downfall",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Hero's Downfall {1}{B}{B}",
+    "of": 3,
+    "then": 187
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hero's Downfall",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wind Drake 2/2 (Heliod's, Battlefield)",
+    "of": 2,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 189
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rune Snag",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 124
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 191
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Air Elemental 4/4 [Flying]: Attack Heliod, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 192
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 193
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Candy Grapple",
+   "Hero's Downfall",
+   "Rune Snag",
+   "Shell Shield",
+   "Sinister Sabotage",
+   "Stab"
+  ],
+  "library": "shown",
+  "runs": 207,
+  "opponents_questions": 46,
+  "whole": true
+ },
+ "source": {
+  "designed": "Bitter Bargain",
+  "by": "neon-37"
+ },
+ "position": {
+  "names": [
+   "Lazav",
+   "Heliod"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Air Elemental;Ichor Wellspring;Swamp;Swamp;Swamp;Swamp;Swamp",
+   "p0hand=Candy Grapple;Stab",
+   "p0graveyard=",
+   "p0library=Hero's Downfall",
+   "p0exile=",
+   "p1life=4",
+   "p1battlefield=Wind Drake;Island;Island;Island;Island",
+   "p1hand=Shell Shield;Sinister Sabotage;Rune Snag",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Lazav, Dimir Mastermind|IsCommander",
+   "p1command=Heliod, Sun-Crowned|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Lazav, Dimir Mastermind",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Heliod, Sun-Crowned",
+    "n": 4
+   }
+  ]
+ }
+}

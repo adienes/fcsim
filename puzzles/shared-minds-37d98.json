@@ -1,0 +1,883 @@
+{
+ "id": "shared-minds-37d98",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Marath",
+ "commander": [
+  "Marath, Will of the Wild"
+ ],
+ "theme": "Shared Minds",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Marath",
+  "priority_player": "Marath",
+  "viewer": "Marath",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Marath",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 15,
+      "name": "Marath, Will of the Wild",
+      "mana_cost": "{R}{G}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Elemental Beast",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Marath, Will of the Wild enters with a number of +1/+1 counters on it equal to the amount of mana spent to cast it.\\n{X}, Remove X +1/+1 counters from Marath: Choose one —\\n• Put X +1/+1 counters on target creature. X can't be 0.\\n• Marath deals X damage to any target. X can't be 0.\\n• Create an X/X green Elemental creature token. X can't be 0."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 11,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 14,
+      "name": "Runeclaw Bear",
+      "types": "Creature - Bear",
+      "power": 2,
+      "toughness": 2
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Plains: {T}: Add {W}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Azusa",
+    "life": 4,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 35,
+      "name": "Azusa, Lost but Seeking",
+      "mana_cost": "{2}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You may play two additional lands on each of your turns."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 30,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 31,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 32,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 33,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 34,
+      "name": "Hive Mind",
+      "types": "Enchantment",
+      "text": "Whenever a player casts an instant or sorcery spell, each other player copies that spell. Each of those players may choose new targets for their copy."
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Chandra's Outrage",
+     "Spell Stutter"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Light of Hope",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Choose one —\\n• You gain 4 life.\\n• Destroy target enchantment.\\n• Put a +1/+1 counter on target creature."
+   },
+   {
+    "id": 2,
+    "name": "Lightning Blast",
+    "mana_cost": "{3}{R}",
+    "mana_value": 4,
+    "types": "Instant",
+    "oracle_text": "Lightning Blast deals 4 damage to any target."
+   },
+   {
+    "id": 3,
+    "name": "Kaervek's Torch",
+    "mana_cost": "{X}{R}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "As long as Kaervek's Torch is on the stack, spells that target it cost {2} more to cast.\\nKaervek's Torch deals X damage to any target."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Chandra's Outrage": "{2}{R}{R} [Instant] Chandra's Outrage deals 4 damage to target creature and 2 damage to that creature's controller.",
+   "Spell Stutter": "{1}{U} [Instant] Counter target spell unless its controller pays {2} plus an additional {1} for each Faerie you control."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Azusa": 4
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 2,
+  "questions": 3,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "13/20"
+ },
+ "measure": {
+  "score": 46.8,
+  "bits": 9.6,
+  "decisions": 11,
+  "losing": 9,
+  "trapped": 7,
+  "plays": 2,
+  "forks": 3,
+  "first": [
+   3,
+   4
+  ],
+  "pages": 50
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Light of Hope {W}",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Light of Hope",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Put a +1/+1 counter on target creature.",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Chandra's Outrage {2}{R}{R}": 4,
+     "Cast Spell Stutter {1}{U}": 7,
+     "Pass priority": 10
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Blast {3}{R}",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Blast",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 4 life",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Blast",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "if": {
+     "Azusa (you), 4 life": -1,
+     "Marath, 5 life": -1,
+     "Runeclaw Bear 2/2 (Marath's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Blast {3}{R}",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Blast",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 4 life",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Blast",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "if": {
+     "Azusa (you), 4 life": -1,
+     "Marath, 5 life": -1,
+     "Runeclaw Bear 2/2 (Marath's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Chandra's Outrage {2}{R}{R}": 12,
+     "Cast Spell Stutter {1}{U}": 15,
+     "Pass priority": 22
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Blast {3}{R}",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Blast",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 4 life",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Blast",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "if": {
+     "Azusa (you), 4 life": -1,
+     "Marath, 5 life": -1,
+     "Runeclaw Bear 2/2 (Marath's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spell Stutter",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Azusa's Light of Hope (a copy) on the stack": 16,
+     "Marath's Light of Hope on the stack": 19
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Blast {3}{R}",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Blast",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 4 life",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Blast",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "if": {
+     "Azusa (you), 4 life": -1,
+     "Marath, 5 life": -1,
+     "Runeclaw Bear 2/2 (Marath's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Blast {3}{R}",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Blast",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 4 life",
+    "of": 3,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Blast",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "if": {
+     "Azusa (you), 4 life": -1,
+     "Marath, 5 life": -1,
+     "Runeclaw Bear 2/2 (Marath's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Chandra's Outrage {2}{R}{R}": 24,
+     "Cast Spell Stutter {1}{U}": 27,
+     "Pass priority": 30
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Blast {3}{R}",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Blast",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 4 life",
+    "of": 3,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Blast",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "if": {
+     "Azusa (you), 4 life": -1,
+     "Marath, 5 life": -1,
+     "Runeclaw Bear 3/3 (Marath's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Blast {3}{R}",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Blast",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 4 life",
+    "of": 3,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Blast",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "if": {
+     "Azusa (you), 4 life": -1,
+     "Marath, 5 life": -1,
+     "Runeclaw Bear 3/3 (Marath's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Chandra's Outrage {2}{R}{R}": 32,
+     "Pass priority": 35
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Blast {3}{R}",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Blast",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 4 life",
+    "of": 3,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Blast",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "if": {
+     "Azusa (you), 4 life": -1,
+     "Marath, 5 life": -1,
+     "Runeclaw Bear 4/4 (Marath's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Chandra's Outrage {2}{R}{R}": 36,
+     "Pass priority": 39
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Lightning Blast {3}{R}",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Blast",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Azusa, 4 life",
+    "of": 3,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Blast",
+     "Choose the targets (you may keep the current ones)",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Azusa (you), 4 life": -1,
+     "Marath, 5 life": -1,
+     "Runeclaw Bear 4/4 (Marath's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Runeclaw Bear 4/4: Attack Azusa, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Chandra's Outrage {2}{R}{R}": 42,
+     "Pass priority": 45
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Lightning Blast {3}{R}",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Blast",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Azusa, 4 life",
+    "of": 3,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Blast",
+     "Choose the targets (you may keep the current ones)",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Azusa (you), 4 life": -1,
+     "Marath, 5 life": -1,
+     "Runeclaw Bear 4/4 (Marath's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Marath's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Chandra's Outrage {2}{R}{R}": 47,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Lightning Blast {3}{R}",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Blast",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Azusa, 4 life",
+    "of": 3,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Blast",
+     "Choose the targets (you may keep the current ones)",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Azusa (you), 4 life": -1,
+     "Marath, 5 life": -1,
+     "Runeclaw Bear 4/4 (Marath's, Battlefield)": -1
+    }
+   }
+  ],
+  "cards": [
+   "Chandra's Outrage",
+   "Light of Hope",
+   "Lightning Blast",
+   "Spell Stutter"
+  ],
+  "library": "shown",
+  "runs": 102,
+  "opponents_questions": 19,
+  "whole": true
+ },
+ "source": {
+  "designed": "Shared Minds",
+  "by": "neon-44"
+ },
+ "position": {
+  "names": [
+   "Marath",
+   "Azusa"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Mountain;Mountain;Mountain;Mountain;Plains;Runeclaw Bear",
+   "p0hand=Light of Hope;Lightning Blast;Kaervek's Torch",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=4",
+   "p1battlefield=Mountain;Mountain;Island;Island;Hive Mind",
+   "p1hand=Chandra's Outrage;Spell Stutter",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Marath, Will of the Wild|IsCommander",
+   "p1command=Azusa, Lost but Seeking|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Marath, Will of the Wild",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Azusa, Lost but Seeking",
+    "n": 4
+   }
+  ]
+ }
+}
