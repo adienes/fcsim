@@ -269,6 +269,10 @@ def test_a_search_for_a_deck_stays_in_its_colours_and_leaves_out_what_it_runs(da
     assert main(["cards", "search", "t:instant", "--deck", str(deck), "--names"]) == 0
     listed = capsys.readouterr().out.split()
     assert "Counterspell" in listed and "Opt" not in listed and "Swords" not in listed      # blue only, and not what it already has
+    assert main(["cards", "search", "t:instant or t:sorcery", "--deck", str(deck), "--limit", "1", "--json"]) == 0
+    found = json.loads(capsys.readouterr().out)
+    blue = {card.name for card in database.all_cards() if card.legality == "legal" and {"Instant", "Sorcery"} & set(card.types) and set(card.color_identity) <= {"U"}}
+    assert found["total"] == len(blue - {"Opt"}) and len(found["cards"]) == 1               # on both sides of an `or`, and counted without what it runs
 
 
 def test_a_second_search_does_not_parse_every_card_again(database, monkeypatch):
