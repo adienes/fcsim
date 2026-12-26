@@ -12,6 +12,7 @@ from collections.abc import Callable, Mapping
 
 from ...agents import Runner
 from ...files import read_lines
+from ..engine.pool import WorkerPool
 from ..engine.worker import ForgeWorker
 from ..seat.pilots import SeatAgent
 from .answers import Sorted, TooWide, said
@@ -170,10 +171,11 @@ def play_set(puzzles: list[dict], out, new_runner: Callable[[], Runner], *, repe
     """A model's attempts at each puzzle, written to `out`/attempts.jsonl; the same call again goes on with those missing."""
 
     def work(worker: ForgeWorker, puzzle: dict) -> dict:
-        with ForgeWorker() as helper:
+        with helpers.worker() as helper:
             row = attempt(worker, helper, puzzle, new_runner)
         said = {True: "SOLVED", False: "missed", None: "not judged"}[row["solved"]]
         return row | {"result": f"{puzzle['id']}: {said}, {row['why'][:200]} ({row['moves']} moves, ${row['cost_usd']:.2f})"}
 
-    in_parallel([(f"{p['id']}#{n}", p) for n in range(1, repeat + 1) for p in puzzles], out / "attempts.jsonl", work, workers=workers, echo=echo)
+    with WorkerPool(workers) as helpers:
+        in_parallel([(f"{p['id']}#{n}", p) for n in range(1, repeat + 1) for p in puzzles], out / "attempts.jsonl", work, workers=workers, echo=echo)
     return read_lines(out / "attempts.jsonl")
