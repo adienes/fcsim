@@ -1,12 +1,14 @@
-"""Multi-label archetype tags for Commander decks: taxonomy, deck.toml I/O, heuristic inference, and registry lookup."""
+"""What kind of deck it is: the archetypes, the tags and combos its deck.toml declares, tags guessed from a list, and a deck's tags looked up by name."""
 
 from __future__ import annotations
 
+from collections.abc import Iterable
+from collections.abc import Mapping
+from pathlib import Path
+from collections.abc import Sequence
 import json
 import re
 import tomllib
-from collections.abc import Iterable, Mapping, Sequence
-from pathlib import Path
 
 CANONICAL_TAGS: tuple[str, ...] = (
     "aggro",
@@ -38,9 +40,7 @@ CANONICAL_TAGS: tuple[str, ...] = (
     "tribal",
     "voltron",
 )
-
 _CANONICAL_SET: frozenset[str] = frozenset(CANONICAL_TAGS)
-
 _TAGS_ASSIGN_RE = re.compile(r"(?m)^tags\s*=\s*\[[^\]]*\][ \t]*(?:\r?\n)?")
 
 
@@ -123,10 +123,6 @@ def write_deck_tags(project_dir: str | Path, tags: Iterable[str]) -> list[str]:
     toml_path.write_text(updated, encoding="utf-8")
     return normalized
 
-
-# ---------------------------------------------------------------------------
-# Heuristic commander + card-signature + primer multi-label tagger
-# ---------------------------------------------------------------------------
 
 # Commander-specific archetype profiles (lowercase front-face or full name -> baseline weights)
 _COMMANDER_PROFILES: dict[str, dict[str, float]] = {
@@ -557,7 +553,6 @@ _TRIBAL_WORD_RE: dict[str, re.Pattern[str]] = {
     "mutant": re.compile(r"\b(mutant|mothman|radstorm|mirelurk|deathclaw)\b"),
     "ally": re.compile(r"\b(ally|aang|katara|sokka|toph|zuko|iroh)\b"),
 }
-
 _PRIMER_KEYWORDS: dict[str, tuple[str, ...]] = {
     "combo": ("infinite", "combo", "win on the spot", "loop", "lock out"),
     "extra-turns": ("extra turn", "extra turns", "time warp", "chain turns"),
@@ -831,11 +826,6 @@ def infer_deck_tags(
     return normalize_tags(chosen[:4])
 
 
-# ---------------------------------------------------------------------------
-# Tag registry for resolving historical game logs without embedded seat tags
-# ---------------------------------------------------------------------------
-
-
 def _default_search_dirs() -> list[Path]:
     candidates: list[Path] = []
     seen: set[Path] = set()
@@ -853,8 +843,8 @@ def _default_search_dirs() -> list[Path]:
     return candidates
 
 
-def _commander_short_name(cmd: str) -> str:
-    """Match the short seat-name convention used by `pod._deck_names`."""
+def short_name(cmd: str) -> str:
+    """What a deck is called at a Forge table: "Gandalf" for Gandalf, Party Guest."""
     return cmd.split(",")[0].split(" the ")[0].strip()
 
 
@@ -902,11 +892,11 @@ def build_tag_registry(search_dirs: Sequence[Path] | None = None) -> dict[str, l
             for key in exact_keys:
                 exact.setdefault(key.casefold(), set()).add(tags)
 
-            # Derived short names (matching `pod._deck_names`)
+            # Derived short names (as a Forge pod names its seats)
             for cmd in commanders:
-                short_names = [_commander_short_name(cmd)]
+                short_names = [short_name(cmd)]
                 if " // " in cmd:
-                    short_names.append(_commander_short_name(cmd.split(" // ", 1)[0]))
+                    short_names.append(short_name(cmd.split(" // ", 1)[0]))
                 for name in short_names:
                     if name:
                         short.setdefault(name.casefold(), set()).add(tags)
@@ -933,7 +923,7 @@ def lookup_deck_tags(
             ck = cmd.strip().casefold()
             if ck in registry:
                 return list(registry[ck])
-            sk = _commander_short_name(cmd).casefold()
+            sk = short_name(cmd).casefold()
             if sk in registry:
                 return list(registry[sk])
     raw = name.strip()
@@ -944,7 +934,7 @@ def lookup_deck_tags(
     stripped = re.sub(r"\s+\d+$", "", raw).strip()
     if stripped and stripped.casefold() not in candidates:
         candidates.append(stripped.casefold())
-    short = _commander_short_name(stripped or raw)
+    short = short_name(stripped or raw)
     if short and short.casefold() not in candidates:
         candidates.append(short.casefold())
     for key in candidates:

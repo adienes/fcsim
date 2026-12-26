@@ -1,10 +1,9 @@
-"""Custom pod orchestration and parallel bulk simulation on MTG Forge + LLM agents."""
+"""A pod's games on Forge, several at once, each written down as it ends."""
 
 from __future__ import annotations
 
 import json
 import queue
-import random
 import secrets
 import threading
 import time
@@ -14,21 +13,22 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
 
-from ..agents import Budget, Halt, LimitReached, Runner
-from ..cards import CardDatabase, read_decklist, resolve, validate_deck
-from ..play.gamedir import slug
-from ..workshop.project import deck_argument
-from .agent import Pilot, RandomPilot, SeatAgent, build_system_prompt, recorded_answers
-from .report import aggregate_forge, render_report
-from .runtime import ForgeWorker
-from .stats import latin_square_schedule
-from .tags import read_deck_tags
+from ...agents import Budget, Halt, LimitReached, Runner
+from ...cards import CardDatabase, read_decklist, resolve, validate_deck
+from ...play.gamedir import slug
+from ...workshop.project import deck_argument
+from ...workshop.tags import read_deck_tags, short_name
+from ..analysis.report import aggregate_forge, render_report
+from ..engine.worker import ForgeWorker
+from ..seat.pilots import Pilot, RandomPilot, SeatAgent, recorded_answers
+from ..seat.prompt import build_system_prompt
+from .seating import latin_square_schedule, seat_order
 
 
 def _deck_names(decks: list) -> list[str]:
-    names = []
+    names: list[str] = []
     for idx, deck in enumerate(decks):
-        short = deck.commanders[0].name.split(",")[0].split(" the ")[0]
+        short = short_name(deck.commanders[0].name)
         names.append(short if short not in names else f"{short} {idx}")
     return names
 
@@ -61,14 +61,7 @@ def resolve_llm_seats(spec: str | None, names: list[str]) -> set[int]:
     return chosen
 
 
-def seat_order(seed: int, n: int) -> list[int]:
-    """Who sits where in the game of this seed: the decks, by their place in the pod as given, in turn order."""
-    order = list(range(n))
-    random.Random(f"forge-seating-{seed}").shuffle(order)
-    return order
-
-
-def _load_seat_specs(
+def load_seat_specs(
     deck_paths: list[str | Path],
     database: CardDatabase,
     *,
@@ -171,7 +164,7 @@ def play_forge_batch(
     if not 2 <= len(deck_paths) <= 4:
         raise ValueError("A Forge Commander pod takes 2 to 4 decks.")
 
-    specs = _load_seat_specs(
+    specs = load_seat_specs(
         deck_paths,
         database,
         deck_primers=deck_primers,

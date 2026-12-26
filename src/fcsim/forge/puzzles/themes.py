@@ -13,8 +13,9 @@ from dataclasses import dataclass, replace
 from functools import cached_property
 from pathlib import Path
 
-from fcsim.cards import CardDatabase
-from fcsim.cards.search import matching
+from ...cards import CardDatabase
+from ...cards.search import matching
+
 
 def either(*queries: str) -> str:
     return " or ".join(queries)
@@ -92,18 +93,21 @@ GO_WIDE = r"o:/(creatures|tokens|other .*s) you control (get|have|gain)|for each
 LANDFALL = r"o:/landfall|whenever a land .*enters|lands you control|play .*additional land/ mv<=6 -t:land"
 COLORLESS = r"id=c -t:land mv<=7"
 MULTICOLOR = r"o:/./ mv<=6 -t:land is:commander"
+
 # sizes that are counted, what makes something of a size, and what moves the counts: every play changes what the next is worth
 COUNTED = either(r"t:creature mv<=6 o:/(power|toughness)( and toughness)?( are each| is| are)? equal to (the|your|twice|1 plus)/", r"t:creature mv<=5 o:/this creature gets? \+\d\/\+\d for each/", r"t:equipment mv<=4 o:/gets? \+\d\/\+\d for each/",
                  r"t:enchantment mv<=4 o:/gets? \+\d\/\+\d for each|\+x\/\+x, where x is/")
 MEASURED = either(spells(r"o:/(damage|life|gets? \+x\/\+[x0]).* (equal to|where x is) (the|its|that|your|half|twice)/ mv<=5"), spells(r"o:/(damage|life|\+\d\/\+\d).* for each (card|creature|land|artifact|permanent|swamp|mountain|forest|other)/ mv<=5"))
 MOVERS = either(spells(r"o:/you mill|mills? (two|three|four|five) cards|discard (a|two|your)|create (two|three)|sacrifice (a|two|any)|draws? (two|three|seven)|exile .* graveyard/ mv<=3"),
                 r"o:/(sacrifice|discard) (a|another|two|this|your)[^.]*:/ mv<=3 -t:land")
+
 # what does something to every creature, and what makes one of them an exception: a land that is a creature for the turn keeps its size
 # whatever it becomes a copy of. A strong model that knows the rule planned on "whichever is not blocked" twice (2026-12-24)
 ALL_ALIKE = either(spells(r"o:/(each|all|any number of target|other) creatures?.* becomes? (a )?cop(y|ies)/ mv<=6"), r"o:/creatures you control (have|become|each have|with).*base power and toughness/ mv<=6 -t:land",
                    spells(r"o:/(creatures you control|attacking creatures|all creatures|each creature you control) (get|gain|have|gets|gains) / mv<=6"), r"o:/creatures you control (get|gain) .* until end of turn/ mv<=5 -t:land")
 BUT_ONE = either(r"t:land o:/becomes? an? .*\d\/\d.* creature/", r"t:creature kw:/morph|megamorph|disguise|manifest|cloak/ mv<=5", r"t:vehicle mv<=4", permanents(r"o:/(has|have|with|becomes? .*) base power and toughness \d\/\d/ mv<=4"), permanents(r"o:/switch .*power and toughness/ mv<=4"))
 MAKE_ONE = either(spells(r"o:/base power and toughness \d\/\d/ mv<=4"), spells(r"o:/switch .*power and toughness/ mv<=4"), spells(r"o:/(land|artifact|enchantment)s?.* becomes? .*\d\/\d .*creature/ mv<=4"))
+
 # what leaves the choice to the opponent: a plan has to win whichever they take (2026-12-24)
 UNLESS = r"o:/loses? \d+ life unless|sacrifices (it|this creature|a creature|that creature|them) unless (they|that player|any player)|any (player|opponent) may (pay|have|sacrifice|discard)|(target|an|each) opponent may (have|pay|sacrifice|discard)|opponent chooses (one|two|a card|a creature)|unless (that player|they|target opponent|an opponent|any player) (pays?|sacrifices?|discards?|has|have) (?!\{)/"
 THEIR_CHOICE = spells(UNLESS + " mv<=6")
@@ -233,7 +237,6 @@ THEMES = [
     Theme("any permanents", "WUBRG", (("battlefield", 3, 5, ANY_PERMANENT), ("hand", 2, 4, ANYTHING)),
           (("battlefield", 1, 4, ANY_PERMANENT), ("hand", 1, 2, TRICKS)), (4, 8), "WUBRG", (1, 4)),
 ]
-
 
 # What a position somebody designed may be given besides: things to be misled by, and more for them to answer with.
 DESIGNED = Theme("designed", "WUBRG", (("hand", 1, 1, ANY_SPELL), ("hand", 1, 1, TRICKS), ("battlefield", 1, 1, ANY_PERMANENT)),

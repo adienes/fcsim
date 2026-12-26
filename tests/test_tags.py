@@ -13,17 +13,9 @@ from pathlib import Path
 import pytest
 
 from fcsim.cards import read_decklist
-from fcsim.forge.report import aggregate_forge, render_report
-from fcsim.forge.tags import (
-    CANONICAL_TAGS,
-    build_tag_registry,
-    infer_deck_tags,
-    lookup_deck_tags,
-    normalize_tags,
-    read_deck_tags,
-    write_deck_tags,
-)
+from fcsim.forge.analysis.report import aggregate_forge, render_report
 from fcsim.workshop.project import DeckProject
+from fcsim.workshop.tags import CANONICAL_TAGS, build_tag_registry, infer_deck_tags, lookup_deck_tags, normalize_tags, read_deck_tags, write_deck_tags
 
 
 def test_canonical_tags_and_normalize():
@@ -387,9 +379,10 @@ def test_tag_test_holds_its_level_with_draws_and_shared_games():
     """Under the null (winners at random among the seats, a quarter of games drawn at the round cap, two seats of a
     game sharing a tag) the tag test rejects about 5% of the time at the 5% level. A fixed 1/4 expected win rate took
     the draws for losses, and seat-level tests took two seats of one game as independent."""
-    from fcsim.forge.report import _holm, _tag_rows
+    from fcsim.forge.analysis.report import _tag_rows
+    from fcsim.forge.analysis.significance import holm
 
-    assert _holm([0.01, 0.04, 0.03, None]) == [0.03, 0.06, 0.06, None]
+    assert holm([0.01, 0.04, 0.03, None]) == [0.03, 0.06, 0.06, None]
     rng = random.Random(20261219)
     reps = 400
     rejected = Counter()
@@ -443,7 +436,7 @@ def test_historical_logs_without_embedded_tags_use_registry(tmp_path: Path):
 def test_pod_attaches_tags_to_batch_json_result_json_and_compact_jsonl(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     """Verify play_forge_batch propagates deck.toml tags into batch.json, result.json, and results-000.jsonl."""
     from fcsim.cards import CardDatabase
-    from fcsim.forge import pod as pod_mod
+    from fcsim.forge.batch.pod import play_forge_batch
 
     def project(slug: str, commander: str, tags: list[str]) -> Path:
         folder = tmp_path / "decks" / slug
@@ -494,12 +487,12 @@ def test_pod_attaches_tags_to_batch_json_result_json_and_compact_jsonl(tmp_path:
                 },
             }
 
-    monkeypatch.setattr(pod_mod, "_boot_worker", lambda forge_root, heap_mb: FakeWorker())
+    monkeypatch.setattr("fcsim.forge.batch.pod._boot_worker", lambda forge_root, heap_mb: FakeWorker())
 
     db = CardDatabase()
     # 1) Legacy result.json mode
     out_legacy = tmp_path / "legacy_out"
-    summary_legacy = pod_mod.play_forge_batch(
+    summary_legacy = play_forge_batch(
         [gandalf_dir, shorikai_dir],
         db,
         games=1,
@@ -523,7 +516,7 @@ def test_pod_attaches_tags_to_batch_json_result_json_and_compact_jsonl(tmp_path:
 
     # 2) Compact JSONL mode
     out_jsonl = tmp_path / "jsonl_out"
-    summary_jsonl = pod_mod.play_forge_batch(
+    summary_jsonl = play_forge_batch(
         [gandalf_dir, shorikai_dir],
         db,
         games=1,

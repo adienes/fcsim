@@ -1,4 +1,4 @@
-"""Multi-Slot Amortized Branch-at-Draw ("Ghost-Card Counterfactuals") orchestration and analysis."""
+"""What a swap would have done in the same game: the game is cloned where the card is drawn, and both cards are played on."""
 
 from __future__ import annotations
 
@@ -17,11 +17,13 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
 
-from ..cards import CardDatabase
-from ..play.gamedir import slug
-from .pod import _load_seat_specs
-from .runtime import ForgeError, ForgeTimeoutError, ForgeWorker
-from .stats import ebh_reject, latin_square_schedule, msprt_paired
+from ...cards import CardDatabase
+from ...play.gamedir import slug
+from ..analysis.significance import ebh_reject, msprt_paired
+from ..batch.pod import load_seat_specs
+from ..batch.seating import latin_square_schedule
+from ..engine.install import ForgeError
+from ..engine.worker import ForgeTimeoutError, ForgeWorker
 
 
 def parse_swap_spec(raw: str) -> tuple[str, str]:
@@ -93,7 +95,7 @@ def _list_hash(commanders: list[str], main: list[dict]) -> str:
     return hashlib.sha1("\n".join(lines).encode("utf-8")).hexdigest()[:12]
 
 
-def _mean_se(values: list[float]) -> tuple[float, float]:
+def mean_se(values: list[float]) -> tuple[float, float]:
     n = len(values)
     if n == 0:
         return 0.0, 0.0
@@ -267,12 +269,12 @@ def summarize_counterfactuals(
         n_eff = len(owr)
         n_touched = len(twr)
 
-        owr_m, owr_se = _mean_se(owr)
-        ob_m, ob_se = _mean_se(ob)
-        twr_m, twr_se = _mean_se(twr)
-        tb_m, tb_se = _mean_se(tb)
-        uwr_m, uwr_se = _mean_se(untouched_wr[sid])
-        ub_m, ub_se = _mean_se(untouched_borda[sid])
+        owr_m, owr_se = mean_se(owr)
+        ob_m, ob_se = mean_se(ob)
+        twr_m, twr_se = mean_se(twr)
+        tb_m, tb_se = mean_se(tb)
+        uwr_m, uwr_se = mean_se(untouched_wr[sid])
+        ub_m, ub_se = mean_se(untouched_borda[sid])
 
         swaps_summary.append(
             {
@@ -441,7 +443,7 @@ def run_counterfactual_batch(
     if not swaps:
         raise ValueError("Provide at least one (out_card, in_card) swap.")
 
-    specs = _load_seat_specs(deck_paths, database, allow_illegal=allow_illegal)
+    specs = load_seat_specs(deck_paths, database, allow_illegal=allow_illegal)
     if not 0 <= target_index < len(specs):
         raise ValueError(f"target_index {target_index} out of range (0..{len(specs) - 1}).")
 

@@ -10,24 +10,11 @@ from pathlib import Path
 import pytest
 
 from fcsim.cards import read_decklist
-from fcsim.forge.evolve import (
-    EvolutionConfig,
-    compute_cut_weights,
-    copy_limit,
-    compute_fitness,
-    crossover_decks,
-    format_decklist_mtgo,
-    game_records,
-    grants_protection,
-    load_pool_file,
-    mutate_deck,
-    paired_difference,
-    reactive_cards,
-    render_evolution_report,
-    run_evolution,
-    select_pod_opponents,
-    validate_candidate,
-)
+from fcsim.forge.batch.records import game_records
+from fcsim.forge.tuning.breeding import compute_cut_weights, crossover_decks, mutate_deck
+from fcsim.forge.tuning.config import EvolutionConfig
+from fcsim.forge.tuning.evolve import compute_fitness, paired_difference, render_evolution_report, run_evolution, select_pod_opponents
+from fcsim.forge.tuning.rules import copy_limit, format_decklist_mtgo, grants_protection, load_pool_file, reactive_cards, validate_candidate
 
 
 def _make_synthetic_deck(

@@ -12,16 +12,28 @@ their reasons, and whether it won.
 
 One slot of SLOTS at a time, so that several designers together use no more cores than that. What is won is kept in
 tested.jsonl, in the form of designed.jsonl, so a design handed in as it was tested need not be proved again."""
-import hashlib, json, os, re, sys, time
+import hashlib
+import json
+import os
+import re
+import sys
+import time
 from pathlib import Path
 
 from common import DATA, rows
-from fcsim.cards import CardDatabase
-from fcsim.forge import themes, workshop
-from fcsim.forge.compose import measure
-from fcsim.forge.runtime import ForgeWorker, forge_dir
-from fcsim.forge.solve import OutOfBudget, TooWide, check_book
 from slots import slot
+
+from fcsim.cards import CardDatabase
+from fcsim.forge.engine.install import forge_dir
+from fcsim.forge.engine.worker import ForgeWorker
+from fcsim.forge.puzzles.answers import TooWide
+from fcsim.forge.puzzles.book import check_book
+from fcsim.forge.puzzles.measure import measure
+from fcsim.forge.puzzles.position import published_design, read_designs, unknown_cards
+from fcsim.forge.puzzles.prove import proved
+from fcsim.forge.puzzles.script import rehearsed
+from fcsim.forge.puzzles.search import OutOfBudget
+from fcsim.forge.puzzles.themes import playable
 
 PEOPLE = ("column", "pub")  # who a puzzle published by a person is tested by
 
@@ -59,7 +71,7 @@ def highest(w, raw, read, seconds=240.0):
     end, life, best, seen = time.monotonic() + seconds, raw["them"].get("life", 20), None, {}
     step = 0
     while time.monotonic() < end and life > 0 and life not in seen:
-        search, why = workshop.proved(w, read(raw | {"them": raw["them"] | {"life": life}, "loose": True}), min(80.0, end - time.monotonic()))
+        search, why = proved(w, read(raw | {"them": raw["them"] | {"life": life}, "loose": True}), min(80.0, end - time.monotonic()))
         seen[life] = "won" if search else why[:160]
         print(f"  at {life} life: {seen[life]}", flush=True)
         if search:
@@ -76,9 +88,10 @@ def plans(design: dict, times: int = 3) -> None:
     """The solver's plans at its first look, each from nothing: one question, so cheap, and it needs no proof."""
     from concurrent.futures import ThreadPoolExecutor
 
+    from play import MODEL, F
+
     from fcsim.agents import Budget, make_runner
-    from fcsim.forge.puzzles import pilot_of
-    from play import F, MODEL
+    from fcsim.forge.puzzles.play import pilot_of
     os.environ |= {"PATH": f"{F / 'bin'}:{os.environ['PATH']}", "TMPDIR": str(F / "tmp")}
     position = design["position"]
     commander = next(line for line in position["board"] if line.startswith("p0command=")).split("=")[1].split("|")[0]
@@ -132,16 +145,16 @@ def main() -> None:
 
     def dealt(it):
         if "pzl" in it:  # a published position, which is not to be changed
-            return {k: v for k, v in it.items() if k in ("play", "answers", "loose")} | (d := workshop.published_design(it["pzl"])) | {"position": d["position"] | ({"tap_by_hand": True} if it.get("tap_by_hand") else {})}
+            return {k: v for k, v in it.items() if k in ("play", "answers", "loose")} | (d := published_design(it["pzl"])) | {"position": d["position"] | ({"tap_by_hand": True} if it.get("tap_by_hand") else {})}
         one = path.with_name(f".{path.stem}.{os.getpid()}.json")
         one.write_text(json.dumps([{"name": path.stem, "idea": ""} | it]))
         try:
-            return workshop.read_designs(one)[0]
+            return read_designs(one)[0]
         finally:
             one.unlink()
 
     design = read(raw[0])
-    wrong = "pzl" not in raw[0] and workshop.unknown_cards(design, CardDatabase(), themes.playable(forge_dir()))
+    wrong = "pzl" not in raw[0] and unknown_cards(design, CardDatabase(), playable(forge_dir()))
     if wrong:
         return print("NO SUCH CARD, or not legal in Commander, or not in the rules engine:", ", ".join(wrong))
     if how in ("solver", "plan"):
@@ -150,7 +163,7 @@ def main() -> None:
         began = time.time()
         if how == "play":
             for line in (None, *(design.get("answers") or [])):
-                it = workshop.rehearsed(w, design, line)
+                it = rehearsed(w, design, line)
                 print(*(["", f"AGAINST {line.get('they')}:"] if line else []), *it.told, sep="\n")
                 print(("THE LINE WINS " + ("against this" if line else "against an opponent who does nothing")) if it.won else "THE LINE DOES NOT WIN" + (f"; never offered: {it.missed!r}" if it.missed else ""))
             return
@@ -160,7 +173,7 @@ def main() -> None:
                 return print("NOT A WIN at any life that was tried")
             print(f"With the opponent at {life} life (set that in your file, if you keep it):")
             design = read(raw[0] | {"them": raw[0]["them"] | {"life": life}, "loose": True})
-        search, why = workshop.proved(w, design, min(seconds, float(os.environ.get("PUZZLE_MOST", 400))))
+        search, why = proved(w, design, min(seconds, float(os.environ.get("PUZZLE_MOST", 400))))
         took = f"({time.time() - began:.0f}s)"
         if search is None:
             if why.startswith("not settled"):

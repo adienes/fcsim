@@ -10,8 +10,11 @@ from pathlib import Path
 import pytest
 
 from fcsim.agents import Reply
-from fcsim.forge import judge
-from fcsim.forge.puzzles import BOARD, check_puzzle, first_answer, play, read_journal, read_puzzle, render_book
+from fcsim.forge.puzzles.judge import attempt
+from fcsim.forge.puzzles.play import check_puzzle, first_answer, play, read_puzzle
+from fcsim.forge.puzzles.position import BOARD
+from fcsim.forge.puzzles.runs import read_journal
+from fcsim.forge.puzzles.show import render_book
 
 PUZZLES = sorted((Path(__file__).parent.parent / "puzzles").glob("*.json"))
 
@@ -19,14 +22,15 @@ PUZZLES = sorted((Path(__file__).parent.parent / "puzzles").glob("*.json"))
 @pytest.fixture(scope="module")
 def helper(worker):
     """A second game of Forge, for the opponents to think in."""
-    from fcsim.forge.runtime import ForgeWorker
+    from fcsim.forge.engine.worker import ForgeWorker
     with ForgeWorker(one_core=True) as forge:
         yield forge
 
 
 @pytest.fixture(scope="module")
 def worker():
-    from fcsim.forge.runtime import ForgeError, ForgeWorker, find_java_bin, forge_dir
+    from fcsim.forge.engine.install import ForgeError, find_java_bin, forge_dir
+    from fcsim.forge.engine.worker import ForgeWorker
     try:
         forge_dir()
         find_java_bin("javac")
@@ -62,7 +66,7 @@ def test_a_model_is_asked_for_its_move_and_told_nothing_of_a_win(worker, helper)
             pick = next((int(i) for i, label in options if label.startswith(("Cast Lightning Bolt", "You"))), 0)
             return Reply(text="", data={"choices": [pick], "why": "burn"}, seconds=0.0, cost_usd=0.0)
 
-    row = judge.attempt(worker, helper, puzzle, Model)
+    row = attempt(worker, helper, puzzle, Model)
     assert row["solved"] and row["moves"] == 2 and row["fallbacks"] == 0
     assert "ROUND 6 (table turn 9)" in asked[1] and "cards you know: Shock" in asked[1]
     assert "RECENT" not in asked[1], "how the board was set up is not in the log"
@@ -93,11 +97,11 @@ def test_a_model_has_to_win_against_the_best_defence(worker, helper):
                 return Reply(text="", data={"choices": [pick], "why": ""}, seconds=0.0, cost_usd=0.01)
         return Model
 
-    row = judge.attempt(worker, helper, puzzle, model(("You", "Cast Lightning Bolt", "Cast Shock")))
+    row = attempt(worker, helper, puzzle, model(("You", "Cast Lightning Bolt", "Cast Shock")))
     assert row["solved"] and row["moves"] == sum(map(len, talks)) and row["cost_usd"] == pytest.approx(0.01 * row["moves"]), row["why"]
     asked = [prompt for talk in talks for prompt in talk]
     assert len(asked) == len(set(asked)), "what it has answered is not asked, or paid for, again"
-    row = judge.attempt(worker, helper, puzzle, model(("You", "Cast Lightning Bolt")))
+    row = attempt(worker, helper, puzzle, model(("You", "Cast Lightning Bolt")))
     assert row["solved"] is False and "Cast Counterspell {U}{U}" in row["games"][0]["opponents"], row
 
 
@@ -112,17 +116,18 @@ def test_a_model_has_the_turns_a_position_leaves(worker, helper):
 
     position = _position({"battlefield": "Forest"}, {"life": 1, "battlefield": "Juzám Djinn|Tapped"}) | {"round": 6}
     puzzle = {"id": "djinn", "to_move": "Me", "commander": ["Krenko, Mob Boss"], "position": position, "shown": {"hands": True, "library": False}}
-    assert judge.attempt(worker, helper, puzzle, Waits)["solved"] is False
-    assert judge.attempt(worker, helper, puzzle | {"position": position | {"turns": 2}}, Waits)["solved"] is True
+    assert attempt(worker, helper, puzzle, Waits)["solved"] is False
+    assert attempt(worker, helper, puzzle | {"position": position | {"turns": 2}}, Waits)["solved"] is True
 
 
 def test_the_suite_keeps_what_people_published_and_no_generated_puzzle_twice(worker, tmp_path):
-    from fcsim.forge import workshop
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.library import gather, write_suite
+    from fcsim.forge.puzzles.position import read_designs
+    from fcsim.forge.puzzles.search import Search
 
     def candidate(name: str, source: dict, *hand: str) -> dict:
         (tmp_path / "designs.json").write_text(json.dumps([{"name": name, "me": {"battlefield": ["Mountain", "Mountain"], "hand": [*hand]}, "them": {"life": 3}}]))
-        position = workshop.read_designs(tmp_path / "designs.json")[0]["position"]
+        position = read_designs(tmp_path / "designs.json")[0]["position"]
         search = Search(worker, position, 0, max_seconds=30)
         assert search.solve()
         return {"key": name, "name": name, "position": position, "book": search.book(), "source": source}
@@ -130,9 +135,9 @@ def test_the_suite_keeps_what_people_published_and_no_generated_puzzle_twice(wor
     bolt = candidate("Bolt", {"published": "Bolt", "url": "https://example.org"}, "Lightning Bolt")
     rows = [candidate("Bolt again", {"designed": "Bolt again"}, "Lightning Bolt", "Llanowar Elves"), candidate("Spike", {"designed": "Spike"}, "Lava Spike"), bolt,
             bolt | {"key": "Broken", "position": bolt["position"] | {"board": [line.replace("p1life=3", "p1life=30") for line in bolt["position"]["board"]]}}]
-    chosen = workshop.gather(rows, tmp_path / "out", workers=1, echo=lambda _: None)
+    chosen = gather(rows, tmp_path / "out", workers=1, echo=lambda _: None)
     assert [p["source"].get("published") or p["source"]["designed"] for p in chosen] == ["Bolt", "Spike"], [r["result"] for r in read_journal(tmp_path / "out/admitted.jsonl")]
-    workshop.write_suite(chosen, tmp_path / "library")
+    write_suite(chosen, tmp_path / "library")
     assert sorted(read_puzzle(f)["id"] for f in (tmp_path / "library").glob("*.json")) == sorted(p["id"] for p in chosen)
     puzzle = chosen[0]
     assert check_puzzle(worker, puzzle)[0]
@@ -142,7 +147,8 @@ def test_the_suite_keeps_what_people_published_and_no_generated_puzzle_twice(wor
 
 def test_what_is_drawn_after_a_shuffle_may_be_answered_but_not_foreseen(worker):
     """"Draw whatever", says the printed solution of Star City Games 39: a stored strategy knew one draw only (2026-12-25)."""
-    from fcsim.forge.solve import Search, adapted, check_book
+    from fcsim.forge.puzzles.book import adapted, check_book
+    from fcsim.forge.puzzles.search import Search
 
     def tried(**mine: str) -> list[tuple[bool, str]]:
         """What becomes of the strategy after each shuffle that it does not fit."""
@@ -166,7 +172,7 @@ def test_what_is_drawn_after_a_shuffle_may_be_answered_but_not_foreseen(worker):
 
 
 def test_a_play_that_forge_takes_back_is_no_defence_and_no_part_of_a_win():
-    from fcsim.forge.solve import played_out
+    from fcsim.forge.puzzles.book import played_out
 
     ask = {"decision": "choose_action", "phase": "MAIN1", "options": [{"label": "Cast Fling"}, {"label": "Pass", "action": "pass"}]}
     pages = {"ask": ["choose_action", "", "", "MAIN1"]}
@@ -187,7 +193,7 @@ def test_a_play_that_forge_takes_back_is_no_defence_and_no_part_of_a_win():
 
 
 def test_every_order_an_opponent_can_put_its_triggers_in_is_a_defence():
-    from fcsim.forge.solve import TooWide, answers, said
+    from fcsim.forge.puzzles.answers import TooWide, answers, said
 
     def ask(labels: str) -> dict:
         return {"decision": "order_triggers", "ordered": True, "min": len(labels), "max": len(labels), "options": [{"label": label} for label in labels]}
@@ -247,7 +253,7 @@ def test_a_mana_ability_that_gives_something_up_is_a_play_of_its_own(worker):
 
 def test_a_number_without_a_limit_is_not_written_out():
     # "Choose a number" goes up to 2**31: a list of them all took 100 GB, and the machine with it (2026-12-23)
-    from fcsim.forge.solve import TooWide, answers
+    from fcsim.forge.puzzles.answers import TooWide, answers
 
     frame = {"decision": "choose_number", "title": "How many", "number_min": 0, "number_max": 2**31 - 1}
     mine = [r["number"] for r in answers(frame, mine=True)]
@@ -286,7 +292,7 @@ def test_a_strategy_is_written_out_with_what_it_does_against_each_answer():
 
 
 def test_a_puzzle_is_as_hard_as_one_way_through_it():
-    from fcsim.forge.compose import hardest_way, score_of
+    from fcsim.forge.puzzles.measure import hardest_way, score_of
 
     ask, target = ["choose_action", "", "", "MAIN1"], ["choose_cards", "Rupture", "", "MAIN1"]
     # two plays, and three answers to the first that change nothing: the same trap on each branch is one trap
@@ -316,7 +322,7 @@ def test_an_error_in_an_answer_is_not_covered_by_forges_ai(worker):
 
 
 def test_a_published_puzzle_is_set_up_like_the_others(tmp_path):
-    from fcsim.forge.workshop import read_published
+    from fcsim.forge.puzzles.position import read_published
 
     path = tmp_path / "PS_X1.pzl"
     path.write_text("[metadata]\nName:X\nGoal:Win\nTurns:1\nDifficulty:Hard\nDescription:Win this turn.\n[state]\nhumanlife=3\nailife=6\n"
@@ -330,7 +336,7 @@ def test_a_published_puzzle_is_set_up_like_the_others(tmp_path):
 
 
 def test_a_player_without_a_library_is_beaten_at_its_draw(worker):
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     def won(mine: dict, theirs: dict) -> bool:
         return Search(worker, _position(mine, theirs) | {"round": 6}, 0, max_seconds=20).solve()
@@ -363,7 +369,7 @@ def test_x_can_be_as_much_as_there_is_mana_for_however_many_xs_the_cost_has(work
 def test_an_answer_is_the_same_in_whatever_order_a_question_lists_its_options() -> None:
     import itertools
 
-    from fcsim.forge.solve import Sorted, said
+    from fcsim.forge.puzzles.answers import Sorted, said
 
     options = [{"label": x} for x in ("Opt", "Bear", "Ape", "Bear")]
     kept = {}
@@ -385,7 +391,7 @@ def test_an_answer_is_the_same_in_whatever_order_a_question_lists_its_options() 
 
 
 def test_what_was_not_followed_to_the_end_is_not_shown_to_lose() -> None:
-    from fcsim.forge.solve import Node, Search
+    from fcsim.forge.puzzles.search import Node, Search
 
     def node(mine: bool, then: list) -> Node:
         made = Node(mine, {"decision": "choose_targets", "options": [{"label": str(i)} for i in range(len(then))]}, [{"choices": [i]} for i in range(len(then))], ())
@@ -403,7 +409,7 @@ def test_what_was_not_followed_to_the_end_is_not_shown_to_lose() -> None:
 
 
 def test_what_earlier_games_found_out_changes_nothing_in_the_next(worker) -> None:
-    from fcsim.forge.solve import OutOfBudget, Search
+    from fcsim.forge.puzzles.search import OutOfBudget, Search
 
     mine = {"hand": "Fling;Giant Growth;Lightning Bolt", "battlefield": "Mountain;Mountain;Forest;Mountain;Grizzly Bears;Mogg Fanatic", "library": "Plains;Plains"}
     theirs = {"hand": "Counterspell;Lightning Bolt", "battlefield": "Island;Island;Mountain;Grizzly Bears", "library": "Forest;Forest;Forest", "life": 9}
@@ -457,7 +463,7 @@ def test_a_second_combat_is_asked_about_like_the_first(worker) -> None:
 
 
 def test_a_card_in_a_hand_the_solver_is_shown_can_be_named(worker) -> None:
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     # Cabal Therapy, then the Dragon, then Cabal Therapy again for the Dragon: the opponent's Counterspell was no name on offer (2026-12-23)
     mine = {"hand": "Cabal Therapy;Kokusho, the Evening Star", "battlefield": ";".join(["Swamp"] * 7)}
@@ -468,7 +474,8 @@ def test_a_card_in_a_hand_the_solver_is_shown_can_be_named(worker) -> None:
 def test_a_defence_without_a_legal_target_is_none(worker) -> None:
     # Forge offers a modal spell whatever there is to aim it at, and takes it back; the strategy that rightly made nothing of it
     # was said to fail against it (2026-12-23)
-    from fcsim.forge.solve import Search, check_book
+    from fcsim.forge.puzzles.book import check_book
+    from fcsim.forge.puzzles.search import Search
 
     position = _position({"hand": "Vines of Vastwood", "battlefield": "Forest;Grizzly Bears"}, {"life": 2, "hand": "Blue Elemental Blast", "battlefield": "Island"}) | {"round": 6}
     search = Search(worker, position, 0, max_seconds=30)
@@ -477,7 +484,7 @@ def test_a_defence_without_a_legal_target_is_none(worker) -> None:
 
 
 def test_one_mode_may_be_chosen_more_than_once() -> None:
-    from fcsim.forge.solve import answers
+    from fcsim.forge.puzzles.answers import answers
 
     modes = {"decision": "choose_modes", "min": 3, "max": 3, "repeats": True, "options": [{"label": "1 to each creature"}, {"label": "2 to each opponent"}]}
     assert sorted(sorted(a["choices"]) for a in answers(modes, mine=True)) == [[0, 0, 0], [0, 0, 1], [0, 1, 1], [1, 1, 1]]
@@ -491,7 +498,7 @@ def test_one_mode_may_be_chosen_more_than_once() -> None:
 def test_ones_own_spell_can_be_answered(worker, mine: dict, life: int) -> None:
     # After its own spell the seat to move was not asked again before it resolved, unless it had something to aim at the stack:
     # the Elves could not die in answer to Blasphemous Act, nor a land be discarded to Lightning Storm (2026-12-23)
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     theirs = {"life": life, "battlefield": "Repercussion;Wall of Omens"}
     assert Search(worker, _position(mine, theirs) | {"round": 6}, 0, max_seconds=40).solve()
@@ -543,7 +550,7 @@ def test_who_cannot_block_is_part_of_a_position(worker) -> None:
 
 def test_two_triggers_of_one_card_are_told_apart(worker) -> None:
     # Both of Phlage's read "Phlage, Titan of Fire's Fury (trigger)", so a strategy had one page for either order (2026-12-23)
-    from fcsim.forge.solve import answers, said
+    from fcsim.forge.puzzles.answers import answers, said
 
     position = _position({"battlefield": "Plateau;Plateau;Plateau", "hand": "Phlage, Titan of Fire's Fury"}, {"life": 20}) | {"round": 6}
     orders = []
@@ -671,16 +678,16 @@ def test_a_position_played_again_is_paid_for_with_the_same_lands(worker) -> None
 
 
 def position_of(tmp_path, me: dict, them: dict, phase: str = "MAIN1", **more: str) -> dict:
-    from fcsim.forge import workshop
+    from fcsim.forge.puzzles.position import read_designs
 
     (tmp_path / "it.json").write_text(json.dumps([{"name": "it", "idea": "", "me": me, "them": them, "phase": phase} | more]), encoding="utf-8")
-    return workshop.read_designs(tmp_path / "it.json")[0]["position"]
+    return read_designs(tmp_path / "it.json")[0]["position"]
 
 
 def test_what_the_known_cards_do_can_be_read(worker, tmp_path):
     """A puzzle shows the opponent's hand, the library and the graveyards. They were names, so an odd card could not be read
     before it was cast; and at 400 characters the end of a long one was missing (2026-12-24)."""
-    from fcsim.forge.agent import card_texts
+    from fcsim.forge.seat.prompt import card_texts
 
     position = position_of(tmp_path, {"life": 5, "battlefield": ["Plains", "Peacekeeper"], "hand": ["Erase"], "graveyard": ["Sorrow's Path"], "library": ["Fire // Ice"]},
                            {"life": 5, "battlefield": ["Island"], "hand": ["Turn Aside"], "graveyard": ["Balduvian Warlord"]})
@@ -761,7 +768,8 @@ def test_a_line_may_float_mana_and_pay_with_everything(worker, tmp_path):
     """Worldgorger Dragon exiles the lands whose mana still floats and gives them back untapped; Kaervek's Spite takes every
     permanent and the hand. Lands tapped with nothing to pay were no part of a search, and a cost of all permanents was offered
     and could not be paid (2026-12-24)."""
-    from fcsim.forge import workshop
+    from fcsim.forge.puzzles.position import read_designs
+    from fcsim.forge.puzzles.script import rehearsed
 
     design = {"name": "dragon", "idea": "", "tap_by_hand": True,
               "me": {"life": 3, "battlefield": ["Swamp"] * 4 + ["Mountain"] * 2 + ["Mogg Fanatic"], "hand": ["Shallow Grave", "Fling", "Kaervek's Spite", "Fiery Temper"],
@@ -771,7 +779,7 @@ def test_a_line_may_float_mana_and_pay_with_everything(worker, tmp_path):
 
     def rehearse(**changes):
         (tmp_path / "it.json").write_text(json.dumps([design | changes]), encoding="utf-8")
-        return workshop.rehearsed(worker, workshop.read_designs(tmp_path / "it.json")[0])
+        return rehearsed(worker, read_designs(tmp_path / "it.json")[0])
 
     whole = rehearse()
     assert whole.won and not whole.missed, whole.told
@@ -781,7 +789,8 @@ def test_a_line_may_float_mana_and_pay_with_everything(worker, tmp_path):
 
 def test_a_strategy_may_name_any_order_of_its_own_triggers():
     """A search tries six orders of them. So did what plays a strategy, and one found along another line could not be checked (2026-12-25)."""
-    from fcsim.forge.solve import Follower, answers, said
+    from fcsim.forge.puzzles.answers import answers, said
+    from fcsim.forge.puzzles.book import Follower
 
     frame = {"decision": "choose_cards", "title": "Order your simultaneous triggers", "ordered": True, "min": 6, "max": 6, "options": [{"label": x} for x in "ABCDEF"]}
     assert len(answers(frame, mine=True)) == 6
@@ -792,7 +801,7 @@ def test_a_strategy_may_name_any_order_of_its_own_triggers():
 
 def test_a_line_puts_its_triggers_in_the_order_it_names():
     """"Runed Servitor + Deathrender" took the first order there was, so the card was drawn too late (Perplexing Chimera 42, 2026-12-25)."""
-    from fcsim.forge.workshop import Script
+    from fcsim.forge.puzzles.script import Script
 
     words = ["Deathrender (trigger) / Runed Servitor (trigger)", "Runed Servitor (trigger) / Deathrender (trigger)"]
     frame = {"decision": "order_triggers", "ordered": True, "options": [{"label": "Deathrender (trigger)"}, {"label": "Runed Servitor (trigger)"}]}
@@ -803,7 +812,7 @@ def test_a_line_puts_its_triggers_in_the_order_it_names():
 def test_a_line_names_the_untapped_one_of_several():
     """Once one Angel token was tapped, a line had no way to name one of the others, and a copied spell was aimed at the same
     one as the spell itself (Star City Games 12, 2026-12-25)."""
-    from fcsim.forge.workshop import Script
+    from fcsim.forge.puzzles.script import Script
 
     words = ["Angel Token 4/4 (You's, Battlefield) [tapped] (2 copies)", "Angel Token 4/4 (You's, Battlefield)"]
     frame = {"decision": "choose_targets", "options": [{"label": word} for word in words]}
@@ -816,7 +825,7 @@ def test_a_line_names_the_untapped_one_of_several():
 
 def test_a_line_that_names_two_alike_means_two():
     """Ghostly Flicker went to a land and one Pestermite, which was both of "Pestermite + Pestermite" (Pauper Puzzles 13, 2026-12-25)."""
-    from fcsim.forge.workshop import Script
+    from fcsim.forge.puzzles.script import Script
 
     words = ["Island (yours, Battlefield) / Pestermite 2/1 (yours, Battlefield)", "Pestermite 2/1 (yours, Battlefield) / Pestermite 2/1 (yours, Battlefield) [summoning sick]"]
     words = ["Pestermite 2/1 (yours, Battlefield)", *words]
@@ -826,7 +835,7 @@ def test_a_line_that_names_two_alike_means_two():
 
 
 def test_a_line_may_name_a_player_among_several_targets():
-    from fcsim.forge.workshop import Script
+    from fcsim.forge.puzzles.script import Script
 
     words = ["Bog Imp 1/1 (yours, Battlefield)", "Winota (you), 20 life / Bog Imp 1/1 (yours, Battlefield)", "Olivia, 7 life / Bog Imp 1/1 (yours, Battlefield)"]
     frame = {"decision": "choose_targets", "options": [{"label": word} for word in words]}
@@ -836,7 +845,7 @@ def test_a_line_may_name_a_player_among_several_targets():
 
 def test_a_strategy_that_waits_for_the_opponent_loses_its_place_when_the_solver_is_asked():
     """On a newer build a question of the same name came to the other side, and the check crashed (chimera 27, 2026-12-25)."""
-    from fcsim.forge.solve import Follower
+    from fcsim.forge.puzzles.book import Follower
 
     frame = {"decision": "choose_targets", "source": "Shock", "title": "Choose targets", "options": [{"id": 0, "label": "Bog Imp"}, {"id": 1, "label": "Me"}], "min": 1, "max": 1}
     ask = [frame["decision"], frame["source"], frame["title"], "MAIN1"]
@@ -847,7 +856,7 @@ def test_a_strategy_that_waits_for_the_opponent_loses_its_place_when_the_solver_
 
 
 def test_a_line_means_the_plainest_of_several_alike():
-    from fcsim.forge.workshop import Script
+    from fcsim.forge.puzzles.script import Script
 
     words = ["Illusion Token 1/1 (Olivia's, Battlefield) [can't block]", "Illusion Token 1/1 (Olivia's, Battlefield) (2 copies)", "Illusion Token 1/1 (Olivia's, Battlefield) [targeted by Shock]"]
     frame = {"decision": "choose_targets", "options": [{"label": word} for word in words]}
@@ -856,7 +865,7 @@ def test_a_line_means_the_plainest_of_several_alike():
 
 
 def test_a_line_may_choose_nothing():
-    from fcsim.forge.workshop import Script
+    from fcsim.forge.puzzles.script import Script
 
     words = ["Blessed Breath {W}", "Blessed Breath {W} / Psychic Puppetry {1}{U}", ""]
     frame = {"decision": "choose_cards", "options": [{"label": word} for word in words[:2]]}
@@ -865,7 +874,7 @@ def test_a_line_may_choose_nothing():
 
 
 def test_a_line_waits_for_the_opponents_turn():
-    from fcsim.forge.workshop import Script
+    from fcsim.forge.puzzles.script import Script
 
     words = ["Activate Island: {T}: Add {U}.", "Pass priority"]
     for title, at in (("Your main phase, the stack is empty", 1), ("You have priority on your turn", 1), ("You have priority on Urza's turn", 0)):
@@ -875,16 +884,18 @@ def test_a_line_waits_for_the_opponents_turn():
 
 def test_a_design_says_what_wins_against_each_defence(worker, tmp_path):
     """The line against a passive opponent, and the answer to one who does something; the search begins with both games (2026-12-24)."""
-    from fcsim.forge import workshop
+    from fcsim.forge.puzzles.position import read_designs
+    from fcsim.forge.puzzles.prove import proved
+    from fcsim.forge.puzzles.script import rehearsed
 
     (tmp_path / "it.json").write_text(json.dumps([{
         "name": "two ways", "idea": "", "me": {"life": 5, "battlefield": ["Hill Giant", "Raging Goblin", "Mountain"], "hand": ["Shock"]}, "them": {"life": 3, "battlefield": ["Wall of Air"]},
         "play": ["Hill Giant 3/3: Attack + Raging Goblin 1/1 [Haste]: Attack"],
         "answers": [{"they": ["Wall of Air 1/5: Block Hill Giant"], "play": ["Hill Giant 3/3: Attack + Raging Goblin 1/1 [Haste]: Attack", "Cast Shock", "opponent"]}]}]), encoding="utf-8")
-    design = workshop.read_designs(tmp_path / "it.json")[0]
-    blocked = workshop.rehearsed(worker, design, design["answers"][0])
+    design = read_designs(tmp_path / "it.json")[0]
+    blocked = rehearsed(worker, design, design["answers"][0])
     assert blocked.won and not blocked.missed and any(line.startswith("THEY, ") and "Hill Giant 3/3 (attacking you)" in line for line in blocked.told), blocked.told
-    search, why = workshop.proved(worker, design, 30)
+    search, why = proved(worker, design, 30)
     assert search and search.runs < 40, why
 
 
@@ -892,7 +903,7 @@ def test_blockers_that_are_alike_are_counted_once_and_no_block_is_left_out():
     """Three alike and two alike, with seven things each may do, were 16,807 ways to block and given up as too many (Pauper Puzzles 11, 2026-12-25)."""
     import random
 
-    from fcsim.forge.solve import answers, as_done
+    from fcsim.forge.puzzles.answers import answers, as_done
 
     r = random.Random(1)
     for _ in range(300):
@@ -912,7 +923,7 @@ def test_blockers_that_are_alike_are_counted_once_and_no_block_is_left_out():
 def test_blocking_each_of_two_alike_is_not_blocking_one_twice(worker, tmp_path):
     """Two Bear Cubs read the same, so of the ways to block them with two Walls only "both on one" was tried, and a position was
     proved won that one Wall for each defends (2026-12-24, "The Floor Gives Way")."""
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     position = position_of(tmp_path, {"battlefield": ["Bear Cub", "Bear Cub"]}, {"life": 2, "battlefield": ["Wall of Stone", "Wall of Air"]})
     assert not Search(worker, position, 0, max_seconds=30).solve()
@@ -936,7 +947,7 @@ def test_yurlok_is_offered_though_his_mana_costs_mana(worker, tmp_path):
 def test_nobody_has_lost_life_when_the_position_begins(worker, tmp_path):
     """Forge deals a life total by a loss of the difference from 20: spectacle was on before anything had happened, and
     Transcendence saw 20 life and a loss of 23 (2026-12-24)."""
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     skewer = position_of(tmp_path, {"battlefield": ["Mountain"], "hand": ["Skewer the Critics"]}, {"life": 3})
     assert not Search(worker, skewer, 0, max_seconds=30).solve(), "for {R} only once the opponent has lost life"
@@ -979,7 +990,7 @@ def test_an_artifact_can_be_sacrificed_for_mana_that_nothing_needs(worker, tmp_p
 def test_every_number_of_cards_and_every_extreme_is_among_the_ways_to_choose():
     """Of 21 mana all of it can be red, and of twelve cards none need be discarded. The first sixty ways were tried, which had
     neither, and a published puzzle (PS_FIN3) could not be won (2026-12-24)."""
-    from fcsim.forge.solve import MOST_REPLIES, answers, said
+    from fcsim.forge.puzzles.answers import MOST_REPLIES, answers, said
 
     colors = {"decision": "choose_entity", "options": [{"label": c} for c in ("white", "blue", "black", "red", "green")], "min": 21, "max": 21, "repeats": True}
     ways = [said(colors, a) for a in answers(colors, mine=True)]
@@ -993,25 +1004,26 @@ def test_every_number_of_cards_and_every_extreme_is_among_the_ways_to_choose():
 
 
 def test_a_published_puzzle_reads_as_a_design(worker):
-    from fcsim.forge import workshop
+    from fcsim.forge.puzzles.position import published_design
 
-    design = workshop.published_design("PS_2XM1")
+    design = published_design("PS_2XM1")
     assert design["them"]["life"] == 14 and "Necrotic Ooze" in design["me"]["battlefield"] and "p0life=20" in design["position"]["board"]
 
 
 def test_the_opponents_search_follows_the_game_it_is_told_of(worker, monkeypatch, tmp_path):
     """The search keeps the options of a question in an order of its own. It was told the answers in the order Forge asks in,
     and defended in another game: it broke off, or let a losing line through (2026-12-24)."""
-    from fcsim.forge import workshop
-    from fcsim.forge.runtime import ForgeWorker
-    from fcsim.forge.solve import Follower
+    from fcsim.forge.engine.worker import ForgeWorker
+    from fcsim.forge.puzzles.book import Follower
+    from fcsim.forge.puzzles.position import read_designs
+    from fcsim.forge.puzzles.prove import proved
 
     design = {"name": "ring", "idea": "", "me": {"life": 5, "battlefield": ["Plains", "Plains", "Plains", "Plains", "Swamp", "Swamp", "Mahamoti Djinn"],
                                                "hand": ["Oblivion Ring", "Erase", "Infernal Grasp"]},
               "them": {"life": 5, "battlefield": ["Island", "Plains", "Peacekeeper", "Ghostly Prison"], "hand": ["Turn Aside", "Demystify"]}}
     (tmp_path / "it.json").write_text(json.dumps([design]), encoding="utf-8")
-    design, = workshop.read_designs(tmp_path / "it.json")
-    search, why = workshop.proved(worker, design, 40)
+    design, = read_designs(tmp_path / "it.json")
+    search, why = proved(worker, design, 40)
     assert search, why
     now: dict = {}
 
@@ -1047,16 +1059,16 @@ def test_the_opponents_search_follows_the_game_it_is_told_of(worker, monkeypatch
 
     puzzle = {"id": "ring", "to_move": design["position"]["names"][0], "position": design["position"], "shown": {"hands": True, "library": True}}
     for passes in (False, True):
-        monkeypatch.setattr(judge, "pilot_of", lambda *_, passes=passes: Pilot(passes))
+        monkeypatch.setattr("fcsim.forge.puzzles.judge.pilot_of", lambda *_, passes=passes: Pilot(passes))
         with ForgeWorker(one_core=True) as helper:
-            row = judge.attempt(Told(), helper, puzzle, lambda: None)
+            row = attempt(Told(), helper, puzzle, lambda: None)
         assert row["solved"] is not passes, row["why"]
 
 
 def test_two_mutavaults_are_two_plays(worker, tmp_path):
     """One is a creature already and one is not, and both abilities read the same: the search animated the same one for ever, and
     who solves the puzzle could not tell which was which (2026-12-24)."""
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     position = position_of(tmp_path, {"battlefield": ["Mutavault", "Mutavault", "Plains", "Plains"]}, {"life": 4})
     offered = []
@@ -1074,7 +1086,8 @@ def test_two_mutavaults_are_two_plays(worker, tmp_path):
 def test_a_line_is_taken_up_again_where_the_opponent_breaks_into_it(worker, tmp_path):
     """They can Shock themselves or me at any of a dozen moments and it changes little, but the search began anew after each: 2,800
     games did not settle this. With the design's line gone on with it takes under two hundred positions (2026-12-24)."""
-    from fcsim.forge import workshop
+    from fcsim.forge.puzzles.position import read_designs
+    from fcsim.forge.puzzles.prove import proved
 
     line = ["Activate City of Brass", "Activate Mountain", "Activate Ancient Tomb", "then Cast Char", "me", "then Activate Island", "Activate Shivan Reef: {T}: Add {C}",
             "then Cast Donate", "opponent", "Transcendence", "then Cast Swords", "Barbtooth", "then Activate Prodigal", "opponent"]
@@ -1082,7 +1095,7 @@ def test_a_line_is_taken_up_again_where_the_opponent_breaks_into_it(worker, tmp_
               "me": {"life": -3, "battlefield": ["Transcendence", "Ancient Tomb", "Shivan Reef", "City of Brass", "Plains", "Mountain", "Island", "Prodigal Pyromancer"], "hand": ["Donate", "Swords to Plowshares", "Char"], "library": ["Island"]},
               "them": {"life": 15, "battlefield": ["Barbtooth Wurm", "Hill Giant", "Mountain"], "hand": ["Shock"]}}
     (tmp_path / "it.json").write_text(json.dumps([design]), encoding="utf-8")
-    search, why = workshop.proved(worker, workshop.read_designs(tmp_path / "it.json")[0], 60)
+    search, why = proved(worker, read_designs(tmp_path / "it.json")[0], 60)
     assert search and len(search.nodes) < 1000, why
 
 
@@ -1107,29 +1120,31 @@ def test_a_creature_turned_face_down_in_plain_view_keeps_its_name(worker, tmp_pa
 def test_a_line_that_is_refuted_gives_way_to_the_other_plays(worker, tmp_path):
     """The line trades with the Hero after blocks, but it need not block, and whoever bands divides the trampling damage. Shock
     first is a win, known to be one, and was passed over for a line known to be none (2026-12-24)."""
-    from fcsim.forge import workshop
+    from fcsim.forge.puzzles.position import read_designs
+    from fcsim.forge.puzzles.prove import proved
 
     design = {"name": "bands", "idea": "", "loose": True, "play": ["Colossal Dreadmaw 6/6: Attack", "after blocks Cast Shock", "Benalish Hero"],
               "me": {"life": 4, "battlefield": ["Colossal Dreadmaw", "Mountain", "Forest"], "hand": ["Shock"], "library": ["Forest"]},
               "them": {"life": 5, "battlefield": ["Benalish Hero"], "hand": []}}
     path = tmp_path / "design.json"
     path.write_text(json.dumps([design]))
-    search, why = workshop.proved(worker, workshop.read_designs(path)[0], 60)
+    search, why = proved(worker, read_designs(path)[0], 60)
     assert search, why
 
 
 def test_a_strategy_is_followed_again_on_a_board_that_has_changed(worker, tmp_path):
     """A stored strategy was only a hint which words to try, and a proof of a hundred positions was not found again in half a
     minute (2026-12-24). It is followed now, also where the opponent has been given a card it knows nothing of."""
-    from fcsim.forge import workshop
-    from fcsim.forge.solve import Along, Search
+    from fcsim.forge.puzzles.book import Along
+    from fcsim.forge.puzzles.script import Line
+    from fcsim.forge.puzzles.search import Search
 
     swans = {"battlefield": ["Coat of Arms", "Mutavault", "Horned Turtle", "Yoked Ox", *["Island"] * 3, *["Plains"] * 4], "hand": ["Mirrorweave"], "life": 4, "library": ["Island"]}
     theirs = {"battlefield": ["Barbtooth Wurm", "Giant Spider"], "life": 10}
     line = {"play": ["Activate Mutavault: {1}", "then Cast Mirrorweave", "Mutavault", "then still a land. [Land", "then still a land. [Land", "Mutavault 4/4: Attack"]}
     position = position_of(tmp_path, swans, theirs)
     first = Search(worker, position, 0, max_seconds=60)
-    first.lines = [lambda: workshop.Line(line, position["names"])]
+    first.lines = [lambda: Line(line, position["names"])]
     assert first.solve()
     for life in (10, 9):  # as it was, and changed
         again = Search(worker, position_of(tmp_path, swans, theirs | {"life": life}), 0, max_seconds=20)
@@ -1141,7 +1156,8 @@ def test_a_strategy_is_followed_again_on_a_board_that_has_changed(worker, tmp_pa
 def test_a_land_whose_ability_waits_on_the_stack_is_told_from_the_one_beside_it(worker, tmp_path):
     """Two Mutavaults, one of them about to come alive: to activate that one again does nothing, but both offers read alike, so
     a stored strategy took the wrong one and a player had to guess (2026-12-24)."""
-    from fcsim.forge.solve import Search, answers
+    from fcsim.forge.puzzles.answers import answers
+    from fcsim.forge.puzzles.search import Search
 
     offers: list[list[str]] = []
 
@@ -1162,8 +1178,9 @@ def test_a_worker_that_hangs_is_replaced(worker, tmp_path):
     """It was left at the game it hung on, and every later game waited for it until its own time was up (2026-12-24)."""
     import time
 
-    from fcsim.forge.runtime import ForgeTimeoutError
-    from fcsim.forge.solve import Search, answers
+    from fcsim.forge.engine.worker import ForgeTimeoutError
+    from fcsim.forge.puzzles.answers import answers
+    from fcsim.forge.puzzles.search import Search
 
     position = position_of(tmp_path, {"battlefield": ["Bear Cub", "Mountain"], "hand": ["Shock"]}, {"life": 2})
     search = Search(worker, position, 0, max_seconds=60)
@@ -1178,7 +1195,7 @@ def test_a_worker_that_hangs_is_replaced(worker, tmp_path):
 
 def test_an_opponent_who_may_do_only_so_much(worker, tmp_path):
     """Two attackers against two blockers win if only one may block: how many answers a wrong move takes to be beaten."""
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     position = position_of(tmp_path, {"battlefield": ["Bear Cub", "Bear Cub"]}, {"life": 2, "battlefield": ["Horned Turtle", "Yoked Ox"]})
     for most, won in ((0, True), (1, True), (2, False), (None, False)):
@@ -1190,7 +1207,7 @@ def test_an_opponent_who_may_do_only_so_much(worker, tmp_path):
 def test_an_opponent_may_tap_a_land_for_what_else_it_does(worker, tmp_path):
     """Hidetsugu's Second Rite kills at exactly 10 life, unless Adarkar Wastes brings its owner to 9 first. Lands were only
     tapped to pay for something, so that answer was never tried (2026-12-24)."""
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     mine = {"battlefield": ["Mountain"] * 4, "hand": ["Hidetsugu's Second Rite"]}
     for land, won in (("Plains", True), ("Adarkar Wastes", False), ("City of Brass", False), ("Mana Confluence", False), ("Adarkar Wastes|Tapped", True)):
@@ -1199,7 +1216,7 @@ def test_an_opponent_may_tap_a_land_for_what_else_it_does(worker, tmp_path):
 
 def test_a_price_is_told_as_what_it_comes_to(worker, tmp_path):
     """Killing Wave asked to "Pay Y life" for the creatures one keeps (2026-12-24)."""
-    from fcsim.forge.workshop import rehearsed
+    from fcsim.forge.puzzles.script import rehearsed
 
     position = position_of(tmp_path, {"life": 9, "battlefield": ["Swamp"] * 3 + ["Hill Giant", "Horned Turtle"], "hand": ["Killing Wave"]}, {"battlefield": ["Yoked Ox"]})
     game = rehearsed(worker, {"position": position, "play": ["Cast Killing Wave", "2", "only Hill Giant + Horned Turtle", "Pay"]})
@@ -1222,7 +1239,7 @@ def test_a_search_may_ask_to_be_told_the_board(worker, tmp_path):
 def test_what_is_forbidden_is_not_offered(worker, tmp_path):
     """Rule of Law let a second spell be cast, and Meddling Mage and Pithing Needle stopped nothing: the bridge asked whether
     a play could be made and not whether anything forbids it (2026-12-24)."""
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     burn, pinger = {"battlefield": ["Mountain"] * 2, "hand": ["Shock", "Lava Spike"]}, {"battlefield": ["Prodigal Pyromancer"]}
     for mine, life, theirs, won in (
@@ -1239,7 +1256,7 @@ def test_what_is_forbidden_is_not_offered(worker, tmp_path):
 def test_a_planeswalkers_last_loyalty_is_the_players_to_spend(worker, tmp_path):
     """Forge's AI keeps a walker nothing threatens, and otherwise tosses a coin: the ability that costs all a planeswalker
     has was offered or not by chance, in real games too (2026-12-25)."""
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     for loyalty, theirs, won in ((8, [], True), (8, ["Horned Turtle|Tapped"], True), (7, [], False)):
         mine = {"battlefield": [f"Chandra Nalaar|Counters:LOYALTY={loyalty}"]}
@@ -1248,7 +1265,7 @@ def test_a_planeswalkers_last_loyalty_is_the_players_to_spend(worker, tmp_path):
 
 def test_a_card_in_an_opponents_graveyard_can_be_cast(worker, tmp_path):
     """Havengul Lich lets a player cast a creature card from any graveyard, and only the player's own was looked through (2026-12-25)."""
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     for lands, won in (("Mountain", True), ("Island", False)):
         mine = {"battlefield": [lands] * 2 + ["Havengul Lich|Tapped"]}
@@ -1257,7 +1274,7 @@ def test_a_card_in_an_opponents_graveyard_can_be_cast(worker, tmp_path):
 
 def test_a_player_has_the_keywords_its_permanents_give_it(worker, tmp_path):
     """The command zone, where a player's own keywords are kept, was set up after the battlefield and wiped them (2026-12-25)."""
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     for theirs, won in (("Grizzly Bears", True), ("Ivory Mask", False), ("Aegis of the Gods", False), ("Runed Halo|NamedCard:Lava Spike", False)):
         mine = {"battlefield": ["Mountain"], "hand": ["Lava Spike"]}
@@ -1266,7 +1283,7 @@ def test_a_player_has_the_keywords_its_permanents_give_it(worker, tmp_path):
 
 def test_flash_that_depends_on_the_target_is_not_for_every_target(worker, tmp_path):
     """Timely Ward has flash if it targets a commander. It was offered at instant speed and then aimed at anything (2026-12-24)."""
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     for hound, won in (("Isamaru, Hound of Konda", False), ("Isamaru, Hound of Konda|IsCommander", True)):
         mine = {"battlefield": ["Plains"] * 3 + [hound], "hand": ["Timely Ward"]}
@@ -1277,7 +1294,7 @@ def test_what_is_destroyed_together_is_destroyed_at_once(worker, tmp_path):
     """Umbra Mystic, taken with Control Magic, gives what is on its side umbra armor. As Day of Judgment destroyed Control
     Magic in its place, the Mystic went home and saved the opponent's Bears from the same sweep, and a printed solution lost
     (Perplexing Chimera 36, 2026-12-24)."""
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     mine = {"battlefield": ["Plains"] * 4 + ["Goblin Piker|Id:1", "Holy Strength|AttachedTo:1", "Control Magic|AttachedTo:5"], "hand": ["Day of Judgment"]}
     for bears, won in (("Grizzly Bears|Id:3", True), ("Darksteel Myr|Id:3", False)):
@@ -1287,7 +1304,7 @@ def test_what_is_destroyed_together_is_destroyed_at_once(worker, tmp_path):
 
 def test_a_bestowed_card_on_a_creature_is_no_creature(worker, tmp_path):
     """Set up on a creature, Hypnotic Siren came in beside it as one more flier (Perplexing Chimera 39, 2026-12-24)."""
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     # nor is the creature it took summoning sick, unless the board says so
     for life, giant, won in ((4, "Hill Giant|Id:3", True), (5, "Hill Giant|Id:3", False), (4, "Hill Giant|Id:3|SummonSick", False)):
@@ -1297,7 +1314,7 @@ def test_a_bestowed_card_on_a_creature_is_no_creature(worker, tmp_path):
 
 def test_a_storage_land_gives_what_it_stored(worker, tmp_path):
     """Calciform Pools' "Remove X storage counters" was never offered, so what it had stored was lost (2026-12-24)."""
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     for stored, won in ((1, False), (3, True)):
         mine = {"battlefield": [f"Calciform Pools|Counters:STORAGE={stored}", "Island"], "hand": ["Psionic Blast"]}
@@ -1306,7 +1323,7 @@ def test_a_storage_land_gives_what_it_stored(worker, tmp_path):
 
 def test_an_ability_without_a_tap_gives_mana_again_and_again(worker, tmp_path):
     """Workhorse's counters are a mana each. Forge's payer counts one, and the ability was not a play of its own (2026-12-24)."""
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     for counters, won in ((1, False), (2, True)):
         mine = {"battlefield": [f"Workhorse|Counters:P1P1={counters}|SummonSick", "Island"], "hand": ["Psionic Blast"]}
@@ -1315,7 +1332,7 @@ def test_an_ability_without_a_tap_gives_mana_again_and_again(worker, tmp_path):
 
 def test_a_position_may_leave_more_than_one_turn(worker, tmp_path):
     """The opponent takes the turns in between. No one is told how many there are (2026-12-24)."""
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     land = {"library": ["Forest"] * 4}
     bear = position_of(tmp_path, {"life": 5, "battlefield": ["Grizzly Bears"], **land}, {"life": 4, **land})
@@ -1330,7 +1347,7 @@ def test_a_position_may_leave_more_than_one_turn(worker, tmp_path):
 
 def test_whoever_controls_a_player_makes_its_decisions(worker, tmp_path):
     """Forge's AI made them, whatever the pilots: the player of a Mindslaver could not have its opponent burn itself (2026-12-24)."""
-    from fcsim.forge.agent import format_decision_prompt
+    from fcsim.forge.seat.prompt import format_decision_prompt
 
     position = position_of(tmp_path, {"life": 5, "battlefield": ["Mindslaver", "Plains", "Plains", "Plains", "Plains"], "hand": ["Healing Salve"], "library": ["Plains"] * 3},
                            {"life": 3, "battlefield": ["Mountain"], "hand": ["Lightning Bolt"], "library": ["Mountain"] * 3}) | {"turns": 2}
@@ -1424,8 +1441,8 @@ def test_what_a_cost_takes_is_the_pilots_to_say(worker, tmp_path, mine, theirs, 
 
 
 def test_who_crews_is_enough_of_them_and_no_one_for_nothing():
-    from fcsim.forge.agent import check_answer
-    from fcsim.forge.solve import answers
+    from fcsim.forge.puzzles.answers import answers
+    from fcsim.forge.seat.frames import check_answer
 
     names = {"Hill Giant": 3, "Grizzly Bears": 2, "Bear Cub": 2, "Llanowar Elves": 1}
     frame = {"decision": "choose_cards", "title": "Tap creatures to pay", "min": 1, "max": 4, "least": 4, "options": [{"label": n, "worth": w} for n, w in names.items()]}
@@ -1437,7 +1454,7 @@ def test_who_crews_is_enough_of_them_and_no_one_for_nothing():
 
 def test_a_puzzle_in_which_the_bridge_broke_down_is_not_won(monkeypatch):
     """Forge's AI answers where the bridge throws something. In a proof that was a defence nobody tried, and it counted as beaten (2026-12-25)."""
-    from fcsim.forge.runtime import ForgeWorker
+    from fcsim.forge.engine.worker import ForgeWorker
 
     def game(*reasons: str) -> dict:
         monkeypatch.setattr(ForgeWorker, "_converse", lambda *_, **__: {"won": True, "ended": "won", "fallback_reasons": dict.fromkeys(reasons, 1)})
@@ -1510,7 +1527,7 @@ def test_a_block_that_is_not_allowed_is_no_defence(worker, tmp_path):
 def test_a_puzzle_can_begin_with_a_spell_of_the_opponents_on_the_stack(worker, tmp_path):
     """"It is his turn, and he has just cast Lava Axe": the first question is what to do about it, and it is their turn that
     has to be survived, or the solver's own next turn that has to win (2026-12-24)."""
-    from fcsim.forge import workshop
+    from fcsim.forge.puzzles.position import read_designs
 
     design = {"name": "it", "idea": "", "turn": "theirs", "phase": "MAIN2", "opening": ["Cast Lava Axe", "me"],
               "me": {"life": 5, "battlefield": ["Island", "Island", "Grizzly Bears"], "hand": ["Counterspell"]},
@@ -1528,7 +1545,7 @@ def test_a_puzzle_can_begin_with_a_spell_of_the_opponents_on_the_stack(worker, t
                         return {"choices": [i]}
             return {"choices": [next((i for i, o in enumerate(frame["options"]) if o.get("action") == "pass"), 0)]}
 
-        return worker.run_puzzle({"state": workshop.read_designs(tmp_path / "it.json")[0]["position"], "solver": 0, "seed": 1}, answer), asked
+        return worker.run_puzzle({"state": read_designs(tmp_path / "it.json")[0]["position"], "solver": 0, "seed": 1}, answer), asked
 
     res, asked = played(design | {"goal": "survive"}, ["Counterspell"])
     assert res["won"] and asked[0][0] == 0 and asked[0][1] == "MAIN2" and "Lava Axe" in asked[0][2], (res, asked)
@@ -1559,7 +1576,7 @@ def test_a_puzzle_can_begin_with_an_ability_on_the_stack(worker, tmp_path):
 def test_torgaar_is_cast_for_its_sacrifices_and_halves_twenty(worker, tmp_path):
     """It costs {2} less for each creature sacrificed, which was asked for only once {6}{B}{B} could be paid; and "half their
     starting life total" was 20 of Commander's 40, in a puzzle published for a game that starts at 20 (PS_GRN9, 2026-12-25)."""
-    from fcsim.forge.agent import format_state
+    from fcsim.forge.seat.prompt import format_state
 
     seen, numbers = [], []
 
@@ -1627,7 +1644,7 @@ def test_only_modes_that_can_be_chosen_and_paid_for_are_offered(worker, tmp_path
 def test_what_a_spell_needs_as_it_is_cast_can_be_sacrificed_to_pay_for_it(worker, tmp_path):
     """A legendary sorcery needs a legendary creature as it is cast, and mana abilities are activated after that (CR 601.2g):
     Squee can pay for Jaya's Immolating Inferno. One could only sacrifice before (PS_DOM6, 2026-12-25)."""
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     mine = {"battlefield": ["Mountain", "Mountain", "Skirk Prospector|SummonSick", "Squee, the Immortal|SummonSick"], "hand": ["Jaya's Immolating Inferno"]}
     assert Search(worker, position_of(tmp_path, mine, {"life": 2}), 0, max_seconds=30).solve()
@@ -1894,16 +1911,18 @@ def test_a_puzzle_can_begin_with_mana_floating(worker, tmp_path):
 
 
 def test_a_design_can_have_two_opponents(worker, tmp_path):
-    from fcsim.forge import workshop
+    from fcsim.forge.puzzles.position import read_designs
+    from fcsim.forge.puzzles.prove import proved
+    from fcsim.forge.puzzles.script import rehearsed
 
     design = {"name": "it", "idea": "", "me": {"life": 5, "battlefield": ["Mountain", "Mountain"], "hand": ["Lightning Bolt", "Shock"]}, "them": [{"life": 2}, {"life": 3}],
               "play": ["Cast Lightning Bolt", "opponent 2", "then Cast Shock", "opponent"]}
     path = tmp_path / "it.json"
     path.write_text(json.dumps([design]), encoding="utf-8")
-    read = workshop.read_designs(path)[0]
+    read = read_designs(path)[0]
     assert len(set(read["position"]["names"])) == 3
-    assert workshop.rehearsed(worker, read).won
-    assert workshop.proved(worker, read, 20)[0]
+    assert rehearsed(worker, read).won
+    assert proved(worker, read, 20)[0]
 
 
 def test_the_pilot_says_what_is_spliced_and_where_it_goes(worker, tmp_path):
@@ -1946,10 +1965,11 @@ def test_to_choose_none_is_not_asked_about_again(worker, tmp_path):
 def test_a_line_names_as_many_targets_as_it_means(worker, tmp_path):
     design = {"name": "it", "idea": "", "me": {"life": 5, "battlefield": ["Plains", "Forest", "Island", "Hill Giant"], "hand": ["Lagrella, the Magpie"]},
               "them": {"life": 3, "battlefield": ["Craw Wurm"]}, "play": ["Cast Lagrella", "Craw Wurm", "then Pass", "only Hill Giant attacks"]}
-    from fcsim.forge import workshop
+    from fcsim.forge.puzzles.position import read_designs
+    from fcsim.forge.puzzles.script import rehearsed
 
     (tmp_path / "it.json").write_text(json.dumps([design]), encoding="utf-8")
-    assert workshop.rehearsed(worker, workshop.read_designs(tmp_path / "it.json")[0]).won
+    assert rehearsed(worker, read_designs(tmp_path / "it.json")[0]).won
 
 
 def test_a_source_of_damage_is_chosen_among_sources(worker, tmp_path):
@@ -1969,7 +1989,7 @@ def test_a_source_of_damage_is_chosen_among_sources(worker, tmp_path):
 
 def test_what_left_until_something_else_leaves_comes_back(worker):
     """Suspension Field's ruling in Forge's text says what it exiled, not until when (Perplexing Chimera 22, 2026-12-25)."""
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     position = _position({"battlefield": "Mountain;Mountain;Plains;Plains", "hand": "Disenchant;Fling", "exile": "Hill Giant|ExiledWith:1"},
                          {"life": 3, "battlefield": "Suspension Field|Id:1"}) | {"round": 6}
@@ -1978,7 +1998,7 @@ def test_what_left_until_something_else_leaves_comes_back(worker):
 
 def test_a_plan_goes_on_when_other_cards_are_drawn_than_it_names():
     """After another shuffle there was no Murder to discard, and all that the plan had yet to say was forgotten (Getaway Car, 2026-12-25)."""
-    from fcsim.forge.solve import Along
+    from fcsim.forge.puzzles.book import Along
 
     ask = ["choose_cards", "Raffine", "Discard", "COMBAT"]
     plan = Along([{"ask": ask, "say": "Fog {G} \u2014 Instant / Murder {1}{B}{B} \u2014 Instant", "then": 1},
@@ -1993,7 +2013,7 @@ def test_a_plan_goes_on_when_other_cards_are_drawn_than_it_names():
 
 def test_a_plan_goes_on_where_a_question_is_no_longer_asked_or_a_label_says_more():
     """Three proofs were lost to a build that asks for no X that can only be 1 and tells two Angels apart (chimera 34 and 49, 2026-12-25)."""
-    from fcsim.forge.solve import Along
+    from fcsim.forge.puzzles.book import Along
 
     plan = Along([{"ask": ["choose_number", "Simic Manipulator", "Choose X", "MAIN1"], "say": "1", "then": 1},
                   {"ask": ["choose_targets", "Simic Manipulator", "Choose targets", "MAIN1"], "say": "Angel 5/5 (theirs) [tapped]", "then": 2},
@@ -2018,7 +2038,7 @@ def test_a_plan_goes_on_where_a_question_is_no_longer_asked_or_a_label_says_more
 ])
 def test_a_play_is_offered_with_the_targets_that_make_it_payable(worker, mine, theirs, play, among, target):
     """An Equipment that costs less for a strong creature was not offered at all, and Charix was offered to who could not pay (AFR 1, 2026-12-25)."""
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     position = _position({"battlefield": mine, "hand": "Ride's End;Shock"}, {"life": 30, "battlefield": theirs}) | {"round": 6}
     asked = []
@@ -2046,7 +2066,7 @@ def test_a_play_is_offered_with_the_targets_that_make_it_payable(worker, mine, t
 def test_what_is_sacrificed_to_cast_a_spell_is_asked_once_and_the_spell_is_cast(worker, spell, land, creatures, lands, way, asked_for):
     """Forge asks each time it works out the cost, so a pilot with Mockery of Nature in hand was asked before every play; and the cast was
     always taken back, the choice forgotten in the trial before the payment (AKH 3, 2026-12-25)."""
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     position = _position({"battlefield": creatures + f";{land}" * lands, "hand": spell}, {"life": 30}) | {"round": 6}
     asked = []
@@ -2067,7 +2087,7 @@ def test_what_is_sacrificed_to_cast_a_spell_is_asked_once_and_the_spell_is_cast(
 
 def test_cards_that_go_under_an_empty_library_are_put_in_order(worker):
     """Battlefield Scrounger's cost put them there as they lay in the graveyard, the oldest on top (Pauper Puzzles 10, 2026-12-25)."""
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     position = _position({"battlefield": "Battlefield Scrounger|Tapped;Island;Mountain", "hand": "Quicken", "library": "", "graveyard": "Fog;Fog;Fog;Fog;Fog;Fog;Lightning Bolt"},
                          {"life": 3}) | {"round": 6}
@@ -2079,12 +2099,12 @@ def test_cards_that_go_under_an_empty_library_are_put_in_order(worker):
 def test_a_design_may_begin_with_a_copy(worker, tmp_path):
     """A Clone that is put back is a 0/0 without its creature, and what copies it gets the ability its own text adds, which its
     player has to be told of (Perplexing Chimera 34)."""
-    from fcsim.forge import workshop
-    from fcsim.forge.agent import format_state
+    from fcsim.forge.puzzles.position import read_designs
+    from fcsim.forge.seat.prompt import format_state
 
     (tmp_path / "designs.json").write_text(json.dumps([{"name": "Mimic", "turn": "theirs", "phase": "END_OF_TURN", "me": {"hand": ["Shock"], "battlefield": [
         "Mountain", "Progenitor Mimic|CopyOf:Deathpact Angel|Tapped", "T:c_1_1_a_construct|CopyOf:Hill Giant", "Clone|CopyOf:Hill Giant|Counters:P1P1=1"]}, "them": {}}]))
-    position = workshop.read_designs(tmp_path / "designs.json")[0]["position"]
+    position = read_designs(tmp_path / "designs.json")[0]["position"]
     seen: list[dict] = []
 
     def answer(frame: dict) -> dict:
@@ -2101,7 +2121,7 @@ def test_a_design_may_begin_with_a_copy(worker, tmp_path):
 
 def test_a_permanent_says_what_it_was_given_and_what_it_lost(worker):
     """It was shown with its printed text whatever had become of it (2026-12-25)."""
-    from fcsim.forge.agent import format_state
+    from fcsim.forge.seat.prompt import format_state
 
     def told(mine: dict, *plays: str) -> str:
         seen: list[dict] = []
@@ -2132,7 +2152,7 @@ def test_a_permanent_says_what_it_was_given_and_what_it_lost(worker):
 ])
 def test_life_is_paid_for_mana_that_is_needed_elsewhere(worker, mine):
     """Dismember was not to be cast with a Swamp and a Treasure (Possibility Storm's ONE1, 2026-12-25)."""
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     position = _position(mine, {"life": 4 if "Shock" in mine["hand"] else 2, "battlefield": "Hill Giant"}) | {"round": 6}
     assert Search(worker, position, 0, max_seconds=30).solve()
@@ -2140,7 +2160,7 @@ def test_life_is_paid_for_mana_that_is_needed_elsewhere(worker, mine):
 
 def test_life_pays_where_the_ai_would_rather_not(worker):
     """Forge's AI casts Gut Shot for life only to finish someone, and Mental Misstep never: that is not the rule."""
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     position = _position({"battlefield": "Guttersnipe", "hand": "Gut Shot"}, {"life": 3, "battlefield": "Wall of Air"}) | {"round": 6}
     assert Search(worker, position, 0, max_seconds=30).solve()
@@ -2148,7 +2168,7 @@ def test_life_pays_where_the_ai_would_rather_not(worker):
 
 def test_a_target_that_depends_on_x_is_looked_for_with_every_x(worker):
     """Postmortem Lunge was offered only with a creature of mana value 0 in the graveyard (Star City Games 49, 2026-12-25)."""
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     mine = {"battlefield": "Swamp;Swamp;Swamp;Swamp", "hand": "Postmortem Lunge", "graveyard": "Bear Cub;Hill Giant"}
     assert Search(worker, _position(mine, {"life": 3}) | {"round": 6}, 0, max_seconds=30).solve()  # the Giant, for {4} and 2 life
@@ -2181,8 +2201,8 @@ def test_lands_are_tapped_between_a_copy_that_untaps_them_and_its_original(worke
 
 def test_a_design_that_begins_in_the_upkeep_begins_with_its_triggers(worker, tmp_path):
     """It stood in that step with its triggers past, was passed at once, and drew no card (Star City Games 49, 2026-12-25)."""
-    from fcsim.forge.solve import Search
-    from fcsim.forge.workshop import read_designs
+    from fcsim.forge.puzzles.position import read_designs
+    from fcsim.forge.puzzles.search import Search
 
     path = tmp_path / "design.json"
     path.write_text(json.dumps([{"name": "Pit", "idea": "", "phase": "UPKEEP", "them": {"life": 4, "battlefield": ["Wall of Air", "Wall of Air"]},
@@ -2206,7 +2226,7 @@ def test_lands_may_be_tapped_by_hand_in_the_opponents_turn_too(worker):
 
 def test_a_shield_too_small_for_all_the_damage_takes_some_of_it(worker):
     """Harm's Way took none of what Cave-In dealt to a player and its creature at once (Perplexing Chimera 46, 2026-12-25)."""
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     position = _position({"battlefield": "Plains;Bear Cub|Tapped", "hand": "Cave-In;Harm's Way;Hill Giant"}, {"life": 4}) | {"round": 6}
     assert Search(worker, position, 0, max_seconds=30).solve()
@@ -2214,7 +2234,7 @@ def test_a_shield_too_small_for_all_the_damage_takes_some_of_it(worker):
 
 def test_an_untap_is_offered_for_what_it_costs(worker):
     """Quirion Ranger returns a Forest to play it once more, with no creature tapped (Pauper Puzzles 13, 2026-12-25)."""
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     position = _position({"battlefield": "Quirion Ranger;Forest", "hand": "Giant Growth;Giant Growth"}, {"life": 7}) | {"round": 6}
     assert Search(worker, position, 0, max_seconds=30).solve()
@@ -2222,8 +2242,8 @@ def test_an_untap_is_offered_for_what_it_costs(worker):
 
 @pytest.mark.parametrize("hand, lives", [(["Fog"], True), (["Giant Growth"], False)])
 def test_a_design_may_begin_after_attackers_were_declared(worker, tmp_path, hand, lives):
-    from fcsim.forge.solve import Search
-    from fcsim.forge.workshop import read_designs
+    from fcsim.forge.puzzles.position import read_designs
+    from fcsim.forge.puzzles.search import Search
 
     path = tmp_path / "design.json"
     path.write_text(json.dumps([{"name": "Attacked", "idea": "", "turn": "theirs", "phase": "COMBAT_DECLARE_ATTACKERS", "goal": "survive",
@@ -2286,7 +2306,7 @@ def test_an_equip_cost_that_is_a_mana_value_is_not_asked_for(worker):
 
 def test_lands_are_tapped_between_two_triggers_that_untap_them(worker):
     """Two Pestermites that come back at once untap the same land, which is tapped again in between (Pauper Puzzles 13, 2026-12-25)."""
-    from fcsim.forge.solve import Search
+    from fcsim.forge.puzzles.search import Search
 
     # one mana stays when Ghostly Flicker is paid for, and Lava Axe takes four more
     position = _position({"battlefield": "Pestermite;Pestermite;Azorius Chancery;Mountain;Mountain", "hand": "Ghostly Flicker;Lava Axe"}, {"life": 5, "battlefield": "Wall of Air"}) | {"round": 6}

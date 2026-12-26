@@ -2,11 +2,14 @@
 and prove them with the prover as its tool. What is won goes to tested.jsonl as column/<name>; same.py holds it against the print.
 
 retold.py [--at-once N] [NAME...]"""
-import argparse, json, time
+import argparse
+import json
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 from common import DATA, WORK, ask, filled, quota, rows
-from fcsim.forge import workshop
+
+from fcsim.forge.puzzles.position import published_design, read_designs
 
 BRIEF = """Below are a published Magic: The Gathering puzzle and its published solution. Write the position in the form of a rules engine, exactly as it
 was published, and prove there that the solution wins.
@@ -63,7 +66,7 @@ def proven(name: str) -> str | None:
         return None
     raw = json.loads(path.read_text())
     (single := path.with_name(f".{name}.read.json")).write_text(json.dumps([{"name": name, "idea": ""} | (raw[0] if isinstance(raw, list) else raw)]))
-    position = workshop.read_designs(single)[0]["position"]
+    position = read_designs(single)[0]["position"]
     single.unlink()
     return next((r["key"] for r in reversed(rows("tested.jsonl")) if r["position"] == position), None)
 
@@ -73,7 +76,7 @@ def one(name: str) -> None:
     if out.exists() or not quota():
         return
     told = json.loads((DATA / "columns/columns.json").read_text())[name]
-    ours = workshop.published_design(told["forge"]) if "forge" in told else {}
+    ours = published_design(told["forge"]) if "forge" in told else {}
     forge = "" if not ours else ("\nThe engine comes with this position, set up by hand after the same puzzle. Start from it, but the published text decides:\n"
                                  + json.dumps({"me": ours["me"], "them": ours["them"]}, ensure_ascii=False) + "\n")
     began = time.time()

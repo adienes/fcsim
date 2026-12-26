@@ -1,6 +1,12 @@
 """Gandalf on Claude (any model), opponents on Forge's AI, N games at a time; resumable (skips pods whose log already shows a result).
 Usage: run_batch.py OUT_DIR_NAME DECK_SUBDIR --model claude-haiku-5-5 --workers 12 [--pods FILE] [--effort low]"""
-import argparse, json, os, re, signal, subprocess, sys, time
+import argparse
+import json
+import os
+import re
+import signal
+import subprocess
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 

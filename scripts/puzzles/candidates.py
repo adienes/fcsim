@@ -1,10 +1,12 @@
 """Writes candidates.jsonl, what `fcsim forge puzzles gather` makes the suite of: every published puzzle that is proved, then the
 generated ones that a model got wrong, those that the stronger one missed too before the others. Each has the strategy that the
 latest gathering found for it: with its first one, a puzzle is searched anew for every change in what Forge asks."""
-import json, re
+import json
+import re
 from functools import cache
 
-from common import DATA, FORGE, rows as read
+from common import DATA, FORGE
+from common import rows as read
 
 COLUMNS = {"chimera": "Perplexing Chimera", "pauper": "Pauper Puzzles", "scg": "Star City Games"}
 PUZZLES = FORGE / "forge-gui/res/puzzle"

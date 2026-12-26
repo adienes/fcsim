@@ -16,36 +16,21 @@ from __future__ import annotations
 import json
 import math
 import random
-import threading
 from collections.abc import Callable, Mapping, Sequence
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
-from typing import Any
 
-from ..agents import Budget
-from ..cards import CardDatabase, normalize_name
-from .evolve import (
-    EvolutionConfig,
-    _is_basic_land,
-    _is_land_name,
-    _load_base_deck,
-    _write_json_atomic,
-    combo_locks,
-    format_decklist_mtgo,
-    game_records,
-    pilot_runners,
-    resume_mismatches,
-    validate_candidate,
-    validate_pool_cards,
-)
-from .pod import play_forge_batch
-from .report import _errored, _format_pval, _holm, load_games
-from .stats import _two_sided_t_p
-from .tags import read_deck_combos
+from ...cards import CardDatabase, normalize_name
+from ...workshop.tags import read_deck_combos
+from ..analysis.significance import holm, p_text, t_p
+from ..batch.records import errored, game_records
+from .config import EvolutionConfig, resume_mismatches, write_json
+from .rules import combo_locks, format_decklist_mtgo, is_basic_land, is_land_name, load_base_deck, validate_candidate, validate_pool_cards
+from .single import game_echo, play_one, play_out, read_rows, spent_budget
 
 ARMS = ("a", "b")  # a pair's two games: an assignment, and its complement
+
 # The own turn a slot was first seen on, in bands: a card first seen late is seen in games the deck survived, old card or
 # new, so the comparison is made within a band. Explained 13% of the outcome's variance over 476 Haiku games.
 _TURN_BANDS = (0, 2, 4, 7)
@@ -100,7 +85,7 @@ def check_slots(slots: Sequence[Slot], base_main: Sequence[str], *, locked: froz
             if norm in used:
                 faults.append(f"{name} is in two slots")
             used.add(norm)
-            if _is_basic_land(name, card_db=card_db):
+            if is_basic_land(name, card_db=card_db):
                 faults.append(f"{name}: a basic land has several copies, so which one was seen is not recorded")
         for name in slot.old:
             if count.get(normalize_name(name), 0) != 1:
@@ -146,11 +131,6 @@ def first_seen(seat: Mapping, cards: Sequence[str], *, land: bool) -> int | None
     turns = [int(turn) for name, turn in seat["card_touched"].items() if normalize_name(name.split(" // ")[0]) in fronts]
     turns += [int(seat[key]) for key in ("library_searched", *(("library_searched_land",) if land else ())) if key in seat]
     return min(turns, default=None)
-
-
-# ---------------------------------------------------------------------------
-# The effects
-# ---------------------------------------------------------------------------
 
 
 def _band(turn: int) -> int:
@@ -200,14 +180,14 @@ def slot_effects(rows: Sequence[Mapping], n_slots: int) -> list[dict]:
                 found = None
             effect[key], effect[f"{key}_se"] = (found[0], found[1]) if found else (None, None)
             if key == "borda":
-                effect["p"] = _two_sided_t_p(found[0] / found[1], found[2] - 1) if found and found[1] > 1e-9 else None
+                effect["p"] = t_p(found[0] / found[1], found[2] - 1) if found and found[1] > 1e-9 else None
         if effect["borda"] is not None:
             effect["per_game"] = share * effect["borda"]
             effect["per_game_se"] = math.sqrt((share * effect["borda_se"]) ** 2 + effect["borda"] ** 2 * share * (1 - share) / len(rows))
         else:
             effect["per_game"] = effect["per_game_se"] = None
         out.append(effect)
-    for effect, adjusted in zip(out, _holm([e["p"] for e in out]), strict=True):
+    for effect, adjusted in zip(out, holm([e["p"] for e in out]), strict=True):
         effect["p_holm"] = adjusted
     known = [e for e in out if e["per_game"] is not None]
     real = max(0.0, sum(e["per_game"] ** 2 - e["per_game_se"] ** 2 for e in known) / len(known)) if known else 0.0
@@ -217,97 +197,9 @@ def slot_effects(rows: Sequence[Mapping], n_slots: int) -> list[dict]:
     return out
 
 
-# ---------------------------------------------------------------------------
-# The run
-# ---------------------------------------------------------------------------
-
 # What a resumed screen must share with the run it resumes; the games, budget, workers and timeouts may change
 _SAME = ("base_deck", "opponents", "target_bracket", "locked_cards", "land_bounds", "seed", "pilot", "llm_seats", "max_rounds",
          "primers", "session_turns", "backend", "model", "effort", "opponent_backend", "opponent_model", "opponent_effort")
-
-
-def play_one(config: EvolutionConfig, card_db: CardDatabase, budget: Budget, decks: Sequence[Path], *, seed: int, out_dir: Path,
-             echo: Callable[[str], None], own: int = 0, takes: Mapping[str, str] | None = None) -> dict:
-    """One game of a pod as the config says, `model` playing the deck at place `own`: the game, the decks' names at the
-    table in the order given, and what it cost now. A game broken off in `out_dir` (a limit, the budget, a kill) goes on
-    from its last answer."""
-    past = broken_off(out_dir) if config.pilot == "llm" else None
-    spent = budget.child()  # what this game spent; games are played at once
-    needs_runner = config.pilot == "llm" and config.llm_seats.strip().lower() not in ("", "none", "ai", "off")
-    summary = play_forge_batch(
-        list(decks), card_db, games=1, workers=1, seed=seed, llm_seats=config.llm_seats,
-        runner_factory=pilot_runners(config, spent, own=own) if needs_runner else None, budget=spent, max_rounds=config.max_rounds,
-        timeout_seconds=config.timeout, watchdog_seconds=config.watchdog, compact_jsonl=True, forge_root=config.forge_root,
-        heap_mb=config.heap_mb, out_root=out_dir, wait_for_limit=config.wait_for_limit, pilot=config.pilot,
-        library_keys=takes, save_logs=True, recorded=past, echo=echo,
-    )
-    batch = Path(summary["directory"])
-    if past is not None and any(str(game.get("stopped", "")).startswith("RecordMismatch") for game in load_games([batch])):
-        echo(f"seed={seed} cannot go on from its record, so it is played again from the start: {'; '.join(summary.get('halted') or [])}")
-        for log in out_dir.glob("*/decisions/*.jsonl"):
-            log.rename(log.with_suffix(".unusable"))
-        return play_one(config, card_db, budget, decks, seed=seed, out_dir=out_dir, echo=echo, own=own, takes=takes)
-    names = [seat["name"] for seat in json.loads((batch / "batch.json").read_text(encoding="utf-8"))["seats"]]
-    return {"games": load_games([batch]), "names": names, "batch_dir": str(batch), "halted": summary.get("halted"),
-            "cost_usd": spent.cost_usd, "llm_calls": spent.calls}
-
-
-def broken_off(where: Path) -> Path | None:
-    """The decisions log to go on from, for a game that has no result yet: the longest, since each attempt's log begins with
-    the answers it was given from the one before."""
-    logs = [(sum(1 for _ in log.open("rb")), log) for log in where.glob("*/decisions/*.jsonl")]
-    return max(logs)[1] if logs else None
-
-
-def play_out(jobs: Sequence, play: Callable[[Any], tuple[dict, list[str] | None]], rows: list[dict], rows_path: Path, *,
-             workers: int) -> list[str]:
-    """Play the jobs, several at once, adding each game's row to `rows` and its file as it ends. `play` gives the row and
-    why the run must stop, if it must (a limit was reached): the games already begun finish, no more are begun, and the
-    reasons are returned."""
-    lock, stopped, halted = threading.Lock(), threading.Event(), []
-
-    def one(job: Any) -> None:
-        if stopped.is_set():
-            return
-        try:
-            row, halt = play(job)
-        except BaseException:
-            stopped.set()  # a fault of the run, not of a game: the others finish, and it is raised
-            raise
-        with lock:
-            rows.append(row)
-            with rows_path.open("a", encoding="utf-8") as fh:
-                fh.write(json.dumps(row, ensure_ascii=False) + "\n")
-            if halt or row["kind"] == "stopped":
-                halted.extend(halt or [])
-                stopped.set()
-
-    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
-        for future in as_completed([pool.submit(one, job) for job in jobs]):
-            future.result()
-    return halted
-
-
-def spent_budget(config: EvolutionConfig, rows: Sequence[Mapping]) -> Budget:
-    """The run's budget with what its games have cost so far already counted."""
-    return Budget(max_calls=config.max_calls, max_cost_usd=config.max_cost_usd, calls=sum(r["llm_calls"] for r in rows),
-                  cost_usd=sum(r["cost_usd"] for r in rows))
-
-
-def game_echo(echo: Callable[[str], None], label: str) -> Callable[[str], None]:
-    """What a run of many games says of one: its result, and a game that is going on long."""
-    return lambda line: echo(f"[{label}] {line.strip()}") if "seed=" in line or "topped" in line else None
-
-
-def read_rows(path: Path) -> list[dict]:
-    """The games played so far; a last line cut short by a kill is dropped, and its game played again."""
-    rows = []
-    for line in path.read_text(encoding="utf-8").splitlines() if path.is_file() else []:
-        try:
-            rows.append(json.loads(line))
-        except json.JSONDecodeError:
-            continue
-    return rows
 
 
 def _game_row(result: dict, slots: Sequence[Slot], new: Sequence[int], land: Sequence[bool]) -> dict:
@@ -315,7 +207,7 @@ def _game_row(result: dict, slots: Sequence[Slot], new: Sequence[int], land: Seq
     game = next(iter(result["games"]), None)
     if game is None or game.get("stopped"):
         return {"kind": "stopped"}
-    if _errored(game):
+    if errored(game):
         return {"kind": "error", "error": str(game.get("error") or game.get("win_condition"))[:300]}
     name = result["names"][0]
     (record,) = game_records([game], name)
@@ -339,11 +231,11 @@ def run_screen(config: EvolutionConfig, slots: Sequence[Slot], games: int, *, dr
     out_dir = config.out_dir
     if card_db is None and player is None:
         card_db = CardDatabase()
-    commanders, base_main, _ = _load_base_deck(config.base_deck, card_db)
+    commanders, base_main, _ = load_base_deck(config.base_deck, card_db)
     combos = read_deck_combos(config.base_deck)
     locked = config.locked_cards | combo_locks(combos, base_main)
     slots = check_slots(slots, base_main, locked=locked, card_db=card_db)
-    land = [any(_is_land_name(card, card_db=card_db) for card in (*slot.old, *slot.new)) for slot in slots]
+    land = [any(is_land_name(card, card_db=card_db) for card in (*slot.old, *slot.new)) for slot in slots]
 
     design_path, rows_path = out_dir / "design.json", out_dir / "games.jsonl"
     design = {"schema": 1, "created_at": datetime.now().isoformat(timespec="seconds"), "config": config.to_snapshot(),
@@ -379,7 +271,7 @@ def run_screen(config: EvolutionConfig, slots: Sequence[Slot], games: int, *, dr
                          + "".join(f"  - {issue} ({n} lists)\n" for issue, n in sorted(faults.items(), key=lambda kv: -kv[1])[:12]))
     out_dir.mkdir(parents=True, exist_ok=True)
     if not design_path.is_file():
-        _write_json_atomic(design_path, design)
+        write_json(design_path, design)
 
     rows = read_rows(rows_path)
     done = {(r["pair"], r["arm"]) for r in rows if r["kind"] != "stopped"}
@@ -411,7 +303,7 @@ def run_screen(config: EvolutionConfig, slots: Sequence[Slot], games: int, *, dr
     if halted:
         summary["halted"] = halted
         echo(f"Stopped early; run the same command again to go on: {'; '.join(halted)}")
-    _write_json_atomic(out_dir / "summary.json", summary)
+    write_json(out_dir / "summary.json", summary)
     (out_dir / "report.md").write_text(render_screen(summary) + "\n", encoding="utf-8")
     return summary
 
@@ -467,7 +359,7 @@ def render_screen(summary: dict) -> str:
         guess = f"{s['best_guess'] * 100:+.1f}" if s["best_guess"] is not None else "-"
         lines.append(f"  {s['label'][:58]:<58} {s['share_seen'] * 100:4.0f}%  {cell(s['borda'], s['borda_se'], 12)}  "
                      f"{cell(s['per_game'], s['per_game_se'], 11)}  {guess:>10}  {cell(s['won'], s['won_se'], 13)}  "
-                     f"{_format_pval(s['p'])}  {_format_pval(s['p_holm'])}  {cell(s['unseen'], s['unseen_se'], 12)}")
+                     f"{p_text(s['p'])}  {p_text(s['p_holm'])}  {cell(s['unseen'], s['unseen_se'], 12)}")
     found = [s for s in summary["slots"] if s["p_holm"] is not None and s["p_holm"] < 0.05]
     lines += ["", "Told apart after allowing for the number of slots (Holm p < 0.05): "
               + (", ".join(f"{s['label']} ({'new' if s['borda'] > 0 else 'old'} card better)" for s in found) if found else

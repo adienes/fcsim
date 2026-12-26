@@ -2,14 +2,23 @@
 those stay: filter/played.jsonl.
 
 play.py [--at-once N] [--most N] [--only TEXT] : the ones not played yet, those of the newest designs first."""
-import argparse, hashlib, json, os, random, subprocess, threading, time
+import argparse
+import hashlib
+import json
+import os
+import random
+import subprocess
+import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 
-from common import DATA, build, quota, rows as read
-from fcsim.forge.compose import admit
-from fcsim.forge.runtime import ForgeWorker
-from fcsim.forge.workshop import commander_of, proved_again
+from common import DATA, build, quota
+from common import rows as read
 from slots import slot
+
+from fcsim.forge.engine.worker import ForgeWorker
+from fcsim.forge.puzzles.library import admit, proved_again
+from fcsim.forge.puzzles.position import commander_of
 
 F = DATA / "filter"
 MODEL, EASY = "gemini-4-neon-medium", "gemini-helium-medium"  # what Helium solves, Neon need not play

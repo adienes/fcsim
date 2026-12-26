@@ -11,21 +11,13 @@ import pytest
 
 from fcsim.agents import Budget, BudgetExceeded, FakeRunner, LimitReached, Reply, RunnerError
 from fcsim.cli import parser
-from fcsim.forge.agent import (
-    DECISIONS,
-    RandomPilot,
-    RecordMismatch,
-    SeatAgent,
-    answer_schema,
-    build_system_prompt,
-    check_answer,
-    clean_text,
-    format_decision_prompt,
-    format_state,
-    recorded_answers,
-)
-from fcsim.forge.pod import resolve_llm_seats
-from fcsim.forge.report import aggregate_forge, render_against, render_report, wilson_ci
+from fcsim.forge.analysis.against import render_against
+from fcsim.forge.analysis.report import aggregate_forge, render_report
+from fcsim.forge.analysis.significance import wilson_ci
+from fcsim.forge.batch.pod import resolve_llm_seats
+from fcsim.forge.seat.frames import DECISIONS, answer_schema, check_answer
+from fcsim.forge.seat.pilots import RandomPilot, RecordMismatch, SeatAgent, recorded_answers
+from fcsim.forge.seat.prompt import build_system_prompt, clean_text, format_decision_prompt, format_state
 
 
 class ScriptedRunner:
@@ -243,7 +235,7 @@ def test_the_state_says_which_hidden_cards_the_seat_knows():
 def test_a_halted_pilot_stops_the_batch_and_its_game_is_not_a_result(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     """`play_forge_batch` with a stand-in Forge worker that asks seat 0 for decisions: once the budget is spent, the game is
     recorded as stopped, the games not begun are not played, and nothing is counted as won."""
-    import fcsim.forge.pod as pod_module
+    import fcsim.forge.batch.pod as pod_module
 
     class FakeWorker:
         def __init__(self, *args, **kwargs):
@@ -262,7 +254,7 @@ def test_a_halted_pilot_stops_the_batch_and_its_game_is_not_a_result(tmp_path: P
                     "stats": {"rounds": 1, "seats": []}}
 
     monkeypatch.setattr(pod_module, "ForgeWorker", FakeWorker)
-    monkeypatch.setattr(pod_module, "_load_seat_specs", lambda paths, *a, **k: [
+    monkeypatch.setattr(pod_module, "load_seat_specs", lambda paths, *a, **k: [
         {"name": f"Deck{i}", "path": str(i), "original_index": i, "commanders": [], "main": [], "decklist_text": "", "primer": "",
          "tags": []}
         for i in range(len(paths))])
@@ -278,7 +270,7 @@ def test_a_halted_pilot_stops_the_batch_and_its_game_is_not_a_result(tmp_path: P
 
 
 def test_a_game_with_unpriced_calls_records_its_cost_as_unknown_not_zero(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    import fcsim.forge.pod as pod_module
+    import fcsim.forge.batch.pod as pod_module
 
     class FakeWorker:
         def __init__(self, *args, **kwargs):
@@ -302,7 +294,7 @@ def test_a_game_with_unpriced_calls_records_its_cost_as_unknown_not_zero(tmp_pat
             return reply
 
     monkeypatch.setattr(pod_module, "ForgeWorker", FakeWorker)
-    monkeypatch.setattr(pod_module, "_load_seat_specs", lambda paths, *a, **k: [
+    monkeypatch.setattr(pod_module, "load_seat_specs", lambda paths, *a, **k: [
         {"name": f"Deck{i}", "path": str(i), "original_index": i, "commanders": [], "main": [], "decklist_text": "", "primer": "",
          "tags": []}
         for i in range(len(paths))])
@@ -582,6 +574,7 @@ def test_format_choose_number_and_type_entity():
 
 def test_stream_json_helpers_and_mock_session(tmp_path: Path):
     import stat
+
     from fcsim.agents.stream import PersistentStreamRunner, extract_json_object, validate_against_schema
 
     assert extract_json_object('```json\n{"action": "pass", "why": "hold"}\n```') == {"action": "pass", "why": "hold"}
@@ -692,7 +685,7 @@ for _ in sys.stdin:
 
 
 def test_forge_dir_strict_fork_no_fallbacks(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    from fcsim.forge.runtime import ForgeError, forge_dir, forge_jar, forge_workdir
+    from fcsim.forge.engine.install import ForgeError, forge_dir, forge_jar, forge_workdir
 
     monkeypatch.delenv("FCSIM_FORGE_DIR", raising=False)
 
@@ -820,7 +813,8 @@ def test_the_answer_schema_bounds_are_validated():
 
 
 def _forge_worker():
-    from fcsim.forge.runtime import ForgeError, ForgeWorker, find_java_bin, forge_dir
+    from fcsim.forge.engine.install import ForgeError, find_java_bin, forge_dir
+    from fcsim.forge.engine.worker import ForgeWorker
     try:
         forge_dir()
         find_java_bin("javac")
@@ -1556,25 +1550,26 @@ def test_bridge_a_face_down_exiled_card_is_named_only_to_a_player_who_may_look_a
 def test_a_build_of_the_bridge_is_never_changed(tmp_path: Path, monkeypatch):
     """An edit to the bridge was compiled into the one build there was, under a screen of 80 games that played on it
     (2026-12-24). A build is named after what is in it, and a command keeps the one it started with."""
-    from fcsim.forge import runtime
+    from fcsim.forge.engine import install
+    from fcsim.forge.engine.install import FORGE_JAR, ensure_bridge_compiled, pinned_build
 
     source, jar = tmp_path / "src" / "fcsim" / "forge" / "It.java", tmp_path / "forge-1.jar"
     source.parent.mkdir(parents=True)
     source.write_text("package fcsim.forge; class It { }")
     jar.write_bytes(b"PK\x05\x06" + b"\0" * 18)  # an empty jar
     for name, value in (("bridge_root", tmp_path), ("forge_dir", tmp_path), ("forge_jar", jar)):
-        monkeypatch.setattr(runtime, name, lambda *_, value=value: value)
+        monkeypatch.setattr(install, name, lambda *_, value=value: value)
     monkeypatch.setenv("FCSIM_BRIDGE", "")
-    first = runtime.pinned_build()
-    assert (first / "fcsim" / "forge" / "It.class").is_file() and (first / runtime.FORGE_JAR).read_bytes() == jar.read_bytes()
+    first = pinned_build()
+    assert (first / "fcsim" / "forge" / "It.class").is_file() and (first / FORGE_JAR).read_bytes() == jar.read_bytes()
     source.write_text("package fcsim.forge; class It { int x; }")
-    second = runtime.ensure_bridge_compiled()
+    second = ensure_bridge_compiled()
     jar.write_bytes(jar.read_bytes()[:-2] + b"\1\0" + b" ")  # a comment in it
-    third = runtime.ensure_bridge_compiled()
-    assert len({first, second, third}) == 3 and runtime.pinned_build() == first and runtime.ensure_bridge_compiled() == third
+    third = ensure_bridge_compiled()
+    assert len({first, second, third}) == 3 and pinned_build() == first and ensure_bridge_compiled() == third
     os.utime(second, (0, 0))
     source.write_text("package fcsim.forge; class It { int y; }")
-    runtime.ensure_bridge_compiled()
+    ensure_bridge_compiled()
     assert first.is_dir() and not second.exists() and len(list((tmp_path / "builds").iterdir())) == 3
 
 
@@ -1613,7 +1608,7 @@ def test_primer_not_truncated_under_12k_and_warns_above(capsys):
 
 
 def test_format_state_rich_metadata_exile_graveyard_and_stack_targets():
-    from fcsim.forge.agent import format_state
+    from fcsim.forge.seat.prompt import format_state
 
     st = {
         "round": 5,
@@ -1833,7 +1828,7 @@ def test_bridge_auto_passes_empty_upkeep_and_combat_begin_unless_relevant(forge_
 def test_an_errored_game_keeps_the_workers_stack_trace_and_an_out_of_memory_worker_is_retired():
     # The bridge prints a crash's stack trace to stderr, which the worker held only in memory: an OutOfMemoryError in a
     # Sonnet game (2026-12-19) left a result with no trace of where it happened.
-    from fcsim.forge.runtime import ForgeWorker
+    from fcsim.forge.engine.worker import ForgeWorker
 
     worker = ForgeWorker.__new__(ForgeWorker)
     worker._stderr_lines = ["java.lang.OutOfMemoryError: Java heap space", "\tat forge.game.Game.copy(Game.java:1)"]
@@ -1908,19 +1903,21 @@ def test_a_worker_that_crashes_loses_its_game_and_plays_the_next(monkeypatch, tm
     import subprocess
     import sys
 
-    from fcsim.forge import runtime
+    from fcsim.forge.engine import worker as worker_module
+    from fcsim.forge.engine.install import ForgeError
+    from fcsim.forge.engine.worker import ForgeWorker
 
     script = tmp_path / "jvm.py"
     script.write_text(_CRASHING_JVM)
     real = subprocess.Popen
-    monkeypatch.setattr(runtime, "forge_dir", lambda root=None: tmp_path)
-    monkeypatch.setattr(runtime, "forge_workdir", lambda root: tmp_path)
-    monkeypatch.setattr(runtime, "forge_jar", lambda root: tmp_path / "forge.jar")
+    monkeypatch.setattr(worker_module, "forge_dir", lambda root=None: tmp_path)
+    monkeypatch.setattr(worker_module, "forge_workdir", lambda root: tmp_path)
+    monkeypatch.setattr(worker_module, "forge_jar", lambda root: tmp_path / "forge.jar")
     monkeypatch.setenv("FCSIM_BRIDGE", str(tmp_path))
-    monkeypatch.setattr(runtime, "find_java_bin", lambda tool="java": "java")
-    monkeypatch.setattr(runtime.subprocess, "Popen", lambda cmd, **kw: real([sys.executable, str(script)], **kw))
+    monkeypatch.setattr(worker_module, "find_java_bin", lambda tool="java": "java")
+    monkeypatch.setattr(worker_module.subprocess, "Popen", lambda cmd, **kw: real([sys.executable, str(script)], **kw))
     seats = [{"name": "A"}, {"name": "B"}]
-    with runtime.ForgeWorker() as worker:
+    with ForgeWorker() as worker:
         def think(frame):
             worker.proc.wait()  # the JVM dies while the pilot thinks
             return {"choices": [0]}
@@ -1929,7 +1926,7 @@ def test_a_worker_that_crashes_loses_its_game_and_plays_the_next(monkeypatch, tm
             lost = worker.run_game(game_id="g", seed=seed, seats=seats, on_decision=think)
             assert why in lost["error"] and lost["win_condition"] == "Crash" and lost["is_draw"] and "winner" not in lost
             assert worker.run_game(game_id="h", seed=9, seats=seats)["winner"] == "A"  # on a fresh JVM
-        with pytest.raises(runtime.ForgeError, match="Card not found"):  # a fault of the set-up stops the run
+        with pytest.raises(ForgeError, match="Card not found"):  # a fault of the set-up stops the run
             worker.run_game(game_id="g", seed=3, seats=seats)
 
 

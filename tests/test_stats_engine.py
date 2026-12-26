@@ -15,27 +15,16 @@ from pathlib import Path
 import pytest
 
 from fcsim.cli import parser
-from fcsim.forge.counterfact import (
-    load_counterfactuals,
-    parse_swap_spec,
-    render_counterfactual_report,
-    summarize_counterfactuals,
-)
-from fcsim.forge.report import aggregate_forge, load_games, render_against, render_report
-from fcsim.forge.runtime import ForgeError, ForgeTimeoutError, ForgeWorker, forge_dir
-from fcsim.forge.stats import (
-    borda_scores,
-    ebh_reject,
-    extract_finish_order,
-    finish_ranks,
-    fit_plackett_luce,
-    latin_square_schedule,
-    msprt_paired,
-    pl_difference,
-    sprt_trinomial,
-    stratified_card_attribution,
-)
-
+from fcsim.forge.analysis.against import render_against
+from fcsim.forge.analysis.attribution import stratified_card_attribution
+from fcsim.forge.analysis.report import aggregate_forge, render_report
+from fcsim.forge.analysis.significance import ebh_reject, msprt_paired, sprt_trinomial
+from fcsim.forge.analysis.strength import fit_plackett_luce, pl_difference
+from fcsim.forge.batch.records import borda_scores, extract_finish_order, finish_ranks, load_games
+from fcsim.forge.batch.seating import latin_square_schedule
+from fcsim.forge.engine.install import ForgeError, forge_dir
+from fcsim.forge.engine.worker import ForgeTimeoutError, ForgeWorker
+from fcsim.forge.tuning.counterfactual import load_counterfactuals, parse_swap_spec, render_counterfactual_report, summarize_counterfactuals
 
 # ---------------------------------------------------------------------------
 # 1. Card Attribution: Game-Length, Draw-Velocity, Death-Before-Draw & Position ITT

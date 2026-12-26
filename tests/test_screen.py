@@ -10,20 +10,8 @@ from pathlib import Path
 
 import pytest
 
-from fcsim.forge.evolve import EvolutionConfig
-from fcsim.forge.screen import (
-    Slot,
-    assignment,
-    check_slots,
-    deck_with,
-    first_seen,
-    pair_opponents,
-    parse_slots,
-    read_screen,
-    render_screen,
-    run_screen,
-    slot_effects,
-)
+from fcsim.forge.tuning.config import EvolutionConfig
+from fcsim.forge.tuning.screen import Slot, assignment, check_slots, deck_with, first_seen, pair_opponents, parse_slots, read_screen, render_screen, run_screen, slot_effects
 
 BASE = [f"Card {i}" for i in range(99)]
 SLOTS = [Slot(("Card 1",), ("New 1",)), Slot(("Card 2",), ("New 2",)), Slot(("Card 3", "Card 4"), ("New 3", "New 4"))]

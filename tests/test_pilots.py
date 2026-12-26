@@ -10,9 +10,10 @@ from pathlib import Path
 import pytest
 
 from fcsim.agents import Budget
-from fcsim.forge.evolve import EvolutionConfig, pilot_runners
-from fcsim.forge.pilots import SEATS, _binomial_p, pilots_summary, read_pilots, render_pilots, run_pilots, drawn_decks
-from fcsim.forge.pod import seat_order
+from fcsim.forge.analysis.significance import binomial_p
+from fcsim.forge.batch.seating import seat_order
+from fcsim.forge.tuning.calibrate import SEATS, drawn_decks, pilots_summary, read_pilots, render_pilots, run_pilots
+from fcsim.forge.tuning.config import EvolutionConfig, pilot_runners
 
 NAMES = ["Boss", "Foe 1", "Foe 2", "Foe 3"]
 
@@ -82,7 +83,7 @@ def test_a_drawn_game_counts_for_nobody_and_chance_is_exact():
     config = {"model": "strong", "effort": "high", "opponent_model": "weak", "opponent_effort": None}
     summary = pilots_summary(config, rows)
     assert (summary["games"], summary["decided"], summary["expected_wins"], summary["wins"]) == (4, 3, 0.75, 0)
-    assert _binomial_p(4, 4, 0.25) == pytest.approx(1 / 256) and _binomial_p(1, 4, 0.25) == pytest.approx(1.0)
+    assert binomial_p(4, 4, 0.25) == pytest.approx(1 / 256) and binomial_p(1, 4, 0.25) == pytest.approx(1.0)
     assert "strong (high) in one seat" in render_pilots(summary) and "weak (high) in the others" in render_pilots(summary)
 
 

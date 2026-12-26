@@ -8,42 +8,25 @@ from pathlib import Path
 from ..agents import BACKENDS, make_runner
 from ..agents.stream import SESSION_TURNS
 from ..cards import CardDatabase, read_decklist
-from ..forge import judge, puzzles, workshop
-from ..forge.evolve import classify_deck_bracket
-from ..forge import (
-    EvolutionConfig,
-    ForgeWorker,
-    aggregate_forge,
-    ensure_bridge_compiled,
-    find_java_bin,
-    forge_dir,
-    forge_jar,
-    forge_workdir,
-    infer_deck_tags,
-    load_counterfactuals,
-    load_pool_file,
-    normalize_tags,
-    parse_slots,
-    parse_swap_spec,
-    play_forge_batch,
-    read_deck_combos,
-    read_deck_tags,
-    read_pilots,
-    read_screen,
-    render_against,
-    render_counterfactual_report,
-    render_evolution_report,
-    render_pilots,
-    render_report,
-    render_screen,
-    run_counterfactual_batch,
-    run_evolution,
-    run_pilots,
-    run_screen,
-    summarize_counterfactuals,
-    write_deck_tags,
-)
+from ..forge.analysis.against import render_against
+from ..forge.analysis.report import aggregate_forge, render_report
+from ..forge.batch.pod import play_forge_batch
+from ..forge.engine.install import ensure_bridge_compiled, find_java_bin, forge_dir, forge_jar, forge_workdir
+from ..forge.engine.worker import ForgeWorker
+from ..forge.puzzles.judge import play_set
+from ..forge.puzzles.library import gather, write_suite
+from ..forge.puzzles.play import check_puzzle, read_puzzle
+from ..forge.puzzles.prove import compose_many, prove_designed, prove_published, sharpen
+from ..forge.puzzles.runs import read_journal
+from ..forge.puzzles.show import render_attempts, render_library, render_puzzle
+from ..forge.tuning.calibrate import read_pilots, render_pilots, run_pilots
+from ..forge.tuning.config import EvolutionConfig
+from ..forge.tuning.counterfactual import load_counterfactuals, parse_swap_spec, render_counterfactual_report, run_counterfactual_batch, summarize_counterfactuals
+from ..forge.tuning.evolve import render_evolution_report, run_evolution
+from ..forge.tuning.rules import classify_deck_bracket, load_pool_file
+from ..forge.tuning.screen import parse_slots, read_screen, render_screen, run_screen
 from ..workshop.project import deck_argument
+from ..workshop.tags import infer_deck_tags, normalize_tags, read_deck_combos, read_deck_tags, write_deck_tags
 from . import play as play_cli
 from . import shared
 
@@ -74,32 +57,32 @@ def _play_options(parser: argparse.ArgumentParser) -> None:
 def _puzzles(args: argparse.Namespace) -> int:
     library = Path(getattr(args, "library", "puzzles"))
     if args.puzzles_action == "compose":
-        workshop.compose_many(Path(args.journal), hours=args.hours, minutes=args.minutes, workers=args.workers, tag=args.tag, only=args.themes)
+        compose_many(Path(args.journal), hours=args.hours, minutes=args.minutes, workers=args.workers, tag=args.tag, only=args.themes)
         return 0
     if args.puzzles_action == "published":
-        workshop.prove_published(Path(args.journal), args.names, max_seconds=args.max_seconds, workers=args.workers)
+        prove_published(Path(args.journal), args.names, max_seconds=args.max_seconds, workers=args.workers)
         return 0
     if args.puzzles_action == "design":
-        workshop.prove_designed([Path(f) for f in args.files], Path(args.journal), max_seconds=args.max_seconds, workers=args.workers, hours=args.hours)
+        prove_designed([Path(f) for f in args.files], Path(args.journal), max_seconds=args.max_seconds, workers=args.workers, hours=args.hours)
         return 0
     if args.puzzles_action == "sharpen":
-        workshop.sharpen(Path(args.designed), Path(args.journal), minutes=args.minutes, times=args.times, workers=args.workers, hours=args.hours, only=args.names)
+        sharpen(Path(args.designed), Path(args.journal), minutes=args.minutes, times=args.times, workers=args.workers, hours=args.hours, only=args.names)
         return 0
     if args.puzzles_action == "gather":
-        chosen = workshop.gather(puzzles.read_journal(Path(args.candidates)), Path(args.out), workers=args.workers)
+        chosen = gather(read_journal(Path(args.candidates)), Path(args.out), workers=args.workers)
         print(f"{len(chosen)} puzzles")
         if not args.dry_run:
-            workshop.write_suite(chosen, library)
+            write_suite(chosen, library)
         return 0
     if args.puzzles_action == "show":
-        print(puzzles.render_puzzle(puzzles.read_puzzle(library / f"{args.id}.json"), solution=args.solution))
+        print(render_puzzle(read_puzzle(library / f"{args.id}.json"), solution=args.solution))
         return 0
-    found = [puzzles.read_puzzle(p) for p in sorted(library.glob("*.json"))]
+    found = [read_puzzle(p) for p in sorted(library.glob("*.json"))]
     if args.puzzles_action == "list":
-        print(puzzles.render_library(found))
+        print(render_library(found))
         return 0
     if args.puzzles_action == "play":
-        rows = puzzles.read_journal(Path(args.out) / "attempts.jsonl")
+        rows = read_journal(Path(args.out) / "attempts.jsonl")
         if not args.report:
             budget = shared.budget_of(args)
             wanted = [p for p in found if not args.ids or p["id"] in args.ids]
@@ -107,15 +90,15 @@ def _puzzles(args: argparse.Namespace) -> int:
             def runner():
                 return make_runner(args.backend, model=args.model, effort=args.effort, budget=budget, timeout=1800, persistent=True)
 
-            rows = judge.play_set(wanted, Path(args.out), runner, repeat=args.repeat, workers=args.workers)
-        print(puzzles.render_attempts(rows, found))
+            rows = play_set(wanted, Path(args.out), runner, repeat=args.repeat, workers=args.workers)
+        print(render_attempts(rows, found))
         return 0
     broken = 0
     with ForgeWorker(one_core=True) as worker:
         for puzzle in found:
             if args.ids and puzzle["id"] not in args.ids:
                 continue
-            won, found_out, games = puzzles.check_puzzle(worker, puzzle)
+            won, found_out, games = check_puzzle(worker, puzzle)
             broken += not won
             print(f"{puzzle['id']}: {found_out} ({games} games)")
     return 1 if broken else 0

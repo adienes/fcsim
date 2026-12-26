@@ -17,7 +17,7 @@ import sys
 
 from ..agents import RunnerError
 from ..cards import CardsError
-from ..forge import ForgeError
+from ..forge.engine.install import ForgeError
 from ..rules import RulesError
 from . import deck, forge, games, play, reference, shared, suites
 

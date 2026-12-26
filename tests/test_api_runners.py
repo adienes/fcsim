@@ -20,10 +20,10 @@ from fcsim.agents import (
     UnusableReply,
     make_runner,
 )
-from fcsim.agents.api import _DECISION_FORMAT, anthropic_cost_usd, _strict_form
-from fcsim.forge.agent import SeatAgent, answer_schema
+from fcsim.agents.api import _DECISION_FORMAT, _strict_form, anthropic_cost_usd
 from fcsim.cli import parser
-
+from fcsim.forge.seat.frames import answer_schema
+from fcsim.forge.seat.pilots import SeatAgent
 
 # ---------------------------------------------------------------------------
 # Local HTTP/1.1 Keep-Alive Mock Server

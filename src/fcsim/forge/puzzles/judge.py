@@ -1,6 +1,6 @@
 """A model's attempt at a puzzle, against opponents who defend as well as can be found.
 
-The opponents answer by search (`solve`): from the position the model has brought about, the answer after which it can no
+The opponents answer by search (`search`): from the position the model has brought about, the answer after which it can no
 longer win, if there is one, and otherwise the one that leaves it the fewest ways to. A model that wins has then to win again
 from the forks it passed, where the opponents could have answered another way: a win against one defence may be luck.
 """
@@ -10,11 +10,14 @@ from __future__ import annotations
 import time
 from collections.abc import Callable, Mapping
 
-from fcsim.agents import Runner
-from fcsim.forge.agent import SeatAgent
-from fcsim.forge.puzzles import _board, _in_parallel, pilot_of, read_journal
-from fcsim.forge.runtime import ForgeWorker
-from fcsim.forge.solve import Node, OutOfBudget, Search, Sorted, TooWide, said
+from ...agents import Runner
+from ..engine.worker import ForgeWorker
+from ..seat.pilots import SeatAgent
+from .answers import Sorted, TooWide, said
+from .play import pilot_of
+from .position import board_of
+from .runs import in_parallel, read_journal
+from .search import Node, OutOfBudget, Search
 
 FORKS = 4  # other defences a win is tried against, the hardest first
 
@@ -24,7 +27,7 @@ class Defender:
     (`Sorted`), not in the one it was asked in. Until 2026-12-24 it was told the latter, and searched another game."""
 
     def __init__(self, worker: ForgeWorker, puzzle: Mapping, *, games: int = 400, seconds: float = 60.0) -> None:
-        self.search = Search(worker, _board(puzzle["position"]), puzzle["position"]["names"].index(puzzle["to_move"]),
+        self.search = Search(worker, board_of(puzzle["position"]), puzzle["position"]["names"].index(puzzle["to_move"]),
                              max_runs=10**9, max_seconds=10**9, tap_by_hand=True)
         self.search.by_hand = bool(puzzle["position"].get("tap_by_hand"))
         self.games, self.seconds = games, seconds
@@ -134,7 +137,7 @@ def attempt(worker: ForgeWorker, helper: ForgeWorker, puzzle: Mapping, new_runne
             return reply
 
         try:
-            result = worker.run_puzzle({"state": _board(puzzle["position"]), "solver": seat, "seed": 1, "timeout_seconds": 900,
+            result = worker.run_puzzle({"state": board_of(puzzle["position"]), "solver": seat, "seed": 1, "timeout_seconds": 900,
                                         "tap_by_hand": True, "show_hands": puzzle["shown"]["hands"], "show_library": puzzle["shown"]["library"]}, answer,
                                        watchdog_seconds=None)
         finally:
@@ -165,5 +168,5 @@ def play_set(puzzles: list[dict], out, new_runner: Callable[[], Runner], *, repe
         said = {True: "SOLVED", False: "missed", None: "not judged"}[row["solved"]]
         return row | {"result": f"{puzzle['id']}: {said}, {row['why'][:200]} ({row['moves']} moves, ${row['cost_usd']:.2f})"}
 
-    _in_parallel([(f"{p['id']}#{n}", p) for n in range(1, repeat + 1) for p in puzzles], out / "attempts.jsonl", work, workers=workers, echo=echo)
+    in_parallel([(f"{p['id']}#{n}", p) for n in range(1, repeat + 1) for p in puzzles], out / "attempts.jsonl", work, workers=workers, echo=echo)
     return read_journal(out / "attempts.jsonl")

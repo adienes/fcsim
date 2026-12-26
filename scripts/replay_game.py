@@ -39,7 +39,7 @@ def main() -> int:
         queues[d["seat_name"]].append((i, d))
 
     import fcsim.cli.forge as cli_forge
-    import fcsim.forge.agent as agent
+    import fcsim.forge.seat.pilots as agent
 
     def stop(message: str):
         print(message, flush=True)

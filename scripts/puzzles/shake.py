@@ -8,7 +8,13 @@ taken back after they had been chosen, with the answers that led there (too few 
 own mistake, a play that never works is ours); of questions that Forge's AI answered in a player's place; and of slow games.
 `--against` an older build of the bridge it compares what the two offer first on each board, and makes every play that is no longer
 offered on the older one: it should have been taken back each time."""
-import argparse, json, multiprocessing, os, random, re, time
+import argparse
+import json
+import multiprocessing
+import os
+import random
+import re
+import time
 from collections import Counter, defaultdict
 
 from common import FORGE, build
@@ -20,14 +26,14 @@ LAND = re.compile(r"Activate [^:]*: \{T\}: Add")
 
 
 def published(only: list[str]) -> list[tuple[str, dict]]:
-    from fcsim.forge.workshop import read_published
+    from fcsim.forge.puzzles.position import read_published
 
     files = sorted((FORGE / "forge-gui/res/puzzle").glob("*.pzl"))
     return [(f.stem, read_published(f)[1]) for f in files if f.stem not in ENDLESS and (not only or f.stem in only)]
 
 
 def any_board(rng: random.Random, cards: dict[str, list[str]], n: int) -> tuple[str, dict]:
-    from fcsim.forge.workshop import seated
+    from fcsim.forge.puzzles.position import seated
 
     lines = ["turn=1", "activeplayer=p0", "activephase=MAIN1"]
     for p in ("p0", "p1"):
@@ -39,7 +45,7 @@ def any_board(rng: random.Random, cards: dict[str, list[str]], n: int) -> tuple[
 def pool() -> dict[str, list[str]]:
     from fcsim.cards.database import CardDatabase
     from fcsim.cards.search import matching
-    from fcsim.forge.themes import playable
+    from fcsim.forge.puzzles.themes import playable
 
     known, database = playable(FORGE), CardDatabase()
     return {kind: sorted({c.front.name for c in matching(query, database) if c.front.name in known and not c.is_basic})
@@ -55,7 +61,7 @@ class Player:
         self.way: list = []
 
     def __call__(self, frame: dict) -> dict:
-        from fcsim.forge.puzzles import first_answer
+        from fcsim.forge.puzzles.play import first_answer
 
         self.asked += 1
         if self.asked > 150:
@@ -95,7 +101,7 @@ def deals(boards: str, only: list[str], part: int, parts: int, rng: random.Rando
 
 def compare(job: tuple) -> dict:
     part, parts, boards, only, seconds, seed, old = job
-    from fcsim.forge.runtime import ForgeWorker
+    from fcsim.forge.engine.worker import ForgeWorker
 
     def play(worker: ForgeWorker, position: dict, choose=None, n: int = 0):
         """The first offers; or whether the play `choose` was taken back, None where the game ended before that was known."""
@@ -140,7 +146,7 @@ def compare(job: tuple) -> dict:
 
 def shake(job: tuple) -> dict:
     part, parts, boards, only, seconds, seed = job
-    from fcsim.forge.runtime import ForgeWorker
+    from fcsim.forge.engine.worker import ForgeWorker
 
     rng = random.Random(f"{seed} {part}")
     told: dict[str, list] = defaultdict(list)

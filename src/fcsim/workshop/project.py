@@ -106,7 +106,7 @@ class DeckProject(Guidance):
             f'commanders = {json.dumps([c.name for c in deck.commanders])}\n'
         )
         if tags is not None:
-            from ..forge.tags import normalize_tags  # here, not at the top: fcsim.forge imports this module (pod.py)
+            from .tags import normalize_tags
 
             toml_text += f"tags = {json.dumps(normalize_tags(tags))}\n"
         (path / "deck.toml").write_text(toml_text, encoding="utf-8")
@@ -126,13 +126,13 @@ class DeckProject(Guidance):
 
     def tags(self) -> list[str]:
         """Normalized multi-label archetype tags from `deck.toml` (empty list if untagged)."""
-        from ..forge.tags import read_deck_tags
+        from .tags import read_deck_tags
 
         return read_deck_tags(self.path)
 
     def set_tags(self, tags: Iterable[str]) -> list[str]:
         """Write normalized archetype tags to `deck.toml` while preserving other fields."""
-        from ..forge.tags import write_deck_tags
+        from .tags import write_deck_tags
 
         return write_deck_tags(self.path, tags)
 

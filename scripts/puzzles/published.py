@@ -2,11 +2,16 @@
 goes to tested.jsonl as pub/<name>.
 
 published.py [--at-once N] [NAME...]   : those not proven yet, the hardest first"""
-import argparse, json, random, re, time
+import argparse
+import json
+import random
+import re
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 from common import DATA, FORGE, ask, filled, quota, rows
-from fcsim.forge import workshop
+
+from fcsim.forge.puzzles.position import published_design
 
 # Set-ups held against the picture they were published as (2026-12-25), after a solver called each of them unwinnable; eight had
 # lost lands, a hand, tokens or life totals on their way into Forge and are put right in its files.
@@ -57,7 +62,7 @@ def one(name: str) -> None:
     out = DATA / "published" / f"{name}.json"
     if out.exists() or name in proven() or not quota():
         return
-    d = workshop.published_design(name)
+    d = published_design(name)
     board = "\n".join(line for line in d["position"]["board"] if "command=" not in line and not (line.startswith(("p0library", "p1library")) and "Opt" in line and len(set(line.split("=")[1].split(";"))) < 8))
     began = time.time()
     told = ask(filled(BRIEF, TOLD=d["idea"] or "nothing", BOARD=board, SURE=SURE if name in COMPARED else "").replace("@NAME@", name), "pub", name, 100)

@@ -18,13 +18,16 @@ from collections.abc import Callable, Mapping, Sequence
 from datetime import datetime
 from pathlib import Path
 
-from ..cards import CardDatabase
-from .evolve import EvolutionConfig, _write_json_atomic, game_records, resume_mismatches
-from .pod import seat_order
-from .report import _errored, _format_pval, _one_sample_t_test, wilson_ci
-from .screen import game_echo, pair_opponents, play_one, play_out, read_rows, spent_budget
+from ...cards import CardDatabase
+from ..analysis.significance import binomial_p, one_sample_t, p_text, wilson_ci
+from ..batch.records import errored, game_records
+from ..batch.seating import seat_order
+from .config import EvolutionConfig, resume_mismatches, write_json
+from .screen import pair_opponents
+from .single import game_echo, play_one, play_out, read_rows, spent_budget
 
 SEATS = 4
+
 # What a resumed run must share with the run it resumes; the games, budget, workers and timeouts may change
 _SAME = ("base_deck", "opponents", "seed", "pilot", "llm_seats", "max_rounds", "primers", "session_turns", "backend", "model",
          "effort", "opponent_backend", "opponent_model", "opponent_effort")
@@ -45,7 +48,7 @@ def _game_row(result: Mapping, own: int) -> dict:
     game = next(iter(result["games"]), None)
     if game is None or game.get("stopped"):
         return {"kind": "stopped"}
-    if _errored(game):
+    if errored(game):
         return {"kind": "error", "error": str(game.get("error") or game.get("win_condition"))[:300]}
     models = (game.get("llm") or {}).get("by_seat") or {}
     seats = []
@@ -74,7 +77,7 @@ def run_pilots(config: EvolutionConfig, games: int, *, player: Callable[..., dic
                              + "".join(f"  - {d}\n" for d in differ) + "Pass the run's own settings, or choose another --out.")
     else:
         out_dir.mkdir(parents=True, exist_ok=True)
-        _write_json_atomic(design_path, {"schema": 1, "created_at": datetime.now().isoformat(timespec="seconds"), "config": snapshot})
+        write_json(design_path, {"schema": 1, "created_at": datetime.now().isoformat(timespec="seconds"), "config": snapshot})
 
     blocks = max(1, math.ceil(games / SEATS))
     jobs = [(SEATS * block + i, own) for block in range(blocks) for i, own in enumerate(drawn_decks(config.seed, block))]
@@ -104,7 +107,7 @@ def run_pilots(config: EvolutionConfig, games: int, *, player: Callable[..., dic
     if halted:
         summary["halted"] = halted
         echo(f"Stopped early; run the same command again to go on: {'; '.join(halted)}")
-    _write_json_atomic(out_dir / "summary.json", summary)
+    write_json(out_dir / "summary.json", summary)
     (out_dir / "report.md").write_text(render_pilots(summary) + "\n", encoding="utf-8")
     return summary
 
@@ -114,15 +117,6 @@ def read_pilots(out_dir: str | Path) -> dict:
     out_dir = Path(out_dir)
     config = json.loads((out_dir / "design.json").read_text(encoding="utf-8"))["config"]
     return pilots_summary(config, read_rows(out_dir / "games.jsonl"))
-
-
-def _binomial_p(wins: int, n: int, share: float) -> float | None:
-    """Two-sided exact p: how often chance alone gives a count of wins no likelier than this one."""
-    if not n:
-        return None
-    chances = [math.exp(math.lgamma(n + 1) - math.lgamma(k + 1) - math.lgamma(n - k + 1) + k * math.log(share)
-                        + (n - k) * math.log(1 - share)) for k in range(n + 1)]
-    return min(1.0, sum(c for c in chances if c <= chances[wins] * (1 + 1e-9)))
 
 
 def _strength(share: float) -> float | None:
@@ -145,14 +139,14 @@ def pilots_summary(config: Mapping, rows: Sequence[dict], *, planned: int | None
     decided = sum(any(s["won"] for s in r["seats"]) for r in played)
     wins = sum(s["won"] for s in tested)
     borda = [s["borda"] for s in tested]
-    _, borda_p = _one_sample_t_test(borda, 0.5)
+    _, borda_p = one_sample_t(borda, 0.5)
     mean = sum(borda) / len(borda) if borda else None
     low, high = wilson_ci(wins, decided)
     return {
         "tested": f"{config['model']} ({config['effort']})",
         "others": f"{config['opponent_model'] or config['model']} ({config['opponent_effort'] or config['effort']})",
         "games": len(played), "planned": planned, "decided": decided, "left_out_errors": sum(r["kind"] == "error" for r in rows),
-        "wins": wins, "expected_wins": decided / SEATS, "win_ci": [low, high], "win_p": _binomial_p(wins, decided, 1 / SEATS),
+        "wins": wins, "expected_wins": decided / SEATS, "win_ci": [low, high], "win_p": binomial_p(wins, decided, 1 / SEATS),
         "strength": [_strength(x) for x in (wins / decided, low, high)] if decided else None,
         "borda": mean, "borda_p": borda_p,
         "borda_se": math.sqrt(sum((b - mean) ** 2 for b in borda) / (len(borda) - 1) / len(borda)) if len(borda) > 1 else None,
@@ -182,10 +176,10 @@ def render_pilots(summary: dict) -> str:
     strength = [f"{x:.1f}" if x is not None else "any number of" for x in summary["strength"]]
     lines += [
         f"It won {wins} of the {n} games somebody won ({wins / n * 100:.0f}%, 95% CI {low * 100:.0f}-{high * 100:.0f}%), where an equal "
-        f"pilot would win {summary['expected_wins']:.0f} (25%): {wins / summary['expected_wins']:.2f} times its share, p {_format_pval(summary['win_p']).strip()}.",
+        f"pilot would win {summary['expected_wins']:.0f} (25%): {wins / summary['expected_wins']:.2f} times its share, p {p_text(summary['win_p']).strip()}.",
         f"That is {strength[0]} times each rival's chance of winning (95% CI {strength[1]}-{strength[2]}).",
         f"Its Borda is {summary['borda'] * 100:.1f}%" + (f" ±{summary['borda_se'] * 100:.1f}" if summary["borda_se"] is not None else "")
-        + f" (par 50%), p {_format_pval(summary['borda_p']).strip()}.",
+        + f" (par 50%), p {p_text(summary['borda_p']).strip()}.",
         "",
         f"  The pilot under test: {rate(summary['by_pilot']['tested'])}",
         f"  The others:           {rate(summary['by_pilot']['others'])}",
