@@ -14,6 +14,7 @@ from fcsim.agents import Budget, BudgetExceeded, FakeRunner, LimitReached, Reply
 from fcsim.cli import parser
 from fcsim.forge.analysis.against import render_against
 from fcsim.forge.analysis.aggregate import aggregate_forge
+from fcsim.forge.analysis.directory import load_games
 from fcsim.forge.analysis.report import render_report
 from fcsim.forge.analysis.significance import wilson_ci
 from fcsim.forge.batch.decks import PodDeck, piloted_seats
@@ -255,10 +256,10 @@ class _OnePool:
                 "stats": {"rounds": 1, "seats": []}}
 
 
-def _play_batch(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *, asks: int, games: int, budget: Budget, runner, echo) -> dict:
+def _play_batch(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *, asks: int, games: int, budget: Budget, runner, echo=lambda line: None, compact: bool = False, **given) -> dict:
     monkeypatch.setattr("fcsim.forge.batch.pod.load_pod_decks", lambda paths, *_, **__: [PodDeck(f"Deck{p}", p, [], []) for p in paths])
-    return play_batch(["0", "1"], None, PlaySettings(workers=1, shuffle_seats=False), games=games, seed=1, budget=budget, out_root=tmp_path,
-                      pool=_OnePool(asks), runners=lambda i: runner, echo=echo)
+    return play_batch(["0", "1"], None, PlaySettings(workers=1, shuffle_seats=False, compact_jsonl=compact), games=games, seed=1, budget=budget, out_root=tmp_path,
+                      pool=_OnePool(asks), runners=lambda i: runner, echo=echo, **given)
 
 
 def test_a_halted_pilot_stops_the_batch_and_its_game_is_not_a_result(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
@@ -272,6 +273,40 @@ def test_a_halted_pilot_stops_the_batch_and_its_game_is_not_a_result(tmp_path: P
     stopped = [json.loads(p.read_text()) for p in tmp_path.rglob("result.json") if "stopped" in p.read_text()]
     assert len(stopped) == 1 and stopped[0]["stopped"].startswith("BudgetExceeded:")
     assert len(list(tmp_path.rglob("result.json"))) == 2  # the third game was never begun
+
+
+@pytest.mark.parametrize("compact", [False, True])
+def test_a_batch_broken_off_goes_on_in_its_own_directory_and_pays_for_nothing_twice(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, compact: bool):
+    """An evolution's batch was played from its beginning after a limit, the games that had ended too (found in a review, 2026-12-25)."""
+    keep = {"choices": [0], "why": "Keep."}
+
+    def play(calls: int) -> tuple[dict, Budget, list[str]]:
+        budget, lines = Budget(max_calls=calls, max_cost_usd=None), []
+        return _play_batch(tmp_path, monkeypatch, asks=3, games=3, budget=budget, runner=FakeRunner([keep] * 9, budget=budget), echo=lines.append,
+                           compact=compact, go_on=True), budget, lines
+
+    first, budget, _ = play(4)
+    assert first["games"] == 1 and first["stopped"] == 1 and budget.calls == 4  # the first game, and one answer of the second
+    summary, budget, lines = play(99)
+    assert summary["directory"] == first["directory"] and summary["games"] == 3 and not summary["stopped"]
+    assert budget.calls == 5 and lines[0].startswith("2 game(s) of 3, the others being played")  # two more of the second, and the third
+    games = load_games([tmp_path])
+    assert sorted((g["game_id"], g["llm"]["calls"]) for g in games) == [("game-001", 3), ("game-002", 3), ("game-003", 3)]
+    logs = [log for log in tmp_path.rglob("*.jsonl") if "results" not in log.name]
+    assert len(logs) == 3 and all(len(log.read_text().splitlines()) == 3 for log in logs)
+    assert play(99)[1].calls == 0  # all done
+    assert _play_batch(tmp_path, monkeypatch, asks=1, games=2, budget=Budget(max_cost_usd=None), runner=FakeRunner([keep] * 9), go_on=True)["directory"] != first["directory"]
+
+
+def test_a_game_that_cannot_go_on_from_its_record_is_played_again_from_its_start(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    keep, budget = {"choices": [0], "why": "Keep."}, Budget(max_calls=2, max_cost_usd=None)
+    first = _play_batch(tmp_path, monkeypatch, asks=3, games=1, budget=budget, runner=FakeRunner([keep] * 9, budget=budget))
+    (log,) = tmp_path.rglob("decisions.jsonl")
+    log.write_text(log.read_text().replace('"mulligan"', '"confirm"'))
+    budget, lines = Budget(max_cost_usd=None), []
+    again = _play_batch(tmp_path, monkeypatch, asks=3, games=1, budget=budget, runner=FakeRunner([keep] * 9, budget=budget), go_on=True, echo=lines.append)
+    assert first["stopped"] == 1 and again["games"] == 1 and budget.calls == 3 and any("played again from the start" in line for line in lines)
+    assert log.with_suffix(".unusable").is_file() and len(log.read_text().splitlines()) == 3
 
 
 def test_a_game_with_unpriced_calls_records_its_cost_as_unknown_not_zero(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
@@ -288,6 +323,10 @@ def test_a_game_with_unpriced_calls_records_its_cost_as_unknown_not_zero(tmp_pat
     assert result["llm"]["estimated_cost_usd"] is None and result["llm"]["by_seat"]["Deck0"]["unpriced_calls"] == 1
     assert any("LLM 1 calls (cost unknown)" in line for line in lines)
     assert "not counting 1 game(s) with unpriced calls" in render_report(aggregate_forge([tmp_path]))
+    (log,) = tmp_path.rglob("decisions.jsonl")
+    again = SeatAgent(seat_index=0, name="Deck0", runner=FakeRunner([]), system_prompt="", recorded=recorded_answers(log)["Deck0"])
+    again.decide({**_MULLIGAN, "seat": 0})
+    assert again.unpriced_calls == 1  # a game that went on from its record said it had cost nothing (found in a review, 2026-12-25)
 
 
 def test_the_decisions_log_keeps_indices_labels_and_why(tmp_path: Path):
@@ -556,7 +595,8 @@ def test_format_choose_number_and_type_entity():
 def test_stream_json_helpers_and_mock_session(tmp_path: Path):
     import stat
 
-    from fcsim.agents.stream import PersistentStreamRunner, extract_json_object, validate_against_schema
+    from fcsim.agents.schemas import extract_json_object, validate_against_schema
+    from fcsim.agents.stream import PersistentStreamRunner
 
     assert extract_json_object('```json\n{"action": "pass", "why": "hold"}\n```') == {"action": "pass", "why": "hold"}
     assert extract_json_object('Sure: {"number": 5, "why": "kill board"}') == {"number": 5, "why": "kill board"}
@@ -750,7 +790,7 @@ def test_every_decision_kind_renders_options_and_takes_indices(frame: dict):
     assert schema["required"] == (["number", "why"] if "number_min" in frame else ["choices", "why"])
 
     # A seeded random pilot always answers within the frame's rules, and its answer passes the same schema.
-    from fcsim.agents.stream import validate_against_schema
+    from fcsim.agents.schemas import validate_against_schema
     pilot = RandomPilot(seat_index=0, name="Gandalf", seed=7)
     for _ in range(50):
         answer = pilot.answer(frame)
@@ -782,7 +822,7 @@ def test_the_random_pilot_is_seeded_and_calls_no_model(tmp_path: Path):
 
 
 def test_the_answer_schema_bounds_are_validated():
-    from fcsim.agents.stream import validate_against_schema
+    from fcsim.agents.schemas import validate_against_schema
     frame = _frame("choose_cards", ["a", "b", "c"], 1, 2)
     schema = answer_schema(frame)
     assert validate_against_schema({"choices": [0, 2], "why": ""}, schema) is None
@@ -2027,3 +2067,25 @@ def test_a_recorded_game_is_played_again_from_its_answers(forge_worker, tmp_path
     assert render_replay(again).startswith("The same game")
     assert shown == [(n, json.loads(line)["decision"]) for n, line in enumerate(lines)] and len(lines) > 20
     assert "its record ends here" in render_replay(cut)
+
+
+def test_the_second_game_of_a_rotated_mirror_match_is_played_again_as_it_was_dealt(forge_worker, tmp_path: Path):
+    """The decks were handed over in the order of that game's seats: the first of them, whose swapped cards take the places of others, was
+    then another one, and two of one name had changed names (found in a review, 2026-12-25)."""
+    from fcsim.cards import CardDatabase
+    from fcsim.forge.batch.replay import render_replay, replay
+
+    class Forced(ScriptedRunner):
+        def ask(self, system: str, prompt: str, *, schema=None, tools=None) -> Reply:
+            asked = schema["properties"]
+            data = {"number": asked["number"]["minimum"]} if "number" in asked else {"choices": list(range(asked["choices"]["minItems"]))}
+            return Reply(data=data | {"why": "by rule"}, text="", cost_usd=0.01, seconds=0.0, model="forced")
+
+    for name, card in (("a", "Raging Goblin"), ("b", "Goblin Piker")):
+        (tmp_path / f"{name}.txt").write_text(f"60 Mountain\n39 {card}\n\n1 Krenko, Mob Boss\n", encoding="utf-8")
+    settings = PlaySettings(workers=1, llm_seats="all", max_rounds=3, allow_illegal=True, latin_square=True)
+    with settings.pool() as pool:
+        played = play_batch([tmp_path / "a.txt", tmp_path / "b.txt"], CardDatabase(), settings, games=2, seed=11, out_root=tmp_path / "games", pool=pool,
+                            takes={"Raging Goblin": "Mountain"}, runners=lambda _: Forced([]), echo=lambda _: None)
+        again = replay(played["directory"], game_id="game-002", out=tmp_path / "again", pool=pool, echo=lambda _: None)
+    assert played["names"] == ["Krenko", "Krenko 1"] and render_replay(again).startswith("The same game"), again

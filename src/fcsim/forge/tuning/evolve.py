@@ -239,7 +239,7 @@ class Evolution:
 
     def _play(self, batches: Sequence[Batch], kept: dict) -> list[dict]:
         """What came of each batch, from the checkpoint (`kept`) if it was played before. A batch a limit broke off is not
-        kept: a resume plays the whole of it again, on the same seeds and pods."""
+        kept: a resume goes on with it (`play_batch`), and what it had spent is spent."""
 
         state = self.state
 
@@ -434,7 +434,7 @@ def forge_evaluator(config: EvolutionConfig, card_db: CardDatabase, spent: dict,
         # What this batch spent, counted by its own share of the budget (batches may be played at once): the summary leaves
         # out the games a limit stopped, which cost too
         own = budget.child()
-        summary = play_batch([candidate["deck_path"], *opponents], card_db, config, games=games, seed=seed, out_root=candidate["eval_dir"],
+        summary = play_batch([candidate["deck_path"], *opponents], card_db, config, games=games, seed=seed, out_root=candidate["eval_dir"], go_on=True,
                              pool=pool, budget=own, echo=echo)
         name = summary["names"][0]
         played = load_games([summary["directory"]])

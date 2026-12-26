@@ -175,6 +175,7 @@ class SeatAgent(Pilot):
     # The seat's answers in this same game when it was broken off (`recorded_answers`): given again, at no cost, before the
     # runner is asked anything. The game is dealt from its seed, so it comes to where it stopped, and goes on from there.
     recorded: deque[dict] = field(default_factory=deque)
+    logged: bool = False  # `recorded` is in `decisions_log` already, and is not written there again
 
     def close(self) -> None:
         close = getattr(self.runner, "close", None)
@@ -207,7 +208,11 @@ class SeatAgent(Pilot):
 
     def _decide(self, frame: dict) -> dict:
         if self.recorded:
-            return self._repeat(frame, self.recorded.popleft())
+            log, self.decisions_log = self.decisions_log, None if self.logged else self.decisions_log
+            try:
+                return self._repeat(frame, self.recorded.popleft())
+            finally:
+                self.decisions_log = log
         decision = frame.get("decision", "")
         if decision not in DECISIONS:
             return self._fallback(frame, f"no such decision {decision!r}")
@@ -221,9 +226,7 @@ class SeatAgent(Pilot):
         texts = {n: t for n, t in card_texts(frame.get("state") or {}).items() if n not in self.described}
         self.described.update(texts)
         prompt = format_decision_prompt(frame, texts, self.plan)
-        spent = 0.0
-        cost = 0.0
-        err = None
+        spent, cost, err = 0.0, 0.0, None  # `cost` is None as soon as one of the replies has no price
         for _ in range(2):
             t0 = time.monotonic()
             reply, err = self._ask(prompt, schema)
@@ -231,15 +234,16 @@ class SeatAgent(Pilot):
                 return self._fallback(frame, err)
             spent += reply.seconds or round(time.monotonic() - t0, 2)
             self.calls += 1
-            if reply.cost_usd is not None:
-                self.cost_usd += reply.cost_usd
-            else:
+            if reply.cost_usd is None:
                 self.unpriced_calls += 1
-            cost += reply.estimated_cost_usd or 0.0
+                cost = None
+            else:
+                self.cost_usd += reply.cost_usd
+                cost = None if cost is None else round(cost + reply.cost_usd, 6)
             err = err or check_answer(frame, reply.data)
             if err is None:
                 self.keep_plan(reply.data.get("plan"), (frame.get("state") or {}).get("round", 0))
-                return self._record(frame, reply.data, spent, round(cost, 6))
+                return self._record(frame, reply.data, spent, cost)
             prompt = f"{prompt}\n\nYour answer {reply.text[:300]} broke a rule: {err}. Answer again."
         return self._fallback(frame, f"answer broke the frame's rules twice: {err}")
 

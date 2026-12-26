@@ -7,16 +7,42 @@ kept in one of two shapes: a folder each under `games/`, to look into; or, for g
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+import json
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 
-from ...files import add_line, new_directory, read_json, read_lines, write_json
+from ...files import add_line, new_directory, read_json, read_lines, write_json, write_whole
 
 
 class BatchDirectory:
-    def __init__(self, root: str | Path, names: Sequence[str], seed: int, *, compact: bool) -> None:
-        self.compact = compact
-        self.path = new_directory(root, "forge_" + "-".join(names), seed)
+    def __init__(self, path: Path, *, compact: bool) -> None:
+        self.path, self.compact = path, compact
+
+    @classmethod
+    def new(cls, root: str | Path, names: Sequence[str], seed: int, *, compact: bool) -> BatchDirectory:
+        return cls(new_directory(root, "forge_" + "-".join(names), seed), compact=compact)
+
+    @classmethod
+    def begun(cls, root: str | Path, facts: Mapping) -> BatchDirectory | None:
+        """The directory under `root` in which the batch of these facts was begun, if it was: of several (until 2026-12-25 each
+        attempt at a game had its own), the one that got furthest."""
+        found = [cls(file.parent, compact=facts["compact_jsonl"]) for file in Path(root).glob("*/batch.json") if _same_games(read_json(file)) == _same_games(facts)]
+        return max(found, key=cls._how_far, default=None)
+
+    def _how_far(self) -> tuple[int, int]:
+        logs = [*self.path.glob("decisions/*.jsonl"), *self.path.glob("games/*/decisions.jsonl")]
+        return len(self.finished()), sum(log.read_bytes().count(b"\n") for log in logs)
+
+    def finished(self) -> dict[str, dict]:
+        """The games in it that came to an end, by their id."""
+        return {game["game_id"]: game for file in _results(self.path) for game in _games_in(file) if not game.get("stopped")}
+
+    def go_on(self) -> dict[str, dict]:
+        """The finished games, those alone being kept: one that a limit stopped is to be saved again when it ends."""
+        done = self.finished()
+        if self.compact and (self.path / "results-000.jsonl").is_file():
+            write_whole(self.path / "results-000.jsonl", "".join(json.dumps(game, ensure_ascii=False) + "\n" for game in done.values()))
+        return done
 
     def decisions(self, game_id: str) -> Path:
         """Where the pilots of a game write what they answered."""
@@ -40,6 +66,16 @@ class BatchDirectory:
 
     def report(self, text: str) -> None:
         (self.path / "report.md").write_text(text + "\n", encoding="utf-8")
+
+
+def _same_games(facts: Mapping) -> tuple:
+    """What tells a batch's games from another's under the same directory."""
+    return facts.get("base_seed"), facts.get("games_requested"), [(seat["name"], seat["mode"]) for seat in facts.get("seats") or []]
+
+
+def _games_in(file: Path) -> list[dict]:
+    found = read_lines(file) if file.suffix == ".jsonl" else [read_json(file)]
+    return [game for game in found if game.get("kind", "game_result") == "game_result"]
 
 
 def decisions_of(game: dict) -> Path | None:
@@ -86,6 +122,5 @@ def load_games(paths: Sequence[str | Path]) -> list[dict]:
             batch = _batch_of(file)
             if batch not in facts:
                 facts[batch] = _facts(batch)
-            found = read_lines(file) if file.suffix == ".jsonl" else [read_json(file)]
-            games += [{"_batch": facts[batch], **game} for game in found if game.get("kind", "game_result") == "game_result"]
+            games += [{"_batch": facts[batch], **game} for game in _games_in(file)]
     return games

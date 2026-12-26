@@ -158,22 +158,8 @@ class ForgePlayer:
     def play(self, *, decks: Sequence[Path], seed: int, out_dir: Path, echo: Echo, own: int = 0, takes: Mapping[str, str] | None = None) -> dict:
         """The game, the decks' names at the table in the order given, and what it cost now. One broken off in `out_dir` (a
         limit, the budget, a kill) goes on from its last answer."""
-        past = _broken_off(out_dir) if self.config.pilot == "llm" else None
         spent = self.budget.child()  # what this game spent; games are played at once
         summary = play_batch(decks, self.card_db, self.config, seed=seed, own=own, out_root=out_dir, pool=self.pool, budget=spent,
-                             takes=takes, recorded=past, echo=echo)
-        games = load_games([summary["directory"]])
-        if past is not None and any(str(game.get("stopped", "")).startswith("RecordMismatch") for game in games):
-            echo(f"seed={seed} cannot go on from its record, so it is played again from the start: {'; '.join(summary.get('halted') or [])}")
-            for log in out_dir.glob("*/decisions/*.jsonl"):
-                log.rename(log.with_suffix(".unusable"))
-            return self.play(decks=decks, seed=seed, out_dir=out_dir, echo=echo, own=own, takes=takes)
-        return {"games": games, "names": summary["names"], "batch_dir": summary["directory"], "halted": summary.get("halted"),
+                             takes=takes, go_on=True, echo=echo)
+        return {"games": load_games([summary["directory"]]), "names": summary["names"], "batch_dir": summary["directory"], "halted": summary.get("halted"),
                 "cost_usd": spent.cost_usd, "llm_calls": spent.calls}
-
-
-def _broken_off(where: Path) -> Path | None:
-    """The decisions log to go on from, for a game that has no result yet: the longest, since each attempt's log begins with
-    the answers it was given from the one before."""
-    logs = [(sum(1 for _ in log.open("rb")), log) for log in where.glob("*/decisions/*.jsonl")]
-    return max(logs)[1] if logs else None

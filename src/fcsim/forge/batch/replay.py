@@ -10,6 +10,7 @@ each cost {2}.
 from __future__ import annotations
 
 from collections.abc import Callable
+from dataclasses import asdict
 from pathlib import Path
 
 from ...agents import Halt
@@ -18,7 +19,7 @@ from ...files import read_json
 from ..analysis.directory import decisions_of, load_games
 from ..engine.pool import WorkerPool
 from .pod import play_batch
-from .seating import deal
+from .seating import Dealt, deal
 from .settings import PlaySettings
 
 
@@ -48,15 +49,14 @@ def replay(path: str | Path, *, game_id: str | None = None, out: str | Path, wat
     log = decisions_of(recorded)
     if log is None and batch["pilot"] == "llm" and any(seat["mode"] == "llm" for seat in batch["seats"]):
         raise ValueError(f"{path} has no decisions log to play the game from.")
-    decks, piloted, how = [seat["path"] for seat in batch["seats"]], [i for i, seat in enumerate(batch["seats"]) if seat["mode"] == "llm"], {}
-    if batch.get("latin_square"):  # the game's seat order went by its number in the batch, not by its seed
-        number = int(recorded["game_id"].rpartition("-")[2])
-        order = deal(number, batch["base_seed"], len(decks), latin=True)[-1].order
-        decks, piloted, how = [decks[i] for i in order], [place for place, i in enumerate(order) if i in piloted], {"shuffle_seats": False}
+    decks, piloted = [seat["path"] for seat in batch["seats"]], [i for i, seat in enumerate(batch["seats"]) if seat["mode"] == "llm"]
+    shuffled, latin = batch.get("shuffle_seats", True), bool(batch.get("latin_square"))
+    number = int(recorded["game_id"].rpartition("-")[2])
+    as_dealt = (batch.get("dealt") or [asdict(game) for game in deal(number, batch["base_seed"], len(decks), shuffle=shuffled, latin=latin)])[number - 1]
     settings = PlaySettings(pilot=batch["pilot"], llm_seats=",".join(map(str, piloted)) or "none", max_rounds=batch["max_rounds"], allow_illegal=True, save_logs=True,
-                            ai_simulation=bool(batch.get("ai_simulation")), forge_root=forge_root, **{"shuffle_seats": batch.get("shuffle_seats", True), **how})
+                            ai_simulation=bool(batch.get("ai_simulation")), forge_root=forge_root, shuffle_seats=shuffled, latin_square=latin)
     asked = iter(range(10**9))
-    summary = play_batch(decks, CardDatabase(), settings, seed=recorded["seed"], out_root=out, takes=batch.get("takes"), pool=pool, echo=echo,
+    summary = play_batch(decks, CardDatabase(), settings, dealt=[Dealt(1, as_dealt["seed"], as_dealt["order"])], out_root=out, takes=batch.get("takes"), pool=pool, echo=echo,
                          recorded=log if batch["pilot"] == "llm" and piloted else None, runners=lambda _: _RecordEnds(),
                          watch=(lambda frame: watch(next(asked), frame)) if watch else None)
     return summary | {"recorded": _ending(recorded), "replayed": _ending(the_game(summary["directory"]))}
