@@ -116,6 +116,7 @@ final class Casting {
             return false;
         }
         underway.casting = sa.getHostCard();
+        underway.givenUp = null;
         try {
             boolean cast = ComputerUtil.playStack(sa, player, ask.game);
             if (!cast) {
@@ -125,6 +126,7 @@ final class Casting {
             return cast;
         } finally {
             underway.casting = null;
+            underway.givenUp = null;
         }
     }
 
