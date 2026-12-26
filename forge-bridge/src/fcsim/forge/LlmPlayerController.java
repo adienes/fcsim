@@ -490,8 +490,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
                                                      boolean isOptional, Map<String, Object> params) {
         List<T> list = new ArrayList<>(optionList);
         if (play != null) {
-            // A "you may cast" effect offers only cards it can cast now: one without a legal target is left out.
-            list.removeIf(item -> item instanceof Card c && !Targets.canCast(c, player));
+            // A "you may cast" effect offers only cards it can cast now: one without a legal target, or that something forbids, is left out.
+            list.removeIf(item -> item instanceof Card c && !Targets.canCast(c, play, player));
             if (list.isEmpty()) {
                 if (isOptional) {
                     return list;
@@ -937,12 +937,12 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
         // A "you may cast" effect (Gandalf, Party Guest; Gale; Surge to Victory's copies) asks this only when one card fits,
         // and then nobody has chosen it: chooseSingleEntityForEffect handed over the lone card without asking. So ask the
-        // pilot, unless the card has no legal target and could not be cast anyway. Until 2026-12-13 this said yes for the
+        // pilot, unless the card could not be cast anyway. Until 2026-12-13 this said yes for the
         // pilot, so a lone fitting card was cast even when the pilot meant to keep it. Every other confirm is the pilot's
         // too: until 2026-12-16 only those whose text had words like "pay" or "sacrifice", or whose card was on a list,
         // were put to it.
         SpellAbility play = cardToShow != null ? PlayLabels.playEffect(sa) : null;
-        if (play != null && !Targets.canCast(cardToShow, player)) {
+        if (play != null && !Targets.canCast(cardToShow, play, player)) {
             return false;
         }
         Boolean yes = ask.asked("confirmAction", () -> {

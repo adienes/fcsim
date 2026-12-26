@@ -1,6 +1,8 @@
 package fcsim.forge;
 
+import forge.card.CardStateName;
 import forge.game.GameObject;
+import forge.game.ability.AbilityUtils;
 import forge.game.card.Card;
 import forge.game.player.Player;
 import forge.game.spellability.SpellAbility;
@@ -78,12 +80,17 @@ final class Targets {
         return tgt == null ? 0 : Math.max(0, tgt.getMinTargets(part.getHostCard(), part));
     }
 
-    /** Whether some spell of the card has the targets it needs right now (a spell without targets always does). */
-    static boolean canCast(Card card, Player by) {
-        for (SpellAbility spell : card.getSpells()) {
-            spell.setActivatingPlayer(by);
+    /**
+     * Whether a "you may cast" effect could have the card cast, or the land played, right now: some way of casting it that
+     * the effect allows has the targets it needs, and nothing forbids it. Forge finds the last out only as it is cast: under
+     * Teferi, Time Raveler nothing can be cast while a spell resolves, and the Thud that Finale of Promise was said to cast
+     * came to nothing after its target was chosen (2026-12-26).
+     */
+    static boolean canCast(Card card, SpellAbility effect, Player by) {
+        boolean ownCost = !effect.hasParam("WithoutManaCost") && !effect.hasParam("PlayCost"); // or else no alternative one
+        for (SpellAbility spell : AbilityUtils.getSpellsFromPlayEffect(card, by, CardStateName.Original, ownCost, null)) {
             int needed = needed(spell);
-            if (needed == 0 || of(spell).size() >= needed) {
+            if (spell.isLandAbility() || !spell.isForbidden(by) && (needed == 0 || of(spell).size() >= needed)) {
                 return true;
             }
         }

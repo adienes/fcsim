@@ -139,8 +139,8 @@ final class PlayLabels {
         }
         o.addProperty("free", free);
         // Forge offers only cards that meet the effect's conditions (type, zone, mana value); the bridge has checked the
-        // card has the targets it needs. A paid cast may still find no mana: said, since "legal now" alone led a pilot
-        // tapped out to cast Gale's Brainstorm, which was dropped (2026-12-19 Sonnet suite).
+        // card has the targets it needs and that nothing forbids it. A paid cast may still find no mana: said, since "legal
+        // now" alone led a pilot tapped out to cast Gale's Brainstorm, which was dropped (2026-12-19 Sonnet suite).
         o.addProperty("legal_now", true);
         // What the cast costs now, increases and reductions applied, and whether it can be paid: a free cast is not free
         // under a tax (God-Pharaoh's Statue, Thalia), which applies to a spell cast without paying its mana cost (CR

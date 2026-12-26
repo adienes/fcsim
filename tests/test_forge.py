@@ -929,6 +929,31 @@ def test_bridge_a_free_cast_an_effect_offers_says_what_it_costs_under_a_tax(forg
     assert (cast["costs_now"], cast["payable_now"]) == (costs, payable)
 
 
+def test_bridge_an_effect_offers_no_cast_that_something_forbids(forge_worker):
+    # Lavinia, Azorius Renegade: no noncreature spell of a greater mana value than one's lands. One Island is enough for Brainstorm.
+    board = {"battlefield": ["Gandalf, Party Guest", "Alania, Divergent Storm", "Talrand, Sky Summoner", "Island"],
+             "their_battlefield": ["Lavinia, Azorius Renegade"]}
+    frames, res = _probe(forge_worker, {"probe": "play_offer", "offer": ["Time Warp", "Brainstorm"], **board})
+    assert [o["label"] for o in frames[0]["options"]] == ["Cast Brainstorm without paying its mana cost", "Decline: cast nothing"]
+    assert res["result"] == "Brainstorm"
+    frames, res = _probe(forge_worker, {"probe": "play_offer", "offer": ["Time Warp"], **board})
+    assert (frames, res["result"]) == ([], "")
+
+
+@pytest.mark.parametrize("theirs, offered", [([], True), (["Teferi, Time Raveler"], False)])
+def test_bridge_a_spell_that_resolves_offers_no_cast_under_teferi(forge_worker, theirs, offered):
+    # Nothing can be cast at a sorcery's time while Finale of Promise resolves. Opus was told that it could cast Thud, spent
+    # its turn on it, and it came to nothing (possibility-storm-war-of-the-spark-1c704, 2026-12-26).
+    def pilot(frame: dict) -> dict:
+        want = {"choose_action": "Cast Finale of Promise", "choose_number": "1", "choose_targets": "Opt"}.get(frame["decision"], "Cast Opt")
+        return {"choices": [next((o["index"] for o in frame["options"] if want in o["label"]), 0)], "why": ""}
+
+    frames, res = _probe(forge_worker, {"probe": "play", "battlefield": ["Mountain"] * 3, "hand": ["Finale of Promise"], "graveyard": ["Opt"],
+                                        "library": ["Island"] * 5, "their_battlefield": theirs}, pilot)
+    assert any("Cast Opt without" in o["label"] for f in frames for o in f["options"]) is offered, [f["title"] for f in frames]
+    assert ("Opt" in res["zones"]["exile"]) is offered and res["ai_fallbacks"] == 0, res
+
+
 def test_bridge_the_pilot_aims_alanias_copy_of_narsets_reversal_at_the_original(forge_worker):
     # Gandalf's loop: Temporal Manipulation, then Narset's Reversal on it; Alania copies the Reversal, the pilot aims the
     # copy at the original Reversal, and both Reversal and Temporal Manipulation come back to hand with an extra turn.
