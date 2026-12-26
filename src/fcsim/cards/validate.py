@@ -7,6 +7,7 @@ table-quality rubric, not for a validator (PLAN.md §12.1).
 from __future__ import annotations
 
 import re
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 from .database import CardDatabase
@@ -120,6 +121,15 @@ def _pairing_problem(first: Card, second: Card) -> str | None:
     return f"{first.name} and {second.name} have no ability that lets them be commanders together."
 
 
+def commander_problems(commanders: Sequence[Card]) -> list[tuple[str, str]]:
+    """Why these cards may not lead a deck, each as an issue's code and message. One card may, or two that say so."""
+    found = [("not_a_commander", f"{card.name} ({card.front.type_line}) cannot be a commander.") for card in commanders
+             if not can_be_commander(card, paired=len(commanders) == 2)]
+    if len(commanders) == 2 and (problem := _pairing_problem(*commanders)):
+        found.append(("commander_pairing", problem))
+    return found
+
+
 def copy_limit(text: str) -> int | None:
     """How many cards of one name a deck may have by the card's own text: None for any number, 1 where it says nothing (the
     singleton rule) or names a number not understood here."""
@@ -147,11 +157,8 @@ def validate_deck(deck: Deck, database: CardDatabase | None = None) -> list[Issu
     elif len(deck.commanders) > 2:
         error("too_many_commanders", f"{len(deck.commanders)} commanders: "
               + ", ".join(card.name for card in deck.commanders) + ".")
-    for card in deck.commanders:
-        if not can_be_commander(card, paired=len(deck.commanders) == 2):
-            error("not_a_commander", f"{card.name} ({card.front.type_line}) cannot be a commander.")
-    if len(deck.commanders) == 2 and (problem := _pairing_problem(*deck.commanders)):
-        error("commander_pairing", problem)
+    for code, message in commander_problems(deck.commanders):
+        error(code, message)
 
     unrecognized = sum(entry.count for entry in deck.unknown)
     if deck.size + unrecognized != 100:

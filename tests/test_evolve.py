@@ -47,6 +47,17 @@ def _write_deck_file(path: Path, commanders: list[str], main_cards: list[str]) -
 # ---------------------------------------------------------------------------
 
 
+def test_who_may_not_lead_a_deck_may_not_lead_a_tuned_one(database):
+    """Tuning looked at the colours of the commanders and not at whether they may lead (found in a review, 2026-12-25)."""
+    def leaders(*names: str) -> list[str]:
+        return [p for p in DeckRules(commanders=names, facts=CardFacts(database), target_bracket=None).problems(["Island"] * (100 - len(names))) if "command" in p and "identity" not in p]
+
+    assert leaders("Talrand, Sky Summoner") == [] == leaders("Tymna the Weaver", "Thrasios, Triton Hero")
+    assert leaders("Sol Ring") == ["Sol Ring (Artifact) cannot be a commander."]
+    assert leaders("Talrand, Sky Summoner", "Thrasios, Triton Hero") == [
+        "Talrand, Sky Summoner and Thrasios, Triton Hero have no ability that lets them be commanders together."]
+
+
 def test_a_list_within_every_rule_has_no_problems():
     cmd, main = _make_synthetic_deck(extra_cards=["Rhystic Study", "Cyclonic Rift", "Fierce Guardianship"])
     assert DeckRules(commanders=cmd, locked={"Rhystic Study"}, land_bounds=(34, 40)).problems(main) == []

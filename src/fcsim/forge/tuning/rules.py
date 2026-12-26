@@ -11,7 +11,7 @@ from pathlib import Path
 
 from ...cards import Card, CardDatabase, normalize_name
 from ...cards.brackets import classify_bracket, fits_bracket, over_limit
-from ...cards.validate import copy_limit
+from ...cards.validate import commander_problems, copy_limit
 from ...decks.static import roles
 from ..engine.worker import ForgeWorker
 
@@ -131,6 +131,9 @@ class DeckRules:
             found.append("Deck must have at least 1 commander.")
         elif len(self.commanders) > 2:
             found.append(f"Deck has {len(self.commanders)} commanders; maximum is 2.")
+        leaders = [self.facts[name].card for name in self.commanders]
+        if None not in leaders:
+            found += [message for _, message in commander_problems(leaders)]
         names = [*self.commanders, *main]
         if len(names) != DECK_SIZE:
             found.append(f"Deck has {len(names)} cards including commanders; expected exactly {DECK_SIZE}.")
