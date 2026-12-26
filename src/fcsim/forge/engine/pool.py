@@ -3,36 +3,36 @@
 from __future__ import annotations
 
 import threading
-import time
 from collections.abc import Callable, Iterator, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from pathlib import Path
 
+from .install import ForgeError
 from .worker import ForgeWorker
 
 
 class WorkerPool:
     """At most `size` Forge JVMs. One is started when a game wants it and none is idle, and then kept for the games after:
-    a run that plays its games one by one, each a batch of its own, booted Forge for every one of them until 2026-12-25.
+    a run that plays its games one by one, each a batch of its own, booted Forge for every one of them until 2026-12-25."""
 
-    `apart`: seconds between two starts. A JVM compiles its code beside its first games, on another core."""
-
-    def __init__(self, size: int, forge_root: str | Path | None = None, *, heap_mb: int = 2048, apart: float = 0.0) -> None:
+    def __init__(self, size: int, forge_root: str | Path | None = None, *, heap_mb: int = 2048) -> None:
         self.size = max(1, size)
-        self.apart = apart
         self._new = lambda: ForgeWorker(forge_root, heap_mb=heap_mb)
         self._workers: list[ForgeWorker] = []
         self._idle: list[ForgeWorker] = []
-        self._next_start = 0.0
         self._changed = threading.Condition()
 
     @contextmanager
     def worker(self) -> Iterator[ForgeWorker]:
-        """A JVM to oneself, waited for if all are at work."""
+        """A JVM to oneself, waited for if all are at work. One that Forge broke down in is ended: whoever has it next starts it
+        afresh."""
         worker = self._take()
         try:
             yield worker
+        except ForgeError:
+            worker.kill()
+            raise
         finally:
             with self._changed:
                 self._idle.append(worker)
@@ -41,14 +41,10 @@ class WorkerPool:
     def _take(self) -> ForgeWorker:
         with self._changed:
             while not self._idle:
-                wait = None
                 if len(self._workers) < self.size:
-                    wait = self._next_start - time.monotonic()
-                    if wait <= 0:
-                        self._workers.append(self._new())
-                        self._next_start = time.monotonic() + self.apart
-                        return self._workers[-1]
-                self._changed.wait(wait)
+                    self._workers.append(self._new())
+                    return self._workers[-1]
+                self._changed.wait()
             return self._idle.pop()
 
     def close(self) -> None:

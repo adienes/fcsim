@@ -84,14 +84,12 @@ class Tree:
 
     # -- how far from settled ----------------------------------------------------------------------
 
-    def numbers(self, node: Node, i: int, above: set[str] = frozenset()) -> tuple[float, float]:
-        """The proof and disproof numbers of an answer. `above`: positions on the way here: to come back to one wins nothing."""
+    def numbers(self, node: Node, i: int) -> tuple[float, float]:
+        """The proof and disproof numbers of an answer."""
         then, mine = node.then[i], node.mine
         if isinstance(then, bool):
             return (0.0, math.inf) if then else (math.inf, 0.0)
         if then is not None:
-            if then in above:
-                return math.inf, 0.0
             after = self.nodes[then]
             if after.value is not None:
                 return after.proof, after.disproof
@@ -108,12 +106,12 @@ class Tree:
         then = node.then[i]
         return then is not False and not (isinstance(then, str) and self.nodes[then].value is False)
 
-    def weigh(self, key: str, above: set[str] = frozenset()) -> None:
+    def weigh(self, key: str) -> None:
         """Works out a position's numbers from those of what its answers lead to."""
         node = self.nodes[key]
         if node.value is not None:
             return
-        pairs = [self.numbers(node, i, above) for i in range(len(node.then))]
+        pairs = [self.numbers(node, i) for i in range(len(node.then))]
         if node.mine:
             node.proof, node.disproof = min(p for p, _ in pairs), sum(d for _, d in pairs)
             if node.proof == 0:
@@ -139,27 +137,59 @@ class Tree:
         return None if value is False and self._doubted(node, i) else value
 
     def nearest(self, start: str) -> list[tuple[str, int]]:
-        """The way down from a position to the answer that is nearest to settling it; empty where it is settled, or where every
-        answer leads back."""
+        """The way down from a position to the answer that is nearest to settling it; empty where it is settled."""
+        walk = self._down(start)
+        return self._down(start, self._out_of_circles(start)) if walk is None else walk
+
+    def _down(self, start: str, steps: Mapping[str, int] | None = None) -> list[tuple[str, int]] | None:
+        """That way, or None where it leads back to a position on it. `steps`: how far each position is from a win at best; to
+        go only where that is less leads round in no circle."""
         walk: list[tuple[str, int]] = []
         above: set[str] = set()
         key = start
         while True:
             node = self.nodes[key]
-            self.weigh(key, above)
+            self.weigh(key)
             if node.value is not None:
                 return walk
             above.add(key)
-            pairs = [self.numbers(node, i, above) for i in range(len(node.then))]
+            pairs = [self.numbers(node, i) for i in range(len(node.then))]
             which = 0 if node.mine else 1
             open_ = [i for i, pair in enumerate(pairs) if 0 < pair[which] < math.inf]
-            if not open_:
-                return walk
-            i = min(open_, key=lambda i: (pairs[i][which], -self.hope(node, i), i))
+            if steps is None:
+                onward = [i for i in open_ if node.then[i] not in above]
+                if not onward or not node.mine and len(onward) < len(open_):
+                    return None
+            else:
+                onward = [i for i in open_ if node.then[i] is None or steps[node.then[i]] < steps[key]]
+            i = min(onward, key=lambda i: (pairs[i][which], -self.hope(node, i), i))
             walk.append((key, i))
             if not isinstance(node.then[i], str):
                 return walk
             key = node.then[i]
+
+    def _out_of_circles(self, start: str) -> dict[str, int]:
+        """The open positions that can be come to from here, each with the most answers it takes to a win from it, if all that is
+        not looked at yet is won. Those with no such number only lead round to each other: they are lost, and are marked so. Until
+        2026-12-25 a position was lost for good if it led back to one on the way to it, and was so for who came another way."""
+        found, todo = {start}, [start]
+        while todo:
+            node = self.nodes[todo.pop()]
+            more = {then for then in node.then if isinstance(then, str) and self.nodes[then].value is None} - found
+            found |= more
+            todo += more
+        steps: dict[str, int] = {}
+        while more := [key for key in found - steps.keys() if self._out(self.nodes[key], steps)]:
+            steps |= dict.fromkeys(more, 1 + max(steps.values(), default=0))
+        lost = [self.nodes[key] for key in found - steps.keys()]
+        doubt = any(self._doubted(node, i) for node in lost for i, then in enumerate(node.then) if not (isinstance(then, str) and self.nodes[then].value is None))
+        for node in lost:
+            node.proof, node.disproof, node.doubt = math.inf, 0.0, doubt
+        return steps
+
+    def _out(self, node: Node, steps: Mapping[str, int]) -> bool:
+        """Whether there is a win from here by what is not looked at yet, or by positions that have one."""
+        return (any if node.mine else all)(then is not False and (not isinstance(then, str) or self.nodes[then].value is True or then in steps) for then in node.then)
 
     # -- what was found ----------------------------------------------------------------------------
 

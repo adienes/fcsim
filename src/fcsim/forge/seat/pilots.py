@@ -115,6 +115,9 @@ class Pilot:
             out(line)
 
 
+BROKE_THE_RULES = "answer broke the frame's rules twice"  # why a seat's question went to Forge's AI, where that was the model's doing
+
+
 def telemetry(pilots: Collection[Pilot]) -> dict:
     """What a game's pilots were asked and what it cost, in all and by seat. A cost is None, not a low figure, where any
     call had no price."""
@@ -245,7 +248,7 @@ class SeatAgent(Pilot):
                 self.keep_plan(reply.data.get("plan"), (frame.get("state") or {}).get("round", 0))
                 return self._record(frame, reply.data, spent, cost)
             prompt = f"{prompt}\n\nYour answer {reply.text[:300]} broke a rule: {err}. Answer again."
-        return self._fallback(frame, f"answer broke the frame's rules twice: {err}")
+        return self._fallback(frame, f"{BROKE_THE_RULES}: {err}")
 
     def _ask(self, prompt: str, schema: dict) -> tuple[Reply | None, str | None]:
         """The runner's reply and what is wrong with it, if anything, waiting out a subscription limit if told to; or no
@@ -296,9 +299,12 @@ class RandomPilot(Pilot):
             pool = [o["index"] for o in options for _ in range(o.get("copies", 1))]
             choices = self.rng.sample(pool, min(k, len(pool)))
         elif frame.get("repeats"):
-            choices = [self.rng.randrange(len(options)) for _ in range(k)]
+            choices = [self.rng.choice(options)["index"] for _ in range(k)]
         else:
-            choices = self.rng.sample(range(len(options)), min(k, len(options)))
+            choices = self.rng.sample([o["index"] for o in options], min(k, len(options)))
+            left = [o for o in options if o["index"] not in choices]
+            while left and sum(o.get("worth", 0) for o in options if o["index"] in choices) < frame.get("least", 0):
+                choices.append(left.pop(self.rng.randrange(len(left)))["index"])  # more to crew with, until it is enough
         return {"choices": choices, "why": "random"}
 
     def _decide(self, frame: dict) -> dict:

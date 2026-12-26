@@ -1,50 +1,27 @@
-"""The long runs that find puzzles: composing them theme by theme, proving published and designed ones, making those harder.
-
-Each writes a journal, a line a position tried, and goes on from it when started again.
-"""
+"""Proving positions that somebody made: the puzzles that come with Forge, and designs written down for it."""
 
 from __future__ import annotations
 
 import hashlib
 import json
 import random
-import re
 import time
 from collections.abc import Callable, Iterable, Mapping
-from dataclasses import replace
 from functools import partial
 from pathlib import Path
 
 from ...cards import CardDatabase
-from ...files import read_lines
 from ..engine.install import forge_dir
 from ..engine.worker import ForgeWorker
 from . import themes
 from .answers import TooWide
-from .book import check_book, scouted
-from .compose import BASICS, Draft, compose, shortest
+from .book import check_book
+from .compose import shortest
 from .measure import measure
 from .position import ZONES, hinted, read_designs, read_published, unknown_cards
-from .runs import end_if_it_grows, in_parallel, say
+from .runs import end_if_it_grows, in_parallel, say, settled, verdicts
 from .script import Line, Rehearsal, rehearsed
-from .search import OutOfBudget, Search
-
-
-def compose_many(journal: Path, *, hours: float, minutes: float = 5.0, workers: int = 3, tag: str = "r", only: Iterable[str] = (),
-                 echo: Callable[[str], None] = say) -> None:
-    """Composes for `hours`, a theme after the other, `minutes` on each; `tag` names the seeds, so another one gives others."""
-    end_if_it_grows()
-    stock, junk, known = themes.stocked(CardDatabase(), forge_dir())
-    wanted = [t for t in stock if not only or any(o in t.name for o in only)]
-
-    def work(worker: ForgeWorker, job: tuple[themes.Theme, str]) -> dict:
-        theme, seed = job
-        made, why = compose(worker, theme, seed, known, junk, minutes=minutes)
-        said = f"{made['measure']['score']:.0f}, {why}" if made else f"no: {why}"
-        return {"theme": theme.name, "seed": seed, "why": why, "result": f"{theme.name} {seed}: {said}"} | ({"puzzle": made} if made else {})
-
-    jobs = [(f"{t.name} {tag}{n}", (t, f"{tag}{n}")) for n in range(500) for t in wanted]
-    in_parallel(jobs, journal, work, workers=workers, echo=echo, hours=hours)
+from .search import OutOfBudget, Search, scouted
 
 
 def prove_published(journal: Path, names: Iterable[str] = (), *, max_seconds: float = 240.0, workers: int = 3, echo: Callable[[str], None] = say) -> None:
@@ -115,21 +92,6 @@ def proved(worker: ForgeWorker, design: Mapping, seconds: float) -> tuple[Search
     return None, why
 
 
-def verdicts(journal: Path) -> dict[str, dict]:
-    """The row that counts for each design: the last that settled it, or the last there is. Tried again with less time, a design
-    that had been won read "not settled" (2026-12-23)."""
-    found: dict[str, dict] = {}
-    for row in read_lines(journal):
-        key = re.sub(r", \d+s$", "", row["key"])  # tried again, it has the time it was given after it
-        if key not in found or _settled(row) or not _settled(found[key]):
-            found[key] = row
-    return found
-
-
-def _settled(row: Mapping) -> bool:
-    return "name" in row and "not settled" not in row["result"]
-
-
 def prove_designed(files: list[Path], journal: Path, *, max_seconds: float = 60.0, workers: int = 1, hours: float | None = None, echo: Callable[[str], None] = say) -> None:
     """Says of each design whether it is won against every defence, by which strategy and how hard it is, or what is wrong.
     One that was not settled is tried again where there is more time than there was."""
@@ -141,7 +103,7 @@ def prove_designed(files: list[Path], journal: Path, *, max_seconds: float = 60.
         for design in read_designs(path):
             design["by"] = path.stem
             key = f"{path.stem}/{design['name']} {hashlib.sha1(json.dumps(design['position']).encode()).hexdigest()[:6]}"
-            if (row := before.get(key)) and not _settled(row) and row.get("allowed", 0) < max_seconds:  # an error, or too little time
+            if (row := before.get(key)) and not settled(row) and row.get("allowed", 0) < max_seconds:  # an error, or too little time
                 key += f", {max_seconds:.0f}s"  # there is more time for it now
             jobs.append((key, design))
 
@@ -168,33 +130,3 @@ def prove_designed(files: list[Path], journal: Path, *, max_seconds: float = 60.
                       "result": f"{design['name']}: {told['score']:.0f}, won; {told['trapped']} traps, {told['losing']} of {told['decisions']} choices can lose it, {told['forks']} forks, {told['plays']} plays"}
 
     in_parallel(jobs, journal, work, workers=workers, echo=echo, hours=hours)
-
-
-def as_draft(design: Mapping, kind: themes.Theme, colors: Mapping[str, frozenset[str]]) -> Draft:
-    """A design as what the composer changes: its basic lands as a pattern of colours, all else of it kept."""
-    letters = {name: letter for letter, name in BASICS.items()}
-    mine = {zone: list(design["me"].get(zone) or []) for zone in ZONES}
-    theirs = {zone: list(design["them"].get(zone) or []) for zone in ZONES if zone != "library"}
-    pattern = "".join(letters[c] for c in mine["battlefield"] if c in letters)
-    mine["battlefield"] = [c for c in mine["battlefield"] if c not in letters]
-    own = [c for zone in ("hand", "battlefield") for c in mine[zone]]
-    fixed = frozenset(c for side in (mine, theirs) for cards in side.values() for c in cards)
-    names = [c["commander"] for c in design["position"]["commander_casts"]]
-    return Draft(replace(kind, name=design["name"], mine=(("hand", 0, 0, tuple(own)), *kind.mine)), pattern or "W", names[0], mine, [theirs],
-                 [design["me"].get("life", 20), design["them"].get("life", 20)], len(pattern), names, 6, poison=design["them"].get("poison", 0), fixed=fixed)
-
-
-def sharpen(designed: Path, journal: Path, *, minutes: float = 8.0, times: int = 2, workers: int = 1, hours: float | None = None, only: Iterable[str] = (), echo: Callable[[str], None] = say) -> None:
-    """Makes the designs harder that were won, or not won as they stood: decoys, answers, a land or some life more or less."""
-    end_if_it_grows()
-    (kind,), junk, colors = themes.stocked(CardDatabase(), forge_dir(), [themes.DESIGNED])
-    rows = [r | {"key": key} for key, r in verdicts(designed).items() if "no such card" not in r["result"] and r.get("design") and (not only or any(o in key for o in only))]
-
-    def work(worker: ForgeWorker, job: tuple[dict, str]) -> dict:
-        design, seed = job
-        draft = as_draft(design, kind, colors)
-        made, why = compose(worker, draft.theme, seed, colors, junk, minutes=minutes, design=draft)
-        said = f"{made['measure']['score']:.0f}, {why}" if made else f"no: {why}"
-        return {"theme": design["name"], "seed": seed, "why": why, "result": f"{design['name']} {seed}: {said}"} | ({"puzzle": made} if made else {})
-
-    in_parallel([(f"{r['key']} s{n}", (r["design"], f"s{n}")) for n in range(times) for r in rows], journal, work, workers=workers, echo=echo, hours=hours)

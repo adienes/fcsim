@@ -1144,6 +1144,14 @@ def test_an_option_with_copies_takes_at_most_that_many_choices():
     assert all(check_answer(frame, {"choices": p}) is None for p in picks)
 
 
+def test_the_random_pilot_crews_with_enough():
+    """Half of its answers to what a Vehicle is crewed with were too weak, and Forge's AI chose (found in a review, 2026-12-25)."""
+    frame = {"decision": "choose_cards", "min": 1, "max": 3, "least": 3,
+             "options": [{"index": i, "label": f"Creature {i}", "worth": worth} for i, worth in enumerate((1, 2, 3))]}
+    picks = [RandomPilot(seat_index=0, name="r", seed=s).answer(frame) for s in range(40)]
+    assert all(check_answer(frame, pick) is None for pick in picks) and len({tuple(sorted(p["choices"])) for p in picks}) > 3
+
+
 def test_bridge_a_short_number_range_is_options_and_a_wide_one_is_a_bounded_number(forge_worker):
     frames, res = _probe(forge_worker, {"probe": "number", "min": 2, "max": 6}, pick=lambda f: {"choices": [3], "why": ""})
     assert [o["label"] for o in frames[0]["options"]] == ["2", "3", "4", "5", "6"] and res["result"] == 5

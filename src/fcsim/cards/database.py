@@ -16,6 +16,7 @@ import urllib.request
 from collections.abc import Iterable, Iterator
 from contextlib import closing
 from datetime import UTC, datetime
+from functools import cache
 from pathlib import Path
 
 from ..files import read_json, write_json
@@ -68,6 +69,16 @@ def _card_objects(path: Path) -> Iterator[dict]:
             line = line.strip().rstrip(",")
             if line.startswith("{"):
                 yield json.loads(line)
+
+
+def card_database() -> CardDatabase:
+    """The card data, opened once: for whoever needs a card or two and was handed no database."""
+    return _opened(default_data_dir() / "scryfall" / "cards.sqlite")
+
+
+@cache
+def _opened(path: Path) -> CardDatabase:
+    return CardDatabase(path)
 
 
 class CardDatabase:

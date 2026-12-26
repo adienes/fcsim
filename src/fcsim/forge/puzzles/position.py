@@ -7,10 +7,19 @@ import re
 from collections.abc import Mapping
 from pathlib import Path
 
-from ...cards import CardDatabase
+from ...cards import CardDatabase, CardsError, card_database
 from ..engine.install import forge_dir
-from .compose import COMMANDERS, FILLER, OPPONENTS, identities
 
+COMMANDERS = {  # by colour identity: someone the solver's cards could belong to, too dear to cast from the command zone and nothing to anyone there
+    "UR": "Mizzix of the Izmagnus", "UB": "Lazav, Dimir Mastermind", "BR": "Rakdos, Lord of Riots", "WU": "Brago, King Eternal", "RG": "Xenagos, God of Revels",
+    "WB": "Teysa Karlov", "BG": "Meren of Clan Nel Toth", "WG": "Trostani, Selesnya's Voice", "WR": "Winota, Joiner of Forces", "UG": "Kinnan, Bonder Prodigy",
+    "UBR": "Kess, Dissident Mage", "WUR": "Narset, Enlightened Master", "WUB": "Alela, Artful Provocateur", "BRG": "Korvold, Fae-Cursed King", "WBR": "Kaalia of the Vast",
+    "WUG": "Rafiq of the Many", "UBG": "Muldrotha, the Gravetide", "WRG": "Marath, Will of the Wild", "URG": "Riku of Two Reflections", "WBG": "Karador, Ghost Chieftain",
+    "UBRG": "Yidris, Maelstrom Wielder", "WUBR": "Breya, Etherium Shaper", "WUBG": "Atraxa, Praetors' Voice", "WURG": "Kynaios and Tiro of Meletis", "WBRG": "Saskia the Unyielding",
+    "WUBRG": "Kenrith, the Returned King"}
+OPPONENTS = ["Talrand, Sky Summoner", "Heliod, Sun-Crowned", "Krenko, Mob Boss", "Azusa, Lost but Seeking", "Urza, Lord High Artificer", "Wrexial, the Risen Deep",
+             "Olivia Voldaren", "Lathril, Blade of the Elves", "Sisay, Weatherlight Captain", "Tymna the Weaver", "Zur the Enchanter", "Prosper, Tome-Bound", "Chulane, Teller of Tales"]
+FILLER = ["Plains", "Island", "Swamp", "Mountain", "Forest"]
 BOARD = ("names", "round", "board", "copies", "commander_damage", "commander_casts", "turns", "goal", "opening", "starting_life",
          "tap_by_hand")  # what the bridge deals a position from, and that its win needs lands tapped by hand
 
@@ -53,12 +62,23 @@ def published_design(name: str) -> dict:
     return {"name": name, "idea": about.get("Description", ""), "url": about.get("URL", ""), "me": me, "them": them, "position": position}
 
 
+def identities(database: CardDatabase, names: list[str]) -> dict[str, frozenset[str]]:
+    """The colour identity of each name that is a card's; a token's is not."""
+    found = {}
+    for name in names:
+        try:
+            found[name] = frozenset(database.get(name).color_identity)
+        except CardsError:
+            pass
+    return found
+
+
 def seated(board: list[str], names: list[str] | None = None) -> dict:
     """A published board as a table of ours: each side with a commander's name, and that commander in the command zone, too dear
     to cast, as in composed puzzles. The players were "You" and "Opponent", which reads oddly in a prompt. `names`: the commanders
     of the table this one is made from, or else a strategy for it says nothing that is said here. A table of ours starts at 40
     life and what was published at 20, which is said where a card counts from it (Torgaar, Famine Incarnate)."""
-    database = CardDatabase()
+    database = card_database()
     named = {card.split("|")[0] for line in board if re.match(rf"p\d({'|'.join(ZONES)})=", line) for card in line.split("=", 1)[1].split(";")}
     from_twenty = any((card := database.find(name)) and "starting life total" in card.text for name in named)
     cards = [card.split("|")[0] for line in board if re.match(r"p0(hand|battlefield|graveyard|library|exile)=", line) for card in line.split("=", 1)[1].split(";")]

@@ -9,30 +9,23 @@ from __future__ import annotations
 
 import random
 import time
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
+from pathlib import Path
 
 from ...cards import CardDatabase
-from ...cards.database import CardsError
-from ..engine.install import ForgeError
+from ..engine.install import ForgeError, forge_dir
 from ..engine.worker import ForgeWorker
+from . import themes
 from .answers import TooWide
 from .book import check_book, own_words
 from .measure import Measure, measure, on_theme
+from .position import COMMANDERS, FILLER, OPPONENTS, ZONES
+from .runs import end_if_it_grows, in_parallel, say, verdicts
 from .search import OutOfBudget, Search, Unopposed, fewest_plays
 from .themes import Theme
 
 BASICS = {"W": "Plains", "U": "Island", "B": "Swamp", "R": "Mountain", "G": "Forest"}
-COMMANDERS = {  # by colour identity: someone the solver's cards could belong to, too dear to cast from the command zone and nothing to anyone there
-    "UR": "Mizzix of the Izmagnus", "UB": "Lazav, Dimir Mastermind", "BR": "Rakdos, Lord of Riots", "WU": "Brago, King Eternal", "RG": "Xenagos, God of Revels",
-    "WB": "Teysa Karlov", "BG": "Meren of Clan Nel Toth", "WG": "Trostani, Selesnya's Voice", "WR": "Winota, Joiner of Forces", "UG": "Kinnan, Bonder Prodigy",
-    "UBR": "Kess, Dissident Mage", "WUR": "Narset, Enlightened Master", "WUB": "Alela, Artful Provocateur", "BRG": "Korvold, Fae-Cursed King", "WBR": "Kaalia of the Vast",
-    "WUG": "Rafiq of the Many", "UBG": "Muldrotha, the Gravetide", "WRG": "Marath, Will of the Wild", "URG": "Riku of Two Reflections", "WBG": "Karador, Ghost Chieftain",
-    "UBRG": "Yidris, Maelstrom Wielder", "WUBR": "Breya, Etherium Shaper", "WUBG": "Atraxa, Praetors' Voice", "WURG": "Kynaios and Tiro of Meletis", "WBRG": "Saskia the Unyielding",
-    "WUBRG": "Kenrith, the Returned King"}
-OPPONENTS = ["Talrand, Sky Summoner", "Heliod, Sun-Crowned", "Krenko, Mob Boss", "Azusa, Lost but Seeking", "Urza, Lord High Artificer", "Wrexial, the Risen Deep",
-             "Olivia Voldaren", "Lathril, Blade of the Elves", "Sisay, Weatherlight Captain", "Tymna the Weaver", "Zur the Enchanter", "Prosper, Tome-Bound", "Chulane, Teller of Tales"]
-FILLER = ["Plains", "Island", "Swamp", "Mountain", "Forest"]
 COMBATS = 250  # ways to block; a board with more is another kind of puzzle
 TIGHTER = {"life": 1, "library": 1, "poison": -1, "lands": -1, "my life": -1}  # the way a theme's number is turned to make winning harder
 PATIENCE = 30  # changes without a harder puzzle, and a draft is left
@@ -137,17 +130,6 @@ def draw(theme: Theme, rng: random.Random, identity: Mapping[str, frozenset[str]
         theirs.append(side)
     return Draft(theme, colors, COMMANDERS[colors], mine, theirs, [rng.randint(4, 24), *(rng.randint(5, 20) for _ in foes)], rng.randint(*theme.lands),
                  [COMMANDERS[colors], *foes], rng.randint(5, 10))
-
-
-def identities(database: CardDatabase, names: list[str]) -> dict[str, frozenset[str]]:
-    """The colour identity of each name that is a card's; a token's is not."""
-    found = {}
-    for name in names:
-        try:
-            found[name] = frozenset(database.get(name).color_identity)
-        except CardsError:
-            pass
-    return found
 
 
 @dataclass
@@ -334,3 +316,50 @@ def compose(worker: ForgeWorker, theme: Theme, seed: str, identity: Mapping[str,
         return None, f"the book fails: {how[:160]} ({note})"
     return {"theme": theme.name, "seed": seed, "commander": best.draft.commander, "position": best.position, "book": book,
             "measure": best.measure.told(), "checked": [how, games]}, note
+
+
+def compose_many(journal: Path, *, hours: float, minutes: float = 5.0, workers: int = 3, tag: str = "r", only: Iterable[str] = (),
+                 echo: Callable[[str], None] = say) -> None:
+    """Composes for `hours`, a theme after the other, `minutes` on each; `tag` names the seeds, so another one gives others."""
+    end_if_it_grows()
+    stock, junk, known = themes.stocked(CardDatabase(), forge_dir())
+    wanted = [t for t in stock if not only or any(o in t.name for o in only)]
+
+    def work(worker: ForgeWorker, job: tuple[themes.Theme, str]) -> dict:
+        theme, seed = job
+        made, why = compose(worker, theme, seed, known, junk, minutes=minutes)
+        said = f"{made['measure']['score']:.0f}, {why}" if made else f"no: {why}"
+        return {"theme": theme.name, "seed": seed, "why": why, "result": f"{theme.name} {seed}: {said}"} | ({"puzzle": made} if made else {})
+
+    jobs = [(f"{t.name} {tag}{n}", (t, f"{tag}{n}")) for n in range(500) for t in wanted]
+    in_parallel(jobs, journal, work, workers=workers, echo=echo, hours=hours)
+
+
+def as_draft(design: Mapping, kind: themes.Theme, colors: Mapping[str, frozenset[str]]) -> Draft:
+    """A design as what the composer changes: its basic lands as a pattern of colours, all else of it kept."""
+    letters = {name: letter for letter, name in BASICS.items()}
+    mine = {zone: list(design["me"].get(zone) or []) for zone in ZONES}
+    theirs = {zone: list(design["them"].get(zone) or []) for zone in ZONES if zone != "library"}
+    pattern = "".join(letters[c] for c in mine["battlefield"] if c in letters)
+    mine["battlefield"] = [c for c in mine["battlefield"] if c not in letters]
+    own = [c for zone in ("hand", "battlefield") for c in mine[zone]]
+    fixed = frozenset(c for side in (mine, theirs) for cards in side.values() for c in cards)
+    names = [c["commander"] for c in design["position"]["commander_casts"]]
+    return Draft(replace(kind, name=design["name"], mine=(("hand", 0, 0, tuple(own)), *kind.mine)), pattern or "W", names[0], mine, [theirs],
+                 [design["me"].get("life", 20), design["them"].get("life", 20)], len(pattern), names, 6, poison=design["them"].get("poison", 0), fixed=fixed)
+
+
+def sharpen(designed: Path, journal: Path, *, minutes: float = 8.0, times: int = 2, workers: int = 1, hours: float | None = None, only: Iterable[str] = (), echo: Callable[[str], None] = say) -> None:
+    """Makes the designs harder that were won, or not won as they stood: decoys, answers, a land or some life more or less."""
+    end_if_it_grows()
+    (kind,), junk, colors = themes.stocked(CardDatabase(), forge_dir(), [themes.DESIGNED])
+    rows = [r | {"key": key} for key, r in verdicts(designed).items() if "no such card" not in r["result"] and r.get("design") and (not only or any(o in key for o in only))]
+
+    def work(worker: ForgeWorker, job: tuple[dict, str]) -> dict:
+        design, seed = job
+        draft = as_draft(design, kind, colors)
+        made, why = compose(worker, draft.theme, seed, colors, junk, minutes=minutes, design=draft)
+        said = f"{made['measure']['score']:.0f}, {why}" if made else f"no: {why}"
+        return {"theme": design["name"], "seed": seed, "why": why, "result": f"{design['name']} {seed}: {said}"} | ({"puzzle": made} if made else {})
+
+    in_parallel([(f"{r['key']} s{n}", (r["design"], f"s{n}")) for n in range(times) for r in rows], journal, work, workers=workers, echo=echo, hours=hours)

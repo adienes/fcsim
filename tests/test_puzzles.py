@@ -6,14 +6,17 @@ import itertools
 import json
 import re
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
-from fcsim.agents import Reply
+from fcsim.agents import FakeRunner, Reply, RunnerError
 from fcsim.files import read_lines
+from fcsim.forge.puzzles.book import check_book
 from fcsim.forge.puzzles.judge import Defender, attempt
 from fcsim.forge.puzzles.play import check_puzzle, first_answer, play, read_puzzle
 from fcsim.forge.puzzles.position import BOARD
+from fcsim.forge.puzzles.search import OutOfBudget
 from fcsim.forge.puzzles.show import render_book
 
 PUZZLES = sorted((Path(__file__).parent.parent / "puzzles").glob("*.json"))
@@ -67,7 +70,7 @@ def test_a_model_is_asked_for_its_move_and_told_nothing_of_a_win(worker, helper)
             return Reply(text="", data={"choices": [pick], "why": "burn"}, seconds=0.0, cost_usd=0.0)
 
     row = attempt(worker, helper, puzzle, Model)
-    assert row["solved"] and row["moves"] == 2 and row["fallbacks"] == 0
+    assert row["solved"] and row["moves"] == 2
     assert "ROUND 6 (table turn 9)" in asked[1] and "cards you know: Shock" in asked[1]
     assert "RECENT" not in asked[1], "how the board was set up is not in the log"
     for text in asked:
@@ -103,6 +106,34 @@ def test_a_model_has_to_win_against_the_best_defence(worker, helper):
     assert len(asked) == len(set(asked)), "what it has answered is not asked, or paid for, again"
     row = attempt(worker, helper, puzzle, model(("You", "Cast Lightning Bolt")))
     assert row["solved"] is False and "Cast Counterspell {U}{U}" in row["games"][0]["opponents"], row
+
+
+def test_a_check_that_runs_out_of_time_says_how_many_defences_lost(monkeypatch):
+    """The check of the whole suite ended with an error in its last puzzles, in one with 3,422 defences beaten (2026-12-25)."""
+    ran: list[tuple] = []
+
+    def played(search, book, plan):
+        if len(ran) == 3:
+            raise OutOfBudget("3 games")
+        ran.append(plan)
+        return SimpleNamespace(void=False, result={"won": True}, ways=[3, 3], told=[])
+
+    monkeypatch.setattr("fcsim.forge.puzzles.book.played_out", played)
+    assert check_book(None, {"board": []}, 0, []) == (True, "3 defences lose, of more", 3)
+
+
+def test_nobody_plays_on_for_a_model_that_gives_no_answer(worker, helper):
+    """Forge's AI took the move, and what it won from there counted as the model's (found in a review, 2026-12-25)."""
+    puzzle = json.loads(PUZZLES[0].read_text(encoding="utf-8"))
+
+    class Model(FakeRunner):
+        def __init__(self, answer) -> None:
+            super().__init__([answer] * 9)
+
+    row = attempt(worker, helper, puzzle, lambda: Model({"choices": [999], "why": "?"}))
+    assert row["solved"] is False and row["why"].startswith("answer broke the frame's rules twice") and row["moves"] == 2
+    row = attempt(worker, helper, puzzle, lambda: Model(RunnerError("no such model")))
+    assert row["solved"] is None and "no such model" in row["why"]
 
 
 def test_a_model_has_the_turns_a_position_leaves(worker, helper):
@@ -211,7 +242,7 @@ def test_every_order_an_opponent_can_put_its_triggers_in_is_a_defence():
 def test_a_puzzle_in_the_library_says_what_it_is(path):
     puzzle = read_puzzle(path)
     # "turns" is there only where the solver has more than one
-    assert puzzle["id"] == path.stem and set(BOARD) - {"turns", "goal", "opening", "starting_life"} <= set(puzzle["position"])
+    assert puzzle["id"] == path.stem and set(BOARD) - {"turns", "goal", "opening", "starting_life", "tap_by_hand"} <= set(puzzle["position"])
     assert puzzle["to_move"] in puzzle["position"]["names"] and len(puzzle["position"]["names"]) == puzzle["kind"]["opponents"] + 1
     assert puzzle["proof"]["book"]
     assert puzzle["proof"]["library"] in ("any", "shown")

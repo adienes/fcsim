@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import re
 
-from .database import CardDatabase, CardsError
+from .database import CardDatabase, CardsError, card_database
 from .model import Card
 from .validate import Deck, can_be_commander
 
@@ -136,7 +136,7 @@ def search(query: str, database: CardDatabase | None = None, *, limit: int = 25,
     """The first cards matching a Scryfall-style query, with what is worth showing of each. With `deck`, only what it could
     add: cards within its colour identity that it does not run. That is no term of the query, where an `or` would bind it
     to the last alternative alone."""
-    database = database or CardDatabase()
+    database = database or card_database()
     found = matching(query, database)
     if deck is not None:
         running = {card.oracle_id for card in [*deck.commanders, *(card for card, _ in deck.cards)]}

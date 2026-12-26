@@ -6,11 +6,14 @@ import argparse
 from pathlib import Path
 
 from ...files import read_lines
+from ...forge.engine.install import ForgeError
 from ...forge.engine.pool import WorkerPool, each
+from ...forge.puzzles.compose import compose_many, sharpen
 from ...forge.puzzles.judge import play_set
 from ...forge.puzzles.library import gather, write_suite
 from ...forge.puzzles.play import check_puzzle, read_puzzle
-from ...forge.puzzles.prove import compose_many, prove_designed, prove_published, sharpen
+from ...forge.puzzles.prove import prove_designed, prove_published
+from ...forge.puzzles.search import OutOfBudget
 from ...forge.puzzles.show import render_attempts, render_library, render_puzzle
 from ...forge.seat.frames import ANSWER_FORM
 from .. import shared
@@ -72,7 +75,7 @@ def _step(steps, name: str, run, told: str, *, workers: bool = True, library: bo
     step = steps.add_parser(name, help=told)
     step.set_defaults(run=run)
     if workers:
-        step.add_argument("--workers", type=int, default=3, help="Forge JVMs, a core and a third each (default 3)")
+        step.add_argument("--workers", type=int, default=3, help="Forge JVMs, a core each (default 3)")
     if library:
         step.add_argument("--library", type=Path, default=Path("puzzles"), help="The library's directory (default puzzles)")
     if journal:
@@ -123,8 +126,11 @@ def _check(args: argparse.Namespace) -> int:
     with WorkerPool(args.workers) as pool:
 
         def one(puzzle: dict) -> bool:
-            with pool.worker() as worker:
-                won, found_out, games = check_puzzle(worker, puzzle)
+            try:
+                with pool.worker() as worker:
+                    won, found_out, games = check_puzzle(worker, puzzle)
+            except (ForgeError, OutOfBudget) as exc:  # this one is not shown to be won, and the others are looked at all the same
+                won, found_out, games = False, f"{type(exc).__name__}: {exc}", 0
             print(f"{puzzle['id']}: {found_out} ({games} games)", flush=True)
             return won
 

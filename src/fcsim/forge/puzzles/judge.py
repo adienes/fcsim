@@ -14,7 +14,7 @@ from ...agents import Runner
 from ...files import read_lines
 from ..engine.pool import WorkerPool
 from ..engine.worker import ForgeWorker
-from ..seat.pilots import SeatAgent
+from ..seat.pilots import BROKE_THE_RULES, SeatAgent
 from .answers import Sorted, TooWide, said
 from .play import pilot_of
 from .position import board_of
@@ -77,6 +77,7 @@ class _Game:
         self.others: list[tuple[str, ...]] = []  # what the opponents could have said instead, as plans
         self.last_play = ("", 0)  # the model's, and how much the opponents had said before it
         self.turned: tuple[str, int] | None = None  # its last play before a winning defence was there
+        self.no_answer: str | None = None  # why the model gave none, which ends the game: nobody plays on for it
 
     def __call__(self, frame: dict) -> dict:
         return self._model(frame) if frame["seat"] == self.seat else self._opponent(frame)
@@ -85,15 +86,14 @@ class _Game:
         before = tuple(self.words)
         if before not in self.given:
             reply = self.pilot.decide(frame)
-            self.given[before] = {"fallback": reply.get("reason", "")} if "fallback_ai" in reply else {
-                **self.pilot.history[-1], "reply": {k: reply[k] for k in ("choices", "number", "name") if k in reply}}
+            if "fallback_ai" in reply:
+                self.no_answer = reply["reason"]
+                return {"end_game": True}
+            self.given[before] = {**self.pilot.history[-1], "reply": {k: reply[k] for k in ("choices", "number", "name") if k in reply}}
         else:
             self.pilot.keep_plan(self.given[before].get("plan"), self.given[before].get("round", 0))
         did = self.given[before]
         self.told.append(did)
-        if "fallback" in did:
-            self.words.append("(Forge's AI)")
-            return {"fallback_ai": True}
         if did.get("decision") in ("choose_action", "declare_attackers"):
             self.last_play = (" / ".join(did.get("labels", []))[:160], len(self.theirs))
         self.way.append(Sorted(frame).kept(did["reply"]))
@@ -135,13 +135,14 @@ class _Game:
 def attempt(worker: ForgeWorker, helper: ForgeWorker, puzzle: Mapping, new_runner: Callable[[], Runner], *, forks: int = FORKS) -> dict:
     """One attempt: a move at a time, none taken back. `helper` is the JVM the opponents think in.
 
-    The row says whether it was solved, and where not, the move after which the best defence wins and that defence."""
+    The row says whether it was solved, and where not, the move after which the best defence wins and that defence. A model that
+    twice gives an answer the question does not allow has missed; one that could not be asked is not judged."""
     seat = puzzle["position"]["names"].index(puzzle["to_move"])
     dealt = {"state": board_of(puzzle["position"]), "solver": seat, "seed": 1, "timeout_seconds": 900, "tap_by_hand": True,
              "show_hands": puzzle["shown"]["hands"], "show_library": puzzle["shown"]["library"]}
     defender = Defender(helper, puzzle)
     given: dict[tuple[str, ...], dict] = {}  # the model's answers, by all that was said before
-    row: dict = {"id": puzzle["id"], "solved": False, "why": "", "games": [], "moves": 0, "fallbacks": 0, "cost_usd": 0.0}
+    row: dict = {"id": puzzle["id"], "solved": False, "why": "", "games": [], "moves": 0, "cost_usd": 0.0}
     todo: list[tuple[str, ...]] = [()]
     tried: set[tuple[str, ...]] = set()
     while todo and len(row["games"]) <= forks:
@@ -156,11 +157,12 @@ def attempt(worker: ForgeWorker, helper: ForgeWorker, puzzle: Mapping, new_runne
         finally:
             pilot.close()
         row["moves"] += pilot.calls
-        row["fallbacks"] += pilot.fallbacks
         row["cost_usd"] = round(row["cost_usd"] + pilot.cost_usd, 6)
         row["games"].append(game.row(result))
         if result.get("error"):
             return row | {"solved": None, "why": f"broke off: {result['error']}"}
+        if game.no_answer:
+            return row | {"solved": False if game.no_answer.startswith(BROKE_THE_RULES) else None, "why": game.no_answer}
         if not result["won"]:
             return row | {"why": game.lost(result)}
         todo += game.others

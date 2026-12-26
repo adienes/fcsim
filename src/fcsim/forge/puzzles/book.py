@@ -9,8 +9,8 @@ from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 
 from ..engine.worker import ForgeWorker, in_order
-from .answers import Sorted, TooWide, answers, said
-from .search import OutOfBudget, Search, Unopposed
+from .answers import TooWide, answers, said
+from .search import OutOfBudget, Search
 
 
 def idle(words: Collection[str]) -> str:
@@ -96,46 +96,6 @@ class Along:
 
     def fit(self, frame: Mapping) -> tuple[int, bool]:
         return self.heard, not self.left
-
-
-def scouted(search: Search, seconds: float) -> bool | None:
-    """Looks for a win with no one resisting first, so the search knows which plays tend to be part of one. False: there is
-    none even so; None: none was found in the time."""
-    scout = Unopposed(search.worker, search.position, search.solver, max_seconds=seconds, seed=search.seed, hints=search.hints)
-    try:
-        found: bool | None = scout.solve()
-    except OutOfBudget:
-        found = None
-    search.tree.learn_from(scout.tree, mine=True)
-    return found
-
-
-def told_apart(search: Search, most: int = 8) -> list[str]:
-    """What the bridge's key of a position leaves out (PositionKey.java), by where the search strayed: the positions that one answer
-    in what was taken for one position led to, and in what they differ."""
-
-    def at_the_end(way: tuple[dict, ...]) -> tuple[str, str]:
-        """What there is to know where these answers lead, and the last of them in words."""
-        met: list[dict] = []
-
-        def answer(frame: dict) -> dict:
-            met.append(frame)
-            return Sorted(frame).given(way[len(met) - 1]) if len(met) <= len(way) else {"end_game": True}
-
-        search.play(answer, answer, whole_keys=True)
-        asked = Sorted(met[-1]).frame
-        offered = [f"{'group' if o in (asked.get('groups') or []) else 'option'} {o['label']}" for o in (*(asked.get("groups") or []), *(asked.get("options") or []))]
-        return "~".join([met[-1]["key"], asked["decision"], asked.get("source", ""), asked.get("title", ""), *offered]), said(Sorted(met[-2]).frame, way[-1]) if len(met) > 1 else ""
-
-    def pieces(key: str) -> Counter[str]:
-        return Counter(re.split(r"[~\n]", key))
-
-    found = []
-    for remembered, came in search.strays[:most]:
-        (was, _), (now, word) = at_the_end(remembered), at_the_end(came)
-        less, more = pieces(was) - pieces(now), pieces(now) - pieces(was)
-        found.append(f"after {word}: {' ~ '.join(less) or 'nothing'} BUT NOW {' ~ '.join(more) or 'nothing'}")
-    return found
 
 
 class Follower:
@@ -229,8 +189,8 @@ def played_out(search: Search, book: list[dict], plan: Sequence[int] = ()) -> Pl
 
 def check_book(worker: ForgeWorker, position: Mapping, solver: int, book: list[dict], *, most: int = 1500,
                max_seconds: float = 240.0, seed: int = 1, taken_back: set[str] | None = None) -> tuple[bool, str, int]:
-    """Plays the book out to the end against the opponents' answers, all of them if they are at most `most` games, else that
-    many drawn at random: (whether it always won, why not, the games played). `taken_back` gets the opponents' plays that Forge
+    """Plays the book out to the end against the opponents' answers, all of them if they are at most `most` games and take no more
+    than `max_seconds`, else as many drawn at random: (whether it always won, why not, the games played). `taken_back` gets the opponents' plays that Forge
     took back, each with what was said before it, to be looked over: a legal one would be a defence nobody tried."""
     search = Search(worker, position, solver, max_runs=most + 1, max_seconds=max_seconds, seed=seed)
     todo: list[tuple[int, ...]] = [()]
@@ -242,6 +202,11 @@ def check_book(worker: ForgeWorker, position: Mapping, solver: int, book: list[d
             game = played_out(search, book, plan)
         except TooWide as exc:
             return False, f"more answers than can be tried: {exc}", games
+        except OutOfBudget:
+            if not games:
+                raise
+            todo.append(plan)
+            break
         games += 1
         if game.void and taken_back is not None:
             taken_back.add(" > ".join(words if decision else f"THEY: {words}" for decision, _, words in game.told[-6:]))

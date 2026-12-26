@@ -5,9 +5,9 @@ import json
 import pytest
 
 from fcsim.cards import CardDatabase
-from fcsim.forge.puzzles.compose import changed
+from fcsim.forge.puzzles.compose import as_draft, changed
 from fcsim.forge.puzzles.position import hinted, read_designs, unknown_cards
-from fcsim.forge.puzzles.prove import as_draft, verdicts
+from fcsim.forge.puzzles.runs import verdicts
 from fcsim.forge.puzzles.script import Script
 from fcsim.forge.puzzles.themes import Theme
 
@@ -31,7 +31,7 @@ def test_a_design_becomes_a_position(design):
 
 def test_the_commanders_added_to_a_puzzle_do_nothing_from_the_command_zone():
     """Derevi could be put into play from there for four mana, in puzzles that had no Derevi (2026-12-25)."""
-    from fcsim.forge.puzzles.compose import COMMANDERS, OPPONENTS
+    from fcsim.forge.puzzles.position import COMMANDERS, OPPONENTS
 
     db = CardDatabase()
     for name in (*COMMANDERS.values(), *OPPONENTS):

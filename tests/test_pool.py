@@ -6,22 +6,26 @@ import time
 import pytest
 
 from fcsim.forge.engine.pool import WorkerPool, each
+from fcsim.forge.engine.worker import ForgeCrashError
 
 
 class _Worker:
     def __init__(self) -> None:
-        self.at_work = self.closed = False
+        self.at_work = self.closed = self.killed = False
+
+    def kill(self) -> None:
+        self.killed = True
 
     def close(self) -> None:
         self.closed = True
 
 
-def _pool(size: int, **given) -> tuple[WorkerPool, list[tuple[float, _Worker]]]:
-    pool, made = WorkerPool(size, **given), []
+def _pool(size: int) -> tuple[WorkerPool, list[_Worker]]:
+    pool, made = WorkerPool(size), []
 
     def new() -> _Worker:
-        made.append((time.monotonic(), _Worker()))
-        return made[-1][1]
+        made.append(_Worker())
+        return made[-1]
 
     pool._new = new
     return pool, made
@@ -46,14 +50,18 @@ def test_a_pool_boots_no_more_than_are_wanted_and_keeps_them():
         with pytest.raises(RuntimeError), pool.worker():
             raise RuntimeError
         _use(pool)  # it was given back
-        assert len(made) == 3 and not any(worker.closed for _, worker in made)
-    assert all(worker.closed for _, worker in made)
+        assert len(made) == 3 and not any(worker.closed or worker.killed for worker in made)
+    assert all(worker.closed for worker in made)
 
 
-def test_workers_that_start_apart_wait_for_it_or_for_an_idle_one():
-    pool, made = _pool(2, apart=0.15)
-    each(range(4), lambda _: _use(pool, 0.1), at_once=2)
-    assert len(made) == 2 and made[1][0] - made[0][0] >= 0.15
+def test_a_worker_that_forge_broke_down_in_is_ended_before_the_next_has_it():
+    """The puzzles' second JVM, which the opponents think in, went back to work out of memory (found in a review, 2026-12-25)."""
+    pool, made = _pool(1)
+    with pytest.raises(ForgeCrashError), pool.worker():
+        raise ForgeCrashError("OutOfMemoryError")
+    assert made[0].killed
+    _use(pool)
+    assert len(made) == 1
 
 
 def test_once_stopped_no_job_is_begun_and_a_fault_is_raised_after_the_others_finish():

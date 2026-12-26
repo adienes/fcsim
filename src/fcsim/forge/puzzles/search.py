@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import time
+from collections import Counter
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from typing import Protocol
 
@@ -107,19 +109,16 @@ class Search:
         """Works on the position until it is known whether the player to move wins it, or `games` have been played."""
         nodes, top = self.tree.nodes, self.tree.nodes[start]
         begun = self.runs
-        idle = 0  # turns of this loop since the last game: positions that lead back to each other can keep it going round
         while top.value is None and (games is None or self.runs - begun < games):
-            idle += 1
-            if idle > 100 or time.monotonic() > self.deadline:
+            if time.monotonic() > self.deadline:
                 if games is None:
-                    raise OutOfBudget("going round in circles" if idle > 100 else f"{self.runs} games")
+                    raise OutOfBudget(f"{self.runs} games")
                 break
             walk = self.tree.nearest(start)
             if not walk:
                 break
             last, i = walk[-1]
             if nodes[last].then[i] is None:
-                idle = 0
                 game = _Game(self, (*top.way, *(nodes[k].replies[i] for k, i in walk)), [k for k, _ in walk])
                 self.tree.weigh_back(game.path[len(top.way):])
             self.tree.weigh_back(walk)
@@ -269,7 +268,7 @@ class _Game:
             before, i = self.path[-1]
             node = self.tree.nodes[before]
             if node.then[i] is None or node.value is None:  # what a settled position rests on stays
-                node.then[i] = key if key not in self._met else False  # round in a circle, nothing is won
+                node.then[i] = key
 
     def _as_forced(self, node: Node, frame: dict) -> int:
         reply = self.forced[len(self._way)]
@@ -331,3 +330,43 @@ class Unopposed(Search):
         """Whether the player to move wins once these answers have been given, found in at most `games`."""
         after = self.follow(way)
         return bool(self.settle(after, games)) if isinstance(after, str) else after is True
+
+
+def scouted(search: Search, seconds: float) -> bool | None:
+    """Looks for a win with no one resisting first, so the search knows which plays tend to be part of one. False: there is
+    none even so; None: none was found in the time."""
+    scout = Unopposed(search.worker, search.position, search.solver, max_seconds=seconds, seed=search.seed, hints=search.hints)
+    try:
+        found: bool | None = scout.solve()
+    except OutOfBudget:
+        found = None
+    search.tree.learn_from(scout.tree, mine=True)
+    return found
+
+
+def told_apart(search: Search, most: int = 8) -> list[str]:
+    """What the bridge's key of a position leaves out (PositionKey.java), by where the search strayed: the positions that one answer
+    in what was taken for one position led to, and in what they differ."""
+
+    def at_the_end(way: tuple[dict, ...]) -> tuple[str, str]:
+        """What there is to know where these answers lead, and the last of them in words."""
+        met: list[dict] = []
+
+        def answer(frame: dict) -> dict:
+            met.append(frame)
+            return Sorted(frame).given(way[len(met) - 1]) if len(met) <= len(way) else {"end_game": True}
+
+        search.play(answer, answer, whole_keys=True)
+        asked = Sorted(met[-1]).frame
+        offered = [f"{'group' if o in (asked.get('groups') or []) else 'option'} {o['label']}" for o in (*(asked.get("groups") or []), *(asked.get("options") or []))]
+        return "~".join([met[-1]["key"], asked["decision"], asked.get("source", ""), asked.get("title", ""), *offered]), said(Sorted(met[-2]).frame, way[-1]) if len(met) > 1 else ""
+
+    def pieces(key: str) -> Counter[str]:
+        return Counter(re.split(r"[~\n]", key))
+
+    found = []
+    for remembered, came in search.strays[:most]:
+        (was, _), (now, word) = at_the_end(remembered), at_the_end(came)
+        less, more = pieces(was) - pieces(now), pieces(now) - pieces(was)
+        found.append(f"after {word}: {' ~ '.join(less) or 'nothing'} BUT NOW {' ~ '.join(more) or 'nothing'}")
+    return found
