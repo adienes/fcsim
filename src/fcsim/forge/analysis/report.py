@@ -373,7 +373,7 @@ def _matchup_rows(per_game: list[dict], deck: str, summary: dict) -> dict[str, d
         }
     for key in ("pvalue", "wr_pvalue"):
         for row, adj in zip(rows.values(), holm([r[key] for r in rows.values()]), strict=True):
-            row[f"{key}holm"] = adj
+            row[f"{key}_holm"] = adj
     return rows
 
 
