@@ -157,7 +157,7 @@ def test_mana_with_a_restriction_counts_only_toward_what_it_is_known_to_pay_for_
     told = table.mana_ready(0)
     assert {a["name"] for a in table.affordable(0)} == {one}                                           # an Island and mana for Myr alone: only {U} is paid
     assert [(s["amount"], s.get("restricted", {}).get("amount")) for s in told] == [(1, None), (0, 2)] and told[1]["restricted"]["text"] == MYR_ONLY[0]["restriction"]
-    assert len(mana.uses(table.game, 0, table.card_lookup)) == 1 and not mana.settle(table.game, mana.parse_cost("{2}"), [rock], [], table.card_lookup).short
+    assert len(mana.uses(table.game, 0)) == 1 and not mana.settle(table.game, mana.parse_cost("{2}"), [rock], []).short
     # The card data says which kinds of spell the mana is certain to cast, and the table matches them against a type line: no sentence is read.
     table.card_lookup(two)["type_line"], table.card_lookup(other)["type_line"] = "Artifact Creature — Myr", "Sorcery"
     assert mana.fits(MYR_ONLY[0], table.card_lookup(two)) and not mana.fits(MYR_ONLY[0], table.card_lookup(other)) and not mana.fits({**MYR_ONLY[0], "spells": []}, table.card_lookup(two))

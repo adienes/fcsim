@@ -283,7 +283,7 @@ def pilot_record(game_dir: str | Path) -> dict:
         if step not in _NO_MAIN_PHASE_LEFT:   # what it held while a main phase was still to come, or under way
             now["held"] |= {game.objects[i].name for i in [*me.hand, *me.command]}
         if table.land_play_open(seat):     # the lands it held when it could have played one: the last such moment that it held any
-            row["lands_it_could_have_played"] = lands_in_hand(game, seat, lookup) or row.get("lands_it_could_have_played", [])
+            row["lands_it_could_have_played"] = lands_in_hand(game, seat) or row.get("lands_it_could_have_played", [])
         if its_chance or step in _AFTER_COMBAT or (step == "main1" and "in_hand" not in row):
             payable = _payable(table, seat)
             if step in ("main1", "main2"):

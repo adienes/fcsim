@@ -454,9 +454,8 @@ def _create_token(s: Step) -> None:
         source = mutations.get(game, op["copy_of"])
         definition = {"name": source.name, "copy": True, **definition}
         if rules.tapped_entry(game):
-            lookup = getattr(game, "_lookup", None)
-            source_tapped = bool(known(source, lookup).get("enters_tapped"))
-            printed = (lookup(definition["name"]) if lookup else None) or {}
+            source_tapped = bool(known(game, source).get("enters_tapped"))
+            printed = game.card(definition["name"])
             if source_tapped != bool(printed.get("enters_tapped")):
                 definition["enters_tapped"] = source_tapped
     if not definition.get("name"):

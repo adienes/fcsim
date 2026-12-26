@@ -81,16 +81,16 @@ class _Seat:
     """One seat's mana and what bears on it, worked out once for all the cards asked about."""
 
     def __init__(self, table: Table, database: CardDatabase, seat: int) -> None:
-        self.table, self.database, self.seat, self.game, self.lookup = table, database, seat, table.game, table.card_lookup
+        self.table, self.database, self.seat, self.game = table, database, seat, table.game
         game, self.cards = table.game, {}
-        self.uses = mana.uses(game, seat, self.lookup)
+        self.uses = mana.uses(game, seat)
         self.mine = [obj for obj in (game.objects[i] for i in game.battlefield) if obj.controller == seat and not obj.phased_out]
         # Whatever is in play and speaks to this seat: its own permanents and the notes on them, the ledger's entries for
         # it, and an effect of anybody's that names no "you" ("Spells cost {1} less to cast").
         self.effects = [self.text(obj) for obj in self.mine if not obj.face_down] + [str(note.get("text", "")) for obj in self.mine for note in obj.annotations] \
             + [text for e in game.ledger if (text := str(e.get("text", ""))) and (e.get("controller") == seat or not re.search(r"\byou\b", text, re.I))]
         uncounted = any(way["owed"] or not (way["taps"] or way["sacrifice"]) or (way["sacrifice"] and not rules.sources_pay(game))
-                        for obj in self.mine for way in mana.ways(game, obj, self.lookup))
+                        for obj in self.mine for way in mana.ways(game, obj))
         self.short = uncounted or any(source.get("restricted") for source in table.mana_ready(seat)) or any(_GOES_FURTHER.search(text) for text in self.effects)
 
     def card(self, obj):
@@ -107,7 +107,7 @@ class _Seat:
     def abilities(self, obj) -> list[dict]:
         """The activated abilities of this permanent or card that add no mana, as the table was told them: a permanent's at
         the level the table counts it to be at, a token's from its definition (`told.known`). A mana ability is no response."""
-        return known(obj, self.lookup).get("abilities") or []
+        return known(self.game, obj).get("abilities") or []
 
     def pays(self, cost: str, but: int | None = None) -> bool | None:
         """Whether the seat's ready mana pays this mana, with X at 0; None where the table cannot read it or its count of
@@ -126,7 +126,7 @@ class _Seat:
         game, price = self.game, ability["price"]
         if ability["timing"] == "sorcery" or (ability["timing"] == "own_turn" and game.turn.active != self.seat) or ability["zone"] != obj.zone:
             return False
-        if obj.zone == "battlefield" and ((price["taps"] and (obj.tapped or mechanics.summoning_sick(game, obj, self.lookup))) or (price["untaps"] and not obj.tapped)):
+        if obj.zone == "battlefield" and ((price["taps"] and (obj.tapped or mechanics.summoning_sick(game, obj))) or (price["untaps"] and not obj.tapped)):
             return False
         if isinstance(price["life"], int) and price["life"] > game.seats[self.seat].life:
             return False
@@ -138,15 +138,15 @@ class _Seat:
 def options(table: Table, database: CardDatabase, seat: int) -> Options:
     """What `seat` could cast or activate now at instant speed (see the module). It is asked only at a moment that is
     one: with something on the stack, or on another player's turn."""
-    game, lookup, found, me = table.game, table.card_lookup or (lambda _: None), Options(), _Seat(table, database, seat)
+    game, found, me = table.game, Options(), _Seat(table, database, seat)
     any_time = any(_FLASH_FOR_OTHERS.search(text) for text in me.effects)
 
     def fast(obj) -> bool:
-        facts = lookup(obj.name) or {}
+        facts = game.card(obj.name)
         return "Instant" in facts.get("types", []) or "Flash" in facts.get("keywords", []) or any_time or bool(_FLASH_FOR_OTHERS.search(me.text(obj)))
     for obj_id in [*game.seats[seat].hand, *game.seats[seat].command, *game.seats[seat].graveyard]:
         obj = game.objects[obj_id]
-        facts = lookup(obj.name) or {}
+        facts = game.card(obj.name)
         faces = [(face, f"half={face['name']}") for face in facts.get("halves", []) if rules.split_spells(game)
                  and ("Aftermath" in face["keywords"]) == (obj.zone == "graveyard")]
         if obj.zone != "graveyard" and rules.adventures(game) and (adventure := facts.get("adventure")):
@@ -156,13 +156,13 @@ def options(table: Table, database: CardDatabase, seat: int) -> Options:
             if "Instant" not in face["types"] and not any_time:
                 continue
             cost = mana.cost_of(face, tax, x=0)
-            if mana.reach(game, seat, cost, face, lookup) == "payable" and not face["additional_cost"]:
+            if mana.reach(game, seat, cost, face) == "payable" and not face["additional_cost"]:
                 found.cast.append(f"{face['name']} (cast with {selection})")
             elif cost is None or me.short or face["additional_cost"] or _PAID_OTHERWISE.search(me.text(obj)):
                 found.unsure.append(f"{face['name']} (what it costs here)")
     for held in table.payability(seat):
         obj = game.objects[table.handles[seat].resolve("c", held["card"])]
-        if (rules.split_spells(game) and (lookup(obj.name) or {}).get("halves")) or not fast(obj):
+        if (rules.split_spells(game) and game.card(obj.name).get("halves")) or not fast(obj):
             continue
         if len(getattr(me.card(obj), "faces", ())) == 1 and nothing_to_counter(table, me.text(obj)):
             continue  # a card of one face that only counters a spell, and no spell here that it could
@@ -186,7 +186,7 @@ def options(table: Table, database: CardDatabase, seat: int) -> Options:
         if not obj.face_known_to(seat):
             found.unsure += ["a card in exile with a note on it"] if obj.annotations else []
         elif fast(obj) and (obj.annotations or re.search(rf"\b{re.escape(obj.name)}\b", named) or _CAST_FROM_THERE.search(me.text(obj))
-                            or {keyword.lower() for keyword in (lookup(obj.name) or {}).get("keywords", [])} & FROM_ELSEWHERE):
+                            or {keyword.lower() for keyword in game.card(obj.name).get("keywords", [])} & FROM_ELSEWHERE):
             found.unsure.append(f"{obj.name} (from {obj.zone})")
     if me.uses and ledger.bearing(game, "unspent_mana", controller=seat):
         found.use.append("its mana (an effect of its own keeps unspent mana)")

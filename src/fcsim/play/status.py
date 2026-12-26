@@ -84,12 +84,12 @@ class Leavers:
             self.out.setdefault(seat, {**self.last, "conceded": False, "owed": reason})
 
 
-def lands_in_hand(game, seat: int, lookup) -> list[str]:
-    """The names of the cards in a seat's hand it could play as a land, by what the table was told of each card (`lookup`):
+def lands_in_hand(game, seat: int) -> list[str]:
+    """The names of the cards in a seat's hand it could play as a land, by what the table was told of each card:
     a modal card with a land on its back among them. Game 7618: Gandalf held Sea Gate Restoration // Sea Gate, Reborn with
     no other land, and the report said it had none to play."""
     def land(obj) -> bool:
-        told = (lookup(obj.name) if lookup else None) or {}
+        told = game.card(obj.name)
         return "land" in obj.type_line.lower() or "Land" in told.get("types", []) or "land_back" in told
     return [game.objects[i].name for i in game.seats[seat].hand if land(game.objects[i])]
 

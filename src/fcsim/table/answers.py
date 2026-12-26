@@ -48,7 +48,7 @@ class Answers:
                 name = face["name"] if halves else obj.name
                 costs.append((name, face, tax))
                 spells.setdefault(name, (obj_id, face if halves else None))
-        return [self._offer(seat, spells[name][0], used, half=spells[name][1]) for name, used in mana.affordable(self.game, seat, costs, self.card_lookup)]
+        return [self._offer(seat, spells[name][0], used, half=spells[name][1]) for name, used in mana.affordable(self.game, seat, costs)]
 
     def delve_options(self, seat: int) -> dict[int, int]:
         """For each spell brought within reach by delve, its object ID and the fewest cards needed before other cost changes."""
@@ -65,7 +65,7 @@ class Answers:
             cost = mana.cost_of(card, tax)
             if cost is None:
                 continue
-            sources = mana.uses(game, seat, self.card_lookup, paying=[card])
+            sources = mana.uses(game, seat, paying=[card])
             for count in range(min(cost[0], available) + 1):
                 if mana.plan([(cost[0] - count, cost[1])], sources) is not None:
                     if count:
@@ -94,7 +94,7 @@ class Answers:
         other cards its player holds, all but those in `but`, that could be paid for beside it."""
         if not self.card_lookup:
             return []
-        return mana.beside(game, seat, cost, card, self._costed([entry for entry in self._held(seat, game) if entry[0] not in but], game), self.card_lookup, spent=spent)
+        return mana.beside(game, seat, cost, card, self._costed([entry for entry in self._held(seat, game) if entry[0] not in but], game), spent=spent)
 
     def _castable(self, seat: int) -> list[tuple[int, int]]:
         """`_held`, without the cards whose additional cost the board shows no way of paying."""
@@ -127,7 +127,7 @@ class Answers:
         def of_each(found: list, amount: int) -> dict[str, int]:
             return {color: min(amount, max(sum(1 for unit in units if color in unit) for _, units in found)) for color in colors(most(found)[1])}
         by_source: dict[int, list] = {}
-        for obj, way, units in mana.usable(self.game, seat, self.card_lookup):
+        for obj, way, units in mana.usable(self.game, seat):
             by_source.setdefault(obj.id, []).append((way, units))
         ready = []
         for obj_id, found in by_source.items():
@@ -149,7 +149,7 @@ class Answers:
         whose additional cost the board shows no way of paying is in none (see `affordable`)."""
         if not self.card_lookup:
             return []
-        return mana.payable_together(self.game, seat, self._costed(self._castable(seat)), self.card_lookup, among=among)
+        return mana.payable_together(self.game, seat, self._costed(self._castable(seat)), among=among)
 
     def payments_together(self, seat: int, names: list[str]) -> list[dict] | None:
         """Payments that pay for all of these cards of `seat`'s at once, in the order given: an entry each, as `affordable`
@@ -165,7 +165,7 @@ class Answers:
             if found is None:
                 return None
             chosen.append(found)
-        paid = mana.together(self.game, seat, self._costed(chosen), self.card_lookup, others=self._costed([entry for entry in held if entry not in chosen]))
+        paid = mana.together(self.game, seat, self._costed(chosen), others=self._costed([entry for entry in held if entry not in chosen]))
         return None if paid is None else [self._offer(seat, obj_id, used) for (obj_id, _), used in zip(chosen, paid, strict=True)]
 
     def payments_in_turn(self, seat: int, names: list[str]) -> list[dict] | None:
@@ -184,7 +184,7 @@ class Answers:
             if cost is None:
                 return None
             cast.append(found)
-            used = payment.choice(self.game, seat, cost, card, self.card_lookup, self._kept_for(seat, self.game, cost, card, {i for i, _ in cast}, spent), spent=spent)
+            used = payment.choice(self.game, seat, cost, card, self._kept_for(seat, self.game, cost, card, {i for i, _ in cast}, spent), spent=spent)
             if used is None:
                 return None
             spent |= {use.slot for use in used}
@@ -206,13 +206,13 @@ class Answers:
         A card the table was told nothing of is left out."""
         if not self.card_lookup:
             return []
-        game, found, ready = self.game, [], mana.usable(self.game, seat, self.card_lookup)
+        game, found, ready = self.game, [], mana.usable(self.game, seat)
         delve = self.delve_options(seat)
         for obj_id, tax in self._held(seat):
             obj = game.objects[obj_id]
             card = self.card_lookup(obj.name)
             cost = mana.cost_of(card, tax)
-            reach = "payable" if obj_id in delve else mana.reach(game, seat, cost, card, self.card_lookup, ready=ready)
+            reach = "payable" if obj_id in delve else mana.reach(game, seat, cost, card, ready=ready)
             if reach is None:
                 continue
             extra = payment.additional(game, seat, obj, card)
@@ -225,16 +225,16 @@ class Answers:
         """The creatures `seat` could declare as attackers as the table stands, as far as it can tell
         (`mechanics.attack_problem`: untapped, no defender, there since its turn began or with haste), each as {"id",
         "card": its handle for `seat`, "name", "power": its power now, or None where the table does not know it}."""
-        game, lookup = self.game, self.card_lookup
-        return [{"id": obj.id, "card": self.handles[seat].of("c", obj.id), "name": obj.name, "power": (mechanics.stats(game, obj, lookup) or {}).get("power")}
-                for obj in mechanics.creatures(game, seat) if mechanics.attack_problem(game, obj, lookup) is None]
+        game = self.game
+        return [{"id": obj.id, "card": self.handles[seat].of("c", obj.id), "name": obj.name, "power": (mechanics.stats(game, obj) or {}).get("power")}
+                for obj in mechanics.creatures(game, seat) if mechanics.attack_problem(game, obj) is None]
 
     def open_attacks(self, seat: int) -> list[dict]:
         """The attacks of `seat`'s that nothing untapped could block (`mechanics.open_attacks` says exactly what that
         means and what it leaves out), each as {"id", "card": its handle for `seat`, "name", "power", "at": the seats of
         the opponents it is open at}. A fact about the board, and no advice: whether to attack is its player's to judge."""
         return [{"id": obj.id, "card": self.handles[seat].of("c", obj.id), "name": obj.name, "power": power, "at": at}
-                for obj, power, at in mechanics.open_attacks(self.game, seat, self.card_lookup)]
+                for obj, power, at in mechanics.open_attacks(self.game, seat)]
 
     def bearing(self, kind: str) -> list[dict]:
         """The effects in play that the table cannot apply itself and that speak of events of this kind (a key of
@@ -249,10 +249,10 @@ class Answers:
         if kind == "combat" and self.card_lookup:
             fighting = [i for entry in (*self.game.turn.attackers, *self.game.turn.blockers) for i in (entry["attacker"], entry.get("blocker"))]
             found += [{"source": source.name, "controller": source.controller, "text": text}
-                      for source, text in mechanics.said(self.game, self.card_lookup, "damage", [i for i in fighting if i is not None])]
+                      for source, text in mechanics.said(self.game, "damage", [i for i in fighting if i is not None])]
         return found
 
     def proposed_damage(self, viewer: int | None) -> dict | None:
         """This combat damage step as the table works it out, in `viewer`'s handles, with a line of
         text for each thing that would happen. None when it cannot, or no damage step is waiting."""
-        return combat.proposed(self.game, self.handles[viewer], self.card_lookup)
+        return combat.proposed(self.game, self.handles[viewer])

@@ -10,7 +10,6 @@ from __future__ import annotations
 
 from . import ledger, mechanics, mutations, rules, told, triggers
 from .model import Game, Obj, Seat
-from .told import Lookup
 
 _HOME = {"kind": "state_based", "rule": "903.9a"}  # what a commander's way to the command zone is the doing of
 # The rules the table names as what something was the doing of (`triggers.doing`: "state_based" and "replacement"), each
@@ -64,7 +63,7 @@ def remove_losers(game: Game) -> None:
         game.announcements.append(f"The table applies a state-based action: {name} loses ({reason}). {name} is out of the game.")
 
 
-def doomed(game: Game, lookup: Lookup | None) -> list[tuple[Obj, str, str]]:
+def doomed(game: Game) -> list[tuple[Obj, str, str]]:
     """Creatures the state-based actions remove, each with why and by which rule, where the table is sure: toughness 0 or less (rule
     704.5f), or lethal damage marked and no indestructibility (704.5g). It is sure only of a creature
     whose numbers it knows and which carries no note, and only while nothing on the ledger speaks of
@@ -75,10 +74,10 @@ def doomed(game: Game, lookup: Lookup | None) -> list[tuple[Obj, str, str]]:
     for obj in (game.objects[i] for i in game.battlefield):
         if "creature" not in obj.type_line.lower() or obj.annotations or obj.phased_out or obj.face_down:
             continue
-        known = mechanics.stats(game, obj, lookup)
+        known = mechanics.stats(game, obj)
         if known is None or known["toughness"] > max(0, obj.damage):
             continue
-        if rules.static_toughness(game) and not obj.computed and (told.known(obj, lookup).get("combat") or {}).get("modifies_own_toughness"):
+        if rules.static_toughness(game) and not obj.computed and (told.known(game, obj).get("combat") or {}).get("modifies_own_toughness"):
             continue
         if known["toughness"] <= 0:
             found.append((obj, "has toughness 0 or less and is put into its owner's graveyard (rule 704.5f)", "704.5f"))
@@ -90,10 +89,9 @@ def doomed(game: Game, lookup: Lookup | None) -> list[tuple[Obj, str, str]]:
 def bury(game: Game) -> None:
     """Before anyone receives priority (rule 704.3): the deaths the table is sure of. What dies here is seen by
     the triggers collected straight after, as it should be."""
-    lookup = getattr(game, "_lookup", None)
-    if lookup is None:
+    if game.lookup is None:
         return
-    for obj, why, rule in doomed(game, lookup):
+    for obj, why, rule in doomed(game):
         name = obj.name if obj.public else "A creature"
         with triggers.doing(game, {"kind": "state_based", "rule": rule}):
             gone = mutations.move(game, obj, "graveyard")

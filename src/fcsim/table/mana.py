@@ -21,7 +21,6 @@ from dataclasses import dataclass, field
 from ..cards.model import tapped_for
 from . import ledger, mechanics, rules, told
 from .model import Game, Obj, TableError
-from .told import Lookup
 
 COLORS = "WUBRG"
 _SYMBOL = re.compile(r"\{([^}]+)\}")
@@ -140,11 +139,11 @@ def of_a_kind(type_line: str, kinds: list[list[str]] | None) -> bool:
     return not kinds or any(all(named(str(word).lower()) for word in kind) for kind in kinds)
 
 
-def ways(game: Game, obj: Obj, lookup: Lookup | None) -> list[dict]:
+def ways(game: Game, obj: Obj) -> list[dict]:
     """The mana abilities of a permanent as the table was told them (`mana` in what is known of it; what each says is
     described at `cards.model.mana_abilities`). Where it was told only what tapping the card gives (`produces` and
     `mana_amount`), that is one ability with no cost but the tap."""
-    known = told.known(obj, lookup)
+    known = told.known(game, obj)
     if rules.modal_lands(game) and "front_mana" in known:
         return known["front_mana"]
     if known.get("mana") is not None:
@@ -184,12 +183,12 @@ def _burden(way: dict | None) -> tuple[int, int, int]:
     return (int(way["sacrifice"]), way["life"] + way["damage"], len(way["riders"])) if way else (0, 0, 0)
 
 
-def source(game: Game, obj: Obj, lookup: Lookup | None) -> dict | None:
+def source(game: Game, obj: Obj) -> dict | None:
     """What this permanent gives when it is used for mana, at the most and net of the mana its own ability takes:
     {"colors", "amount"}; None if it makes none the table knows of, or none without a cost only its player can pay
     ("Tap an untapped creature you control"). A token is read from its definition, and a Treasure defined by nothing
     but its name is the one rule 111.10a defines."""
-    found = [way for way in ways(game, obj, lookup) if not way["owed"]]
+    found = [way for way in ways(game, obj) if not way["owed"]]
     if not found:
         return None
     return {"colors": {color for way in found for color in way["colors"]}, "amount": max(0, *(len(made(game, obj, way)) - way["mana_in"] for way in found))}
@@ -235,7 +234,7 @@ def _floating(pool: list) -> list[Use]:
     return [Use(-(n + 1), (frozenset({m[0]}),), floating=m[0]) for n, m in enumerate(pool)]
 
 
-def usable(game: Game, seat: int, lookup: Lookup | None) -> list[tuple[Obj, dict, tuple[frozenset[str], ...]]]:
+def usable(game: Game, seat: int) -> list[tuple[Obj, dict, tuple[frozenset[str], ...]]]:
     """Every mana ability a seat could use now and the table could pay for whole, as (permanent, ability, the mana it
     gives): its cost is the tap, mana, life or the permanent itself, and nothing only its player can pay. An ability
     that taps needs its permanent untapped, and on a creature not there since its controller's turn began, haste
@@ -247,8 +246,8 @@ def usable(game: Game, seat: int, lookup: Lookup | None) -> list[tuple[Obj, dict
     for obj in (game.objects[i] for i in game.battlefield):
         if obj.controller != seat or obj.phased_out:
             continue
-        sick = mechanics.summoning_sick(game, obj, lookup)
-        for way in ways(game, obj, lookup):
+        sick = mechanics.summoning_sick(game, obj)
+        for way in ways(game, obj):
             if way["owed"] or not (way["taps"] or way["sacrifice"]) or (way["taps"] and (obj.tapped or sick)) or (way["sacrifice"] and not rules.sources_pay(game)):
                 continue
             units = made(game, obj, way)
@@ -257,7 +256,7 @@ def usable(game: Game, seat: int, lookup: Lookup | None) -> list[tuple[Obj, dict
     return found
 
 
-def uses(game: Game, seat: int, lookup: Lookup | None, *, paying: list[dict | None] | tuple = (), ready: list | None = None) -> list[Use]:
+def uses(game: Game, seat: int, *, paying: list[dict | None] | tuple = (), ready: list | None = None) -> list[Use]:
     """The mana a seat could spend right now, as the uses a `plan` chooses among: every usable ability of its
     permanents (`usable`, or `ready` where a caller has that already), and each mana floating in its pool.
 
@@ -267,7 +266,7 @@ def uses(game: Game, seat: int, lookup: Lookup | None, *, paying: list[dict | No
     affordable on mana that cannot be spent on it; what a player then taps is a payment, and a payment is not refused
     on a restriction."""
     found = []
-    for obj, way, units in usable(game, seat, lookup) if ready is None else ready:
+    for obj, way, units in usable(game, seat) if ready is None else ready:
         allowed = frozenset(bill for bill, card in enumerate(paying) if fits(way, card)) if way["restricted"] else None
         if allowed is None or allowed:
             found.append(Use(obj.id, units, way, fits=allowed))
@@ -445,7 +444,7 @@ class Settled:
 _ASSIGNMENTS = 4096  # more ways than this of having used what was tapped are not tried: the table then says it cannot tell
 
 
-def settle(game: Game, cost: Cost | None, tapped: list[Obj], floating: list[str], lookup: Lookup | None) -> Settled:
+def settle(game: Game, cost: Cost | None, tapped: list[Obj], floating: list[str]) -> Settled:
     """Which of its mana abilities each permanent tapped in a payment was used for, and so what the payment cost besides.
 
     A permanent with one mana ability was used for that one. Among several (a Talisman's colorless and its color with a
@@ -456,7 +455,7 @@ def settle(game: Game, cost: Cost | None, tapped: list[Obj], floating: list[str]
     the board, the ways that pay cost differently and none is least), an ability is settled only for a permanent whose
     abilities all cost the same, and the others are `unsure`."""
     result = Settled()
-    possible = {obj.id: [way for way in known if way["taps"]] or known for obj in tapped for known in [ways(game, obj, lookup)]}
+    possible = {obj.id: [way for way in known if way["taps"]] or known for obj in tapped for known in [ways(game, obj)]}
     count = 1
     for found in possible.values():
         count *= len(found)
@@ -498,7 +497,7 @@ def cost_of(card: dict | None, tax: int = 0, *, x: int | None = None) -> Cost | 
     return (cost[0] + tax, cost[1]) if cost is not None else None
 
 
-def beside(game: Game, seat: int, cost: Cost, card: dict | None, cards: list[tuple[str, dict | None, int]], lookup: Lookup | None, *,
+def beside(game: Game, seat: int, cost: Cost, card: dict | None, cards: list[tuple[str, dict | None, int]], *,
            spent: frozenset[int] | set[int] = frozenset()) -> list[Cost | None]:
     """The costs a payment for one card (`cost`, and what the table was told of it) should leave the colors for: of
     `cards` (as for `affordable`), those that could be paid for beside it, since mana left untapped is of use to no
@@ -506,36 +505,36 @@ def beside(game: Game, seat: int, cost: Cost, card: dict | None, cards: list[tup
     and unpayable, {1} was paid with the Plains that the white card beside it needed. `spent` are the uses
     (`Use.slot`) already taken."""
     costs = [(cost_of(other, tax), other) for _, other, tax in cards]
-    ready = usable(game, seat, lookup)
+    ready = usable(game, seat)
 
     def fits_beside(other_cost: Cost | None, other: dict | None) -> bool:
-        available = [use for use in uses(game, seat, lookup, paying=[card, other], ready=ready) if use.slot not in spent]
+        available = [use for use in uses(game, seat, paying=[card, other], ready=ready) if use.slot not in spent]
         return other_cost is not None and plan([cost, other_cost], available) is not None
     return [other_cost for other_cost, other in costs if fits_beside(other_cost, other)] or [other_cost for other_cost, _ in costs]
 
 
-def affordable(game: Game, seat: int, cards: list[tuple[str, dict | None, int]], lookup: Lookup | None) -> list[tuple[str, list[Use]]]:
+def affordable(game: Game, seat: int, cards: list[tuple[str, dict | None, int]]) -> list[tuple[str, list[Use]]]:
     """Of `cards` (name, what the table was told, commander tax), those the seat's ready mana could pay for right now,
     before any cost changes, each with the payment the table would make (`plan`): one that leaves the other cards of
     `cards` the colors they want."""
-    ready, costs = usable(game, seat, lookup), [cost_of(card, tax) for _, card, tax in cards]
+    ready, costs = usable(game, seat), [cost_of(card, tax) for _, card, tax in cards]
     found = []
     for index, (name, card, _) in enumerate(cards):
-        paid = plan([costs[index]], uses(game, seat, lookup, paying=[card], ready=ready), need=need_of(costs[:index] + costs[index + 1:])) \
+        paid = plan([costs[index]], uses(game, seat, paying=[card], ready=ready), need=need_of(costs[:index] + costs[index + 1:])) \
             if costs[index] is not None else None
         if paid is not None:
             found.append((name, paid[0]))
     return found
 
 
-def reach(game: Game, seat: int, cost: Cost | None, card: dict | None, lookup: Lookup | None, *, ready: list | None = None) -> str | None:
+def reach(game: Game, seat: int, cost: Cost | None, card: dict | None, *, ready: list | None = None) -> str | None:
     """How a seat's ready mana stands to one card's cost: "payable" (`plan` finds a payment), "colours" (there is as much
     mana as the cost has symbols, and no payment: the colours are not there) or "short" (too little mana). None for a
     card with no cost that can be paid (`cost_of`). The mana counted is what could go toward this card: mana that may
     be spent only on some things counts where the card is one of them."""
     if cost is None:
         return None
-    available = uses(game, seat, lookup, paying=[card], ready=ready)
+    available = uses(game, seat, paying=[card], ready=ready)
     if plan([cost], available) is not None:
         return "payable"
     most: dict[int, int] = {}
@@ -544,7 +543,7 @@ def reach(game: Game, seat: int, cost: Cost | None, card: dict | None, lookup: L
     return "colours" if sum(most.values()) >= cost[0] + len(cost[1]) else "short"
 
 
-def together(game: Game, seat: int, cards: list[tuple[str, dict | None, int]], lookup: Lookup | None, *, others: list[tuple[str, dict | None, int]] | tuple = (),
+def together(game: Game, seat: int, cards: list[tuple[str, dict | None, int]], *, others: list[tuple[str, dict | None, int]] | tuple = (),
              ready: list | None = None) -> list[list[Use]] | None:
     """The payments that pay for all of `cards` (as for `affordable`) at once, one for each in the order given and no
     source in two of them; None if the seat's ready mana cannot. `others` are the cards not being paid for, whose colors
@@ -552,10 +551,10 @@ def together(game: Game, seat: int, cards: list[tuple[str, dict | None, int]], l
     costs = [cost_of(card, tax) for _, card, tax in cards]
     if None in costs:
         return None
-    return plan(costs, uses(game, seat, lookup, paying=[card for _, card, _ in cards], ready=ready), need=need_of([cost_of(card, tax) for _, card, tax in others]))
+    return plan(costs, uses(game, seat, paying=[card for _, card, _ in cards], ready=ready), need=need_of([cost_of(card, tax) for _, card, tax in others]))
 
 
-def payable_together(game: Game, seat: int, cards: list[tuple[str, dict | None, int]], lookup: Lookup | None, *, among: int = 10) -> list[list[str]]:
+def payable_together(game: Game, seat: int, cards: list[tuple[str, dict | None, int]], *, among: int = 10) -> list[list[str]]:
     """The largest sets of `cards` (as for `affordable`) that the seat's ready mana could pay for together, each a list
     of names: every set that can be paid for and is part of no larger one that can. A card that cannot be paid for
     alone is in none, and a set of one is a card that fits with nothing else.
@@ -566,11 +565,11 @@ def payable_together(game: Game, seat: int, cards: list[tuple[str, dict | None, 
     largest first, so it is bounded by `among`: only the first that many such cards are considered, 2**among plans at
     the very worst. With ten cards that is a few milliseconds, since a set too large for the mana is dismissed by
     counting and `plan` tries one source of each kind; it can return as many as 252 sets, of which a caller shows a few."""
-    ready = usable(game, seat, lookup)
-    alone = [card for card in cards if together(game, seat, [card], lookup, ready=ready) is not None][:among]
+    ready = usable(game, seat)
+    alone = [card for card in cards if together(game, seat, [card], ready=ready) is not None][:among]
     found: list[frozenset[int]] = []
     for size in range(len(alone), 0, -1):
         for chosen in itertools.combinations(range(len(alone)), size):
-            if not any(set(chosen) <= larger for larger in found) and together(game, seat, [alone[i] for i in chosen], lookup, ready=ready) is not None:
+            if not any(set(chosen) <= larger for larger in found) and together(game, seat, [alone[i] for i in chosen], ready=ready) is not None:
                 found.append(frozenset(chosen))
     return [[alone[i][0] for i in sorted(chosen)] for chosen in found]

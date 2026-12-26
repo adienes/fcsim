@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import pickle
 import random
-from dataclasses import asdict, dataclass, field
+from collections.abc import Callable
+from dataclasses import InitVar, asdict, dataclass, field
 from typing import TypedDict
 
 STEPS = ("untap", "upkeep", "draw", "main1", "begin_combat", "declare_attackers", "declare_blockers",
@@ -35,6 +36,7 @@ SEAT_ZONES = ("library", "hand", "graveyard", "exile", "command")
 # A question asked as combat damage is dealt ends that step when it is answered; the pen does not go back to deal damage again.
 # 11 and later: see `rules`, where each of these is a named rule with its version, and every later one is described.
 MECHANICS = 29
+Lookup = Callable[[str], dict | None]
 
 
 NAMELESS = "a triggered ability"  # what an ability with no permanent or card to its name goes by on the stack, and wherever the journal names it
@@ -345,6 +347,14 @@ class Game:
     audit_pending: bool = False   # something auditable has happened since the last checkpoint was released
     gated: bool | str = False     # True: stop at every audit checkpoint and between turns; "turn": only between turns
     mechanics: int = 0            # which of the table's own rules apply: a journal replays under the rules it was played with
+    lookup: InitVar[Lookup | None] = None  # what the table was told about cards, by name (`Card.table_facts`): no part of the state, but wherever the state goes
+
+    def __post_init__(self, lookup: Lookup | None) -> None:
+        self.lookup = lookup
+
+    def card(self, name: str) -> dict:
+        """What the table was told of the card of this name; empty where it was told nothing."""
+        return (self.lookup(name) if self.lookup else None) or {}
 
     def new_id(self) -> int:
         self.next_id += 1
@@ -353,15 +363,15 @@ class Game:
     def copy(self) -> Game:
         """The whole game again, sharing nothing with this one: what a call is applied to, so that one refused halfway
         leaves the table as it was. Every live call makes one, and over a test suite that was most of the time spent:
-        a round trip through pickle makes the same copy in a third of what `copy.deepcopy` takes. What the table was
-        told about cards (`_lookup`, a function) is no part of the state, and is handed on as it is."""
+        a round trip through pickle makes the same copy in a third of what `copy.deepcopy` takes. `lookup`, a function,
+        is handed on as it is."""
         again = pickle.loads(pickle.dumps(self, protocol=pickle.HIGHEST_PROTOCOL))
-        again._lookup = getattr(self, "_lookup", None)
+        again.lookup = self.lookup
         return again
 
     def __getstate__(self) -> dict:
         """The game, and nothing that only goes with it for a while: the lookup, and what one call notes for its journal event (`triggers.doing`)."""
-        return {key: value for key, value in self.__dict__.items() if not key.startswith("_")}
+        return {key: value for key, value in self.__dict__.items() if key != "lookup" and not key.startswith("_")}
 
     def wait_for_trigger(self, seat: int, text: str, source: int | None = None, **more) -> Waiting:
         """Queue a trigger for its controller, who puts it on the stack or declines it before anyone gets priority."""

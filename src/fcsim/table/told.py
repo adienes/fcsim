@@ -11,12 +11,9 @@ from __future__ import annotations
 import functools
 import re
 from dataclasses import replace
-from collections.abc import Callable
 
 from ..cards.model import activated_abilities, always_enters_tapped, combat_facts, mana_abilities
-from .model import Obj
-
-Lookup = Callable[[str], dict | None]
+from .model import Game, Obj
 
 # Rule 111.10, for the predefined tokens whose definition bears on something the table does by itself (their mana and
 # their keywords): the text the rules give each, by the subtype that names it. An effect may add to it; a definition that
@@ -57,7 +54,7 @@ def text_of(obj: Obj) -> str:
     return said or next((text for subtype, text in PREDEFINED.items() if subtype.casefold() in named), "")
 
 
-def known(obj: Obj, lookup: Lookup | None) -> dict:
+def known(game: Game, obj: Obj) -> dict:
     """What the table knows of this object, in the shape the lookup gives a card (`Card.table_facts`): its types, type
     line, power, toughness, keywords, mana abilities, other activated abilities and what it says of combat, as far as
     they are known. A token's also has `text`, its rules text, since nothing else says what a token's keywords are.
@@ -65,8 +62,8 @@ def known(obj: Obj, lookup: Lookup | None) -> dict:
     if obj.face_down:
         return _FACE_DOWN
     if obj.copying is not None:  # a permanent that entered as a copy is what it copies, as a token copy is
-        return known(replace(obj, name=obj.copying["name"], token=obj.copying.get("token"), copying=None), lookup)
-    card = _at_its_level((lookup(obj.name) if lookup else None) or {}, obj)
+        return known(game, replace(obj, name=obj.copying["name"], token=obj.copying.get("token"), copying=None))
+    card = _at_its_level(game.card(obj.name), obj)
     if (back := card.get("land_back")) and obj.type_line == back["type_line"] and obj.zone == "battlefield":
         card = back
     if obj.token is None:
@@ -110,7 +107,7 @@ def _words(text: str) -> set[str]:
     return set(re.findall(r"[a-z0-9+/-]{3,}", text.casefold()))
 
 
-def unreached(obj: Obj, lookup: Lookup | None, text: str) -> dict | None:
+def unreached(game: Game, obj: Obj, text: str) -> dict | None:
     """Where `text` is an ability this permanent's card has only at a level (rules 711.2, 716.2a, 721.2a) and the
     permanent is not at that level: {"line": the ability as printed, "wanted": "8 or more charge counters", "has": "2",
     "rule", "sure"}. The text is the level's ability if it holds the printed line, or four fifths of its words: a hook
@@ -121,11 +118,11 @@ def unreached(obj: Obj, lookup: Lookup | None, text: str) -> dict | None:
     In four recorded games (0021, 0033, 0061, 0071) Hearthhull's "Whenever you sacrifice a land, each opponent loses 2
     life", part of its 8+ level, was put on the stack 29 times below 8 charge counters, each time with a script the
     table then resolved, and in five the table itself offered it there, 8 times."""
-    if obj.zone != "battlefield" or obj.token is not None or obj.face_down or lookup is None:
+    if obj.zone != "battlefield" or obj.token is not None or obj.face_down:
         return None
     said, squeezed = _words(text.split(" (because ")[0]), re.sub(r"[\s.]+", "", text).casefold()
     found = None
-    for level in (lookup(obj.name) or {}).get("levels") or ():
+    for level in game.card(obj.name).get("levels") or ():
         line = next((line for line in level.get("lines", []) if len(_words(line)) >= 4 and (re.sub(r"[\s.]+", "", line).casefold() in squeezed
                                                                                             or 5 * len(_words(line) & said) >= 4 * len(_words(line)))), None)
         if line is None:

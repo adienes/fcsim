@@ -184,10 +184,9 @@ def test_a_question_is_read_by_the_kind_and_the_event_its_record_gives_and_what_
 
 def test_a_modal_card_with_a_land_on_its_back_is_a_land_in_hand():
     """Game 7618: Gandalf held Sea Gate Restoration // Sea Gate, Reborn and no other land, and was reported as having none to play."""
-    from types import SimpleNamespace
-
     from fcsim.cards.model import Card
     from fcsim.play.status import lands_in_hand
+    from fcsim.table.model import Game, Obj, Seat
 
     face = {"power": None, "toughness": None, "loyalty": None}
     sea_gate = Card.from_dict({
@@ -199,6 +198,7 @@ def test_a_modal_card_with_a_land_on_its_back_is_a_land_in_hand():
                   {**face, "name": "Sea Gate, Reborn", "mana_cost": "", "type_line": "Land",
                    "oracle_text": "As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {U}."}]})
     cards = {sea_gate.name: sea_gate.table_facts()}
-    objects = {1: SimpleNamespace(name=sea_gate.name, type_line="Sorcery"), 2: SimpleNamespace(name="Swords to Plowshares", type_line="Instant")}
-    game = SimpleNamespace(objects=objects, seats=[SimpleNamespace(hand=[1, 2])])
-    assert lands_in_hand(game, 0, cards.get) == [sea_gate.name]
+    hand = [Obj(id=n, uid=n, owner=0, controller=0, zone="hand", name=name, type_line=kind) for n, (name, kind) in
+            enumerate(((sea_gate.name, "Sorcery"), ("Swords to Plowshares", "Instant")), start=1)]
+    game = Game(seats=[Seat(0, "Gandalf", hand=[1, 2])], objects={obj.id: obj for obj in hand}, lookup=cards.get)
+    assert lands_in_hand(game, 0) == [sea_gate.name]

@@ -26,7 +26,6 @@ def measure(game_dir: str | Path) -> dict:
     there to be played. It is None for a turn in which no such moment came, for the turn the game ended or stopped in
     and for one its player left the game in, none of which ran its course."""
     directory = Believed.open(game_dir)
-    lookup = directory.card_lookup()
     names = directory.names
     count = len(names)
     turns: dict[int, dict] = {}       # table turn -> what its active player did with it
@@ -49,7 +48,7 @@ def measure(game_dir: str | Path) -> dict:
                                          "lands_at_start": sum(1 for i in game.battlefield if game.objects[i].controller == active
                                                                and "Land" in game.objects[i].type_line.split("—")[0])})
         if table.land_play_open(active):   # the last such moment that it held a land is what stands
-            turn["lands_held"] = lands_in_hand(game, active, lookup) or turn["lands_held"] or []
+            turn["lands_held"] = lands_in_hand(game, active) or turn["lands_held"] or []
         seat, tool, args = event["seat"], event["tool"], event["args"]
         if seat is None:
             return
