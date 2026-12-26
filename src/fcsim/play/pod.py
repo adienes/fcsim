@@ -16,10 +16,11 @@ import random
 import secrets
 import time
 import traceback
+from dataclasses import dataclass
 from pathlib import Path
 
 from ..agents import BudgetExceeded, Roles, RunnerError
-from ..cards import CardDatabase, read_decklist, resolve, validate_deck
+from ..cards import CardDatabase, Deck, read_decklist, resolve, validate_deck
 from ..decks.project import deck_argument
 from ..rules import RulesReference
 from ..table import Table
@@ -81,70 +82,62 @@ def play_pod(deck_paths: list[str | Path], roles: Roles, database: CardDatabase,
     A list with a legality error (104 cards, a card outside the commander's colours) is refused unless `allow_illegal`;
     a resumed game is never refused. config.json keeps the backend, model and effort of every role, with what
     `roles.notes` says of how each was chosen."""
-    earlier = GameDirectory.open(resume) if resume else None
-    # The mark in force on the game, as every reader of it sees it (`play.void`): one whose event a rewind has since taken back is in force
-    # no longer, since what was played from there on is not what was marked.
-    void = marks.read(resume) if resume else None
-    if void is not None:
-        # Somebody has marked the game void (`fcsim game void`): as a whole, or from an event on. What was played from there
-        # counts for nothing, so it is not played on from; it may be taken up again from before the mark.
-        marked = f"({void.get('because') or 'no reason given'}; marked by {void.get('by') or 'nobody named'}, {void.get('at') or 'at no time given'})"
-        since = void.get("from")
-        if since is None:
-            raise ValueError(f"{resume} is marked void as a whole {marked}: it is not played on.")
-        if rewind_to is None or rewind_to >= since:
-            raise ValueError(f"{resume} is marked void from event {since} {marked}: what was played from there on counts for nothing, and the game is not "
-                             f"played on from it. Take it up again from before the mark with --rewind-to and an event before {since}"
-                             + (f" ({rewind_to} is not)" if rewind_to is not None else "") + ".")
-        echo(f"{resume} is marked void from event {since} {marked}; it is taken up again from just after event {rewind_to}, before the mark.")
-    if earlier:
-        deck_paths = [earlier.path / "decks" / f"seat-{index}.txt" for index in range(len(earlier.names))]
-        primers = [(p.read_text(encoding="utf-8") if (p := earlier.path / "decks" / f"seat-{index}.primer.md").is_file() else "")
-                   for index in range(len(deck_paths))]  # a game keeps the guidance it began with, whatever the project has learned since
-        projects = [None] * len(deck_paths)
-        frozen = earlier.path / "decks" / "generic.primer.md"
-        generic = frozen.read_text(encoding="utf-8") if frozen.is_file() else ""
-    else:
-        given = [deck_argument(path) for path in deck_paths]
-        deck_paths, projects = [path for path, _ in given], [project for _, project in given]
-        primers = [project.primer() if project and _primed(project, deck_primers) else "" for project in projects]
-        generic = Path(generic_guide).read_text(encoding="utf-8").strip() if generic_guide and Path(generic_guide).is_file() else ""
-    decks = [resolve(read_decklist(path), database, online=True) for path in deck_paths]
-    for path, deck in zip(deck_paths, decks, strict=True):
-        if deck.unknown or not deck.commanders:
-            raise ValueError(f"{path} has unrecognized cards or no commander; run `fcsim deck check` on it first.")
-    names, count = _names(decks), len(decks)
-    if earlier:
-        config, events = earlier.read("config.json"), earlier.events()
-        # Replayed with what the table was told about each card on the day, so that a card-data update since cannot send an old
-        # journal down another path; the live data answers only for a name the game never pinned.
-        table = Table.replay(config["table"], events, card_lookup=earlier.card_lookup(table_lookup(database)))
-        earlier.write("config.json", {**config, "resumed": [*config.get("resumed", []), {
-            "at_event": len(events), "roles": roles.record(), **({"rewind_to": rewind_to} if rewind_to is not None else {}), **({"void": void} if void is not None else {})}]})
-        return Pod(earlier, table, earlier.names, decks, roles, database, cycles, rules, echo,
-                   earlier=earlier.read("report.json") if (earlier.path / "report.json").is_file() else {"wakes": []},
-                   audit_every=audit_every, refresh_before_blocks=refresh_before_blocks,
-                   hook_library=hook_library, primers=primers, rewind_to=rewind_to, rewind_because=rewind_because,
-                   generic=generic, background_audits=background_audits).run()
-    issues = [validate_deck(deck, database) for deck in decks]
-    broken = [f"{path}: " + " ".join(i.message for i in found if i.severity == "error")
-              for path, found in zip(deck_paths, issues, strict=True) if any(i.severity == "error" for i in found)]
-    if broken and not allow_illegal:
-        # Every game of one deck was played with 104 cards: the issue was written into config.json and the game went on.
-        raise ValueError("Not a legal Commander deck: " + " | ".join(broken) + " Fix the list (`fcsim deck check` shows it), "
-                         "or pass --allow-illegal to play it as it is.")
+    driven = {"audit_every": audit_every, "refresh_before_blocks": refresh_before_blocks, "hook_library": hook_library, "background_audits": background_audits}
+    if resume:
+        return _taken_up(resume, roles, database, cycles, rules, echo, rewind_to, rewind_because, driven).run()
+    given = [deck_argument(path) for path in deck_paths]
+    seated = _Seated([path for path, _ in given], [project for _, project in given], _read_decks([path for path, _ in given], database), roles)
+    issues = seated.issues(database, allow_illegal)
     seed = seed if seed is not None else secrets.randbelow(2 ** 31)
     if shuffle_seats:
-        order = random.Random(f"seating-{seed}").sample(range(count), count)
-        deck_paths, decks, roles = [deck_paths[i] for i in order], [decks[i] for i in order], roles.seated(order)
-        projects, primers, issues = [projects[i] for i in order], [primers[i] for i in order], [issues[i] for i in order]
-        names = _names(decks)
+        order = random.Random(f"seating-{seed}").sample(range(len(given)), len(given))
+        seated, issues = seated.in_order(order), [issues[i] for i in order]
+    generic = Path(generic_guide).read_text(encoding="utf-8").strip() if generic_guide and Path(generic_guide).is_file() else ""
+    return _begun(seated, issues, database, cycles, rules, echo, seed, out_root, generic, deck_primers, driven).run()
+
+
+def _read_decks(paths: list, database: CardDatabase) -> list[Deck]:
+    decks = [resolve(read_decklist(path), database, online=True) for path in paths]
+    for path, deck in zip(paths, decks, strict=True):
+        if deck.unknown or not deck.commanders:
+            raise ValueError(f"{path} has unrecognized cards or no commander; run `fcsim deck check` on it first.")
+    return decks
+
+
+@dataclass
+class _Seated:
+    """What is played and by whom, seat by seat."""
+    paths: list
+    projects: list   # the deck project a list is of, or None
+    decks: list[Deck]
+    roles: Roles
+
+    def in_order(self, order: list[int]) -> _Seated:
+        return _Seated([self.paths[i] for i in order], [self.projects[i] for i in order], [self.decks[i] for i in order], self.roles.seated(order))
+
+    def issues(self, database: CardDatabase, allow_illegal: bool) -> list:
+        issues = [validate_deck(deck, database) for deck in self.decks]
+        broken = [f"{path}: " + " ".join(i.message for i in found if i.severity == "error")
+                  for path, found in zip(self.paths, issues, strict=True) if any(i.severity == "error" for i in found)]
+        if broken and not allow_illegal:
+            # Every game of one deck was played with 104 cards: the issue was written into config.json and the game went on.
+            raise ValueError("Not a legal Commander deck: " + " | ".join(broken) + " Fix the list (`fcsim deck check` shows it), "
+                             "or pass --allow-illegal to play it as it is.")
+        return issues
+
+
+def _begun(seated: _Seated, issues: list, database: CardDatabase, cycles: int, rules: RulesReference | None, echo, seed: int, out_root: str | Path,
+           generic: str, deck_primers: bool | frozenset[str], driven: dict) -> Pod:
+    """A new game, with everything it is played with written down beside it."""
+    decks, projects, roles = seated.decks, seated.projects, seated.roles
+    names = _names(decks)
+    primers = [project.primer() if project and _primed(project, deck_primers) else "" for project in projects]
     directory = GameDirectory(out_root, "pod_" + "-".join(names), seed)
     table = Table([{"name": name, "commanders": [c.name for c in deck.commanders], "library": [c.name for c in deck.library()]}
                    for name, deck in zip(names, decks, strict=True)], seed=seed,
-                  gated=True if audit_every == "checkpoint" else "turn", on_event=directory.journal,
+                  gated=True if driven["audit_every"] == "checkpoint" else "turn", on_event=directory.journal,
                   card_lookup=table_lookup(database))
-    for index, path in enumerate(deck_paths):
+    for index, path in enumerate(seated.paths):
         directory.write(f"decks/seat-{index}.txt", read_decklist(path).to_mtgo())
         if primers[index]:
             directory.write(f"decks/seat-{index}.primer.md", primers[index])  # exactly what this pilot was told, frozen with the game
@@ -152,7 +145,7 @@ def play_pod(deck_paths: list[str | Path], roles: Roles, database: CardDatabase,
         directory.write("decks/generic.primer.md", generic)  # what every pilot was told about playing well, frozen with the game
     directory.pin_cards({card.name for deck in decks for card in [*deck.commanders, *(c for c, _ in deck.cards)]}, database)
     directory.pin_rules(rules)
-    directory.write("config.json", {"mode": "pod", "decks": [str(p) for p in deck_paths], "seats": names, "cycles": cycles,
+    directory.write("config.json", {"mode": "pod", "decks": [str(p) for p in seated.paths], "seats": names, "cycles": cycles,
                                     "table": table.config, "models": [r.model for r in roles.seats],
                                     "backends": [getattr(r, "backend", "custom") for r in roles.seats],
                                     "auditor_model": roles.auditor.model,
@@ -162,9 +155,48 @@ def play_pod(deck_paths: list[str | Path], roles: Roles, database: CardDatabase,
                                                  for project in projects],
                                     "generic_hash": hashlib.sha256(generic.encode()).hexdigest()[:16] if generic else None,
                                     "deck_issues": [[i.to_dict() for i in found] for found in issues]})
-    return Pod(directory, table, names, decks, roles, database, cycles, rules, echo,
-               audit_every=audit_every, refresh_before_blocks=refresh_before_blocks,
-               hook_library=hook_library, primers=primers, generic=generic, background_audits=background_audits).run()
+    return Pod(directory, table, names, decks, roles, database, cycles, rules, echo, primers=primers, generic=generic, **driven)
+
+
+def _taken_up(resume: str | Path, roles: Roles, database: CardDatabase, cycles: int, rules: RulesReference | None, echo,
+              rewind_to: int | None, rewind_because: str, driven: dict) -> Pod:
+    """An earlier game to be played on: its journal replayed, its own copies of the decks, and the guidance it began with,
+    whatever the projects have learned since."""
+    earlier = GameDirectory.open(resume)
+    void = _not_from_what_is_void(resume, rewind_to, echo)
+    kept = earlier.path / "decks"
+    primers = [path.read_text(encoding="utf-8") if (path := kept / f"seat-{index}.primer.md").is_file() else "" for index in range(len(earlier.names))]
+    generic = path.read_text(encoding="utf-8") if (path := kept / "generic.primer.md").is_file() else ""
+    decks = _read_decks([kept / f"seat-{index}.txt" for index in range(len(earlier.names))], database)
+    config, events = earlier.read("config.json"), earlier.events()
+    # Replayed with what the table was told about each card on the day, so that a card-data update since cannot send an old
+    # journal down another path; the live data answers only for a name the game never pinned.
+    table = Table.replay(config["table"], events, card_lookup=earlier.card_lookup(table_lookup(database)))
+    earlier.write("config.json", {**config, "resumed": [*config.get("resumed", []), {
+        "at_event": len(events), "roles": roles.record(), **({"rewind_to": rewind_to} if rewind_to is not None else {}), **({"void": void} if void is not None else {})}]})
+    return Pod(earlier, table, earlier.names, decks, roles, database, cycles, rules, echo, primers=primers, generic=generic,
+               earlier=earlier.read("report.json") if (earlier.path / "report.json").is_file() else {"wakes": []},
+               rewind_to=rewind_to, rewind_because=rewind_because, **driven)
+
+
+def _not_from_what_is_void(resume: str | Path, rewind_to: int | None, echo) -> dict | None:
+    """The mark in force on the game, as every reader of it sees it (`play.void`): one whose event a rewind has since taken back
+    is in force no longer, since what was played from there on is not what was marked. Somebody has marked the game void
+    (`fcsim game void`), as a whole or from an event on: what was played from there counts for nothing, so it is not played
+    on from; it may be taken up again from before the mark."""
+    void = marks.read(resume)
+    if void is None:
+        return None
+    marked = f"({void.get('because') or 'no reason given'}; marked by {void.get('by') or 'nobody named'}, {void.get('at') or 'at no time given'})"
+    since = void.get("from")
+    if since is None:
+        raise ValueError(f"{resume} is marked void as a whole {marked}: it is not played on.")
+    if rewind_to is None or rewind_to >= since:
+        raise ValueError(f"{resume} is marked void from event {since} {marked}: what was played from there on counts for nothing, and the game is not "
+                         f"played on from it. Take it up again from before the mark with --rewind-to and an event before {since}"
+                         + (f" ({rewind_to} is not)" if rewind_to is not None else "") + ".")
+    echo(f"{resume} is marked void from event {since} {marked}; it is taken up again from just after event {rewind_to}, before the mark.")
+    return void
 
 
 class Pod:
