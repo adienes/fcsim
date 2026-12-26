@@ -3,11 +3,9 @@ package fcsim.forge;
 import forge.game.keyword.Keyword;
 import forge.game.mana.ManaConversionMatrix;
 import com.google.common.collect.ListMultimap;
-import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import forge.LobbyPlayer;
 import forge.StaticData;
-import forge.ai.AiCostDecision;
 import forge.ai.ComputerUtil;
 import forge.ai.ComputerUtilAbility;
 import forge.ai.ComputerUtilCost;
@@ -21,7 +19,6 @@ import forge.card.mana.ManaCostShard;
 import forge.game.Game;
 import forge.game.GameActionUtil;
 import forge.game.GameEntity;
-import forge.game.GameEntityCounterTable;
 import forge.game.GameObject;
 import forge.game.ability.AbilityUtils;
 import forge.game.ability.ApiType;
@@ -35,42 +32,16 @@ import forge.game.card.CardState;
 import forge.game.card.CounterType;
 import forge.game.mana.Mana;
 import forge.game.mana.ManaCostBeingPaid;
-import forge.game.combat.AttackConstraints;
-import forge.game.combat.AttackRequirement;
-import forge.game.combat.AttackRestriction;
-import forge.game.combat.AttackRestrictionType;
 import forge.game.combat.Combat;
-import forge.game.combat.CombatUtil;
-import forge.game.combat.GlobalAttackRestrictions;
 import forge.game.cost.Cost;
-import forge.game.cost.CostBehold;
-import forge.game.cost.CostBeholdExile;
-import forge.game.cost.CostCollectEvidence;
 import forge.game.cost.CostDecisionMakerBase;
-import forge.game.cost.CostDiscard;
 import forge.game.cost.CostEnlist;
-import forge.game.cost.CostExert;
-import forge.game.cost.CostExile;
-import forge.game.cost.CostExiledMoveToGrave;
-import forge.game.cost.CostForage;
-import forge.game.cost.CostGainControl;
 import forge.game.cost.CostPart;
 import forge.game.cost.CostPartMana;
-import forge.game.cost.CostPartWithList;
 import forge.game.cost.CostPayLife;
 import forge.game.cost.CostPayment;
-import forge.game.cost.CostPutCardToLib;
-import forge.game.cost.CostPutCounter;
-import forge.game.cost.CostRemoveAnyCounter;
-import forge.game.cost.CostRemoveCounter;
-import forge.game.cost.CostReturn;
-import forge.game.cost.CostReveal;
 import forge.game.cost.CostSacrifice;
 import forge.game.cost.CostTap;
-import forge.game.cost.CostTapType;
-import forge.game.cost.CostUnattach;
-import forge.game.cost.CostUntapType;
-import forge.game.cost.PaymentDecision;
 import forge.game.keyword.KeywordInterface;
 import forge.game.phase.PhaseType;
 import forge.game.player.DelayedReveal;
@@ -94,7 +65,6 @@ import forge.util.collect.FCollectionView;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.commons.lang3.tuple.Pair;
 
-import forge.game.staticability.StaticAbilityBlockRestrict;
 import forge.game.staticability.StaticAbilityMode;
 
 import static fcsim.forge.Labels.amountIn;
@@ -121,8 +91,6 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
-import java.util.function.ToIntFunction;
-import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
@@ -138,6 +106,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
     /** Asks the seat's pilot about this player's decisions. */
     final Questions ask;
     private final Game game;
+    private final Combats combats;
+    private final CardMoves moves;
+    private final Triggers triggers;
 
     LlmPlayerController(Game game, Player player, LobbyPlayer lobby, Seat seat, PuzzleMode puzzle) {
         this(player, lobby, new Questions(game, player, seat, puzzle));
@@ -147,6 +118,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
         super(ask.game, player, lobby);
         this.ask = ask;
         this.game = ask.game;
+        this.combats = new Combats(ask);
+        this.moves = new CardMoves(ask, this::reveal);
+        this.triggers = new Triggers(ask);
     }
 
     /** What makes another player's decisions for this seat: its questions are about that player, and go to this seat's pilot. */
@@ -353,8 +327,6 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
     }
 
-    /** The most simultaneous triggers a pilot orders one by one; more are ordered by kind. */
-    static final int MAX_LISTED_TRIGGERS = 20;
     private static final int MAX_LOOP_STEPS = 10;
 
     // ---- Mulligans and the opening hand ------------------------------------------------------------------------------
@@ -1721,356 +1693,119 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return stepActiveLoop();
     }
 
-    // ---- Combat: Attackers & Blockers -----------------------------------------------
+    // ---- Combat ------------------------------------------------------------------------------------------------------
 
     @Override
     public void declareAttackers(Player attackingPlayer, Combat combat) {
-        if (ask.off() || !player.equals(attackingPlayer)) {
-            super.declareAttackers(attackingPlayer, combat);
-            return;
-        }
-        FCollectionView<GameEntity> defenders = CombatUtil.getAllPossibleDefenders(attackingPlayer);
-        if (defenders == null || defenders.isEmpty()) {
-            return;
-        }
-        List<Card> legalAttackers = new ArrayList<>();
-        for (Card c : attackingPlayer.getCreaturesInPlay()) {
-            if (CombatUtil.canAttack(c)) {
-                boolean canHitAny = false;
-                for (GameEntity d : defenders) {
-                    if (CombatUtil.canAttack(c, d)) {
-                        canHitAny = true;
-                        break;
-                    }
-                }
-                if (canHitAny) {
-                    legalAttackers.add(c);
-                }
-            }
-        }
-        if (legalAttackers.isEmpty()) {
-            ask.seat.passedUnasked();
-            return;
-        }
-
-        try {
-            // One group per creature: not attacking, or each defender it may attack. A creature that must attack (goad,
-            // "attacks each combat if able") is offered only the choices that break the fewest of its own requirements; a
-            // defender behind an attack cost stays on offer, since a requirement never obliges paying one.
-            AttackConstraints constraints = combat.getAttackConstraints();
-            JsonArray groups = new JsonArray();
-            Frame f = new Frame();
-            List<List<Card>> optAttackers = new ArrayList<>();
-            List<GameEntity> optDefender = new ArrayList<>();
-            List<List<Card>> batches = Alike.batches(legalAttackers, c -> {
-                AttackRequirement own = constraints.getRequirements().get(c);
-                return own != null && own.hasRequirement();
-            });
-            for (List<Card> batch : batches) {
-                Card c = batch.get(0);
-                int g = groups.size();
-                JsonObject grp = new JsonObject();
-                grp.addProperty("group", g);
-                grp.addProperty("label", ask.labels.batch(batch));
-                grp.addProperty("id", c.getId());
-                groups.add(grp);
-                List<GameEntity> choices = new ArrayList<>();
-                choices.add(null);
-                for (GameEntity d : defenders) {
-                    if (CombatUtil.canAttack(c, d)) {
-                        choices.add(d);
-                    }
-                }
-                AttackRequirement req = constraints.getRequirements().get(c);
-                int fewest = Integer.MAX_VALUE;
-                if (req != null && req.hasRequirement()) {
-                    for (GameEntity d : choices) {
-                        if (d == null || CombatUtil.getAttackCost(game, c, d) == null) {
-                            fewest = Math.min(fewest, req.countOwnViolations(d));
-                        }
-                    }
-                }
-                for (GameEntity d : choices) {
-                    Cost cost = d != null ? CombatUtil.getAttackCost(game, c, d) : null;
-                    if (fewest != Integer.MAX_VALUE && cost == null && req.countOwnViolations(d) > fewest) {
-                        continue;
-                    }
-                    JsonObject o = f.option(d == null ? "Don't attack" : "Attack " + ask.labels.defender(d));
-                    o.addProperty("group", g);
-                    if (d != null) {
-                        o.addProperty("defender_id", d.getId());
-                    }
-                    if (cost != null) {
-                        o.addProperty("attack_cost", cost.toSimpleString() + (batch.size() > 1 ? " for each" : ""));
-                    }
-                    optAttackers.add(batch);
-                    optDefender.add(d);
-                }
-            }
-            Alike.tellApart(groups, Alike.firsts(batches));
-            // Rules across creatures ("no more than one creature can attack each combat", "can't attack alone") are said
-            // up front, since each creature is a choice of its own, and an attack that still breaks one is asked again with
-            // Forge's reason. Handing it to Forge's AI instead played 6 combats in one game of the 2026-12-19 Sonnet suite.
-            String rules = attackRules(constraints);
-            String err = null;
-            for (int tries = 0; tries <= COMBAT_REASKS; tries++) {
-                String again = err == null ? null : "Your last answer, " + clip(declared(combat), 1500)
-                        + ", was not allowed: " + err + " Choose again.";
-                ask.puzzle.undone |= err != null;
-                combat.clearAttackers();
-                f.ask("", "Declare attackers: one choice for each creature that can attack",
-                        joined(rules, again), groups.size(), groups.size());
-                f.facts.add("groups", groups);
-                List<Integer> picked = ask.choose("declare_attackers", f);
-                if (picked == null) {
-                    super.declareAttackers(attackingPlayer, combat);
-                    return;
-                }
-                for (int i : picked) {
-                    if (optDefender.get(i) != null) {
-                        for (Card c : optAttackers.get(i)) {
-                            combat.addAttacker(c, optDefender.get(i));
-                        }
-                    }
-                }
-                err = attackError(combat);
-                if (err == null) {
-                    return;
-                }
-            }
-            combat.clearAttackers();
-            ask.seat.fellBack("bridge: declare_attackers: " + err);
-            super.declareAttackers(attackingPlayer, combat);
-        } catch (Exception e) {
-            ask.seat.failed("declareAttackers", e);
+        if (ask.off() || !player.equals(attackingPlayer) || !combats.attack(attackingPlayer, combat)) {
             super.declareAttackers(attackingPlayer, combat);
         }
-    }
-
-    /** How many times a combat Forge refuses as a whole is put back to the pilot, with Forge's reason, before Forge's AI declares it. */
-    static final int COMBAT_REASKS = 2;
-
-    private static String joined(String a, String b) {
-        return a == null ? b : b == null ? a : a + " " + b;
-    }
-
-    private static String plural(int n, String one) {
-        return n + " " + one + (n == 1 ? "" : "s");
-    }
-
-    /** The rules across this combat's attackers, in Forge's words, or null when there are none. */
-    private static String attackRules(AttackConstraints constraints) {
-        List<String> rules = new ArrayList<>();
-        GlobalAttackRestrictions global = constraints.getGlobalRestrictions();
-        if (global.getMax() != null) {
-            rules.add("No more than " + plural(global.getMax(), "creature") + " can attack this combat.");
-        }
-        for (Map.Entry<GameEntity, Integer> e : global.getDefenderMax().entrySet()) {
-            rules.add("No more than " + plural(e.getValue(), "creature") + " can attack " + e.getKey().getName() + ".");
-        }
-        for (Map.Entry<Card, AttackRestriction> e : constraints.getRestrictions().entrySet()) {
-            for (AttackRestrictionType t : e.getValue().getTypes()) {
-                String keyword = e.getValue().getKeyword(t);
-                if (keyword != null) {
-                    rules.add(keyword.replace("CARDNAME", e.getKey().getName()));
-                }
-            }
-        }
-        return rules.isEmpty() ? null : String.join(" ", rules);
-    }
-
-    /** Why Forge refuses this attack as a whole, or null when it is legal. */
-    static String attackError(Combat combat) {
-        if (CombatUtil.validateAttackers(combat)) {
-            return null;
-        }
-        AttackConstraints constraints = combat.getAttackConstraints();
-        Map<Card, GameEntity> attackers = combat.getAttackersAndDefenders();
-        if (constraints.countViolations(attackers) != -1) {
-            return "creatures that must attack if able (goaded, or \"attacks each combat if able\") were held back: an attack must "
-                    + "break as few of those requirements as it can.";
-        }
-        GlobalAttackRestrictions global = constraints.getGlobalRestrictions();
-        if (global.getMax() != null && attackers.size() > global.getMax()) {
-            return "no more than " + plural(global.getMax(), "creature") + " can attack this combat.";
-        }
-        for (Map.Entry<GameEntity, Integer> e : global.getDefenderMax().entrySet()) {
-            long n = attackers.values().stream().filter(d -> d == e.getKey()).count();
-            if (n > e.getValue()) {
-                return "no more than " + plural(e.getValue(), "creature") + " can attack " + e.getKey().getName() + ".";
-            }
-        }
-        for (Card c : attackers.keySet()) {
-            AttackRestriction r = constraints.getRestrictions().get(c);
-            if (r != null) {
-                for (AttackRestrictionType t : r.getViolation(attackers)) {
-                    String keyword = r.getKeyword(t);
-                    return keyword != null ? keyword.replace("CARDNAME", c.getName()) : c.getName() + " can't attack with the others.";
-                }
-            }
-        }
-        return "the attack breaks a rule across creatures.";
-    }
-
-    private static String declared(Combat combat) {
-        List<String> out = new ArrayList<>();
-        for (Map.Entry<Card, GameEntity> e : combat.getAttackersAndDefenders().entrySet()) {
-            out.add(e.getKey().getName() + " attacks " + e.getValue().getName());
-        }
-        return out.isEmpty() ? "no attack" : String.join(", ", out);
-    }
-
-    /** The rules across this combat's blockers, in Forge's words, or null when there are none. */
-    private static String blockRules(Player defender, List<Card> blockers) {
-        List<String> rules = new ArrayList<>();
-        int max = StaticAbilityBlockRestrict.blockRestrictNum(defender);
-        if (max != Integer.MAX_VALUE) {
-            rules.add("No more than " + plural(max, "creature") + " can block this combat.");
-        }
-        for (Card b : blockers) {
-            for (String keyword : List.of("CARDNAME can't attack or block alone.", "CARDNAME can't block alone.",
-                    "CARDNAME can't block unless at least two other creatures block.",
-                    "CARDNAME can't block unless a creature with greater power also blocks.")) {
-                if (b.hasKeyword(keyword)) {
-                    rules.add(keyword.replace("CARDNAME", b.getName()));
-                }
-            }
-        }
-        return rules.isEmpty() ? null : String.join(" ", rules);
     }
 
     @Override
     public void declareBlockers(Player defender, Combat combat) {
-        if (ask.off() || !player.equals(defender)) {
+        if (ask.off() || !player.equals(defender) || !combats.block(defender, combat)) {
             super.declareBlockers(defender, combat);
-            return;
         }
-        // Gather attackers aimed at this player or their planeswalkers
-        List<Card> incoming = new ArrayList<>();
-        for (GameEntity def : combat.getDefendersControlledBy(defender)) {
-            incoming.addAll(combat.getAttackersOf(def));
-        }
-        if (incoming.isEmpty()) {
-            return;
-        }
-        List<Card> eligibleBlockers = new ArrayList<>();
-        for (Card c : defender.getCreaturesInPlay()) {
-            if (CombatUtil.canBlockAtLeastOne(c, incoming)) {
-                eligibleBlockers.add(c);
-            }
-        }
-        if (eligibleBlockers.isEmpty()) {
-            ask.seat.passedUnasked();
-            return;
-        }
+    }
 
-        try {
-            // One group per creature that can block: not blocking, or each attacker it can block. Attackers alike are one
-            // option when there are many, and the blockers that choose it take different ones.
-            JsonArray groups = new JsonArray();
-            Frame f = new Frame();
-            List<List<Card>> optBlockers = new ArrayList<>();
-            List<List<Card>> optAttackers = new ArrayList<>();
-            List<List<Card>> attackerKinds = new ArrayList<>();
-            if (incoming.size() <= Alike.MAX_LISTED_CREATURES) {
-                incoming.forEach(a -> attackerKinds.add(List.of(a)));
-            } else {
-                for (GameEntity def : combat.getDefendersControlledBy(defender)) {
-                    attackerKinds.addAll(Alike.kinds(combat.getAttackersOf(def), a -> combat.isBlocked(a)));
-                }
-            }
-            List<String> eachKind = Alike.apart(attackerKinds.stream().map(k -> ask.labels.creature(k.get(0))).toList(), Alike.firsts(attackerKinds), null);
-            // Attackers nothing tells apart get a number: two blockers on one of them is another defence than one on each. Until
-            // 2026-12-24 both read the same, and a search that tries every defence tried only the first.
-            Map<String, Integer> times = new HashMap<>(), nth = new HashMap<>();
-            List<String> names = new ArrayList<>();
-            for (int k = 0; k < attackerKinds.size(); k++) {
-                Card a = attackerKinds.get(k).get(0);
-                names.add(a.getController().getName() + "'s " + ask.labels.creature(a) + eachKind.get(k));
-                times.merge(names.get(k), 1, Integer::sum);
-            }
-            for (int k = 0; k < names.size(); k++) {
-                String name = names.get(k);
-                if (times.get(name) > 1) {
-                    names.set(k, name + " #" + nth.merge(name, 1, Integer::sum));
-                }
-            }
-            for (List<Card> batch : Alike.batches(eligibleBlockers, b -> false)) {
-                Card b = batch.get(0);
-                int g = groups.size();
-                JsonObject grp = new JsonObject();
-                grp.addProperty("group", g);
-                grp.addProperty("label", ask.labels.batch(batch));
-                grp.addProperty("id", b.getId());
-                groups.add(grp);
-                f.option("Don't block").addProperty("group", g);
-                optBlockers.add(batch);
-                optAttackers.add(null);
-                for (List<Card> kind : attackerKinds) {
-                    Card a = kind.get(0);
-                    if (!CombatUtil.canBlock(a, b, combat)) {
-                        continue;
-                    }
-                    GameEntity target = combat.getDefenderByAttacker(a);
-                    String at = target == null ? "" : target.equals(defender) ? " (attacking you)" : " (attacking " + target.getName() + ")";
-                    String alike = kind.size() > 1 ? ", one of " + kind.size() + " alike (each blocker takes another)" : "";
-                    JsonObject o = f.option("Block " + names.get(attackerKinds.indexOf(kind)) + at + alike);
-                    o.addProperty("group", g);
-                    o.addProperty("attacker_id", a.getId());
-                    int need = CombatUtil.getMinNumBlockersForAttacker(a, defender);
-                    if (need > 1) {
-                        o.addProperty("blockers_needed", need);
-                    }
-                    optBlockers.add(batch);
-                    optAttackers.add(kind);
-                }
-            }
-            Alike.tellApart(groups, Alike.firsts(Alike.batches(eligibleBlockers, b -> false)));
-            // As for attackers: the rules across blockers are said up front, and a block Forge refuses ("no more than one
-            // creature can block each combat", too few blockers for menace, a creature that must block) is asked again.
-            String rules = blockRules(defender, eligibleBlockers);
-            String err = null;
-            String last = null;
-            for (int tries = 0; tries <= COMBAT_REASKS; tries++) {
-                String again = err == null ? null : "Your last answer, " + last + ", was not allowed: " + err + " Choose again.";
-                ask.puzzle.undone |= err != null; // for a search, a block that is not allowed is none
-                f.ask("", "Declare blockers: one choice for each creature that can block",
-                        joined(rules, again), groups.size(), groups.size());
-                f.facts.add("groups", groups);
-                List<Integer> picked = ask.choose("declare_blockers", f);
-                if (picked == null) {
-                    super.declareBlockers(defender, combat);
-                    return;
-                }
-                List<String> blocks = new ArrayList<>();
-                Map<List<Card>, Integer> taken = new java.util.IdentityHashMap<>(); // blockers so far on each kind of attacker
-                for (int i : picked) {
-                    List<Card> kind = optAttackers.get(i);
-                    if (kind == null) {
-                        continue;
-                    }
-                    int need = Math.max(1, CombatUtil.getMinNumBlockersForAttacker(kind.get(0), defender));
-                    for (Card b : optBlockers.get(i)) {
-                        int n = taken.merge(kind, 1, Integer::sum) - 1;
-                        combat.addBlocker(kind.get(n / need % kind.size()), b);
-                    }
-                    blocks.add(ask.labels.batch(optBlockers.get(i)) + " blocks " + ask.labels.card(kind.get(0)));
-                }
-                last = blocks.isEmpty() ? "no blocks" : clip(String.join(", ", blocks), 1500);
-                err = CombatUtil.validateBlocks(combat, defender);
-                if (err == null) {
-                    return;
-                }
-                for (Card b : eligibleBlockers) {
-                    combat.undoBlockingAssignment(b);
-                }
-            }
-            ask.seat.fellBack("bridge: declare_blockers: " + err);
-            super.declareBlockers(defender, combat);
-        } catch (Exception e) {
-            ask.seat.failed("declareBlockers", e);
-            super.declareBlockers(defender, combat);
+    @Override
+    public Map<Card, Integer> assignCombatDamage(Card attacker, CardCollectionView blockers, CardCollectionView remaining,
+                                                 int damageDealt, GameEntity defender, boolean overrideOrder) {
+        Map<Card, Integer> divided = combats.divideDamage(attacker, blockers, damageDealt, defender);
+        return divided != null ? divided : super.assignCombatDamage(attacker, blockers, remaining, damageDealt, defender, overrideOrder);
+    }
+
+    @Override
+    public Map<GameEntity, Integer> divideShield(Card source, Map<GameEntity, Integer> affected, int shield) {
+        Map<GameEntity, Integer> divided = combats.divideShield(source, affected, shield);
+        return divided != null ? divided : super.divideShield(source, affected, shield);
+    }
+
+    @Override
+    public List<Card> exertAttackers(List<Card> attackers) {
+        List<Card> chosen = ask.asked("exertAttackers", () -> ask.cards("", "Choose the attackers to exert, if any",
+                "An exerted creature won't untap during your next untap step.", attackers, 0, attackers.size(), false));
+        return chosen != null ? chosen : super.exertAttackers(attackers);
+    }
+
+    @Override
+    public List<Card> enlistAttackers(List<Card> attackers) {
+        int most = Math.min(attackers.size(), CostEnlist.getCardsForEnlisting(player).size());
+        List<Card> chosen = most == 0 ? List.of() : ask.asked("enlistAttackers", () -> ask.cards("", "Choose the attackers that enlist, if any",
+                "As it attacks, tap a nonattacking creature you control without summoning sickness; the attacker gets that creature's power added until end of turn.",
+                attackers, 0, most, false));
+        return chosen != null ? chosen : super.enlistAttackers(attackers);
+    }
+
+    // ---- Cards that go from one zone to another ----------------------------------------------------------------------
+
+    /**
+     * A card to move, from a search or another zone. Every search is the pilot's: until 2026-12-16 a search whose cards
+     * all had a basic land type went to Forge's AI, and shocks and triomes have them, so fetchlands, Land Tax and
+     * landcycling fetched what the AI chose.
+     */
+    @Override
+    public Card chooseSingleCardForZoneChange(ZoneType destination, List<ZoneType> origin, SpellAbility sa,
+                                              CardCollection fetchList, DelayedReveal delayedReveal,
+                                              String selectPrompt, boolean isOptional, Player decider) {
+        List<Card> one = moves.pickOne(destination, sa, fetchList, delayedReveal, selectPrompt, isOptional);
+        Card picked = one == null
+                ? super.chooseSingleCardForZoneChange(destination, origin, sa, fetchList, delayedReveal, selectPrompt, isOptional, decider)
+                : one.isEmpty() ? null : one.get(0);
+        if (picked != null) {
+            moves.chosen(destination, sa, List.of(picked));
         }
+        return picked;
+    }
+
+    @Override
+    public List<Card> chooseCardsForZoneChange(ZoneType destination, List<ZoneType> origin, SpellAbility sa,
+                                               CardCollection fetchList, int min, int max, DelayedReveal delayedReveal,
+                                               String selectPrompt, Player decider) {
+        List<Card> chosen = moves.pick(destination, sa, fetchList, min, max, delayedReveal, selectPrompt);
+        if (chosen == null) {
+            chosen = super.chooseCardsForZoneChange(destination, origin, sa, fetchList, min, max, delayedReveal, selectPrompt, decider);
+        }
+        if (chosen != null) {
+            moves.chosen(destination, sa, chosen);
+        }
+        return chosen;
+    }
+
+    @Override
+    public CardCollectionView orderMoveToZoneList(CardCollectionView cards, ZoneType destinationZone, SpellAbility source) {
+        CardCollectionView ordered = moves.order(cards, destinationZone, source, orderedMoveToTopOfLibrary(destinationZone, source));
+        return ordered != null ? ordered : super.orderMoveToZoneList(cards, destinationZone, source);
+    }
+
+    @Override
+    public ImmutablePair<CardCollection, CardCollection> arrangeForScry(CardCollection topN) {
+        ImmutablePair<CardCollection, CardCollection> split = moves.scry(topN);
+        return split != null ? split : super.arrangeForScry(topN);
+    }
+
+    @Override
+    public ImmutablePair<CardCollection, CardCollection> arrangeForSurveil(CardCollection topN) {
+        ImmutablePair<CardCollection, CardCollection> split = moves.surveil(topN);
+        return split != null ? split : super.arrangeForSurveil(topN);
+    }
+
+    @Override
+    public boolean willPutCardOnTop(Card c) {
+        Boolean top = moves.clash(c);
+        return top != null ? top : super.willPutCardOnTop(c);
+    }
+
+    @Override
+    public List<SpellAbility> orderSimultaneousSa(List<SpellAbility> activePlayerSAs) {
+        List<SpellAbility> ordered = triggers.order(activePlayerSAs);
+        return ordered != null ? ordered : super.orderSimultaneousSa(activePlayerSAs);
+    }
+
+    @Override
+    public CostDecisionMakerBase getCostDecisionMaker(Player p, SpellAbility sa, boolean effect, String prompt) {
+        return ask.off() || !player.equals(p) ? super.getCostDecisionMaker(p, sa, effect, prompt) : new LlmCostDecision(p, sa, effect, ask);
     }
 
     // ---- Targeting, Modes, Tutors, and Optional Triggers ----------------------------
@@ -2454,103 +2189,6 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return super.chooseModeForAbility(sa, possible, min, num, allowRepeat);
     }
 
-    /**
-     * How an attacker's combat damage is divided among its blockers (and, with trample, the player or planeswalker it
-     * attacks): the pilot says what each but the last gets, the last gets the rest. Until 2026-12-16 Forge's AI did.
-     * With trample the pilot first says how much goes past the blockers, at most what is left once each has lethal
-     * (CR 702.19c); then, if any does, each blocker is asked from its lethal up. Until 2026-12-19 the pilot was asked
-     * blocker by blocker with the rest to the player, and an answer that left a blocker short was handed to Forge's AI
-     * (twice in the 2026-12-19 Haiku suite), checked on the blockers' total, not each one.
-     */
-    @Override
-    public Map<Card, Integer> assignCombatDamage(Card attacker, CardCollectionView blockers, CardCollectionView remaining,
-                                                 int damageDealt, GameEntity defender, boolean overrideOrder) {
-        boolean trample = defender != null && attacker.hasKeyword(forge.game.keyword.Keyword.TRAMPLE);
-        int recipients = (blockers != null ? blockers.size() : 0) + (trample ? 1 : 0);
-        if (ask.off() || recipients < 2 || damageDealt <= 0 || ask.inLoop("combat damage assignment")) {
-            return super.assignCombatDamage(attacker, blockers, remaining, damageDealt, defender, overrideOrder);
-        }
-        try {
-            boolean deathtouch = attacker.hasKeyword(forge.game.keyword.Keyword.DEATHTOUCH);
-            List<Card> list = new ArrayList<>(blockers);
-            // in one order, however the blocks were declared: a recorded line did not fit when it was another (PS_GRN4, 2026-12-25)
-            list.sort(Comparator.comparing((Card b) -> ask.labels.entity(b)).thenComparing(Card::getId));
-            int[] lethal = new int[list.size()];
-            int lethalAll = 0;
-            for (int i = 0; i < list.size(); i++) {
-                lethal[i] = deathtouch ? 1 : Math.max(0, list.get(i).getLethalDamage());
-                lethalAll += lethal[i];
-            }
-            int past = 0;
-            if (trample && damageDealt > lethalAll) {
-                Integer v = ask.numberIn(attacker.getName(), "Combat damage: " + damageDealt + " to divide. How much tramples over to "
-                        + ask.labels.entity(defender) + "?", "The blockers need " + lethalAll + " between them for lethal damage to each; "
-                        + "the rest is divided among them next.", 0, damageDealt - lethalAll);
-                if (v == null) {
-                    return super.assignCombatDamage(attacker, blockers, remaining, damageDealt, defender, overrideOrder);
-                }
-                past = v;
-            }
-            Map<Card, Integer> out = new LinkedHashMap<>();
-            int left = damageDealt - past;
-            int lethalAfter = lethalAll; // what the blockers after this one need, when damage goes past them
-            for (int i = 0; i < list.size(); i++) {
-                Card b = list.get(i);
-                lethalAfter -= lethal[i];
-                int min = past > 0 ? lethal[i] : 0;
-                int max = past > 0 ? left - lethalAfter : left;
-                int amount = left;
-                if (i < list.size() - 1 && min < max) {
-                    Integer v = ask.numberIn(attacker.getName(), "Combat damage: " + (damageDealt - past) + " to divide among the "
-                            + "blockers. How much to " + ask.labels.entity(b) + " (lethal is " + lethal[i] + ")?", left
-                            + " left for it and the rest", min, max);
-                    if (v == null) {
-                        return super.assignCombatDamage(attacker, blockers, remaining, damageDealt, defender, overrideOrder);
-                    }
-                    amount = v;
-                } else if (i < list.size() - 1) {
-                    amount = min;
-                }
-                out.put(b, amount);
-                left -= amount;
-            }
-            if (trample) {
-                out.put(null, past);
-            }
-            return out;
-        } catch (Exception e) {
-            ask.seat.failed("assignCombatDamage", e);
-        }
-        return super.assignCombatDamage(attacker, blockers, remaining, damageDealt, defender, overrideOrder);
-    }
-
-    /** Whose damage a shield takes that is too small for all of it (Harm's Way under Cave-In): the pilot says for each but the last. */
-    @Override
-    public Map<GameEntity, Integer> divideShield(Card source, Map<GameEntity, Integer> affected, int shield) {
-        if (ask.off() || ask.inLoop("division of a shield")) {
-            return super.divideShield(source, affected, shield);
-        }
-        List<GameEntity> list = new ArrayList<>(affected.keySet());
-        list.sort(Comparator.comparing((GameEntity ge) -> ge instanceof Card).thenComparing(GameEntity::getId));
-        Map<GameEntity, Integer> out = new LinkedHashMap<>();
-        int left = shield;
-        int after = affected.values().stream().mapToInt(Integer::intValue).sum();
-        for (GameEntity ge : list) {
-            int damage = affected.get(ge);
-            after -= damage;
-            int min = Math.max(0, left - after);
-            int max = Math.min(damage, left);
-            Integer v = min >= max ? Integer.valueOf(min) : ask.numberIn(source.getName(), "It takes " + shield + " of the damage. How much of the "
-                    + damage + " to " + ask.labels.entity(ge) + "?", left + " left for it and the rest", min, max);
-            if (v == null) {
-                return super.divideShield(source, affected, shield);
-            }
-            out.put(ge, v);
-            left -= v;
-        }
-        return out;
-    }
-
     /** Whether some spell of the card has the targets it needs right now (a spell without targets always does). */
     private boolean hasCastableSpell(Card card) {
         for (SpellAbility sp : card.getSpells()) {
@@ -2575,71 +2213,6 @@ public final class LlmPlayerController extends PlayerControllerAi {
         } finally {
             ask.underway.waiting = before;
         }
-    }
-
-    @Override
-    public List<SpellAbility> orderSimultaneousSa(List<SpellAbility> activePlayerSAs) {
-        if (ask.off() || activePlayerSAs == null || activePlayerSAs.size() < 2) {
-            return super.orderSimultaneousSa(activePlayerSAs);
-        }
-        Map<String, List<SpellAbility>> byText = new LinkedHashMap<>();
-        for (SpellAbility sa : activePlayerSAs) {
-            String src = sourceName(sa);
-            String desc = sa.getStackDescription() != null ? sa.getStackDescription() : "";
-            // the engine's note of what set a trigger off ("[Attacker: Grizzly Bears (12)]") made copies of one ability
-            // look different, and the pilot was asked to order 76-135 lists of identical triggers a suite (2026-12-19)
-            desc = Labels.untagged(desc);
-            String normDesc = !src.isEmpty() ? desc.replace(src, "CARDNAME") : desc;
-            String text = sa.isCopied() + "|" + normDesc;
-            byText.computeIfAbsent(text, k -> new ArrayList<>()).add(sa);
-        }
-        if (byText.size() < 2 || ask.inLoop("the order of simultaneous triggers")) {
-            return super.orderSimultaneousSa(activePlayerSAs);
-        }
-        try {
-            List<List<SpellAbility>> groups = new ArrayList<>(byText.values());
-            Frame f = new Frame();
-            for (List<SpellAbility> g : groups) {
-                SpellAbility sa = g.get(0);
-                JsonObject o = f.option(sourceName(sa) + (sa.isCopied() ? " (a copy)" : sa.isTrigger() ? " (trigger)" : ""));
-                String said = sa.getStackDescription();
-                if (said == null || said.isBlank() || said.contains("take no action")) {
-                    said = spellText(sa); // a modal or reflexive trigger reads "<take no action>" until its modes are chosen
-                }
-                o.addProperty("text", clip(said, 400));
-            }
-            f.tellApart(Alike.firsts(groups));
-            int n = activePlayerSAs.size();
-            if (n > MAX_LISTED_TRIGGERS) {
-                // by kind: a pilot asked to list 546 triggers of five kinds (2026-12-21) could not finish its answer
-                for (int i = 0; i < groups.size(); i++) {
-                    JsonObject o = f.option(i);
-                    o.addProperty("label", o.get("label").getAsString() + " x" + groups.get(i).size());
-                }
-                f.ask("", "Order your simultaneous triggers: list each kind once, the first to resolve first "
-                        + "(all of a kind resolve together)", null, groups.size(), groups.size());
-                f.facts.addProperty("ordered", true);
-                List<Integer> picked = ask.choose("choose_cards", f);
-                if (picked == null) {
-                    return super.orderSimultaneousSa(activePlayerSAs);
-                }
-                List<SpellAbility> resolveOrder = new ArrayList<>();
-                picked.forEach(i -> resolveOrder.addAll(groups.get(i)));
-                Collections.reverse(resolveOrder);
-                return resolveOrder;
-            }
-            f.ask("", "Order your simultaneous triggers: list all of them, the first to resolve first", null, n, n);
-            f.facts.addProperty("ordered", true);
-            List<Integer> picked = ask.choose("choose_cards", f.withCopies(groups));
-            if (picked != null) {
-                List<SpellAbility> resolveOrder = Alike.expand(picked, groups);
-                Collections.reverse(resolveOrder); // the last to resolve goes on the stack first
-                return resolveOrder;
-            }
-        } catch (Exception e) {
-            ask.seat.failed("orderSimultaneousSa", e);
-        }
-        return super.orderSimultaneousSa(activePlayerSAs);
     }
 
     // ---- X-Cost Selection, Library Tutors, Discards, Sacrifices, Types --------------
@@ -2782,220 +2355,6 @@ public final class LlmPlayerController extends PlayerControllerAi {
         } catch (Exception e) {
             ask.seat.failed("chooseXValueIfNeeded", e);
         }
-    }
-
-    /**
-     * A card to move, from a search or another zone. Every search is the pilot's: until 2026-12-16 a search whose cards
-     * all had a basic land type went to Forge's AI, and shocks and triomes have them, so fetchlands, Land Tax and
-     * landcycling fetched what the AI chose.
-     */
-    @Override
-    public Card chooseSingleCardForZoneChange(ZoneType destination, List<ZoneType> origin, SpellAbility sa,
-                                              CardCollection fetchList, DelayedReveal delayedReveal,
-                                              String selectPrompt, boolean isOptional, Player decider) {
-        List<Card> one = pickCardToMove(destination, sa, fetchList, delayedReveal, selectPrompt, isOptional);
-        Card picked = one == null
-                ? super.chooseSingleCardForZoneChange(destination, origin, sa, fetchList, delayedReveal, selectPrompt, isOptional, decider)
-                : one.isEmpty() ? null : one.get(0);
-        declinedMove = one != null && one.isEmpty();
-        if (destination == ZoneType.Library && picked != null) {
-            noteLibraryPicks(sa, List.of(picked));
-        }
-        return picked;
-    }
-
-    /** The pilot just chose no card to move: Forge's "stop searching?" that follows is answered yes. */
-    private boolean declinedMove;
-
-    /** A pick of several asked one at a time: its step, "(2 / 4)", and the earlier picks of the sequence. */
-    private static final java.util.regex.Pattern PICK_STEP = java.util.regex.Pattern.compile("\\((\\d+) ?/ ?\\d+\\)\\s*$");
-    private String pickSequence = "";
-    private final List<String> pickedInSequence = new ArrayList<>();
-
-    /** The card the pilot moves, in a list: empty for none, null for no answer. */
-    private List<Card> pickCardToMove(ZoneType destination, SpellAbility sa, CardCollection fetchList, DelayedReveal delayedReveal,
-                                String selectPrompt, boolean isOptional) {
-        if (ask.off() || fetchList == null || fetchList.isEmpty() || (fetchList.size() == 1 && !isOptional)
-                || ask.inLoop("a card to move")) {
-            return null;
-        }
-        if (delayedReveal != null) {
-            reveal(delayedReveal);
-        }
-        try {
-            String title = (selectPrompt != null && !selectPrompt.isEmpty())
-                    ? selectPrompt
-                    : ("Choose a card to move to " + (destination != null ? destination.name() : "zone"));
-            // the order note is for cards put into the library from elsewhere: Cultivate and Gifts Ungiven move cards
-            // "from library to library" as they are chosen, and were shown the note instead of their text (until 2026-12-19)
-            boolean intoLibrary = destination == ZoneType.Library && fetchList.anyMatch(c -> !c.isInZone(ZoneType.Library));
-            String description = spellText(sa) + (intoLibrary ? " If you put more than one card into your library this way, "
-                    + "they go in the order you choose them: the first one ends on top." : "");
-            // a pick of several, asked one at a time ("(2 / 4)"): the ones already chosen, which until 2026-12-19 the
-            // pilot was not told (Brainstorm's second card to put back, with the first still listed in hand)
-            java.util.regex.Matcher step = PICK_STEP.matcher(title);
-            boolean stepped = step.find();
-            String sequence = sourceName(sa) + "|" + (stepped ? title.substring(0, step.start()) : title);
-            if (!stepped || Integer.parseInt(step.group(1)) <= 1 || !sequence.equals(pickSequence)) {
-                pickSequence = sequence;
-                pickedInSequence.clear();
-            }
-            if (!pickedInSequence.isEmpty()) {
-                description += " Already chosen: " + String.join(", ", pickedInSequence) + ".";
-            }
-            List<Card> chosen = ask.cards(sourceName(sa), title, description, fetchList, isOptional ? 0 : 1, 1, false);
-            if (chosen != null) {
-                chosen.forEach(c -> pickedInSequence.add(ask.labels.card(c)));
-                return chosen;
-            }
-        } catch (Exception e) {
-            ask.seat.failed("chooseSingleCardForZoneChange", e);
-        }
-        return null;
-    }
-
-    @Override
-    public List<Card> chooseCardsForZoneChange(ZoneType destination, List<ZoneType> origin, SpellAbility sa,
-                                               CardCollection fetchList, int min, int max, DelayedReveal delayedReveal,
-                                               String selectPrompt, Player decider) {
-        List<Card> chosen = null;
-        if (!ask.off() && fetchList != null && !fetchList.isEmpty() && !ask.inLoop("cards to move")) {
-            if (delayedReveal != null) {
-                reveal(delayedReveal);
-            }
-            try {
-                String title = (selectPrompt != null && !selectPrompt.isEmpty())
-                        ? selectPrompt
-                        : ("Choose " + min + " to " + max + " card(s) to move to " + (destination != null ? destination.name() : "zone"));
-                boolean toLibrary = destination == ZoneType.Library;
-                chosen = ask.cards(sourceName(sa), title, toLibrary ? "In order: the first you list ends on top." : spellText(sa),
-                        fetchList, min, max, toLibrary);
-            } catch (Exception e) {
-                ask.seat.failed("chooseCardsForZoneChange", e);
-            }
-        }
-        if (chosen == null || chosen.size() < Math.min(min, fetchList.size())) {
-            chosen = super.chooseCardsForZoneChange(destination, origin, sa, fetchList, min, max, delayedReveal, selectPrompt, decider);
-        }
-        if (destination == ZoneType.Library && chosen != null) {
-            noteLibraryPicks(sa, chosen);
-        }
-        return chosen;
-    }
-
-    // Cards chosen to go into a library are chosen in the order they go there (Brainstorm's two, one at a time, as
-    // Forge asks its AI), so the order is not asked again when Forge then asks for it.
-    private SpellAbility libraryPicksFor;
-    private final List<Card> libraryPicks = new ArrayList<>();
-
-    private void noteLibraryPicks(SpellAbility sa, List<Card> picked) {
-        if (sa != libraryPicksFor) {
-            libraryPicksFor = sa;
-            libraryPicks.clear();
-        }
-        libraryPicks.addAll(picked);
-    }
-
-    /**
-     * The order of cards put on top of a library, top first: as the pilot chose them, or asked now. Until 2026-12-16
-     * Forge's AI ordered them (Ponder's three, Brainstorm's two). Cards put on the bottom, or into a graveyard, go in
-     * Forge's order: nothing the pilot plays draws from there.
-     */
-    @Override
-    public CardCollectionView orderMoveToZoneList(CardCollectionView cards, ZoneType destinationZone, SpellAbility source) {
-        List<Card> noted = new ArrayList<>(libraryPicks);
-        libraryPicks.clear();
-        libraryPicksFor = null;
-        boolean onTop = orderedMoveToTopOfLibrary(destinationZone, source);
-        if (ask.off() || cards == null || cards.size() < 2 || destinationZone != ZoneType.Library || !onTop && !withinReach(cards)
-                || Alike.groups(cards, player).size() == 1) {
-            return super.orderMoveToZoneList(cards, destinationZone, source);
-        }
-        List<Card> top = noted.size() == cards.size() && new HashSet<>(noted).equals(new HashSet<>(cards)) ? noted : null;
-        if (top == null) {
-            if (ask.inLoop("the order of cards put into a library")) {
-                return super.orderMoveToZoneList(cards, destinationZone, source);
-            }
-            try {
-                top = ask.cards(sourceName(source), "Put these cards on " + (onTop ? "top" : "the bottom") + " of the library in the order "
-                        + "you choose: list all of them, the top" + (onTop ? "" : "most") + " card first", null, cards, cards.size(), cards.size(), true);
-            } catch (Exception e) {
-                ask.seat.failed("orderMoveToZoneList", e);
-            }
-            if (top == null) {
-                return super.orderMoveToZoneList(cards, destinationZone, source);
-            }
-        }
-        List<Card> moves = new ArrayList<>(top);
-        if (onTop) {
-            Collections.reverse(moves); // moved onto the top one at a time: the last one moved ends on top
-        }
-        return new CardCollection(moves);
-    }
-
-    /** Whether cards that go to the bottom of a library may soon be drawn: with three others above them their order is not asked for. */
-    private static boolean withinReach(CardCollectionView cards) {
-        CardCollection others = new CardCollection(cards.getFirst().getOwner().getCardsIn(ZoneType.Library));
-        others.removeAll(cards);
-        return others.size() < 3;
-    }
-
-    /**
-     * Scry: the pilot keeps on top the cards it lists, top first, and the rest go to the bottom. Until 2026-12-16 Forge's
-     * AI scried and surveilled for the pilot.
-     */
-    @Override
-    public ImmutablePair<CardCollection, CardCollection> arrangeForScry(CardCollection topN) {
-        ImmutablePair<CardCollection, CardCollection> split = keepOnTop(topN, "Scry", "on the bottom of your library");
-        return split != null ? split : super.arrangeForScry(topN);
-    }
-
-    @Override
-    public ImmutablePair<CardCollection, CardCollection> arrangeForSurveil(CardCollection topN) {
-        ImmutablePair<CardCollection, CardCollection> split = keepOnTop(topN, "Surveil", "into your graveyard");
-        return split != null ? split : super.arrangeForSurveil(topN);
-    }
-
-    /** The cards of the top of the library the pilot keeps there, in order from the top, and the rest; null: no answer. */
-    private ImmutablePair<CardCollection, CardCollection> keepOnTop(CardCollection topN, String verb, String elsewhere) {
-        if (ask.off() || topN == null || topN.isEmpty() || ask.inLoop(verb.toLowerCase())) {
-            return null;
-        }
-        try {
-            List<Card> keep;
-            if (topN.size() == 1) {
-                Card c = topN.get(0);
-                Boolean top = ask.yesNo("", verb + " 1: " + c.getName(), clip(c.getOracleText(), 260),
-                        "Keep " + c.getName() + " on top of your library", "Put " + c.getName() + " " + elsewhere);
-                if (top == null) {
-                    return null;
-                }
-                keep = top ? List.of(c) : List.of();
-            } else {
-                keep = ask.cards("", verb + " " + topN.size() + ": choose the cards to keep on top of your library, in order "
-                        + "from the top; the rest go " + elsewhere, null, topN, 0, topN.size(), true);
-                if (keep == null) {
-                    return null;
-                }
-            }
-            CardCollection rest = new CardCollection(topN);
-            rest.removeAll(keep);
-            return ImmutablePair.of(new CardCollection(keep), rest);
-        } catch (Exception e) {
-            ask.seat.failed(verb, e);
-            return null;
-        }
-    }
-
-    /** Clash: the revealed card stays on top, or goes to the bottom. */
-    @Override
-    public boolean willPutCardOnTop(Card c) {
-        if (ask.off() || c == null || ask.inLoop("a clash")) {
-            return super.willPutCardOnTop(c);
-        }
-        Boolean top = ask.yesNo("", "Clash: " + c.getName(), clip(c.getOracleText(), 260),
-                "Keep " + c.getName() + " on top of your library", "Put " + c.getName() + " on the bottom of your library");
-        return top != null ? top : super.willPutCardOnTop(c);
     }
 
     /**
@@ -3246,319 +2605,6 @@ public final class LlmPlayerController extends PlayerControllerAi {
     }
 
     /**
-     * The cards this seat pays a cost with (discard, sacrifice, exile, tap or untap creatures, return, put into the
-     * library, reveal) are the pilot's, for its own plays and for costs an effect asks it to pay. Mana stays with
-     * Forge's AI. Until 2026-12-16 only discard, sacrifice and exile from hand were asked, and only for its own plays.
-     */
-    @Override
-    public CostDecisionMakerBase getCostDecisionMaker(Player p, SpellAbility sa, boolean effect, String prompt) {
-        if (ask.off() || !player.equals(p)) {
-            return super.getCostDecisionMaker(p, sa, effect, prompt);
-        }
-        return new LlmCostDecision(p, sa, effect);
-    }
-
-    private final class LlmCostDecision extends AiCostDecision {
-        LlmCostDecision(Player p, SpellAbility sa, boolean effect) {
-            super(p, sa, effect);
-        }
-
-        /** The cards of the given zones that fit the cost's type: the player's own, or everyone's. */
-        private CardCollectionView pool(CostPartWithList part, Iterable<ZoneType> zones, boolean anyones) {
-            CardCollectionView cards = anyones ? game.getCardsIn(zones) : player.getCardsIn(zones);
-            return CardLists.getValidCards(cards, part.getType().split(";"), player, source, ability);
-        }
-
-        /** Until 2026-12-25 any "shares" was taken for one: the card that Dream Halls takes, of the spell's color, was the AI's choice. */
-        private static final Pattern ACROSS_CARDS = Pattern.compile(
-                "\\+with(Total|Shared|Types|Same|Different)|sharesCreatureTypeWith|^random$", Pattern.CASE_INSENSITIVE);
-
-        /**
-         * Forge's AI works out how many cards the cost takes and whether it can be paid; the pilot then chooses which,
-         * from the cards that fit. A cost with a rule across its cards (total power, shared names or types) stays with
-         * the AI, counted.
-         */
-        private PaymentDecision pilotPays(CostPartWithList part, PaymentDecision ai, CardCollectionView pool, String verb) {
-            String type = part.getType();
-            if (ai == null && !part.payCostFromSource() && !ACROSS_CARDS.matcher(type).find()) {
-                // the AI does not give up what the ability is aimed at, nor tap what it wants to keep: Slobad's last artifact
-                // could not be sacrificed to Slobad (2026-12-24), nor the last creature be tapped for Bramblesnap (2026-12-25)
-                int needed = part.getAbilityAmount(ability);
-                ai = needed > 0 && pool.size() >= needed ? PaymentDecision.card(new CardCollection(pool.subList(0, needed))) : null;
-            }
-            if (ai == null || ai.cards.isEmpty() || part.payCostFromSource() || ask.inLoop("the cards a cost is paid with")) {
-                return ai;
-            }
-            int n = ai.cards.size();
-            List<Card> cards = new ArrayList<>(pool);
-            if (cards.size() <= n || Alike.groups(cards, player).size() == 1) {
-                return ai; // all of them, or any alike
-            }
-            if (ACROSS_CARDS.matcher(type).find() || !cards.containsAll(ai.cards)) {
-                ask.seat.fellBack("cost: Forge's AI chooses the cards " + verb + " for " + part + " (" + type + ")");
-                return ai;
-            }
-            try {
-                List<Card> chosen = ask.cards(sourceName(ability), verb + " " + n + " to pay: " + part, spellText(ability),
-                        cards, n, n, false);
-                if (chosen != null && chosen.size() == n) {
-                    return PaymentDecision.card(chosen);
-                }
-            } catch (Exception e) {
-                System.err.println("[fcsim-bridge] cost fallback: " + e);
-                ask.seat.fellBack("bridge: cost " + part.getClass().getSimpleName() + ": " + e);
-            }
-            return ai;
-        }
-
-        @Override
-        public PaymentDecision visit(CostDiscard part) {
-            if ("Hand".equals(part.getType()) || "LastDrawn".equals(part.getType())) {
-                return super.visit(part);
-            }
-            if (part.getType().contains("+WithSameName")) {
-                return discardAlike(part);
-            }
-            return pilotPays(part, super.visit(part), pool(part, List.of(ZoneType.Hand), false), "Discard");
-        }
-
-        /** "Discard two nonland cards with the same name" (Sphinx of the Chimes), which Forge's AI never pays: the pilot says which name. */
-        private PaymentDecision discardAlike(CostDiscard part) {
-            int n = part.getAbilityAmount(ability);
-            CardCollection fit = CardLists.getValidCards(player.getCardsIn(ZoneType.Hand), part.getType().replace("+WithSameName", "").split(";"), player, source, ability);
-            Map<String, List<Card>> named = new LinkedHashMap<>();
-            fit.forEach(c -> named.computeIfAbsent(c.getName(), k -> new ArrayList<>()).add(c));
-            named.values().removeIf(cards -> cards.size() < n);
-            if (named.isEmpty()) {
-                return null;
-            }
-            List<Card> one = named.values().stream().map(cards -> cards.get(0)).toList();
-            List<Card> said = one.size() == 1 ? one : ask.cards(sourceName(ability), "Discard " + n + " with the same name to pay: say which name", spellText(ability), one, 1, 1, false);
-            return PaymentDecision.card(new CardCollection(named.get((said == null || said.isEmpty() ? one : said).get(0).getName()).subList(0, n)));
-        }
-
-        @Override
-        public PaymentDecision visit(CostExile part) {
-            if ("All".equals(part.getType()) || part.getType().contains("FromTop")) {
-                return super.visit(part);
-            }
-            // from the payer's own zones, unless the cost says anyone's: until 2026-12-23 Fury's evoke could exile a red card
-            // from an opponent's hand, and Force of Will showed the pilot what blue cards the others held
-            CardCollectionView pool = CardLists.filter(pool(part, part.getFrom(), part.zoneRestriction != 1),
-                    CardPredicates.canExiledBy(ability, isEffect()));
-            return pilotPays(part, super.visit(part), pool, "Exile");
-        }
-
-        @Override
-        public PaymentDecision visit(CostSacrifice part) {
-            if ("All".equals(part.getAmount())) {
-                // the AI never wants to, so Kaervek's Spite and Soulblast were offered and could not be paid for (2026-12-24)
-                CardCollectionView all = CardLists.filter(pool(part, List.of(ZoneType.Battlefield), false), CardPredicates.canBeSacrificedBy(ability, isEffect()));
-                return PaymentDecision.card(all);
-            }
-            CardCollectionView can = CardLists.filter(pool(part, List.of(ZoneType.Battlefield), false), CardPredicates.canBeSacrificedBy(ability, isEffect()));
-            return pilotPays(part, super.visit(part), can, "Sacrifice");
-        }
-
-        @Override
-        public PaymentDecision visit(CostEnlist part) {
-            return pilotPays(part, super.visit(part), CostEnlist.getCardsForEnlisting(player), "Tap");
-        }
-
-        @Override
-        public PaymentDecision visit(CostTapType part) {
-            if (part.getType().contains("+withTotalPowerGE")) {
-                return crew(part);
-            }
-            CardCollectionView pool = CardLists.filter(pool(part, List.of(ZoneType.Battlefield), false),
-                    ability.isCrew() ? CardPredicates.CAN_CREW : CardPredicates.CAN_TAP);
-            return pilotPays(part, super.visit(part), pool, "Tap");
-        }
-
-        /** Crew, saddle, teamwork: Forge's AI said which creatures until 2026-12-25, and Llanowar Elves crewed before they gave mana. */
-        private PaymentDecision crew(CostTapType part) {
-            PaymentDecision ai = super.visit(part);
-            String[] type = part.getType().split("\\+withTotalPowerGE");
-            List<Card> can = CardLists.filter(CardLists.getValidCards(player.getCardsIn(ZoneType.Battlefield), type[0].split(";"), player, source, ability),
-                    ability.isCrew() ? CardPredicates.CAN_CREW : CardPredicates.CAN_TAP);
-            int least = Integer.parseInt(type[1]);
-            ToIntFunction<Card> power = c -> CardLists.getTotalPower(List.of(c), ability);
-            if (ai == null || ai.cards.isEmpty() || can.size() < 2 || can.stream().mapToInt(power).sum() - can.stream().mapToInt(power).min().orElse(0) < least
-                    && can.stream().allMatch(c -> power.applyAsInt(c) > 0) || ask.inLoop("the crew")) {
-                return ai; // all of them, where none can be left out
-            }
-            List<Card> chosen = ask.worth(sourceName(ability), "Tap creatures to pay: " + spellText(ability).split(" \\(")[0], can, least, "power", power);
-            return chosen == null ? ai : PaymentDecision.card(chosen);
-        }
-
-        @Override
-        public PaymentDecision visit(CostUntapType part) {
-            CardCollectionView pool = CardLists.filter(pool(part, List.of(ZoneType.Battlefield), true), Card::isTapped);
-            return pilotPays(part, super.visit(part), pool, "Untap");
-        }
-
-        @Override
-        public PaymentDecision visit(CostReturn part) {
-            return pilotPays(part, super.visit(part), pool(part, List.of(ZoneType.Battlefield), false), "Return");
-        }
-
-        @Override
-        public PaymentDecision visit(CostPutCardToLib part) {
-            return pilotPays(part, super.visit(part), pool(part, List.of(part.getFrom()), part.isSameZone()), "Put into the library");
-        }
-
-        @Override
-        public PaymentDecision visit(CostReveal part) {
-            if ("Hand".equals(part.getType()) || part.getType().contains("SameColor")) {
-                return super.visit(part);
-            }
-            return pilotPays(part, super.visit(part), pool(part, part.getRevealFrom(), false), "Reveal");
-        }
-
-        // Those below were Forge's AI's until 2026-12-24, unasked: Murk Strider took the largest card out of exile.
-
-        @Override
-        public PaymentDecision visit(CostBehold part) {
-            return pilotPays(part, super.visit(part), pool(part, part.getRevealFrom(), false), "Behold");
-        }
-
-        @Override
-        public PaymentDecision visit(CostBeholdExile part) {
-            return pilotPays(part, super.visit(part), pool(part, part.getRevealFrom(), false), "Behold and exile");
-        }
-
-        @Override
-        public PaymentDecision visit(CostExiledMoveToGrave part) {
-            return pilotPays(part, super.visit(part), pool(part, List.of(ZoneType.Exile), true), "Put into the graveyard");
-        }
-
-        @Override
-        public PaymentDecision visit(CostExert part) {
-            return pilotPays(part, super.visit(part), pool(part, List.of(ZoneType.Battlefield), true), "Exert");
-        }
-
-        @Override
-        public PaymentDecision visit(CostGainControl part) {
-            return pilotPays(part, super.visit(part), CardLists.filter(pool(part, List.of(ZoneType.Battlefield), true), c -> c.canBeControlledBy(player)),
-                    "Gain control of");
-        }
-
-        @Override
-        public PaymentDecision visit(CostPutCounter part) {
-            if (part.payCostFromSource()) {
-                return super.visit(part);
-            }
-            return pilotPays(part, super.visit(part), CardLists.filter(pool(part, List.of(ZoneType.Battlefield), true),
-                    CardPredicates.canReceiveCounters(part.getCounter())), "Put the counter on");
-        }
-
-        @Override
-        public PaymentDecision visit(CostUnattach part) {
-            return pilotPays(part, super.visit(part), part.findCardToUnattach(source, player, ability), "Unattach");
-        }
-
-        @Override
-        public PaymentDecision visit(CostForage part) {
-            CardCollectionView food = CardLists.filter(player.getCardsIn(ZoneType.Battlefield), CardPredicates.isType("Food"),
-                    CardPredicates.canBeSacrificedBy(ability, isEffect()));
-            CardCollectionView dead = CardLists.filter(player.getCardsIn(ZoneType.Graveyard), CardPredicates.canExiledBy(ability, isEffect()));
-            boolean eats = !food.isEmpty();
-            if (eats && dead.size() >= 3 && !ask.inLoop("how to forage")) {
-                String way = ask.one("choose_entity", sourceName(ability), "Forage", null, List.of("Sacrifice a Food", "Exile three cards from your graveyard"), w -> w);
-                eats = way == null || way.startsWith("Sacrifice");
-            }
-            return eats ? pilotPays(part, PaymentDecision.card(food.get(0)), food, "Sacrifice")
-                    : dead.size() < 3 ? null : pilotPays(part, PaymentDecision.card(new CardCollection(dead.subList(0, 3))), dead, "Exile");
-        }
-
-        @Override
-        public PaymentDecision visit(CostCollectEvidence part) {
-            PaymentDecision ai = super.visit(part);
-            CardCollectionView dead = CardLists.filter(player.getCardsIn(ZoneType.Graveyard), CardPredicates.canExiledBy(ability, isEffect()));
-            int least = part.getAbilityAmount(ability);
-            if (ai == null || dead.size() == ai.cards.size() || ask.inLoop("the evidence collected")) {
-                return ai;
-            }
-            List<Card> chosen = ask.worth(sourceName(ability), "Exile cards from your graveyard to pay: " + part, dead, least, "mana value", Card::getCMC);
-            return chosen == null ? ai : PaymentDecision.card(chosen);
-        }
-
-        @Override
-        public PaymentDecision visit(CostRemoveCounter part) {
-            PaymentDecision ai = super.visit(part);
-            if (ai == null || part.payCostFromSource() || part.getType().equals("OriginalHost")) {
-                return ai;
-            }
-            // all of them from one card, as Forge has it
-            int n = ai.counterTable.values().stream().mapToInt(java.util.Collection::size).sum();
-            List<Card> have = CardLists.filter(CardLists.getValidCards(player.getCardsIn(part.zone), part.getType().split(";"), player, source, ability),
-                    c -> c.getCounters(part.counter) >= n);
-            if (n == 0 || have.size() < 2 || ask.inLoop("the counters a cost is paid with")) {
-                return ai;
-            }
-            List<Card> chosen = ask.cards(sourceName(ability), "Choose where to remove " + n + " " + part.counter.getName() + " counter(s) to pay", spellText(ability),
-                    have, 1, 1, false);
-            return chosen == null || chosen.isEmpty() ? ai : PaymentDecision.counters(table(Map.of(chosen.get(0), Map.of(part.counter, n))));
-        }
-
-        @Override
-        public PaymentDecision visit(CostRemoveAnyCounter part) {
-            PaymentDecision ai = super.visit(part);
-            int n = part.getAbilityAmount(ability);
-            CardCollectionView from = part.payCostFromSource() ? new CardCollection(ability.getHostCard())
-                    : CardLists.getValidCards(player.getCardsIn(ZoneType.Battlefield), part.getType().split(";"), player, source, ability);
-            Frame f = new Frame();
-            List<Map.Entry<Card, CounterType>> all = new ArrayList<>();
-            int have = 0;
-            for (Card c : from) {
-                List<CounterType> types = new ArrayList<>(c.getCounters().elementSet());
-                types.sort(java.util.Comparator.comparing(CounterType::getName)); // the same order every time
-                for (CounterType type : types) {
-                    if (part.counter == null || part.counter.equals(type)) {
-                        JsonObject o = f.option(type.getName() + " counter of " + c.getName() + " (it has " + c.getCounters(type) + ")");
-                        o.addProperty("id", c.getId());
-                        o.addProperty("copies", c.getCounters(type));
-                        all.add(Map.entry(c, type));
-                        have += c.getCounters(type);
-                    }
-                }
-            }
-            if (n <= 0 || have < n) {
-                return ai;
-            }
-            if (all.size() > 1 && have > n && ask.inLoop("the counters a cost is paid with") && ai != null) {
-                return ai;
-            }
-            List<Integer> picked = null;
-            if (all.size() > 1 && have > n) {
-                f.tellApart(all.stream().map(Map.Entry::getKey).toList());
-                f.ask(sourceName(ability), "Remove " + n + " counter(s) to pay: " + part, spellText(ability), n, n);
-                f.facts.addProperty("repeats", true);
-                picked = ask.choose("choose_cards", f);
-                if (picked == null && ai != null) {
-                    return ai;
-                }
-            }
-            Map<Card, Map<CounterType, Integer>> taken = new LinkedHashMap<>();
-            for (int i = 0, left = n; picked == null && i < all.size() && left > 0; i++) { // no choice, or no answer: the first there are
-                int take = Math.min(left, f.option(i).get("copies").getAsInt());
-                taken.computeIfAbsent(all.get(i).getKey(), c -> new LinkedHashMap<>()).put(all.get(i).getValue(), take);
-                left -= take;
-            }
-            if (picked != null) {
-                picked.forEach(i -> taken.computeIfAbsent(all.get(i).getKey(), c -> new LinkedHashMap<>()).merge(all.get(i).getValue(), 1, Integer::sum));
-            }
-            return PaymentDecision.counters(table(taken));
-        }
-
-        private static GameEntityCounterTable table(Map<Card, Map<CounterType, Integer>> taken) {
-            GameEntityCounterTable table = new GameEntityCounterTable();
-            taken.forEach((c, counters) -> counters.forEach((type, n) -> table.put(null, c, type, n)));
-            return table;
-        }
-    }
-
-    /**
      * New targets for one part of a spell or ability, as many as it had (Deflecting Swat, Misdirection, a copy that may
      * choose new targets): the pilot chooses, its current targets marked; an amount divided among them stays divided as
      * it was, in the order the targets are chosen. The targets are set on the part, as Forge expects (it reads them
@@ -3636,22 +2682,6 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 chooseNewTargetsFor(s, null, true);
             }
         }
-    }
-
-    @Override
-    public List<Card> exertAttackers(List<Card> attackers) {
-        List<Card> chosen = ask.asked("exertAttackers", () -> ask.cards("", "Choose the attackers to exert, if any",
-                "An exerted creature won't untap during your next untap step.", attackers, 0, attackers.size(), false));
-        return chosen != null ? chosen : super.exertAttackers(attackers);
-    }
-
-    @Override
-    public List<Card> enlistAttackers(List<Card> attackers) {
-        int most = Math.min(attackers.size(), CostEnlist.getCardsForEnlisting(player).size());
-        List<Card> chosen = most == 0 ? List.of() : ask.asked("enlistAttackers", () -> ask.cards("", "Choose the attackers that enlist, if any",
-                "As it attacks, tap a nonattacking creature you control without summoning sickness; the attacker gets that creature's power added until end of turn.",
-                attackers, 0, most, false));
-        return chosen != null ? chosen : super.enlistAttackers(attackers);
     }
 
     // ---- Cards and players for an effect -----------------------------------------------------------------------------
@@ -4147,9 +3177,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
         if (mode == PlayerActionConfirmMode.OptionalChoose && Localizer.getInstance().getMessage("lblCancelChooseConfirm").equals(message)) {
             return true; // the pilot chose none; with No, Slaughter the Strong asked the same again for ever (2026-12-24)
         }
-        if (mode == PlayerActionConfirmMode.ChangeZoneGeneral && declinedMove) {
-            declinedMove = false;
-            return true; // the pilot chose no card: it stops searching
+        if (mode == PlayerActionConfirmMode.ChangeZoneGeneral && moves.stopsSearching()) {
+            return true;
         }
         // A "you may cast" effect (Gandalf, Party Guest; Gale; Surge to Victory's copies) asks this only when one card fits,
         // and then nobody has chosen it: chooseSingleEntityForEffect handed over the lone card without asking. So ask the
