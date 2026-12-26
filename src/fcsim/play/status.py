@@ -23,7 +23,7 @@ from __future__ import annotations
 from collections import Counter
 from pathlib import Path
 
-from ..table import STEPS
+from ..table import STEPS, Table
 from .findings import became, findings, held_against_play, undone
 from .void import Believed, said
 
@@ -37,6 +37,25 @@ def round_of(game) -> int:
     is a different number once the players have taken unequal turns, and before this the rubric and the pilot record each
     used one: Zuko "left in round 9" and "left the game in round 8" of the same game."""
     return game.seats[game.turn.active].turns_taken
+
+
+PLAYS = ("cast", "activate", "add_trigger", "resolve", "act", "play_land", "declare_attackers", "declare_blockers", "combat_damage")  # what a turn is played with
+
+
+def unplayed(table: Table) -> bool:
+    """Whether the turn a game stopped in has nothing played in it by the player whose turn it is. A capped game stops as a
+    seat begins the round past the cap, and one that ran out of its budget may stop there too: that is no turn taken. A
+    word said, a pass or a trigger waved off does not make it one; the card record thought so, and counted a round more
+    than the rubric did of the same game."""
+    turn = table.game.turn
+    return table.game.control.kind != "over" and not any(event["turn"] == turn.number and event["seat"] == turn.active and event["tool"] in PLAYS
+                                                         for event in Table.standing(table.events))
+
+
+def rounds_played(table: Table) -> int:
+    """How many rounds a game has gone: the most turns any seat has taken, without the one it stopped in if that is `unplayed`."""
+    begun = unplayed(table)
+    return max((seat.turns_taken - (begun and seat.index == table.game.turn.active) for seat in table.game.seats), default=0)
 
 
 class Leavers:

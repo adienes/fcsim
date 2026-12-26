@@ -32,6 +32,7 @@ from .report import render
 from .scheduler import Scheduler
 from .sessions import Sessions
 from .sitting import Sitting
+from .status import rounds_played
 
 
 def _names(decks: list) -> list[str]:
@@ -257,8 +258,7 @@ class Pod:
                                 "commander_damage": s.commander_damage, "commander_casts": s.commander_casts} for s in game.seats]
         report["winner"] = self.sitting.names[game.winner] if game.winner is not None else None
         report["turns_played"] = game.turn.number
-        capped = game.control.kind != "over" and game.seats[game.turn.active].turns_taken > self.scheduler.last_round  # begun, and stopped there
-        report["rounds"] = max(s.turns_taken - (1 if capped and s.index == game.turn.active else 0) for s in game.seats)
+        report["rounds"] = rounds_played(table)
         # On the clock, as against the models' own seconds: what a batch of games actually waits for. A resumed game adds its runs.
         report["wall_seconds"] = round((self.sitting.earlier or {}).get("wall_seconds", 0) + time.monotonic() - started)
         report["usage"] = self.sitting.roles.auditor.budget.to_dict()
