@@ -11,8 +11,9 @@ from pathlib import Path
 import pytest
 
 from fcsim.forge.tuning.config import TuningConfig
+from fcsim.forge.tuning.games import dealt_opponents
 from fcsim.forge.tuning.rules import DeckRules
-from fcsim.forge.tuning.screen import Slot, assignment, check_slots, deck_with, first_seen, pair_opponents, parse_slots, read_screen, render_screen, run_screen, slot_effects
+from fcsim.forge.tuning.screen import Slot, assignment, check_slots, deck_with, first_seen, parse_slots, read_screen, render_screen, run_screen, slot_effects
 
 BASE = [f"Card {i}" for i in range(99)]
 SLOTS = [Slot(("Card 1",), ("New 1",)), Slot(("Card 2",), ("New 2",)), Slot(("Card 3", "Card 4"), ("New 3", "New 4"))]
@@ -51,7 +52,7 @@ def test_a_pair_flips_every_slot_and_a_new_card_takes_the_old_ones_line_and_plac
 
 def test_the_gauntlet_is_dealt_out_evenly():
     decks = [Path(f"d{i}") for i in range(10)]
-    pods = [pair_opponents(decks, 1, pair) for pair in range(30)]
+    pods = [dealt_opponents(decks, 1, pair) for pair in range(30)]
     assert all(len(set(pod)) == 3 for pod in pods)
     faced = [sum(d in pod for pod in pods) for d in decks]
     assert sum(faced) == 90 and min(faced) >= 5

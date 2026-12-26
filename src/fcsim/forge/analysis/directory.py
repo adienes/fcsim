@@ -45,6 +45,12 @@ class BatchDirectory:
         (self.path / "report.md").write_text(text + "\n", encoding="utf-8")
 
 
+def decisions_of(game: dict) -> Path | None:
+    """The log of what the pilots answered in a game that was read back, if there is one."""
+    batch, game_id = Path(game["_batch"].get("dir", ".")), game["game_id"]
+    return next((log for log in (batch / "games" / game_id / "decisions.jsonl", batch / "decisions" / f"{game_id}.jsonl") if log.is_file()), None)
+
+
 def _facts(batch: Path) -> dict:
     """What `batch.json` says of how the games were played: the pilot, and each seat's deck path and mode, by its name.
     Empty where there is none (a directory made by hand, games from before it was written)."""

@@ -1,4 +1,4 @@
-"""A run of single games to a design settled before the first: what `screen` and `calibrate` share.
+"""A run of single games to a design settled before the first: what `screen`, `compare` and `calibrate` share.
 
 A run has a directory: the design (`design.json`), a folder for each game, a line for each game played (`games.jsonl`), and
 what they came to (`summary.json`, `report.md`). The same command again goes on from there: games that ended are not played
@@ -7,6 +7,7 @@ again, one broken off goes on from its last answer, and what was spent counts.
 
 from __future__ import annotations
 
+import random
 import threading
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
@@ -23,6 +24,20 @@ from ..engine.pool import WorkerPool, each
 from .config import TuningConfig, resume_mismatches
 
 Echo = Callable[[str], None]
+
+# What a resumed run must share with the run it resumes; the games, budget, workers and timeouts may change
+_SAME = ("base_deck", "opponents", "seed", "pilot", "llm_seats", "max_rounds", "primers", "session_turns", "backend", "model",
+         "effort", "opponent_backend", "opponent_model", "opponent_effort")
+
+
+def dealt_opponents(opponents: Sequence[Path], seed: int, pod: int) -> list[Path]:
+    """A pod's three opponents: the gauntlet is dealt out in threes, reshuffled each time it runs out."""
+    if len(opponents) < 3:
+        raise ValueError(f"At least 3 opponent decks are needed (got {len(opponents)}).")
+    pods = len(opponents) // 3
+    order = list(opponents)
+    random.Random(f"screen-pods-{seed}-{pod // pods}").shuffle(order)
+    return order[3 * (pod % pods):][:3]
 
 
 @dataclass(frozen=True)
@@ -43,15 +58,16 @@ class Planned:
 class GameRun:
     """The run in `config.out_dir`, begun or gone on with. Raises if the games there were played to another design."""
 
-    def __init__(self, config: TuningConfig, design: dict, *, same: Sequence[str], folder: str = "games") -> None:
-        """`design`: what fixes the games besides the settings named in `same`. The games' folders are in `folder`."""
+    def __init__(self, config: TuningConfig, design: dict, *, also: Sequence[str] = (), folder: str = "games") -> None:
+        """`design`: what fixes the games besides the settings they are played with; `also`: settings that must stay as they
+        were, besides those of every run. The games' folders are in `folder`."""
         self.config, self.folder = config, folder
         self.out_dir = config.out_dir
         self.design = {"schema": 1, "created_at": datetime.now().isoformat(timespec="seconds"), "config": config.to_snapshot(), **design}
         self.begun = (self.out_dir / "design.json").is_file()
         if self.begun:
             saved = read_json(self.out_dir / "design.json")
-            differ = resume_mismatches(saved["config"], self.design["config"], keys=same)
+            differ = resume_mismatches(saved["config"], self.design["config"], keys=(*_SAME, *also))
             differ += [f"{key} changed" for key in design if saved[key] != design[key]]
             if differ:
                 raise ValueError(f"Cannot go on with the run in {self.out_dir}: its games were played with other settings:\n"

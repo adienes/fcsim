@@ -39,6 +39,7 @@ def play_batch(
     runners: Callable[[int], Runner] | None = None,
     takes: Mapping[str, str] | None = None,
     recorded: Path | None = None,
+    watch: Callable[[dict], None] | None = None,
     echo: Callable[[str], None] = lambda line: print(line, flush=True),
 ) -> dict:
     """Play `games` games of a pod of two to four decks and write them to a directory of their own under `out_root`. Returns
@@ -51,7 +52,7 @@ def play_batch(
     `pool`: the JVMs to play on, for a run of several batches; by default the batch has its own. `budget` and `runners` are the
     settings' own unless given (`own`: the deck that is under test). `takes`: for cards of the first deck, the card whose place
     in the shuffled library each has. `recorded` is the decisions log of this same game, broken off before its end: the
-    models' answers in it are given again, and the game goes on from there.
+    models' answers in it are given again, and the game goes on from there. `watch` is shown each question before its pilot is.
     """
     if not 2 <= len(decks) <= 4:
         raise ValueError("A Forge Commander pod takes 2 to 4 decks.")
@@ -71,7 +72,7 @@ def play_batch(
         "engine": "forge", "created_at": datetime.now().isoformat(timespec="seconds"), "games_requested": games,
         "workers": min(settings.workers, games), "base_seed": seed, "max_rounds": settings.max_rounds, "pilot": settings.pilot,
         "ai_simulation": settings.ai_simulation, "shuffle_seats": settings.shuffle_seats, "latin_square": settings.latin_square,
-        "compact_jsonl": settings.compact_jsonl,
+        "compact_jsonl": settings.compact_jsonl, **({"takes": dict(takes)} if takes else {}),
         "seats": [{"name": deck.name, "path": deck.path, "commanders": deck.commanders, "tags": list(deck.tags),
                    "mode": "llm" if i in piloted else "ai", "has_primer": bool(deck.primer)} for i, deck in enumerate(pod)],
     }
@@ -105,7 +106,11 @@ def play_batch(
 
         def decide(frame: dict) -> dict:
             pilot = pilots.get(int(frame.get("seat", -1)))
-            return pilot.decide(frame) if pilot is not None else {"fallback_ai": True}
+            if pilot is None:
+                return {"fallback_ai": True}
+            if watch is not None:
+                watch(frame)
+            return pilot.decide(frame)
 
         try:
             result = worker.run_game(

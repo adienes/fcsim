@@ -1995,3 +1995,33 @@ def test_an_emblem_says_whose_it_is():
     text = format_state({"turn": 1, "phase": "MAIN1", "active_player": "Marath", "viewer": "Marath", "players": [
         {"name": "Marath", **seat}, {"name": "Sisay", **seat, "effects": ["Emblem: Creatures you control get +2/+2 and have flying."]}]})
     assert 'Emblem owned by Sisay ("you" is Sisay): Creatures you control get +2/+2 and have flying.' in text
+
+
+def test_a_recorded_game_is_played_again_from_its_answers(forge_worker, tmp_path: Path):
+    """The same game comes out, each question is shown on the way, and where the record is cut the replay stops there."""
+    from fcsim.cards import CardDatabase
+    from fcsim.forge.batch.replay import render_replay, replay
+
+    class First(ScriptedRunner):
+        """Takes as many of the options as it must, the last of them first: to pass, where that is offered."""
+
+        def ask(self, system: str, prompt: str, *, schema=None, tools=None) -> Reply:
+            asked = schema["properties"]
+            data = {"number": asked["number"]["minimum"]} if "number" in asked else {
+                "choices": sorted(range(asked["choices"]["items"]["maximum"] + 1), reverse=self.budget.calls % 3 == 0)[:asked["choices"]["minItems"]]}
+            self.budget.calls += 1
+            return Reply(data=data | {"why": "by rule"}, text="", cost_usd=0.01, seconds=0.0, model="first")
+
+    for name, commander, card in (("a", "Krenko, Mob Boss", "Raging Goblin"), ("b", "Marwyn, the Nurturer", "Llanowar Elves")):
+        (tmp_path / f"{name}.txt").write_text(f"60 {'Mountain' if name == 'a' else 'Forest'}\n39 {card}\n\n1 {commander}\n", encoding="utf-8")
+    settings = PlaySettings(workers=1, llm_seats="all", max_rounds=4, allow_illegal=True)
+    played = play_batch([tmp_path / "a.txt", tmp_path / "b.txt"], CardDatabase(), settings, seed=11, out_root=tmp_path / "games", runners=lambda _: First([]), echo=lambda _: None)
+    shown: list[tuple[int, str]] = []
+    again = replay(played["directory"], out=tmp_path / "again", watch=lambda n, frame: shown.append((n, frame["decision"])), echo=lambda _: None)
+    assert render_replay(again).startswith("The same game")
+    (log,) = Path(played["directory"]).rglob("decisions.jsonl")
+    lines = log.read_text(encoding="utf-8").splitlines(keepends=True)
+    assert shown == [(n, json.loads(line)["decision"]) for n, line in enumerate(lines)] and len(lines) > 20
+    log.write_text("".join(lines[:12]), encoding="utf-8")
+    assert "its record ends here" in render_replay(replay(played["directory"], out=tmp_path / "cut", echo=lambda _: None))
+

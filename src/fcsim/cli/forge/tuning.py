@@ -6,6 +6,7 @@ import argparse
 from pathlib import Path
 
 from ...forge.tuning.calibrate import read_pilots, render_pilots, run_pilots
+from ...forge.tuning.compare import read_compare, render_compare, run_compare
 from ...forge.tuning.config import EvolutionConfig, TuningConfig
 from ...forge.tuning.evolve import run_evolution
 from ...forge.tuning.evolved import render_evolution_report
@@ -90,6 +91,17 @@ def parsers(actions) -> None:
     play_options(scr, seats="all", workers=4, max_calls=3000, stream=True, effort="low")
     scr.set_defaults(run=_screen)
 
+    com = actions.add_parser("compare", help="Which of two lists of a deck does better: each pod is played once with either, on the same seed and seats")
+    com.add_argument("deck", nargs="?", help="The new list: a decklist or deck project (not needed with --report)")
+    com.add_argument("old", nargs="?", help="The list it is compared with, of the same commander")
+    com.add_argument("--opponents", nargs="+", default=[], help="At least 3 opponent decklists or deck projects; each pod takes the next three")
+    com.add_argument("--out", required=True, help="Directory for the games; the same command again goes on from them, and a larger --pods adds to them")
+    com.add_argument("--pods", type=int, default=20, help="Pods to play, two games each (default 20)")
+    com.add_argument("--report", action="store_true", help="Show the result over the games in --out so far, playing nothing")
+    com.add_argument("--seed", type=int, default=42, help="Seed of the seats, shuffles and opponents (default 42)")
+    play_options(com, seats="all", workers=4, max_calls=3000, stream=True, effort="low")
+    com.set_defaults(run=_compare)
+
     pil = actions.add_parser(
         "pilots",
         help="How much the pilot matters: --model plays one seat a game, drawn at random, and --opponent-model the others",
@@ -128,6 +140,14 @@ def _screen(args: argparse.Namespace) -> None:
     slots = parse_slots(Path(args.slots).read_text(encoding="utf-8"))
     config = TuningConfig(**_given(args, args.base_deck), **_constraints_of(args))
     return shared.show(args, run_screen(config, slots, args.games, dry_run=args.dry_run), render_screen)
+
+
+def _compare(args: argparse.Namespace) -> None:
+    if args.report:
+        return shared.show(args, read_compare(args.out), render_compare)
+    if not args.deck or not args.old or not args.opponents:
+        raise ValueError("Give the two lists and --opponents (or --report, for the games already in --out).")
+    return shared.show(args, run_compare(TuningConfig(**_given(args, args.deck)), Path(args.old), args.pods), render_compare)
 
 
 def _pilots(args: argparse.Namespace) -> None:

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 
 from ...cards import CardDatabase, read_decklist
@@ -10,6 +11,7 @@ from ...forge.analysis.against import render_against
 from ...forge.analysis.aggregate import aggregate_forge
 from ...forge.analysis.report import render_report
 from ...forge.batch.pod import play_batch
+from ...forge.batch.replay import render_replay, replay
 from ...forge.batch.settings import PlaySettings
 from ...forge.engine.install import ensure_bridge_compiled, find_java_bin, forge_dir, forge_jar, forge_workdir
 from ...forge.engine.worker import ForgeWorker
@@ -48,6 +50,14 @@ def parsers(actions) -> None:
     pod.add_argument("--out", default="games", help="Output root directory (default: games)")
     play_options(pod, seats="0", workers=1, max_calls=1800, stream=False, effort="medium")
     pod.set_defaults(run=_pod)
+
+    rpl = actions.add_parser("replay", help="Play a recorded game again on Forge, every pilot giving the answers it gave: to look into a game, at no cost")
+    rpl.add_argument("path", help="The game's own folder, or its batch's")
+    rpl.add_argument("--game", help="Which game of a batch with several (game-003)")
+    rpl.add_argument("--questions", metavar="N[,N...]", help="Print these questions as the pilot saw them, board and all: by their lines in the game's decisions log, from 0; or 'all'")
+    rpl.add_argument("--out", default="games/replays", help="Where the game played again goes (default: games/replays)")
+    forge_option(rpl)
+    rpl.set_defaults(run=_replay)
 
     rep = actions.add_parser("report", help="Aggregate and compare Forge sim batches or game directories")
     rep.add_argument("paths", nargs="+", help="One or more Forge batch directories, game directories, result.json, or .jsonl files")
@@ -123,6 +133,17 @@ def _pod(args: argparse.Namespace) -> None:
     print()
     shared.show(args, summary, render_report)
     print(f"\nSaved to {summary['directory']}")
+
+
+def _replay(args: argparse.Namespace) -> None:
+    wanted = range(10**9) if args.questions == "all" else {int(n) for n in (args.questions or "").split(",") if n.strip()}
+
+    def watch(n: int, frame: dict) -> None:
+        if n in wanted:
+            print(f"QUESTION {n}: {json.dumps(frame, ensure_ascii=False)}", flush=True)
+
+    summary = replay(args.path, game_id=args.game, out=args.out, watch=watch, forge_root=Path(args.forge_dir) if args.forge_dir else None)
+    print("\n" + render_replay(summary))
 
 
 def _report(args: argparse.Namespace) -> None:

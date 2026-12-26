@@ -25,7 +25,7 @@ from ...workshop.tags import read_deck_combos
 from ..analysis.records import game_records
 from ..analysis.significance import holm, p_text, t_p
 from .config import TuningConfig
-from .games import GameRun, Planned, read_run
+from .games import GameRun, Planned, dealt_opponents, read_run
 from .lists import format_decklist_mtgo, load_base_deck
 from .rules import CardFacts, DeckRules, combo_locks, playable
 
@@ -100,14 +100,6 @@ def assignment(seed: int, pair: int, n_slots: int) -> list[int]:
     pair, so a longer run begins with the shorter one's games."""
     rng = random.Random(f"screen-{seed}-{pair}")
     return [rng.randrange(2) for _ in range(n_slots)]
-
-
-def pair_opponents(opponents: Sequence[Path], seed: int, pair: int) -> list[Path]:
-    """The pair's three opponents: the gauntlet is dealt out in threes, reshuffled each time it runs out."""
-    pods = len(opponents) // 3
-    order = list(opponents)
-    random.Random(f"screen-pods-{seed}-{pair // pods}").shuffle(order)
-    return order[3 * (pair % pods):][:3]
 
 
 def deck_with(base_main: Sequence[str], slots: Sequence[Slot], new: Sequence[int]) -> tuple[list[str], dict[str, str]]:
@@ -194,11 +186,6 @@ def slot_effects(rows: Sequence[Mapping], n_slots: int) -> list[dict]:
     return out
 
 
-# What a resumed screen must share with the run it resumes; the games, budget, workers and timeouts may change
-_SAME = ("base_deck", "opponents", "target_bracket", "locked_cards", "land_bounds", "seed", "pilot", "llm_seats", "max_rounds",
-         "primers", "session_turns", "backend", "model", "effort", "opponent_backend", "opponent_model", "opponent_effort")
-
-
 def _outcome(slots: Sequence[Slot], land: Sequence[bool]) -> Callable[[Planned, dict, list[str]], dict]:
     """What the effects need of a finished game."""
 
@@ -220,8 +207,6 @@ def run_screen(config: TuningConfig, slots: Sequence[Slot], games: int, *, dry_r
     """Play `games` games (rounded up to whole pairs) and measure each slot; `config` gives the deck, the opponents, the
     constraints every list must meet, and how games are played. The same command again goes on from the games in
     `out_dir`; a larger `games` adds pairs. With `dry_run`, every list is checked and the design saved, and nothing played."""
-    if len(config.opponents) < 3:
-        raise ValueError(f"A screen needs at least 3 opponent decks (got {len(config.opponents)}).")
     if card_db is None and player is None:
         card_db = CardDatabase()
     commanders, base_main, _ = load_base_deck(config.base_deck, card_db)
@@ -231,7 +216,7 @@ def run_screen(config: TuningConfig, slots: Sequence[Slot], games: int, *, dry_r
     slots = check_slots(slots, base_main, rules)
     land = [rules.lands((*slot.old, *slot.new)) > 0 for slot in slots]
     run = GameRun(config, {"commanders": commanders, "base_main": base_main, "slots": [[list(s.old), list(s.new)] for s in slots]},
-                  same=_SAME, folder="pairs")
+                  also=("target_bracket", "locked_cards", "land_bounds"), folder="pairs")
 
     # Every list the coin flips make must be legal and within the constraints, before anything is spent
     if card_db is not None:
@@ -243,7 +228,7 @@ def run_screen(config: TuningConfig, slots: Sequence[Slot], games: int, *, dry_r
     planned = []
     for pair in range(max(1, math.ceil(games / 2))):
         flips = assignment(config.seed, pair, len(slots))
-        opponents = pair_opponents(config.opponents, config.seed, pair)
+        opponents = dealt_opponents(config.opponents, config.seed, pair)
         for arm, new in zip(ARMS, (flips, [1 - f for f in flips]), strict=True):
             main, takes = deck_with(base_main, slots, new)
             faults.update(rules.problems(main))

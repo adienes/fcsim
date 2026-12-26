@@ -20,14 +20,9 @@ from ..analysis.records import game_records
 from ..analysis.significance import binomial_p, one_sample_t, p_text, standard_error, wilson_ci
 from ..batch.seating import seat_order
 from .config import TuningConfig
-from .games import GameRun, Planned, read_run
-from .screen import pair_opponents
+from .games import GameRun, Planned, dealt_opponents, read_run
 
 SEATS = 4
-
-# What a resumed run must share with the run it resumes; the games, budget, workers and timeouts may change
-_SAME = ("base_deck", "opponents", "seed", "pilot", "llm_seats", "max_rounds", "primers", "session_turns", "backend", "model",
-         "effort", "opponent_backend", "opponent_model", "opponent_effort")
 
 
 def drawn_decks(seed: int, block: int) -> list[int]:
@@ -58,13 +53,11 @@ def run_pilots(config: TuningConfig, games: int, *, player: Callable[..., dict] 
                echo: Callable[[str], None] = lambda line: print(line, flush=True)) -> dict:
     """Play `games` games (rounded up to whole blocks of four), `config.model` in one seat and `config.opponent_model` in
     the others; `config.base_deck` is in every pod. The same command again goes on from the games in `out_dir`."""
-    if len(config.opponents) < SEATS - 1:
-        raise ValueError(f"At least {SEATS - 1} opponent decks are needed (got {len(config.opponents)}).")
-    run = GameRun(config, {}, same=_SAME)
+    run = GameRun(config, {})
     planned = []
     for block in range(max(1, math.ceil(games / SEATS))):
         for number, own in enumerate(drawn_decks(config.seed, block), start=SEATS * block):
-            planned.append(Planned(f"{number:03d}", {"game": number}, config.seed + number, pair_opponents(config.opponents, config.seed, number),
+            planned.append(Planned(f"{number:03d}", {"game": number}, config.seed + number, dealt_opponents(config.opponents, config.seed, number),
                                    deck=config.base_deck, own=own))
     halted = run.play(planned, _outcome, echo=echo, player=player)
     summary = pilots_summary(run.design["config"], run.rows, planned=len(planned))
