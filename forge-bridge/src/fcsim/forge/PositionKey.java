@@ -23,6 +23,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
+import java.util.regex.Pattern;
 
 /**
  * A key of a whole position, hidden cards included, for a search that comes to the same position by several ways: equal
@@ -492,8 +493,11 @@ final class PositionKey {
         return plain(String.valueOf(target));
     }
 
-    /** Without card ids, which differ between two ways to the same position. */
+    private static final Pattern CARD_ID = Pattern.compile("\\(\\d+\\)");
+
+    /** Without card ids, which differ between two ways to the same position. Asked of every text on the board at every question:
+     *  most have no parenthesis, and are looked through once for one. */
     private static String plain(String text) {
-        return text == null ? "" : text.replaceAll("\\(\\d+\\)", "");
+        return text == null ? "" : text.indexOf('(') < 0 ? text : CARD_ID.matcher(text).replaceAll("");
     }
 }

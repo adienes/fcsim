@@ -79,6 +79,9 @@ class ForgeWorker:
             f"-Xmx{self.heap_mb}m",
             # Left alone, a JVM compiles and collects beside the game on as many cores as it finds: two games took six (2026-12-25)
             "-XX:ActiveProcessorCount=1", "-XX:+UseSerialGC", "-XX:+DisableExplicitGC",
+            # A method of more than 8,000 bytes is otherwise never compiled. Forge's test of a card's property has 14,000, and was a
+            # sixth of all the time (2026-12-25)
+            "-XX:-DontCompileHugeMethods",
             "-Dio.netty.tryReflectionSetAccessible=true",
             "-Dfile.encoding=UTF-8",
             "-cp",
