@@ -1,0 +1,3266 @@
+{
+ "id": "hold-the-elves-a6532",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kenrith",
+ "commander": [
+  "Kenrith, the Returned King"
+ ],
+ "theme": "Hold the Elves",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kenrith",
+  "priority_player": "Kenrith",
+  "viewer": "Kenrith",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kenrith",
+    "life": 5,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 7,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 17,
+      "name": "Kenrith, the Returned King",
+      "mana_cost": "{4}{W}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{R}: All creatures gain trample and haste until end of turn.\\n{1}{G}: Put a +1/+1 counter on target creature.\\n{2}{W}: Target player gains 5 life.\\n{3}{U}: Target player draws a card.\\n{4}{B}: Put target creature card from a graveyard onto the battlefield under its owner's control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Woolly Thoctar",
+      "types": "Creature - Beast",
+      "power": 5,
+      "toughness": 4
+     },
+     {
+      "id": 10,
+      "name": "Llanowar Elves",
+      "types": "Creature - Elf Druid",
+      "text": "{T}: Add {G}.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 11,
+      "name": "Elvish Mystic",
+      "types": "Creature - Elf Druid",
+      "text": "{T}: Add {G}.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 12,
+      "name": "Fyndhorn Elves",
+      "types": "Creature - Elf Druid",
+      "text": "{T}: Add {G}.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 13,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 14,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 15,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 16,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 7,
+    "mana_sources": [
+     "Llanowar Elves: {T}: Add {G}.",
+     "Elvish Mystic: {T}: Add {G}.",
+     "Fyndhorn Elves: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Questing Beast",
+      "from_top": 1
+     },
+     {
+      "name": "Sylvan Safekeeper",
+      "from_bottom": 1
+     },
+     {
+      "name": "Shifting Ceratops",
+      "from_top": 2
+     },
+     {
+      "name": "Spellskite",
+      "from_bottom": 2
+     },
+     {
+      "name": "Kira, Great Glass-Spinner",
+      "from_top": 3
+     },
+     {
+      "name": "Plaxmanta",
+      "from_bottom": 3
+     },
+     {
+      "name": "Fulminator Mage",
+      "from_top": 4
+     }
+    ]
+   },
+   {
+    "name": "Azusa",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 38,
+      "name": "Azusa, Lost but Seeking",
+      "mana_cost": "{2}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You may play two additional lands on each of your turns."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 33,
+      "name": "Maze of Ith",
+      "types": "Land",
+      "text": "{T}: Untap target attacking creature. Prevent all combat damage that would be dealt to and dealt by that creature this turn."
+     },
+     {
+      "id": 34,
+      "name": "Tundra",
+      "types": "Land - Plains Island",
+      "text": "({T}: Add {W} or {U}.)"
+     },
+     {
+      "id": 35,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 36,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 37,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 4,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Mana Leak",
+     "Azorius Charm",
+     "Swift Response"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Chord of Calling",
+    "mana_cost": "{X}{G}{G}{G}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\\nSearch your library for a creature card with mana value X or less, put it onto the battlefield, then shuffle."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Questing Beast": "{2}{G}{G} [Legendary Creature - Beast 4/4] Vigilance, deathtouch, haste\\nQuesting Beast can't be blocked by creatures with power 2 or less.\\nCombat damage that would be dealt by creatures you control can't be prevented.\\nWhenever Questing Beast deals combat damage to an opponent, it deals that much damage to target planeswalker that player controls.",
+   "Shifting Ceratops": "{2}{G}{G} [Creature - Dinosaur 5/4] This spell can't be countered.\\nProtection from blue (This creature can't be blocked, targeted, dealt damage, enchanted, or equipped by anything blue.)\\n{G}: Shifting Ceratops gains your choice of reach, trample, or haste until end of turn.",
+   "Kira, Great Glass-Spinner": "{1}{U}{U} [Legendary Creature - Spirit 2/2] Flying\\nCreatures you control have \"Whenever this creature becomes the target of a spell or ability for the first time each turn, counter that spell or ability.\"",
+   "Fulminator Mage": "{1}{B/R}{B/R} [Creature - Elemental Shaman 2/2] Sacrifice Fulminator Mage: Destroy target nonbasic land.",
+   "Plaxmanta": "{1}{U} [Creature - Beast 2/2] Flash\\nWhen Plaxmanta enters, creatures you control gain shroud until end of turn. (They can't be the targets of spells or abilities.)\\nWhen Plaxmanta enters, sacrifice it unless {G} was spent to cast it.",
+   "Spellskite": "{2} [Artifact Creature - Phyrexian Horror 0/4] {U/P}: Change a target of target spell or ability to Spellskite. ({U/P} can be paid with either {U} or 2 life.)",
+   "Sylvan Safekeeper": "{G} [Creature - Human Wizard 1/1] Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+   "Mana Leak": "{1}{U} [Instant] Counter target spell unless its controller pays {3}.",
+   "Azorius Charm": "{W}{U} [Instant] Choose one —\\n• Creatures you control gain lifelink until end of turn.\\n• Draw a card.\\n• Put target attacking or blocking creature on top of its owner's library.",
+   "Swift Response": "{1}{W} [Instant] Destroy target tapped creature."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Azusa": 5
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 6,
+  "questions": 6,
+  "extra_turns": 0,
+  "shuffles": 1,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "12/20"
+ },
+ "measure": {
+  "score": 7.2,
+  "bits": 2.0,
+  "decisions": 19,
+  "losing": 1,
+  "trapped": 1,
+  "plays": 5,
+  "forks": 7,
+  "first": [
+   2,
+   2
+  ],
+  "pages": 260,
+  "unsure": 19
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Chord of Calling {X}{G}{G}{G}",
+    "of": 2,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Chord of Calling",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "1",
+    "of": 6,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Chord of Calling",
+     "Convoke: tap up to 4 of your creatures, each paying {1} or one mana of its color",
+     "MAIN1"
+    ],
+    "say": "",
+    "of": 16,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Mana Leak {1}{U}": 4,
+     "Cast Azorius Charm {W}{U}": 149,
+     "Pass priority": 214
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Azorius Charm {W}{U}": 5,
+     "Pass priority": 28
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Creatures you control gain lifelink until end of turn.": 6,
+     "Draw a card.": 17
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mana Leak",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {3}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Chord of Calling",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Sylvan Safekeeper {G} — Creature - Human Wizard",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Woolly Thoctar 5/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Woolly Thoctar 5/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Woolly Thoctar 5/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Woolly Thoctar 5/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 16
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Woolly Thoctar 5/4 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mana Leak",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {3}",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Chord of Calling",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Sylvan Safekeeper {G} — Creature - Human Wizard",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Woolly Thoctar 5/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Woolly Thoctar 5/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Woolly Thoctar 5/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Woolly Thoctar 5/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 27
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Woolly Thoctar 5/4 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mana Leak",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {3}",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Azorius Charm {W}{U}": 30,
+     "Cast Swift Response {1}{W}": 33,
+     "Pass priority": 73
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Creatures you control gain lifelink until end of turn.": 31,
+     "Draw a card.": 32
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Chord of Calling",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Sylvan Safekeeper {G} — Creature - Human Wizard",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Chord of Calling",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Sylvan Safekeeper {G} — Creature - Human Wizard",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Swift Response",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Llanowar Elves 1/1 (Kenrith's, Battlefield)": 34,
+     "Elvish Mystic 1/1 (Kenrith's, Battlefield)": 49,
+     "Fyndhorn Elves 1/1 (Kenrith's, Battlefield)": 61
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Chord of Calling",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Sylvan Safekeeper {G} — Creature - Human Wizard",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Woolly Thoctar 5/4: Attack Azusa, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Woolly Thoctar 5/4 (yours, Battlefield)",
+    "of": 4,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Woolly Thoctar 5/4 (yours, Battlefield)",
+    "of": 4,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Woolly Thoctar 5/4 (yours, Battlefield)",
+    "of": 4,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Maze of Ith: {T}: Untap target attacking creature.": 45,
+     "Pass priority": 47
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Woolly Thoctar 5/4 (yours, Battlefield)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Elvish Mystic 1/1 (yours, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Chord of Calling",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Sylvan Safekeeper {G} — Creature - Human Wizard",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Woolly Thoctar 5/4 (yours, Battlefield)",
+    "of": 4,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Fyndhorn Elves 1/1 (yours, Battlefield)",
+    "of": 3,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Llanowar Elves 1/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Woolly Thoctar 5/4 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Chord of Calling",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Sylvan Safekeeper {G} — Creature - Human Wizard",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Woolly Thoctar 5/4 (yours, Battlefield)",
+    "of": 4,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Llanowar Elves 1/1 (yours, Battlefield)",
+    "of": 3,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Elvish Mystic 1/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Woolly Thoctar 5/4 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Chord of Calling",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Sylvan Safekeeper {G} — Creature - Human Wizard",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sylvan Safekeeper 1/1 (yours, Battlefield)",
+    "of": 5,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Woolly Thoctar 5/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Azorius Charm {W}{U}": 80,
+     "Cast Swift Response {1}{W}": 99,
+     "Pass priority": 122
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Creatures you control gain lifelink until end of turn.": 81,
+     "Draw a card.": 90
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Fyndhorn Elves 1/1 (yours, Battlefield)",
+    "of": 3,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Llanowar Elves 1/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 89
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Woolly Thoctar 5/4 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Fyndhorn Elves 1/1 (yours, Battlefield)",
+    "of": 3,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Llanowar Elves 1/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 98
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Woolly Thoctar 5/4 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Swift Response",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Llanowar Elves 1/1 (Kenrith's, Battlefield)": 100,
+     "Elvish Mystic 1/1 (Kenrith's, Battlefield)": 108,
+     "Fyndhorn Elves 1/1 (Kenrith's, Battlefield)": 115
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Fyndhorn Elves 1/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 107
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Woolly Thoctar 5/4 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Llanowar Elves 1/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 117
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Elvish Mystic 1/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Llanowar Elves 1/1 (yours, Battlefield)",
+    "of": 4,
+    "then": 124
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Elvish Mystic 1/1 (yours, Battlefield)",
+    "of": 4,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Azorius Charm {W}{U}": 127,
+     "Cast Swift Response {1}{W}": 130,
+     "Pass priority": 134
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Creatures you control gain lifelink until end of turn.": 128,
+     "Draw a card.": 129
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Woolly Thoctar 5/4 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Woolly Thoctar 5/4 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Swift Response",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Llanowar Elves 1/1 (Kenrith's, Battlefield)": 131,
+     "Elvish Mystic 1/1 (Kenrith's, Battlefield)": 132,
+     "Fyndhorn Elves 1/1 (Kenrith's, Battlefield)": 133
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Woolly Thoctar 5/4 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Woolly Thoctar 5/4 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Woolly Thoctar 5/4 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Azorius Charm {W}{U}": 135,
+     "Cast Swift Response {1}{W}": 136,
+     "Pass priority": 137
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Creatures you control gain lifelink until end of turn.": 128,
+     "Draw a card.": 129
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Swift Response",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Llanowar Elves 1/1 (Kenrith's, Battlefield)": 131,
+     "Fyndhorn Elves 1/1 (Kenrith's, Battlefield)": 133
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Azorius Charm {W}{U}": 138,
+     "Cast Swift Response {1}{W}": 139,
+     "Pass priority": 140
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Creatures you control gain lifelink until end of turn.": 128,
+     "Draw a card.": 129
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Woolly Thoctar 5/4 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Azorius Charm {W}{U}": 141,
+     "Cast Swift Response {1}{W}": 139,
+     "Pass priority": 142
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Creatures you control gain lifelink until end of turn.": 128,
+     "Draw a card.": 129
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Azorius Charm {W}{U}": 143,
+     "Cast Swift Response {1}{W}": 139,
+     "Pass priority": 144
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Creatures you control gain lifelink until end of turn.": 128,
+     "Draw a card.": 129
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Woolly Thoctar 5/4 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Azorius Charm {W}{U}": 146,
+     "Cast Swift Response {1}{W}": -1,
+     "Pass priority": 147
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Creatures you control gain lifelink until end of turn.": -1,
+     "Draw a card.": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Azorius Charm {W}{U}": 148,
+     "Cast Swift Response {1}{W}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Creatures you control gain lifelink until end of turn.": -1,
+     "Draw a card.": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Creatures you control gain lifelink until end of turn.": 150,
+     "Draw a card.": 182
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Mana Leak {1}{U}": 151,
+     "Pass priority": 166
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mana Leak",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Azusa's Azorius Charm on the stack": 152,
+     "Kenrith's Chord of Calling on the stack": 164
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Chord of Calling",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Sylvan Safekeeper {G} — Creature - Human Wizard",
+    "of": 2,
+    "then": 153
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 154
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Woolly Thoctar 5/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 156
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Woolly Thoctar 5/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Woolly Thoctar 5/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Llanowar Elves 1/1 (yours, Battlefield)",
+    "of": 5,
+    "then": 161
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Elvish Mystic 1/1: Attack Azusa, 5 life, 0 untapped creature(s) / Fyndhorn Elves 1/1: Don't attack / Llanowar Elves 1/1 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s) / Woolly Thoctar 5/4 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s)",
+    "of": 16,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Maze of Ith: {T}: Untap target attacking creature.": -1,
+     "Pass priority": 163
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Maze of Ith: {T}: Untap target attacking creature.": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mana Leak",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {3}",
+    "of": 2,
+    "then": 165
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Chord of Calling",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Sylvan Safekeeper {G} — Creature - Human Wizard",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Mana Leak {1}{U}": 167,
+     "Pass priority": 169
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mana Leak",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {3}",
+    "of": 2,
+    "then": 168
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Chord of Calling",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Sylvan Safekeeper {G} — Creature - Human Wizard",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Chord of Calling",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Sylvan Safekeeper {G} — Creature - Human Wizard",
+    "of": 2,
+    "then": 170
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Woolly Thoctar 5/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 172
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 173
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 174
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Elvish Mystic 1/1 (yours, Battlefield)",
+    "of": 4,
+    "then": 175
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 176
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 177
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Llanowar Elves 1/1 (yours, Battlefield)",
+    "of": 3,
+    "then": 178
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 179
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 180
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Fyndhorn Elves 1/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 181
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Elvish Mystic 1/1 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s) / Fyndhorn Elves 1/1 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s) / Llanowar Elves 1/1 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s) / Woolly Thoctar 5/4 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s)",
+    "of": 16,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Mana Leak {1}{U}": 183,
+     "Pass priority": 198
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mana Leak",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Azusa's Azorius Charm on the stack": 184,
+     "Kenrith's Chord of Calling on the stack": 196
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Chord of Calling",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Sylvan Safekeeper {G} — Creature - Human Wizard",
+    "of": 2,
+    "then": 185
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 186
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Woolly Thoctar 5/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 187
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 188
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Woolly Thoctar 5/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 189
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 190
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Woolly Thoctar 5/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 191
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 192
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Llanowar Elves 1/1 (yours, Battlefield)",
+    "of": 5,
+    "then": 193
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Elvish Mystic 1/1: Attack Azusa, 5 life, 0 untapped creature(s) / Fyndhorn Elves 1/1: Don't attack / Llanowar Elves 1/1 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s) / Woolly Thoctar 5/4 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s)",
+    "of": 16,
+    "then": 194
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Maze of Ith: {T}: Untap target attacking creature.": -1,
+     "Pass priority": 195
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Maze of Ith: {T}: Untap target attacking creature.": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mana Leak",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {3}",
+    "of": 2,
+    "then": 197
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Chord of Calling",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Sylvan Safekeeper {G} — Creature - Human Wizard",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Mana Leak {1}{U}": 199,
+     "Pass priority": 201
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mana Leak",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {3}",
+    "of": 2,
+    "then": 200
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Chord of Calling",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Sylvan Safekeeper {G} — Creature - Human Wizard",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Chord of Calling",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Sylvan Safekeeper {G} — Creature - Human Wizard",
+    "of": 2,
+    "then": 202
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 203
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Woolly Thoctar 5/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 204
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 205
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 206
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Llanowar Elves 1/1 (yours, Battlefield)",
+    "of": 4,
+    "then": 207
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 208
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 209
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Elvish Mystic 1/1 (yours, Battlefield)",
+    "of": 3,
+    "then": 210
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 211
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 212
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Fyndhorn Elves 1/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 213
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Elvish Mystic 1/1 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s) / Fyndhorn Elves 1/1 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s) / Llanowar Elves 1/1 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s) / Woolly Thoctar 5/4 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s)",
+    "of": 16,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Chord of Calling",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Sylvan Safekeeper {G} — Creature - Human Wizard",
+    "of": 2,
+    "then": 215
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 216
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sylvan Safekeeper 1/1 (yours, Battlefield)",
+    "of": 5,
+    "then": 217
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 218
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Woolly Thoctar 5/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 219
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 220
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Llanowar Elves 1/1 (yours, Battlefield)",
+    "of": 5,
+    "then": 221
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sylvan Safekeeper: Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+    "of": 2,
+    "then": 222
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sylvan Safekeeper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Elvish Mystic 1/1 (yours, Battlefield)",
+    "of": 5,
+    "then": 223
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Azorius Charm {W}{U}": 224,
+     "Pass priority": 231
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Creatures you control gain lifelink until end of turn.": 225,
+     "Draw a card.": 228
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Mana Leak {1}{U}": 226,
+     "Pass priority": 227
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Elvish Mystic 1/1 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s) / Fyndhorn Elves 1/1: Don't attack / Llanowar Elves 1/1 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s) / Woolly Thoctar 5/4 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s)",
+    "of": 16,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Elvish Mystic 1/1 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s) / Fyndhorn Elves 1/1: Don't attack / Llanowar Elves 1/1 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s) / Woolly Thoctar 5/4 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s)",
+    "of": 16,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Mana Leak {1}{U}": 229,
+     "Pass priority": 230
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Elvish Mystic 1/1 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s) / Fyndhorn Elves 1/1: Don't attack / Llanowar Elves 1/1 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s) / Woolly Thoctar 5/4 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s)",
+    "of": 16,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Elvish Mystic 1/1 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s) / Fyndhorn Elves 1/1: Don't attack / Llanowar Elves 1/1 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s) / Woolly Thoctar 5/4 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s)",
+    "of": 16,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Azorius Charm {W}{U}": 232,
+     "Pass priority": 235
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Creatures you control gain lifelink until end of turn.": 233,
+     "Draw a card.": 234
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Mana Leak {1}{U}": 226,
+     "Pass priority": 227
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Mana Leak {1}{U}": 229,
+     "Pass priority": 230
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Azorius Charm {W}{U}": 236,
+     "Pass priority": 239
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Creatures you control gain lifelink until end of turn.": 237,
+     "Draw a card.": 238
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Mana Leak {1}{U}": 226,
+     "Pass priority": 227
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Mana Leak {1}{U}": 229,
+     "Pass priority": 230
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Azorius Charm {W}{U}": 240,
+     "Pass priority": 243
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Creatures you control gain lifelink until end of turn.": 241,
+     "Draw a card.": 242
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Mana Leak {1}{U}": 226,
+     "Pass priority": 227
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Mana Leak {1}{U}": 229,
+     "Pass priority": 230
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Azorius Charm {W}{U}": 244,
+     "Pass priority": 247
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Creatures you control gain lifelink until end of turn.": 245,
+     "Draw a card.": 246
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Mana Leak {1}{U}": 226,
+     "Pass priority": 227
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Mana Leak {1}{U}": 229,
+     "Pass priority": 230
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Azorius Charm {W}{U}": 248,
+     "Pass priority": 251
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Creatures you control gain lifelink until end of turn.": 249,
+     "Draw a card.": 250
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Mana Leak {1}{U}": 226,
+     "Pass priority": 227
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Mana Leak {1}{U}": 229,
+     "Pass priority": 230
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Elvish Mystic 1/1 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s) / Fyndhorn Elves 1/1: Don't attack / Llanowar Elves 1/1 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s) / Woolly Thoctar 5/4 [Shroud]: Attack Azusa, 5 life, 0 untapped creature(s)",
+    "of": 16,
+    "then": 252
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Azorius Charm {W}{U}": 253,
+     "Pass priority": 256
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Creatures you control gain lifelink until end of turn.": 254,
+     "Draw a card.": 255
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Mana Leak {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Mana Leak {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Azorius Charm {W}{U}": 257,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Azorius Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Creatures you control gain lifelink until end of turn.": 258,
+     "Draw a card.": 259
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Mana Leak {1}{U}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Mana Leak {1}{U}": -1,
+     "Pass priority": -1
+    }
+   }
+  ],
+  "cards": [
+   "Azorius Charm",
+   "Chord of Calling",
+   "Mana Leak",
+   "Maze of Ith",
+   "Swift Response",
+   "Sylvan Safekeeper"
+  ],
+  "library": "shown",
+  "runs": 243,
+  "opponents_questions": 69,
+  "whole": true
+ },
+ "source": {
+  "designed": "Hold the Elves",
+  "by": "neon-12"
+ },
+ "position": {
+  "names": [
+   "Kenrith",
+   "Azusa"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Woolly Thoctar;Llanowar Elves;Elvish Mystic;Fyndhorn Elves;Forest;Forest;Forest;Forest",
+   "p0hand=Chord of Calling",
+   "p0graveyard=",
+   "p0library=Questing Beast;Shifting Ceratops;Kira, Great Glass-Spinner;Fulminator Mage;Plaxmanta;Spellskite;Sylvan Safekeeper",
+   "p0exile=",
+   "p1life=5",
+   "p1battlefield=Maze of Ith;Tundra;Island;Plains;Plains",
+   "p1hand=Mana Leak;Azorius Charm;Swift Response",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kenrith, the Returned King|IsCommander",
+   "p1command=Azusa, Lost but Seeking|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kenrith, the Returned King",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Azusa, Lost but Seeking",
+    "n": 4
+   }
+  ]
+ }
+}
