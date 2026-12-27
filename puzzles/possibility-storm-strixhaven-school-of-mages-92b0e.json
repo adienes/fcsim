@@ -665,13 +665,13 @@
    },
    {
     "ask": [
-     "choose_cards",
+     "choose_action",
      "",
-     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Plumb the Forbidden (a copy) / Plumb the Forbidden (a copy) / Plumb the Forbidden (a copy) / Plumb the Forbidden (a copy) / Plumb the Forbidden (a copy)",
-    "of": 1,
+    "say": "Pass priority",
+    "of": 7,
     "then": 17
    },
    {
@@ -682,7 +682,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 7,
+    "of": 8,
     "then": 18
    },
    {
@@ -693,7 +693,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 8,
+    "of": 9,
     "then": 19
    },
    {
@@ -704,7 +704,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 9,
+    "of": 10,
     "then": 20
    },
    {
@@ -715,7 +715,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 10,
+    "of": 11,
     "then": 21
    },
    {
@@ -726,19 +726,8 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 11,
-    "then": 22
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority",
     "of": 12,
-    "then": 23
+    "then": 22
    },
    {
     "ask": [
@@ -749,7 +738,7 @@
     ],
     "say": "Activate Kasmina, Enigma Sage (Garruk, Cursed Huntsman): -8: Search your library for an instant or sorcery card that shares a color with this planeswalker, exile that card, then shuffle. You may cast that card without paying its mana cost.",
     "of": 19,
-    "then": 24
+    "then": 23
    },
    {
     "ask": [
@@ -760,7 +749,7 @@
     ],
     "say": "Cast Quandrix Command {1}{G}{U}",
     "of": 13,
-    "then": 25
+    "then": 24
    },
    {
     "ask": [
@@ -771,7 +760,7 @@
     ],
     "say": "Put two +1/+1 counters on target creature. / Target player shuffles up to three target cards from their graveyard into their library.",
     "of": 3,
-    "then": 26
+    "then": 25
    },
    {
     "ask": [
@@ -782,7 +771,7 @@
     ],
     "say": "Gingerbrute 7/7 (yours, Battlefield)",
     "of": 6,
-    "then": 27
+    "then": 26
    },
    {
     "ask": [
@@ -793,7 +782,7 @@
     ],
     "say": "Muldrotha (you), 14 life",
     "of": 2,
-    "then": 28
+    "then": 27
    },
    {
     "ask": [
@@ -804,6 +793,17 @@
     ],
     "say": "Lorescale Coatl 2/2 (yours, Graveyard) / Mystic Reflection (yours, Graveyard) / Peer into the Abyss (yours, Graveyard)",
     "of": 42,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
     "then": 29
    },
    {
@@ -819,17 +819,6 @@
    },
    {
     "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 31
-   },
-   {
-    "ask": [
      "choose_cards",
      "Garruk, Cursed Huntsman",
      "Select a card from your library",
@@ -837,7 +826,7 @@
     ],
     "say": "Peer into the Abyss {4}{B}{B}{B} — Sorcery",
     "of": 2,
-    "then": 32
+    "then": 31
    },
    {
     "ask": [
@@ -848,7 +837,7 @@
     ],
     "say": "Cast Peer into the Abyss without paying its mana cost",
     "of": 2,
-    "then": 33
+    "then": 32
    },
    {
     "ask": [
@@ -859,7 +848,7 @@
     ],
     "say": "Talrand, 19 life",
     "of": 2,
-    "then": 34
+    "then": 33
    },
    {
     "ask": [
@@ -870,7 +859,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 35
+    "then": 34
    },
    {
     "ask": [
@@ -881,7 +870,7 @@
     ],
     "say": "Activate Gingerbrute: {1}: CARDNAME can't be blocked this turn except by creatures with haste.",
     "of": 2,
-    "then": 36
+    "then": 35
    },
    {
     "ask": [

@@ -751,17 +751,6 @@
    },
    {
     "ask": [
-     "choose_cards",
-     "",
-     "Order your simultaneous triggers: list all of them, the first to resolve first",
-     "MAIN1"
-    ],
-    "say": "Plummet (a copy) / Plummet (a copy)",
-    "of": 1,
-    "then": 32
-   },
-   {
-    "ask": [
      "choose_targets",
      "Plummet",
      "Choose the targets (you may keep the current ones)",
@@ -769,7 +758,7 @@
     ],
     "say": "Lyra Dawnbringer 5/5 (Chulane's, Battlefield)",
     "of": 3,
-    "then": 33
+    "then": 32
    },
    {
     "ask": [
@@ -780,7 +769,7 @@
     ],
     "say": "Angel 5/5 (Chulane's, Battlefield) (3 copies)",
     "of": 3,
-    "then": 34
+    "then": 33
    },
    {
     "ask": [
@@ -791,7 +780,7 @@
     ],
     "say": "Angel 4/4 (Chulane's, Battlefield) (2 copies)",
     "of": 2,
-    "then": 35
+    "then": 34
    },
    {
     "ask": [
@@ -802,7 +791,7 @@
     ],
     "say": "Activate Highland Lake: {T}: Add {U} or {R}.",
     "of": 8,
-    "then": 36
+    "then": 35
    },
    {
     "ask": [
@@ -813,7 +802,7 @@
     ],
     "say": "blue",
     "of": 2,
-    "then": 37
+    "then": 36
    },
    {
     "ask": [
@@ -824,7 +813,7 @@
     ],
     "say": "Activate Submerged Boneyard: {T}: Add {U} or {B}.",
     "of": 7,
-    "then": 38
+    "then": 37
    },
    {
     "ask": [
@@ -835,7 +824,7 @@
     ],
     "say": "blue",
     "of": 2,
-    "then": 39
+    "then": 38
    },
    {
     "ask": [
@@ -846,7 +835,7 @@
     ],
     "say": "Cast Quasiduplicate with Jump-start {1}{U}{U}, Discard a card from graveyard",
     "of": 7,
-    "then": 40
+    "then": 39
    },
    {
     "ask": [
@@ -857,7 +846,7 @@
     ],
     "say": "Atzocan Archer 1/4 (yours, Battlefield)",
     "of": 3,
-    "then": 41
+    "then": 40
    },
    {
     "ask": [
@@ -868,7 +857,7 @@
     ],
     "say": "Waterknot {1}{U}{U} — Enchantment - Aura",
     "of": 3,
-    "then": 42
+    "then": 41
    },
    {
     "ask": [
@@ -879,7 +868,7 @@
     ],
     "say": "Adeliz, the Cinder Wind (trigger) / Primal Amulet (trigger) / Thousand-Year Storm (trigger)",
     "of": 2,
-    "then": 43
+    "then": 42
    },
    {
     "ask": [
@@ -890,18 +879,7 @@
     ],
     "say": "Yes",
     "of": 2,
-    "then": 44
-   },
-   {
-    "ask": [
-     "choose_cards",
-     "",
-     "Order your simultaneous triggers: list all of them, the first to resolve first",
-     "MAIN1"
-    ],
-    "say": "Quasiduplicate (a copy) / Quasiduplicate (a copy) / Quasiduplicate (a copy)",
-    "of": 1,
-    "then": 45
+    "then": 43
    },
    {
     "ask": [
@@ -912,29 +890,29 @@
     ],
     "say": "Atzocan Archer 1/4 (yours, Battlefield) [summoning sick, token]",
     "of": 3,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Quasiduplicate",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Atzocan Archer 1/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Quasiduplicate",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Atzocan Archer 1/4 (yours, Battlefield)",
+    "of": 3,
     "then": 46
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Quasiduplicate",
-     "Choose the targets (you may keep the current ones)",
-     "MAIN1"
-    ],
-    "say": "Atzocan Archer 1/4 (yours, Battlefield)",
-    "of": 3,
-    "then": 47
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Quasiduplicate",
-     "Choose the targets (you may keep the current ones)",
-     "MAIN1"
-    ],
-    "say": "Atzocan Archer 1/4 (yours, Battlefield)",
-    "of": 3,
-    "then": 48
    },
    {
     "ask": [
@@ -945,6 +923,28 @@
     ],
     "say": "Merfolk Mistbinder 3/3 (Chulane's, Battlefield)",
     "of": 7,
+    "then": 47
+   },
+   {
+    "ask": [
+     "confirm",
+     "Atzocan Archer",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Atzocan Archer",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Merfolk Mistbinder 3/3 (Chulane's, Battlefield)",
+    "of": 8,
     "then": 49
    },
    {
@@ -987,31 +987,9 @@
      "Choose targets",
      "MAIN1"
     ],
-    "say": "Merfolk Mistbinder 3/3 (Chulane's, Battlefield)",
-    "of": 8,
-    "then": 53
-   },
-   {
-    "ask": [
-     "confirm",
-     "Atzocan Archer",
-     "Use this optional triggered ability",
-     "MAIN1"
-    ],
-    "say": "Yes: put it on the stack",
-    "of": 2,
-    "then": 54
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Atzocan Archer",
-     "Choose targets",
-     "MAIN1"
-    ],
     "say": "Adeliz, the Cinder Wind 8/8 (yours, Battlefield)",
     "of": 7,
-    "then": 55
+    "then": 53
    },
    {
     "ask": [
@@ -1022,7 +1000,7 @@
     ],
     "say": "No: skip it",
     "of": 2,
-    "then": 56
+    "then": 54
    },
    {
     "ask": [
@@ -1033,7 +1011,7 @@
     ],
     "say": "Activate Primal Wellspring: {T}: Add one mana of any color. When that mana is spent to cast an instant or sorcery spell, copy that spell and you may choose new targets for the copy.",
     "of": 6,
-    "then": 57
+    "then": 55
    },
    {
     "ask": [
@@ -1044,7 +1022,7 @@
     ],
     "say": "black",
     "of": 5,
-    "then": 58
+    "then": 56
    },
    {
     "ask": [
@@ -1055,7 +1033,7 @@
     ],
     "say": "Activate Submerged Boneyard: {T}: Add {U} or {B}.",
     "of": 5,
-    "then": 59
+    "then": 57
    },
    {
     "ask": [
@@ -1065,6 +1043,28 @@
      "MAIN1"
     ],
     "say": "black",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Timber Gorge: {T}: Add {R} or {G}.",
+    "of": 5,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Timber Gorge",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "green",
     "of": 2,
     "then": 60
    },
@@ -1086,7 +1086,7 @@
      "Select Mana to Produce",
      "MAIN1"
     ],
-    "say": "green",
+    "say": "red",
     "of": 2,
     "then": 62
    },
@@ -1097,31 +1097,9 @@
      "Your main phase, the stack is empty: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Activate Timber Gorge: {T}: Add {R} or {G}.",
-    "of": 5,
-    "then": 63
-   },
-   {
-    "ask": [
-     "choose_entity",
-     "Timber Gorge",
-     "Select Mana to Produce",
-     "MAIN1"
-    ],
-    "say": "red",
-    "of": 2,
-    "then": 64
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN1"
-    ],
     "say": "Cast Undercity Uprising {2}{B}{G}",
     "of": 4,
-    "then": 65
+    "then": 63
    },
    {
     "ask": [
@@ -1132,7 +1110,7 @@
     ],
     "say": "Adeliz, the Cinder Wind 8/8 (yours, Battlefield)",
     "of": 4,
-    "then": 66
+    "then": 64
    },
    {
     "ask": [
@@ -1143,7 +1121,7 @@
     ],
     "say": "Angel 4/4 (Chulane's, Battlefield)",
     "of": 3,
-    "then": 67
+    "then": 65
    },
    {
     "ask": [
@@ -1154,6 +1132,28 @@
     ],
     "say": "Adeliz, the Cinder Wind (trigger) / Primal Wellspring (trigger) / Thousand-Year Storm (trigger)",
     "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undercity Uprising",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Adeliz, the Cinder Wind 9/9 (yours, Battlefield)",
+    "of": 4,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undercity Uprising",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Merfolk Mistbinder 3/3 (Chulane's, Battlefield)",
+    "of": 3,
     "then": 68
    },
    {
@@ -1174,42 +1174,9 @@
      "Choose the targets (you may keep the current ones)",
      "MAIN1"
     ],
-    "say": "Merfolk Mistbinder 3/3 (Chulane's, Battlefield)",
-    "of": 3,
-    "then": 70
-   },
-   {
-    "ask": [
-     "choose_cards",
-     "",
-     "Order your simultaneous triggers: list all of them, the first to resolve first",
-     "MAIN1"
-    ],
-    "say": "Undercity Uprising (a copy) / Undercity Uprising (a copy) / Undercity Uprising (a copy) / Undercity Uprising (a copy)",
-    "of": 1,
-    "then": 71
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Undercity Uprising",
-     "Choose the targets (you may keep the current ones)",
-     "MAIN1"
-    ],
-    "say": "Adeliz, the Cinder Wind 9/9 (yours, Battlefield)",
-    "of": 4,
-    "then": 72
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Undercity Uprising",
-     "Choose the targets (you may keep the current ones)",
-     "MAIN1"
-    ],
     "say": "Angel 4/4 (Chulane's, Battlefield)",
     "of": 2,
-    "then": 73
+    "then": 70
    },
    {
     "ask": [
@@ -1220,7 +1187,7 @@
     ],
     "say": "Atzocan Archer 1/4 (yours, Battlefield)",
     "of": 4,
-    "then": 74
+    "then": 71
    },
    {
     "ask": [
@@ -1231,6 +1198,39 @@
     ],
     "say": "Kopala, Warden of Waves 2/2 (Chulane's, Battlefield)",
     "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undercity Uprising",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Adeliz, the Cinder Wind 9/9 (yours, Battlefield)",
+    "of": 4,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undercity Uprising",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Angel 4/4 (Chulane's, Battlefield)",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undercity Uprising",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Adeliz, the Cinder Wind 9/9 (yours, Battlefield)",
+    "of": 4,
     "then": 75
    },
    {
@@ -1240,86 +1240,53 @@
      "Choose the targets (you may keep the current ones)",
      "MAIN1"
     ],
-    "say": "Adeliz, the Cinder Wind 9/9 (yours, Battlefield)",
-    "of": 4,
+    "say": "Angel 4/4 (Chulane's, Battlefield)",
+    "of": 2,
     "then": 76
    },
    {
     "ask": [
-     "choose_targets",
-     "Undercity Uprising",
-     "Choose the targets (you may keep the current ones)",
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Angel 4/4 (Chulane's, Battlefield)",
-    "of": 2,
+    "say": "Activate Submerged Boneyard: {T}: Add {U} or {B}.",
+    "of": 3,
     "then": 77
    },
    {
     "ask": [
-     "choose_targets",
-     "Undercity Uprising",
-     "Choose the targets (you may keep the current ones)",
+     "choose_entity",
+     "Submerged Boneyard",
+     "Select Mana to Produce",
      "MAIN1"
     ],
-    "say": "Adeliz, the Cinder Wind 9/9 (yours, Battlefield)",
-    "of": 4,
+    "say": "black",
+    "of": 2,
     "then": 78
    },
    {
     "ask": [
-     "choose_targets",
-     "Undercity Uprising",
-     "Choose the targets (you may keep the current ones)",
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Angel 4/4 (Chulane's, Battlefield)",
-    "of": 2,
+    "say": "Activate Submerged Boneyard: {T}: Add {U} or {B}.",
+    "of": 3,
     "then": 79
    },
    {
     "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
+     "choose_entity",
+     "Submerged Boneyard",
+     "Select Mana to Produce",
      "MAIN1"
     ],
-    "say": "Activate Submerged Boneyard: {T}: Add {U} or {B}.",
-    "of": 3,
+    "say": "black",
+    "of": 2,
     "then": 80
-   },
-   {
-    "ask": [
-     "choose_entity",
-     "Submerged Boneyard",
-     "Select Mana to Produce",
-     "MAIN1"
-    ],
-    "say": "black",
-    "of": 2,
-    "then": 81
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Activate Submerged Boneyard: {T}: Add {U} or {B}.",
-    "of": 3,
-    "then": 82
-   },
-   {
-    "ask": [
-     "choose_entity",
-     "Submerged Boneyard",
-     "Select Mana to Produce",
-     "MAIN1"
-    ],
-    "say": "black",
-    "of": 2,
-    "then": 83
    },
    {
     "ask": [
@@ -1330,7 +1297,7 @@
     ],
     "say": "Cast Torgaar, Famine Incarnate {6}{B}{B}, You may sacrifice any number of creatures",
     "of": 2,
-    "then": 84
+    "then": 81
    },
    {
     "ask": [
@@ -1341,7 +1308,7 @@
     ],
     "say": "3",
     "of": 5,
-    "then": 85
+    "then": 82
    },
    {
     "ask": [
@@ -1352,7 +1319,7 @@
     ],
     "say": "Atzocan Archer {2}{G} — Creature - Human Archer [3 damage, summoning sick, token] (3 copies) / Atzocan Archer {2}{G} — Creature - Human Archer [3 damage, summoning sick, token] (3 copies) / Atzocan Archer {2}{G} — Creature - Human Archer [3 damage, summoning sick, token] (3 copies)",
     "of": 11,
-    "then": 86
+    "then": 83
    },
    {
     "ask": [
@@ -1363,7 +1330,7 @@
     ],
     "say": "Chulane, 12 life",
     "of": 3,
-    "then": 87
+    "then": 84
    },
    {
     "ask": [

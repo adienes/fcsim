@@ -867,17 +867,6 @@
    },
    {
     "ask": [
-     "choose_cards",
-     "",
-     "Order your simultaneous triggers: list all of them, the first to resolve first",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Wing Shards (a copy) / Wing Shards (a copy) / Wing Shards (a copy)",
-    "of": 1,
-    "then": 43
-   },
-   {
-    "ask": [
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
@@ -885,7 +874,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 44
+    "then": 43
    },
    {
     "ask": [
@@ -896,7 +885,7 @@
     ],
     "say": "Goblin Piledriver {1}{R} — Creature - Goblin Warrior (4 copies)",
     "of": 2,
-    "then": 45
+    "then": 44
    },
    {
     "ask": [
@@ -907,7 +896,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 46
+    "then": 45
    },
    {
     "ask": [
@@ -918,7 +907,7 @@
     ],
     "say": "Activate Goblin Sharpshooter: {T}: This creature deals 1 damage to any target.",
     "of": 3,
-    "then": 47
+    "then": 46
    },
    {
     "ask": [
@@ -929,6 +918,17 @@
     ],
     "say": "Olivia Voldaren (you), 19 life",
     "of": 5,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
     "then": 48
    },
    {
@@ -944,23 +944,23 @@
    },
    {
     "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 50
-   },
-   {
-    "ask": [
      "choose_cards",
      "Wing Shards",
      "Sacrifice 1 Creature",
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Goblin Piledriver {1}{R} — Creature - Goblin Warrior (3 copies)",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
     "of": 2,
     "then": 51
    },
@@ -971,20 +971,9 @@
      "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 52
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
     "say": "Activate Goblin Sharpshooter: {T}: This creature deals 1 damage to any target.",
     "of": 3,
-    "then": 53
+    "then": 52
    },
    {
     "ask": [
@@ -995,6 +984,17 @@
     ],
     "say": "Olivia Voldaren (you), 18 life",
     "of": 5,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
     "then": 54
    },
    {
@@ -1010,23 +1010,23 @@
    },
    {
     "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 56
-   },
-   {
-    "ask": [
      "choose_cards",
      "Wing Shards",
      "Sacrifice 1 Creature",
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Goblin Piledriver {1}{R} — Creature - Goblin Warrior (2 copies)",
+    "of": 2,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
     "of": 2,
     "then": 57
    },
@@ -1037,20 +1037,9 @@
      "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 58
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
     "say": "Activate Goblin Sharpshooter: {T}: This creature deals 1 damage to any target.",
     "of": 3,
-    "then": 59
+    "then": 58
    },
    {
     "ask": [
@@ -1061,6 +1050,17 @@
     ],
     "say": "Olivia Voldaren (you), 17 life",
     "of": 5,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
     "then": 60
    },
    {
@@ -1076,23 +1076,23 @@
    },
    {
     "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 62
-   },
-   {
-    "ask": [
      "choose_cards",
      "Wing Shards",
      "Sacrifice 1 Creature",
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Goblin Piledriver {1}{R} — Creature - Goblin Warrior",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
     "of": 2,
     "then": 63
    },
@@ -1103,20 +1103,9 @@
      "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 64
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
     "say": "Activate Goblin Sharpshooter: {T}: This creature deals 1 damage to any target.",
     "of": 3,
-    "then": 65
+    "then": 64
    },
    {
     "ask": [
@@ -1127,7 +1116,7 @@
     ],
     "say": "Goblin Sharpshooter 1/1 (yours, Battlefield)",
     "of": 4,
-    "then": 66
+    "then": 65
    },
    {
     "ask": [
@@ -1138,7 +1127,7 @@
     ],
     "say": "Activate Tooth of Chiss-Goria: {T}: Target creature gets +1/+0 until end of turn.",
     "of": 2,
-    "then": 67
+    "then": 66
    },
    {
     "ask": [
@@ -1149,7 +1138,7 @@
     ],
     "say": "Goblin Goon 8/8 (Brago's, Battlefield)",
     "of": 3,
-    "then": 68
+    "then": 67
    },
    {
     "ask": [
@@ -1160,6 +1149,17 @@
     ],
     "say": "Play Cloudpost",
     "of": 7,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Cloudpost: {T}: Add {C} for each Locus on the battlefield.",
+    "of": 6,
     "then": 69
    },
    {
@@ -1180,20 +1180,9 @@
      "Your main phase, the stack is empty: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Activate Cloudpost: {T}: Add {C} for each Locus on the battlefield.",
-    "of": 6,
-    "then": 71
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN1"
-    ],
     "say": "Activate Wastes: {T}: Add {C}.",
     "of": 5,
-    "then": 72
+    "then": 71
    },
    {
     "ask": [
@@ -1204,7 +1193,7 @@
     ],
     "say": "Activate Gemstone Array: {2}: Put a charge counter on CARDNAME.",
     "of": 4,
-    "then": 73
+    "then": 72
    },
    {
     "ask": [
@@ -1215,7 +1204,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 74
+    "then": 73
    },
    {
     "ask": [
@@ -1226,7 +1215,7 @@
     ],
     "say": "Activate Gemstone Array: Remove a charge counter from CARDNAME: Add one mana of any color.",
     "of": 6,
-    "then": 75
+    "then": 74
    },
    {
     "ask": [
@@ -1236,6 +1225,17 @@
      "MAIN1"
     ],
     "say": "white",
+    "of": 5,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Plains: {T}: Add {W}.",
     "of": 5,
     "then": 76
    },
@@ -1257,20 +1257,9 @@
      "Your main phase, the stack is empty: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Activate Plains: {T}: Add {W}.",
-    "of": 5,
-    "then": 78
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN1"
-    ],
     "say": "Cast Akroma, Angel of Wrath {5}{W}{W}{W}",
     "of": 4,
-    "then": 79
+    "then": 78
    },
    {
     "ask": [

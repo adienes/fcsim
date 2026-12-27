@@ -732,13 +732,13 @@
    },
    {
     "ask": [
-     "choose_cards",
-     "",
-     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "choose_targets",
+     "Tendrils of Agony",
+     "Choose the targets (you may keep the current ones)",
      "MAIN1"
     ],
-    "say": "Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy)",
-    "of": 1,
+    "say": "Urza, 20 life",
+    "of": 2,
     "then": 31
    },
    {
@@ -817,17 +817,6 @@
     "say": "Urza, 20 life",
     "of": 2,
     "then": 38
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Tendrils of Agony",
-     "Choose the targets (you may keep the current ones)",
-     "MAIN1"
-    ],
-    "say": "Urza, 20 life",
-    "of": 2,
-    "then": 39
    },
    {
     "ask": [

@@ -1162,6 +1162,24 @@ def test_bridge_the_pilot_orders_its_simultaneous_triggers(forge_worker, order: 
     assert res["resolved"] == ["Grizzly Bears", *(triggers[i] for i in order)]
 
 
+@pytest.mark.parametrize("spell", ["Opt", "Complete the Circuit"])
+def test_bridge_copies_of_one_spell_are_not_put_in_order(forge_worker, spell: str):
+    """Each copy is a card of its own, "Opt (43)" and "Opt (44)", and its number made it look like another kind: in a game of
+    2026-12-26 Surge to Victory cast Complete the Circuit over and over, and the pilot was asked 568 times for the order of two
+    copies of it."""
+    frames, res = _play(forge_worker, {"battlefield": ["Island"] * 12, "hand": ["Complete the Circuit", spell], "library": ["Island"] * 9, "steps": 2},
+                        "Cast Complete the Circuit", f"Cast {spell}")
+    assert not [f["title"] for f in frames if f.get("ordered")]
+    assert res["resolved"] == ["Complete the Circuit"] * 2 + [spell] * 3
+
+
+def test_bridge_copies_aimed_at_different_creatures_are_put_in_order(forge_worker):
+    frames, res = _play(forge_worker, {"battlefield": ["Forest", "Zada, Hedron Grinder", "Grizzly Bears", "Hill Giant"], "hand": ["Giant Growth"]},
+                        "Cast Giant Growth", "Zada", [1, 0])
+    (order,) = [f for f in frames if f.get("ordered")]
+    assert len(order["options"]) == 2 and res["resolved"].count("Giant Growth") == 3
+
+
 def test_an_option_with_copies_takes_at_most_that_many_choices():
     frame = {"decision": "choose_cards", "min": 1, "max": 3, "repeats": True,
              "options": [{"index": 0, "label": "Island (2 copies)", "copies": 2}, {"index": 1, "label": "Swamp", "copies": 1}]}

@@ -474,19 +474,8 @@
      "MAIN1"
     ],
     "if": {
-     "Cast Weather the Storm {1}{G}": 22,
-     "Pass priority": 23
-    }
-   },
-   {
-    "ask": [
-     "choose_cards",
-     "",
-     "Order your simultaneous triggers: list all of them, the first to resolve first",
-     "MAIN1"
-    ],
-    "if": {
-     "Weather the Storm (a copy) / Weather the Storm (a copy) / Weather the Storm (a copy) / Weather the Storm (a copy)": -1
+     "Cast Weather the Storm {1}{G}": -1,
+     "Pass priority": 22
     }
    },
    {
@@ -497,19 +486,8 @@
      "MAIN1"
     ],
     "if": {
-     "Cast Weather the Storm {1}{G}": 24,
+     "Cast Weather the Storm {1}{G}": -1,
      "Pass priority": -1
-    }
-   },
-   {
-    "ask": [
-     "choose_cards",
-     "",
-     "Order your simultaneous triggers: list all of them, the first to resolve first",
-     "MAIN1"
-    ],
-    "if": {
-     "Weather the Storm (a copy) / Weather the Storm (a copy) / Weather the Storm (a copy) / Weather the Storm (a copy)": -1
     }
    }
   ],

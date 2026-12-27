@@ -1182,13 +1182,13 @@
    },
    {
     "ask": [
-     "choose_cards",
+     "choose_action",
      "",
-     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "You have priority on your turn: choose a play or pass",
      "MAIN2"
     ],
-    "say": "Mind's Desire (a copy) / Mind's Desire (a copy) / Mind's Desire (a copy) / Mind's Desire (a copy) / Mind's Desire (a copy) / Mind's Desire (a copy) / Mind's Desire (a copy) / Mind's Desire (a copy) / Mind's Desire (a copy)",
-    "of": 1,
+    "say": "Pass priority",
+    "of": 2,
     "then": 67
    },
    {
@@ -1294,23 +1294,12 @@
     "ask": [
      "choose_action",
      "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 77
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
      "Your main phase, the stack is empty: choose a play or pass",
      "MAIN2"
     ],
     "say": "Play Forest from exile",
     "of": 12,
-    "then": 78
+    "then": 77
    },
    {
     "ask": [
@@ -1321,7 +1310,7 @@
     ],
     "say": "Activate Forest: {T}: Add {G}.",
     "of": 5,
-    "then": 79
+    "then": 78
    },
    {
     "ask": [
@@ -1332,7 +1321,7 @@
     ],
     "say": "Cast Sprouting Vines {2}{G}",
     "of": 4,
-    "then": 80
+    "then": 79
    },
    {
     "ask": [
@@ -1343,6 +1332,17 @@
     ],
     "say": "Pay with {W}{B}{G}, keep {R}{C}{C}{C}",
     "of": 7,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
     "then": 81
    },
    {
@@ -1359,12 +1359,12 @@
    {
     "ask": [
      "choose_cards",
-     "",
-     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "Sprouting Vines",
+     "Select a card from your library",
      "MAIN2"
     ],
-    "say": "Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy)",
-    "of": 1,
+    "say": "Forest — Basic Land - Forest (12 copies)",
+    "of": 2,
     "then": 83
    },
    {
@@ -1385,7 +1385,7 @@
      "Select a card from your library",
      "MAIN2"
     ],
-    "say": "Forest — Basic Land - Forest (12 copies)",
+    "say": "Forest — Basic Land - Forest (11 copies)",
     "of": 2,
     "then": 85
    },
@@ -1407,7 +1407,7 @@
      "Select a card from your library",
      "MAIN2"
     ],
-    "say": "Forest — Basic Land - Forest (11 copies)",
+    "say": "Forest — Basic Land - Forest (10 copies)",
     "of": 2,
     "then": 87
    },
@@ -1429,7 +1429,7 @@
      "Select a card from your library",
      "MAIN2"
     ],
-    "say": "Forest — Basic Land - Forest (10 copies)",
+    "say": "Forest — Basic Land - Forest (9 copies)",
     "of": 2,
     "then": 89
    },
@@ -1451,7 +1451,7 @@
      "Select a card from your library",
      "MAIN2"
     ],
-    "say": "Forest — Basic Land - Forest (9 copies)",
+    "say": "Forest — Basic Land - Forest (8 copies)",
     "of": 2,
     "then": 91
    },
@@ -1473,7 +1473,7 @@
      "Select a card from your library",
      "MAIN2"
     ],
-    "say": "Forest — Basic Land - Forest (8 copies)",
+    "say": "Forest — Basic Land - Forest (7 copies)",
     "of": 2,
     "then": 93
    },
@@ -1495,7 +1495,7 @@
      "Select a card from your library",
      "MAIN2"
     ],
-    "say": "Forest — Basic Land - Forest (7 copies)",
+    "say": "Forest — Basic Land - Forest (6 copies)",
     "of": 2,
     "then": 95
    },
@@ -1517,7 +1517,7 @@
      "Select a card from your library",
      "MAIN2"
     ],
-    "say": "Forest — Basic Land - Forest (6 copies)",
+    "say": "Forest — Basic Land - Forest (5 copies)",
     "of": 2,
     "then": 97
    },
@@ -1539,7 +1539,7 @@
      "Select a card from your library",
      "MAIN2"
     ],
-    "say": "Forest — Basic Land - Forest (5 copies)",
+    "say": "Forest — Basic Land - Forest (4 copies)",
     "of": 2,
     "then": 99
    },
@@ -1561,7 +1561,7 @@
      "Select a card from your library",
      "MAIN2"
     ],
-    "say": "Forest — Basic Land - Forest (4 copies)",
+    "say": "Forest — Basic Land - Forest (3 copies)",
     "of": 2,
     "then": 101
    },
@@ -1583,31 +1583,9 @@
      "Select a card from your library",
      "MAIN2"
     ],
-    "say": "Forest — Basic Land - Forest (3 copies)",
-    "of": 2,
-    "then": 103
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 104
-   },
-   {
-    "ask": [
-     "choose_cards",
-     "Sprouting Vines",
-     "Select a card from your library",
-     "MAIN2"
-    ],
     "say": "Forest — Basic Land - Forest (2 copies)",
     "of": 2,
-    "then": 105
+    "then": 103
    },
    {
     "ask": [
@@ -1618,7 +1596,7 @@
     ],
     "say": "Activate Chromatic Sphere: {1}, {T}, Sacrifice CARDNAME: Add one mana of any color. Draw a card.",
     "of": 3,
-    "then": 106
+    "then": 104
    },
    {
     "ask": [
@@ -1629,7 +1607,7 @@
     ],
     "say": "Pay with {W}, keep {B}{R}{C}",
     "of": 4,
-    "then": 107
+    "then": 105
    },
    {
     "ask": [
@@ -1640,7 +1618,7 @@
     ],
     "say": "black",
     "of": 5,
-    "then": 108
+    "then": 106
    },
    {
     "ask": [
@@ -1651,7 +1629,7 @@
     ],
     "say": "Cast Tendrils of Agony {0} from exile",
     "of": 2,
-    "then": 109
+    "then": 107
    },
    {
     "ask": [
@@ -1662,17 +1640,39 @@
     ],
     "say": "Chulane, 24 life",
     "of": 2,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tendrils of Agony",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Chulane, 24 life",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tendrils of Agony",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Chulane, 24 life",
+    "of": 2,
     "then": 110
    },
    {
     "ask": [
-     "choose_cards",
-     "",
-     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "choose_targets",
+     "Tendrils of Agony",
+     "Choose the targets (you may keep the current ones)",
      "MAIN2"
     ],
-    "say": "Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy)",
-    "of": 1,
+    "say": "Chulane, 24 life",
+    "of": 2,
     "then": 111
    },
    {
@@ -1751,39 +1751,6 @@
     "say": "Chulane, 24 life",
     "of": 2,
     "then": 118
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Tendrils of Agony",
-     "Choose the targets (you may keep the current ones)",
-     "MAIN2"
-    ],
-    "say": "Chulane, 24 life",
-    "of": 2,
-    "then": 119
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Tendrils of Agony",
-     "Choose the targets (you may keep the current ones)",
-     "MAIN2"
-    ],
-    "say": "Chulane, 24 life",
-    "of": 2,
-    "then": 120
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Tendrils of Agony",
-     "Choose the targets (you may keep the current ones)",
-     "MAIN2"
-    ],
-    "say": "Chulane, 24 life",
-    "of": 2,
-    "then": 121
    },
    {
     "ask": [
@@ -2545,13 +2512,13 @@
     },
     {
      "ask": [
-      "choose_cards",
+      "choose_action",
       "",
-      "Order your simultaneous triggers: list all of them, the first to resolve first",
+      "You have priority on your turn: choose a play or pass",
       "MAIN2"
      ],
-     "say": "Mind's Desire (a copy) / Mind's Desire (a copy) / Mind's Desire (a copy) / Mind's Desire (a copy) / Mind's Desire (a copy) / Mind's Desire (a copy) / Mind's Desire (a copy) / Mind's Desire (a copy) / Mind's Desire (a copy)",
-     "of": 1,
+     "say": "Pass priority",
+     "of": 2,
      "then": 67
     },
     {
@@ -2657,23 +2624,12 @@
      "ask": [
       "choose_action",
       "",
-      "You have priority on your turn: choose a play or pass",
-      "MAIN2"
-     ],
-     "say": "Pass priority",
-     "of": 2,
-     "then": 77
-    },
-    {
-     "ask": [
-      "choose_action",
-      "",
       "Your main phase, the stack is empty: choose a play or pass",
       "MAIN2"
      ],
      "say": "Play Forest from exile",
      "of": 12,
-     "then": 78
+     "then": 77
     },
     {
      "ask": [
@@ -2684,7 +2640,7 @@
      ],
      "say": "Activate Forest: {T}: Add {G}.",
      "of": 4,
-     "then": 79
+     "then": 78
     },
     {
      "ask": [
@@ -2695,7 +2651,7 @@
      ],
      "say": "Cast Sprouting Vines {2}{G}",
      "of": 3,
-     "then": 80
+     "then": 79
     },
     {
      "ask": [
@@ -2706,6 +2662,17 @@
      ],
      "say": "Pay with {W}{B}{G}, keep {R}{C}{C}{C}",
      "of": 7,
+     "then": 80
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 2,
      "then": 81
     },
     {
@@ -2722,12 +2689,12 @@
     {
      "ask": [
       "choose_cards",
-      "",
-      "Order your simultaneous triggers: list all of them, the first to resolve first",
+      "Sprouting Vines",
+      "Select a card from your library",
       "MAIN2"
      ],
-     "say": "Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy)",
-     "of": 1,
+     "say": "Forest — Basic Land - Forest (11 copies)",
+     "of": 2,
      "then": 83
     },
     {
@@ -2748,7 +2715,7 @@
       "Select a card from your library",
       "MAIN2"
      ],
-     "say": "Forest — Basic Land - Forest (11 copies)",
+     "say": "Forest — Basic Land - Forest (10 copies)",
      "of": 2,
      "then": 85
     },
@@ -2770,7 +2737,7 @@
       "Select a card from your library",
       "MAIN2"
      ],
-     "say": "Forest — Basic Land - Forest (10 copies)",
+     "say": "Forest — Basic Land - Forest (9 copies)",
      "of": 2,
      "then": 87
     },
@@ -2792,7 +2759,7 @@
       "Select a card from your library",
       "MAIN2"
      ],
-     "say": "Forest — Basic Land - Forest (9 copies)",
+     "say": "Forest — Basic Land - Forest (8 copies)",
      "of": 2,
      "then": 89
     },
@@ -2814,7 +2781,7 @@
       "Select a card from your library",
       "MAIN2"
      ],
-     "say": "Forest — Basic Land - Forest (8 copies)",
+     "say": "Forest — Basic Land - Forest (7 copies)",
      "of": 2,
      "then": 91
     },
@@ -2825,31 +2792,9 @@
       "You have priority on your turn: choose a play or pass",
       "MAIN2"
      ],
-     "say": "Pass priority",
-     "of": 2,
-     "then": 92
-    },
-    {
-     "ask": [
-      "choose_cards",
-      "Sprouting Vines",
-      "Select a card from your library",
-      "MAIN2"
-     ],
-     "say": "Forest — Basic Land - Forest (7 copies)",
-     "of": 2,
-     "then": 93
-    },
-    {
-     "ask": [
-      "choose_action",
-      "",
-      "You have priority on your turn: choose a play or pass",
-      "MAIN2"
-     ],
      "say": "Activate Chromatic Sphere: {1}, {T}, Sacrifice CARDNAME: Add one mana of any color. Draw a card.",
      "of": 2,
-     "then": 94
+     "then": 92
     },
     {
      "ask": [
@@ -2860,7 +2805,7 @@
      ],
      "say": "Pay with {W}, keep {B}{R}{C}",
      "of": 4,
-     "then": 95
+     "then": 93
     },
     {
      "ask": [
@@ -2871,7 +2816,7 @@
      ],
      "say": "black",
      "of": 5,
-     "then": 96
+     "then": 94
     },
     {
      "ask": [
@@ -2882,7 +2827,7 @@
      ],
      "say": "Forest — Basic Land - Forest (6 copies)",
      "of": 2,
-     "then": 97
+     "then": 95
     },
     {
      "ask": [
@@ -2893,7 +2838,7 @@
      ],
      "say": "Forest — Basic Land - Forest (5 copies)",
      "of": 2,
-     "then": 98
+     "then": 96
     },
     {
      "ask": [
@@ -2904,7 +2849,7 @@
      ],
      "say": "Forest — Basic Land - Forest (4 copies)",
      "of": 2,
-     "then": 99
+     "then": 97
     },
     {
      "ask": [
@@ -2915,7 +2860,7 @@
      ],
      "say": "Forest — Basic Land - Forest (3 copies)",
      "of": 2,
-     "then": 100
+     "then": 98
     },
     {
      "ask": [
@@ -2926,7 +2871,7 @@
      ],
      "say": "Forest — Basic Land - Forest (2 copies)",
      "of": 2,
-     "then": 101
+     "then": 99
     },
     {
      "ask": [
@@ -2937,7 +2882,7 @@
      ],
      "say": "",
      "of": 2,
-     "then": 102
+     "then": 100
     },
     {
      "ask": [
@@ -2948,7 +2893,7 @@
      ],
      "say": "Cast Tendrils of Agony {2}{B}{B}",
      "of": 2,
-     "then": 103
+     "then": 101
     },
     {
      "ask": [
@@ -2959,17 +2904,39 @@
      ],
      "say": "Chulane, 24 life",
      "of": 2,
+     "then": 102
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Tendrils of Agony",
+      "Choose the targets (you may keep the current ones)",
+      "MAIN2"
+     ],
+     "say": "Chulane, 24 life",
+     "of": 2,
+     "then": 103
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Tendrils of Agony",
+      "Choose the targets (you may keep the current ones)",
+      "MAIN2"
+     ],
+     "say": "Chulane, 24 life",
+     "of": 2,
      "then": 104
     },
     {
      "ask": [
-      "choose_cards",
-      "",
-      "Order your simultaneous triggers: list all of them, the first to resolve first",
+      "choose_targets",
+      "Tendrils of Agony",
+      "Choose the targets (you may keep the current ones)",
       "MAIN2"
      ],
-     "say": "Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy)",
-     "of": 1,
+     "say": "Chulane, 24 life",
+     "of": 2,
      "then": 105
     },
     {
@@ -3048,39 +3015,6 @@
      "say": "Chulane, 24 life",
      "of": 2,
      "then": 112
-    },
-    {
-     "ask": [
-      "choose_targets",
-      "Tendrils of Agony",
-      "Choose the targets (you may keep the current ones)",
-      "MAIN2"
-     ],
-     "say": "Chulane, 24 life",
-     "of": 2,
-     "then": 113
-    },
-    {
-     "ask": [
-      "choose_targets",
-      "Tendrils of Agony",
-      "Choose the targets (you may keep the current ones)",
-      "MAIN2"
-     ],
-     "say": "Chulane, 24 life",
-     "of": 2,
-     "then": 114
-    },
-    {
-     "ask": [
-      "choose_targets",
-      "Tendrils of Agony",
-      "Choose the targets (you may keep the current ones)",
-      "MAIN2"
-     ],
-     "say": "Chulane, 24 life",
-     "of": 2,
-     "then": 115
     },
     {
      "ask": [

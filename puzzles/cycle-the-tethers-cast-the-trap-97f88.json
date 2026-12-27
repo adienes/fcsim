@@ -282,7 +282,7 @@
      "Cast Tangle {1}{G}": 4,
      "Cast Unsubstantiate {1}{U}": 16,
      "Cast Consign to Memory {U}": 44,
-     "Pass priority": 127
+     "Pass priority": 126
     }
    },
    {
@@ -1561,13 +1561,14 @@
    },
    {
     "ask": [
-     "choose_cards",
-     "",
-     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "choose_targets",
+     "Consign to Memory",
+     "Choose the targets (you may keep the current ones)",
      "MAIN1"
     ],
     "if": {
-     "Consign to Memory (a copy) / Consign to Memory (a copy)": 117
+     "Tymna the Weaver's Consign to Memory on the stack": 117,
+     "Rafiq of the Many's Choking Tethers on the stack": 123
     }
    },
    {
@@ -1579,19 +1580,7 @@
     ],
     "if": {
      "Tymna the Weaver's Consign to Memory on the stack": 118,
-     "Rafiq of the Many's Choking Tethers on the stack": 124
-    }
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Consign to Memory",
-     "Choose the targets (you may keep the current ones)",
-     "MAIN1"
-    ],
-    "if": {
-     "Tymna the Weaver's Consign to Memory on the stack": 119,
-     "Rafiq of the Many's Choking Tethers on the stack": 122
+     "Rafiq of the Many's Choking Tethers on the stack": 121
     }
    },
    {
@@ -1602,22 +1591,22 @@
      "MAIN1"
     ],
     "say": "No: skip it",
+    "of": 2,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stern Dismissal {U}",
     "of": 2,
     "then": 120
    },
    {
     "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Cast Stern Dismissal {U}",
-    "of": 2,
-    "then": 121
-   },
-   {
-    "ask": [
      "declare_attackers",
      "",
      "Declare attackers: one choice for each creature that can attack",
@@ -1636,7 +1625,7 @@
     ],
     "say": "Cast Stern Dismissal {U}",
     "of": 2,
-    "then": 123
+    "then": 122
    },
    {
     "ask": [
@@ -1657,8 +1646,8 @@
      "MAIN1"
     ],
     "if": {
-     "Tymna the Weaver's Consign to Memory on the stack": 122,
-     "Rafiq of the Many's Choking Tethers on the stack": 125
+     "Tymna the Weaver's Consign to Memory on the stack": 121,
+     "Rafiq of the Many's Choking Tethers on the stack": 124
     }
    },
    {
@@ -1670,7 +1659,7 @@
     ],
     "say": "Cast Stern Dismissal {U}",
     "of": 2,
-    "then": 126
+    "then": 125
    },
    {
     "ask": [
@@ -1692,7 +1681,7 @@
     ],
     "say": "No: skip it",
     "of": 2,
-    "then": 128
+    "then": 127
    },
    {
     "ask": [
@@ -1703,7 +1692,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 129
+    "then": 128
    },
    {
     "ask": [
@@ -1713,9 +1702,9 @@
      "MAIN1"
     ],
     "if": {
-     "Cast Tangle {1}{G}": 130,
-     "Cast Unsubstantiate {1}{U}": 131,
-     "Pass priority": 135
+     "Cast Tangle {1}{G}": 129,
+     "Cast Unsubstantiate {1}{U}": 130,
+     "Pass priority": 134
     }
    },
    {
@@ -1737,9 +1726,9 @@
      "MAIN1"
     ],
     "if": {
-     "Vampire Nighthawk 2/3 (yours, Battlefield)": 132,
-     "Loxodon Smiter 4/4 (Rafiq of the Many's, Battlefield)": 133,
-     "Leatherback Baloth 4/5 (Rafiq of the Many's, Battlefield)": 134
+     "Vampire Nighthawk 2/3 (yours, Battlefield)": 131,
+     "Loxodon Smiter 4/4 (Rafiq of the Many's, Battlefield)": 132,
+     "Leatherback Baloth 4/5 (Rafiq of the Many's, Battlefield)": 133
     }
    },
    {
@@ -1784,7 +1773,7 @@
     ],
     "say": "Cast Stern Dismissal {U}",
     "of": 3,
-    "then": 136
+    "then": 135
    },
    {
     "ask": [
@@ -1795,7 +1784,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 137
+    "then": 136
    },
    {
     "ask": [
@@ -1805,9 +1794,9 @@
      "MAIN1"
     ],
     "if": {
-     "Cast Tangle {1}{G}": 138,
-     "Cast Unsubstantiate {1}{U}": 141,
-     "Pass priority": 152
+     "Cast Tangle {1}{G}": 137,
+     "Cast Unsubstantiate {1}{U}": 140,
+     "Pass priority": 151
     }
    },
    {
@@ -1819,7 +1808,7 @@
     ],
     "say": "Cast Complicate {2}{U}",
     "of": 3,
-    "then": 139
+    "then": 138
    },
    {
     "ask": [
@@ -1830,7 +1819,7 @@
     ],
     "say": "Tymna the Weaver's Tangle on the stack",
     "of": 2,
-    "then": 140
+    "then": 139
    },
    {
     "ask": [
@@ -1851,10 +1840,10 @@
      "MAIN1"
     ],
     "if": {
-     "Vampire Nighthawk 2/3 (yours, Battlefield)": 142,
-     "Loxodon Smiter 4/4 (Rafiq of the Many's, Battlefield)": 145,
-     "Leatherback Baloth 4/5 (Rafiq of the Many's, Battlefield)": 148,
-     "Stern Dismissal (Rafiq of the Many's, Stack)": 150
+     "Vampire Nighthawk 2/3 (yours, Battlefield)": 141,
+     "Loxodon Smiter 4/4 (Rafiq of the Many's, Battlefield)": 144,
+     "Leatherback Baloth 4/5 (Rafiq of the Many's, Battlefield)": 147,
+     "Stern Dismissal (Rafiq of the Many's, Stack)": 149
     }
    },
    {
@@ -1866,7 +1855,7 @@
     ],
     "say": "Cast Complicate {2}{U}",
     "of": 3,
-    "then": 143
+    "then": 142
    },
    {
     "ask": [
@@ -1877,7 +1866,7 @@
     ],
     "say": "Rafiq of the Many's Stern Dismissal on the stack",
     "of": 2,
-    "then": 144
+    "then": 143
    },
    {
     "ask": [
@@ -1899,21 +1888,21 @@
     ],
     "say": "Cast Complicate {2}{U}",
     "of": 3,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Complicate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver's Unsubstantiate on the stack",
+    "of": 2,
     "then": 146
    },
    {
     "ask": [
-     "choose_targets",
-     "Complicate",
-     "Choose targets",
-     "MAIN1"
-    ],
-    "say": "Tymna the Weaver's Unsubstantiate on the stack",
-    "of": 2,
-    "then": 147
-   },
-   {
-    "ask": [
      "declare_attackers",
      "",
      "Declare attackers: one choice for each creature that can attack",
@@ -1932,7 +1921,7 @@
     ],
     "say": "Cast Complicate {2}{U}",
     "of": 3,
-    "then": 149
+    "then": 148
    },
    {
     "ask": [
@@ -1943,7 +1932,7 @@
     ],
     "say": "Tymna the Weaver's Unsubstantiate on the stack",
     "of": 2,
-    "then": 147
+    "then": 146
    },
    {
     "ask": [
@@ -1954,7 +1943,7 @@
     ],
     "say": "Cast Complicate {2}{U}",
     "of": 3,
-    "then": 151
+    "then": 150
    },
    {
     "ask": [
@@ -1965,7 +1954,7 @@
     ],
     "say": "Tymna the Weaver's Unsubstantiate on the stack",
     "of": 2,
-    "then": 147
+    "then": 146
    },
    {
     "ask": [
@@ -1976,7 +1965,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 153
+    "then": 152
    },
    {
     "ask": [
@@ -1986,9 +1975,9 @@
      "MAIN1"
     ],
     "if": {
-     "Cast Tangle {1}{G}": 154,
-     "Cast Unsubstantiate {1}{U}": 156,
-     "Pass priority": 160
+     "Cast Tangle {1}{G}": 153,
+     "Cast Unsubstantiate {1}{U}": 155,
+     "Pass priority": 159
     }
    },
    {
@@ -2000,7 +1989,7 @@
     ],
     "say": "Cast Complicate {2}{U}",
     "of": 3,
-    "then": 155
+    "then": 154
    },
    {
     "ask": [
@@ -2021,8 +2010,8 @@
      "MAIN1"
     ],
     "if": {
-     "Loxodon Smiter 4/4 (Rafiq of the Many's, Battlefield)": 157,
-     "Leatherback Baloth 4/5 (Rafiq of the Many's, Battlefield)": 159
+     "Loxodon Smiter 4/4 (Rafiq of the Many's, Battlefield)": 156,
+     "Leatherback Baloth 4/5 (Rafiq of the Many's, Battlefield)": 158
     }
    },
    {
@@ -2034,7 +2023,7 @@
     ],
     "say": "Cast Complicate {2}{U}",
     "of": 3,
-    "then": 158
+    "then": 157
    },
    {
     "ask": [
@@ -2056,7 +2045,7 @@
     ],
     "say": "Cast Complicate {2}{U}",
     "of": 3,
-    "then": 158
+    "then": 157
    },
    {
     "ask": [
@@ -2066,9 +2055,9 @@
      "COMBAT_BEGIN"
     ],
     "if": {
-     "Cast Tangle {1}{G}": 161,
-     "Cast Unsubstantiate {1}{U}": 162,
-     "Pass priority": 165
+     "Cast Tangle {1}{G}": 160,
+     "Cast Unsubstantiate {1}{U}": 161,
+     "Pass priority": 164
     }
    },
    {
@@ -2080,7 +2069,7 @@
     ],
     "say": "Cast Complicate {2}{U}",
     "of": 3,
-    "then": 155
+    "then": 154
    },
    {
     "ask": [
@@ -2090,8 +2079,8 @@
      "COMBAT_BEGIN"
     ],
     "if": {
-     "Loxodon Smiter 4/4 (Rafiq of the Many's, Battlefield)": 163,
-     "Leatherback Baloth 4/5 (Rafiq of the Many's, Battlefield)": 164
+     "Loxodon Smiter 4/4 (Rafiq of the Many's, Battlefield)": 162,
+     "Leatherback Baloth 4/5 (Rafiq of the Many's, Battlefield)": 163
     }
    },
    {
@@ -2103,7 +2092,7 @@
     ],
     "say": "Cast Complicate {2}{U}",
     "of": 3,
-    "then": 158
+    "then": 157
    },
    {
     "ask": [
@@ -2114,7 +2103,7 @@
     ],
     "say": "Cast Complicate {2}{U}",
     "of": 3,
-    "then": 158
+    "then": 157
    },
    {
     "ask": [
@@ -2125,30 +2114,30 @@
     ],
     "say": "Leatherback Baloth 4/5: Attack Tymna the Weaver, 5 life, 0 untapped creature(s) / Loxodon Smiter 4/4: Attack Tymna the Weaver, 5 life, 0 untapped creature(s)",
     "of": 4,
+    "then": 165
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
     "then": 166
    },
    {
     "ask": [
      "choose_action",
      "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 167
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
      "You have priority on Rafiq of the Many's turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "if": {
-     "Cast Tangle {1}{G}": 168,
-     "Cast Unsubstantiate {1}{U}": 169,
-     "Pass priority": 172
+     "Cast Tangle {1}{G}": 167,
+     "Cast Unsubstantiate {1}{U}": 168,
+     "Pass priority": 171
     }
    },
    {
@@ -2170,8 +2159,8 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "if": {
-     "Loxodon Smiter 4/4 (Rafiq of the Many's, Battlefield)": 170,
-     "Leatherback Baloth 4/5 (Rafiq of the Many's, Battlefield)": 171
+     "Loxodon Smiter 4/4 (Rafiq of the Many's, Battlefield)": 169,
+     "Leatherback Baloth 4/5 (Rafiq of the Many's, Battlefield)": 170
     }
    },
    {
@@ -2205,7 +2194,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 173
+    "then": 172
    },
    {
     "ask": [
@@ -2215,8 +2204,8 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Cast Tangle {1}{G}": 174,
-     "Cast Unsubstantiate {1}{U}": 175,
+     "Cast Tangle {1}{G}": 173,
+     "Cast Unsubstantiate {1}{U}": 174,
      "Pass priority": -1
     }
    },
@@ -2239,8 +2228,8 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Loxodon Smiter 4/4 (Rafiq of the Many's, Battlefield)": 176,
-     "Leatherback Baloth 4/5 (Rafiq of the Many's, Battlefield)": 177
+     "Loxodon Smiter 4/4 (Rafiq of the Many's, Battlefield)": 175,
+     "Leatherback Baloth 4/5 (Rafiq of the Many's, Battlefield)": 176
     }
    },
    {

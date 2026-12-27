@@ -49,7 +49,10 @@ final class Triggers {
             // the engine's note of what set a trigger off ("[Attacker: Grizzly Bears (12)]") made copies of one ability
             // look different, and the pilot was asked to order 76-135 lists of identical triggers a suite (2026-12-19)
             String text = Labels.untagged(sa.getStackDescription() != null ? sa.getStackDescription() : "");
-            text = sa.isCopied() + "|" + (source.isEmpty() ? text : text.replace(source, "CARDNAME"));
+            // so did a copied spell's number, each copy being a card of its own: "Opt (43)" and "Opt (44)" (2026-12-27). A permanent's
+            // stays, and so does that of what a copy is aimed at: those are different things
+            String own = sa.isCopied() && sa.isSpell() ? source + " (" + sa.getHostCard().getId() + ")" : source;
+            text = sa.isCopied() + "|" + (source.isEmpty() ? text : text.replace(own, "CARDNAME").replace(source, "CARDNAME"));
             byText.computeIfAbsent(text, k -> new ArrayList<>()).add(sa);
         }
         return byText.values();
