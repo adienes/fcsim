@@ -5,12 +5,12 @@ A Jeskai legendary-Wizards deck that casts big instants and sorceries free off *
 
 X is always even, so a spell of odd mana value needs the same X as the even one above it; all but one of the deck's big spells cost 6 or less. The exception, Improvisation Capstone (7), needs X=8.
 
-Gandalf counts himself, so X is 2 when he is alone and goes up by 2 for each other legendary Wizard. He triggers on the turn he enters. The spell is cast from your hand, so "cast from your hand" effects (like Rebound on World at War and Recurring Insight) apply. A free spell can't be overloaded: a free Cyclonic Rift bounces one permanent. **Full Throttle** says *"after this main phase"*, so cast it in Main 1 or Main 2 (discounted by Kaza or funded by Kykar/Ashling/Vivi, or overloaded via Mizzix's Mastery)—never off Gandalf's combat trigger. By contrast, **World at War** says *"after the second main phase this turn"*, so it works both free off Gandalf at beginning of combat and again free off Rebound on your next upkeep.
+Gandalf counts himself, so X is 2 when he is alone and goes up by 2 for each other legendary Wizard. He triggers on the turn he enters. The spell is cast from your hand, so "cast from your hand" effects (like Rebound on World at War and Recurring Insight) apply. A free spell can't be overloaded: a free Mizzix's Mastery casts a copy of one card. **Full Throttle** says *"after this main phase"*, so cast it in Main 1 or Main 2 (discounted by Kaza or funded by Kykar/Ashling/Vivi, or overloaded via Mizzix's Mastery)—never off Gandalf's combat trigger. By contrast, **World at War** says *"after the second main phase this turn"*, so it works both free off Gandalf at beginning of combat and again free off Rebound on your next upkeep.
 
 | X | Legendary Wizards | Spells it adds |
 | --- | --- | --- |
-| 2 | Gandalf | Ancestral Vision (MV 0: free at any X, draws three), Wheel of Fate (MV 0: free at any X, refills to seven and unlocks Chameleon's Mayhem), Brainstorm, Swords to Plowshares, Path to Exile, Get Lost, Cyclonic Rift, Expressive Iteration |
-| 4 | +1 | Gifts Ungiven, Fact or Fiction, Irenicus's Vile Duplication, Mizzix's Mastery, Will of the Jeskai, Akroma's Will, Frantic Search, Flame of Anor, Sink into Stupor |
+| 2 | Gandalf | Ancestral Vision (MV 0: free at any X, draws three), Wheel of Fate (MV 0: free at any X, refills to seven and unlocks Chameleon's Mayhem), Brainstorm, Swords to Plowshares, Path to Exile, Get Lost, Expressive Iteration |
+| 4 | +1 | Generous Gift, Gifts Ungiven, Fact or Fiction, Irenicus's Vile Duplication, Mizzix's Mastery, Will of the Jeskai, Akroma's Will, Frantic Search, Flame of Anor, Sink into Stupor |
 | 6 | +2 | Time Warp, Temporal Manipulation, Karn's Temporal Sundering, Part the Waterveil, Recurring Insight, Surge to Victory, Savage Beating, World at War, Raise the Palisade, Urza's Ruinous Blast, Lórien Revealed *(plus Full Throttle in Main 1/2)* |
 | 8 | +3 | Improvisation Capstone |
 
@@ -39,7 +39,8 @@ The legendary Wizards: Balmor, Baral, The Emperor of Palamecia (taps for `{U}` o
 - **Pact of Negation** (free) counters any spell even when you are tapped out, and still triggers Kykar, Vivi and Vraska. At your next upkeep, after you untap, you pay `{3}{U}{U}` or lose the game: cast it only when lands and rocks alone cover that, or when it wins on the spot. Don't count on Vraska's Treasures, which are creatures and die to a wipe.
 - **Sink into Stupor** doubles as an untapped blue land (MDFC) or an instant spell/permanent bounce free at X=4.
 - **Urza's Ruinous Blast** (free at X=6) exiles every nonland permanent that isn't legendary: your legendary Wizards stay (answer opposing commanders with Swords, Path, or Get Lost).
-- **Raise the Palisade** (`{4}{U}`, free at X=6) names Wizard to bounce every opponent's non-Wizard creatures at once—including opposing commanders and indestructible threats—while keeping your Wizards in play; **Cyclonic Rift** overloaded for 7 at an opponent's end step clears every opponent's nonland board.
+- **Raise the Palisade** (`{4}{U}`, free at X=6) names Wizard to bounce every opponent's non-Wizard creatures at once—including opposing commanders and indestructible threats—while keeping your Wizards in play.
+- **Generous Gift** (`{2}{W}`, free at X=4) destroys any permanent, at instant speed; its controller gets a 3/3 Elephant.
 - **Otawara, Soaring City** channels to bounce a nonland permanent for `{1}` less per legendary creature you control.
 - **Linvala, Shield of Sea Gate** sacrifices to give your creatures hexproof or indestructible for a turn.
 - **Akroma's Will** (free at X=4; both modes with Gandalf out) gives flying, vigilance, double strike, lifelink, indestructible, and protection from each color—both an unblockable lethal finisher and a response to destroy/damage wipes.
