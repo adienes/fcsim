@@ -47,7 +47,7 @@
 1 Plains
 1 Plaza of Heroes
 1 Polluted Delta
-1 Ponder
+1 Expressive Iteration
 1 Pact of Negation
 1 Prismatic Vista
 1 Raff, Weatherlight Stalwart
