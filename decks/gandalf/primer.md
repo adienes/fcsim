@@ -5,7 +5,7 @@ A Jeskai legendary-Wizards deck that casts big instants and sorceries free off *
 
 X is always even, so a spell of odd mana value needs the same X as the even one above it; the deck's big spells cap cleanly at mana value 6.
 
-Gandalf counts himself, so X is 2 when he is alone and goes up by 2 for each other legendary Wizard. He triggers on the turn he enters. The spell is cast from your hand, so "cast from your hand" effects (like Rebound on World at War and Recurring Insight) apply. A free spell can't be overloaded: a free Cyclonic Rift bounces one permanent. **Full Throttle** says *"after this main phase"*, so cast it in Main 1 or Main 2 (funded by Kykar/Ashling/Vivi, or overloaded via Mizzix's Mastery)—never off Gandalf's combat trigger. By contrast, **World at War** says *"after the second main phase this turn"*, so it works both free off Gandalf at beginning of combat and again free off Rebound on your next upkeep.
+Gandalf counts himself, so X is 2 when he is alone and goes up by 2 for each other legendary Wizard. He triggers on the turn he enters. The spell is cast from your hand, so "cast from your hand" effects (like Rebound on World at War and Recurring Insight) apply. A free spell can't be overloaded: a free Cyclonic Rift bounces one permanent. **Full Throttle** says *"after this main phase"*, so cast it in Main 1 or Main 2 (discounted by Kaza or funded by Kykar/Ashling/Vivi, or overloaded via Mizzix's Mastery)—never off Gandalf's combat trigger. By contrast, **World at War** says *"after the second main phase this turn"*, so it works both free off Gandalf at beginning of combat and again free off Rebound on your next upkeep.
 
 | X | Legendary Wizards | Spells it adds |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ Gandalf counts himself, so X is 2 when he is alone and goes up by 2 for each oth
 | 4 | +1 | Gifts Ungiven, Fact or Fiction, Irenicus's Vile Duplication, Mizzix's Mastery, Will of the Jeskai, Akroma's Will, Frantic Search, Flame of Anor, Sink into Stupor |
 | 6 | +2 | Time Warp, Temporal Manipulation, Karn's Temporal Sundering, Part the Waterveil, Recurring Insight, Surge to Victory, Savage Beating, World at War, Raise the Palisade, Urza's Ruinous Blast, Lórien Revealed *(plus Full Throttle in Main 1/2)* |
 
-The legendary Wizards: Balmor, Baral, The Emperor of Palamecia (taps for `{U}` or `{R}` for noncreature spells), Jace, Kitsa, Raff, Ral, Samut (2 mana), and Ashling, a Wizard on its back face (pay `{U}` at your first main phase to transform into Ashling, Rimebound, adding two mana for spells of mana value 4+ each first main phase); Gale, Gogo, Jori En, Linvala, Veyran, Vivi, Vraska, and Gandalf, Goblins' Bane (3); Gandalf, Party Guest, Kykar, Venser (4); Alania, Azami (5).
+The legendary Wizards: Balmor, Baral, The Emperor of Palamecia (taps for `{U}` or `{R}` for noncreature spells), Jace, Kaza, Kitsa, Raff, Ral, Samut (2 mana), and Ashling, a Wizard on its back face (pay `{U}` at your first main phase to transform into Ashling, Rimebound, adding two mana for spells of mana value 4+ each first main phase); Gogo, Jori En, Linvala, Veyran, Vivi, Vraska, and Gandalf, Goblins' Bane (3); Gandalf, Party Guest, Kykar, Venser (4); Alania, Azami (5).
 
 ## More triggers, higher X
 
@@ -21,7 +21,7 @@ The legendary Wizards: Balmor, Baral, The Emperor of Palamecia (taps for `{U}` o
 - **Doubled triggers.** Harmonic Prodigy (another Wizard's trigger) and Wizard's Staff on Gandalf (equip a Wizard for `{1}`) each make Gandalf's trigger happen an additional time.
 - **Extra combats = extra Gandalf triggers.** Every additional combat phase has its own beginning-of-combat step: **World at War** (free off Gandalf at X=6, plus Rebound next upkeep), **Full Throttle** (cast in Main 1/2 for two extra combats and three total Gandalf triggers), and **Savage Beating** (free in combat) multiply both combat damage and free casts.
 - **Copied spells.** Alania, Divergent Storm copies the first instant and the first sorcery you cast each turn if you let an opponent draw a card (turning Time Warp, Recurring Insight, World at War, or Full Throttle into doubles). Kitsa (`{2}`, tap, at 3 power) copies an instant or sorcery you control.
-- **Spells from the graveyard.** Gale, Waterdeep Prodigy: each instant or sorcery you cast from your hand, Gandalf's free one included, lets you also cast one card of the other type from your graveyard, paying its cost; it is exiled afterwards.
+- **Kaza's discount.** Kaza, Roil Chaser has haste: hold Kaza until about three Wizards are in play, then cast and use the discount in one turn. The discount goes to the next instant or sorcery cast, Gandalf's free one included, so cast the spell it is meant for first.
 - **Refill & recursion.** Recurring Insight (free at X=6 + Rebound), Wheel of Fate (free at X=2), Ancestral Vision (free at X=2), Azami (tap Wizards to draw—keep blockers untapped on your turn), Fact or Fiction, Will of the Jeskai, Mizzix's Mastery, and Mystic Sanctuary (entering untapped with three other Islands to put a spell back on top).
 
 ## Winning
