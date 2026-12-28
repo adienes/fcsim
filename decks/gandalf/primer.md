@@ -9,9 +9,9 @@ Gandalf counts himself, so X is 2 when he is alone and goes up by 2 for each oth
 
 | X | Legendary Wizards | Spells it adds |
 | --- | --- | --- |
-| 2 | Gandalf | Ancestral Vision (MV 0: free at any X, draws three), Wheel of Fate (MV 0: free at any X, refills to seven and unlocks Chameleon's Mayhem), Brainstorm, Swords to Plowshares, Path to Exile, Get Lost, Expressive Iteration |
+| 2 | Gandalf | Ancestral Vision (MV 0: free at any X, draws three), Wheel of Fate (MV 0: free at any X, refills to seven and unlocks Chameleon's Mayhem), Brainstorm, Swords to Plowshares, Path to Exile, Get Lost, Resculpt, Expressive Iteration |
 | 4 | +1 | Generous Gift, Gifts Ungiven, Fact or Fiction, Irenicus's Vile Duplication, Mizzix's Mastery, Will of the Jeskai, Akroma's Will, Frantic Search, Flame of Anor, Sink into Stupor |
-| 6 | +2 | Time Warp, Temporal Manipulation, Karn's Temporal Sundering, Part the Waterveil, Recurring Insight, Surge to Victory, Savage Beating, World at War, Raise the Palisade, Urza's Ruinous Blast, Lórien Revealed *(plus Full Throttle in Main 1/2)* |
+| 6 | +2 | Time Warp, Temporal Manipulation, Karn's Temporal Sundering, Part the Waterveil, Recurring Insight, Surge to Victory, Savage Beating, World at War, Raise the Palisade, Urza's Ruinous Blast *(plus Full Throttle in Main 1/2)* |
 | 8 | +3 | Improvisation Capstone |
 
 The legendary Wizards: Balmor, Baral, The Emperor of Palamecia (taps for `{U}` or `{R}` for noncreature spells), Jace, Kaza, Kitsa, Raff, Ral, Samut (2 mana), and Ashling, a Wizard on its back face (pay `{U}` at your first main phase to transform into Ashling, Rimebound, adding two mana for spells of mana value 4+ each first main phase); Gogo, Jori En, Linvala, Veyran, Vivi, Vraska, and Gandalf, Goblins' Bane (3); Gandalf, Party Guest, Kykar, Venser (4); Alania, Azami (5).
