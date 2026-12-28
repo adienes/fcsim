@@ -115,3 +115,8 @@
   - Extra turns are still the group that helps most (none in the first 10 cards 96 of 387, one 74 of 176, two 14 of 27); the four in the list stay.
   - Kept on judgement, not on numbers: Irenicus's Vile Duplication (-13 ± 13) and Chameleon (-8 ± 15), both level within the noise.
   - 100 cards, 35 lands, 2 Game Changers, 4 extra turns.
+- 2026-12-27: v24 (`current.txt` and `final.txt`), the owner's choice: cantrips out for two cards of the original export. In (2): Pact of Negation, Improvisation Capstone. Out (2): Preordain, Expressive Iteration. Not played against v23.
+  - Ponder, Preordain and Expressive Iteration together: 0 ± 6 points (wins -8 ± 8) over the 590 games with strong pilots. Gandalf cast them free in 9%, 15% and 28% of their casts, and had only a cantrip to cast at 55 of 1,731 free casts. Ponder and Brainstorm (+23 ± 12) stay.
+  - Pact: a counter for the turns the deck is tapped out. Gandalf left play 197 times in 347 games, 46 to a targeted spell and 68 to a board wipe; 49% won when he never left, 28% when he did. Pact lost game 959 on a gamble of the pilot's, four lands and Vraska's Treasures for a payment of five. Five lands or more: 3% of games in round 4, 76% in round 5, 90% in round 6.
+  - Capstone: cut in v15 without a reason on record and never tested since. X reached 8 in about half of the recent games, around the sixth own turn. Simulated on v23, a cast exiles 2.7 cards and casts 1.7 spells worth 5.3 mana; 28% of casts hit an extra turn, extra combat or finisher.
+  - 100 cards, 35 lands, 2 Game Changers, 4 extra turns.

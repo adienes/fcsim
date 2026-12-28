@@ -12,7 +12,7 @@
 1 Command Tower
 1 Cyclonic Rift
 1 Exotic Orchard
-1 Expressive Iteration
+1 Improvisation Capstone
 1 Ashling, Rekindled
 1 Flame of Anor
 1 Flooded Strand
@@ -48,7 +48,7 @@
 1 Plaza of Heroes
 1 Polluted Delta
 1 Ponder
-1 Preordain
+1 Pact of Negation
 1 Prismatic Vista
 1 Raff, Weatherlight Stalwart
 1 Urza's Ruinous Blast
