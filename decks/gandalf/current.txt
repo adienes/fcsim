@@ -35,7 +35,7 @@
 1 Linvala, Shield of Sea Gate
 1 Resculpt
 1 Battlefield Forge
-1 Adarkar Wastes
+1 Clifftop Retreat
 1 Minamo, School at Water's Edge
 1 Shivan Reef
 1 Mizzix's Mastery
@@ -46,7 +46,7 @@
 1 Otawara, Soaring City
 1 Plains
 1 Plaza of Heroes
-1 Mystic Monastery
+1 Fabled Passage
 1 Expressive Iteration
 1 Pact of Negation
 1 Prismatic Vista
