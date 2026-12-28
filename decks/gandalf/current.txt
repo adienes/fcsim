@@ -7,7 +7,7 @@
 1 Recurring Insight
 1 Baral, Chief of Compliance
 1 Get Lost
-1 Bloodstained Mire
+1 Sulfur Falls
 1 City of Brass
 1 Command Tower
 1 Generous Gift
@@ -35,9 +35,9 @@
 1 Linvala, Shield of Sea Gate
 1 Resculpt
 1 Battlefield Forge
-1 Marsh Flats
+1 Adarkar Wastes
 1 Minamo, School at Water's Edge
-1 Misty Rainforest
+1 Shivan Reef
 1 Mizzix's Mastery
 1 Mountain
 1 Cascade Bluffs
@@ -46,7 +46,7 @@
 1 Otawara, Soaring City
 1 Plains
 1 Plaza of Heroes
-1 Polluted Delta
+1 Mystic Monastery
 1 Expressive Iteration
 1 Pact of Negation
 1 Prismatic Vista
@@ -82,7 +82,7 @@
 1 Vraska, Soul of Stone
 1 Will of the Jeskai
 1 Wizard's Staff
-1 Wooded Foothills
+1 Sundown Pass
 1 Fact or Fiction
 1 Alania, Divergent Storm
 1 Chameleon, Master of Disguise

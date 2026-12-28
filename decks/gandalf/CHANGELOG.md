@@ -126,3 +126,8 @@
   - Resculpt is the owner's card from v13, free at X=2 where Ponder, Preordain and Cyclonic Rift have just left; no games with strong pilots. Lórien Revealed was unremarkable (-9 ± 12; 43 of 154 won in the top 20 cards, 141 of 436 deeper).
   - Recurring Insight stays over the owner's Snap (39 of 102 won in the top 20 cards, 127 of 391 deeper; 63 of 95 when cast), and Azorius Signet over Fellwar Stone.
   - 100 cards, 35 lands, 1 Game Changer (Gifts Ungiven), 4 extra turns.
+- 2026-12-28: v26 (`current.txt` and `final.txt`), the owner's choice: no off-colour fetch lands. In (5): Sulfur Falls, Shivan Reef, Adarkar Wastes, Sundown Pass, Mystic Monastery. Out (5): Bloodstained Mire, Marsh Flats, Misty Rainforest, Polluted Delta, Wooded Foothills. Arid Mesa, Flooded Strand, Scalding Tarn and Prismatic Vista stay. Not played against v25.
+  - Mana, given enough lands and with a fetch counted as any of the three colours (`fcsim deck check` counts only its two basic types, so it flatters the swap): all three colours from three lands on turn 3 in 85.8% of draws (87.5% before), Gandalf off four lands on turn 4 in 93.2% (94.5%). Five Islands instead gave 71.8% and 82.1%; packages with Reflecting Pool, Clifftop Retreat, Deserted Beach or Path of Ancestry were level or a point lower.
+  - Sulfur Falls enters untapped 79% of the time as the third land and 91% as the fourth; Sundown Pass always from the third on; Mystic Monastery never.
+  - Costs: four shuffles from lands instead of nine for Brainstorm, and Mystic Sanctuary is drawn or fetchable by turn 7 in 37% of games instead of 54%.
+  - 100 cards, 35 lands, 1 Game Changer (Gifts Ungiven), 4 extra turns.
