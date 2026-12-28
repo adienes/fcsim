@@ -1,0 +1,94 @@
+1 Akroma's Will
+1 Alania, Divergent Storm
+1 Ancestral Vision
+1 Arcane Signet
+1 Arid Mesa
+1 Ashling, Rekindled
+1 Azami, Lady of Scrolls
+1 Balmor, Battlemage Captain
+1 Baral, Chief of Compliance
+1 Battlefield Forge
+1 Brainstorm
+1 Cascade Bluffs
+1 Chameleon, Master of Disguise
+1 City of Brass
+1 Clifftop Retreat
+1 Command Tower
+1 Delay
+1 Exotic Orchard
+1 Expressive Iteration
+1 Fabled Passage
+1 Fact or Fiction
+1 Fellwar Stone
+1 Flame of Anor
+1 Flooded Strand
+1 Frantic Search
+1 Full Throttle
+1 Gandalf, Goblins' Bane
+1 Generous Gift
+1 Get Lost
+1 Gifts Ungiven
+1 Glacial Fortress
+1 Gogo, Master of Mimicry
+1 Hallowed Fountain
+1 Harmonic Prodigy
+1 Improvisation Capstone
+1 Irenicus's Vile Duplication
+8 Island
+1 Jace, Vryn's Prodigy
+1 Jori En, Ruin Diver
+1 Karn's Temporal Sundering
+1 Kaza, Roil Chaser
+1 Kitsa, Otterball Elite
+1 Kykar, Wind's Fury
+1 LAND TAX
+1 Linvala, Shield of Sea Gate
+1 Minamo, School at Water's Edge
+1 Mizzix's Mastery
+1 Mountain
+1 Mystic Sanctuary
+1 Otawara, Soaring City
+1 Pact of Negation
+1 Part the Waterveil
+1 Path to Exile
+1 Plains
+1 Plaza of Heroes
+1 Prismatic Vista
+1 Raff, Weatherlight Stalwart
+1 Raise the Palisade
+1 Ral, Monsoon Mage
+1 Raugrin Triome
+1 Recurring Insight
+1 Resculpt
+1 Sacred Foundry
+1 Sakashima the Impostor
+1 Samut, Tyrant of Naktamun
+1 Savage Beating
+1 Scalding Tarn
+1 Sea of Clouds
+1 Shivan Reef
+1 Sink into Stupor
+1 Sol Ring
+1 Steam Vents
+1 Sulfur Falls
+1 Sundown Pass
+1 Surge to Victory
+1 Swan Song
+1 Swords to Plowshares
+1 Talisman of Creativity
+1 Talisman of Progress
+1 Temporal Manipulation
+1 The Emperor of Palamecia
+1 Time Warp
+1 Training Center
+1 Urza's Ruinous Blast
+1 Venser, Shaper Savant
+1 Veyran, Voice of Duality
+1 Vivi Ornitier
+1 Vraska, Soul of Stone
+1 Wheel of Fate
+1 Will of the Jeskai
+1 Wizard's Staff
+1 World at War
+
+1 Gandalf, Party Guest
