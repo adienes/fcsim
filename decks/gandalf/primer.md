@@ -11,7 +11,7 @@ Gandalf counts himself, so X is 2 when he is alone and goes up by 2 for each oth
 | --- | --- | --- |
 | 2 | Gandalf | Ancestral Vision (MV 0: free at any X, draws three), Wheel of Fate (MV 0: free at any X, refills to seven and unlocks Chameleon's Mayhem), Brainstorm, Ponder, Preordain, Swords to Plowshares, Path to Exile, Get Lost, Cyclonic Rift, Expressive Iteration |
 | 4 | +1 | Gifts Ungiven, Fact or Fiction, Irenicus's Vile Duplication, Mizzix's Mastery, Will of the Jeskai, Akroma's Will, Frantic Search, Flame of Anor, Sink into Stupor |
-| 6 | +2 | Time Warp, Temporal Manipulation, Capture of Jingzhou, Karn's Temporal Sundering, Part the Waterveil, Recurring Insight, Surge to Victory, Savage Beating, World at War, Raise the Palisade, Urza's Ruinous Blast, Lórien Revealed *(plus Full Throttle in Main 1/2)* |
+| 6 | +2 | Time Warp, Temporal Manipulation, Karn's Temporal Sundering, Part the Waterveil, Recurring Insight, Surge to Victory, Savage Beating, World at War, Raise the Palisade, Urza's Ruinous Blast, Lórien Revealed *(plus Full Throttle in Main 1/2)* |
 
 The legendary Wizards: Balmor, Baral, The Emperor of Palamecia (taps for `{U}` or `{R}` for noncreature spells), Jace, Kitsa, Raff, Ral, Samut (2 mana), and Ashling, a Wizard on its back face (pay `{U}` at your first main phase to transform into Ashling, Rimebound, adding two mana for spells of mana value 4+ each first main phase); Gale, Gogo, Jori En, Linvala, Veyran, Vivi, Vraska, and Gandalf, Goblins' Bane (3); Gandalf, Party Guest, Kykar, Venser (4); Alania, Azami (5).
 
@@ -26,7 +26,7 @@ The legendary Wizards: Balmor, Baral, The Emperor of Palamecia (taps for `{U}` o
 
 ## Winning
 
-1. **Extra-combat + extra-turn chains.** Combine **Kykar, Wind's Fury** (flying Spirit army + `{R}` mana), **Balmor** (teamwide power + trample), **Vivi Ornitier** (scales & burns the table on every spell), **The Emperor** (flipped), **Akroma's Will**, **Full Throttle** (Main 1/2), and **World at War** with extra turns (`Time Warp`, `Temporal Manipulation`, `Capture of Jingzhou`, `Karn's Temporal Sundering`, `Part the Waterveil`) to convert big turns directly into lethal across all three opponents.
+1. **Extra-combat + extra-turn chains.** Combine **Kykar, Wind's Fury** (flying Spirit army + `{R}` mana), **Balmor** (teamwide power + trample), **Vivi Ornitier** (scales & burns the table on every spell), **The Emperor** (flipped), **Akroma's Will**, **Full Throttle** (Main 1/2), and **World at War** with extra turns (`Time Warp`, `Temporal Manipulation`, `Karn's Temporal Sundering`, `Part the Waterveil`) to convert big turns directly into lethal across all three opponents.
 2. **Surge to Victory with Savage Beating or an extra turn** (Gandalf plus two other legendary Wizards). Cast Surge to Victory exiling Savage Beating (extra combat + untap per connecting creature, retriggering Gandalf) or an extra-turn spell (`+5/+0` and extra turns per hit). Balmor's trample, Kykar's flyers, and Akroma's Will ensure creatures connect.
 3. **Gifts Ungiven piles** (free at X=4, or at an opponent's end step). Name `Surge to Victory`, `Savage Beating`, `Mizzix's Mastery`, and `Time Warp` (or swap in `Full Throttle` / `Recurring Insight` when you need gas or extra combats).
 
